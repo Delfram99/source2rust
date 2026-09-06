@@ -67,6 +67,7 @@ private:
     static const void* GetInterface(const char* name, int version) noexcept;
 
     S2RHostApi m_hostApi{};
+    S2RSchemaApi m_schemaApi{};
 };
 
 extern Source2RustPlugin gPlugin;

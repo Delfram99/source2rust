@@ -42,6 +42,9 @@ struct SchemaKey
 {
     int32 offset;
     bool networked;
+    int32 size = 0;
+    const SchemaClassFieldData_t* field = nullptr;
+    const SchemaClassInfoData_t* owner = nullptr;
 };
 
 class CNetworkVarChainer

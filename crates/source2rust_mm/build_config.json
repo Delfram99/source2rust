@@ -6,6 +6,7 @@
     "cpp/core/logger.cpp",
     "cpp/core/sdk/schema.cpp",
     "cpp/core/utils/utils.cpp",
+    "cpp/natives/schema.cpp",
     "cpp/plugin.cpp"
   ],
   "sdk_sources": [

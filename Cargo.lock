@@ -263,7 +263,15 @@ dependencies = [
  "cbindgen",
  "log",
  "source2rust_abi",
+ "source2rust_host",
  "source2rust_runtime",
+]
+
+[[package]]
+name = "source2rust_host"
+version = "0.0.1"
+dependencies = [
+ "source2rust_abi",
 ]
 
 [[package]]

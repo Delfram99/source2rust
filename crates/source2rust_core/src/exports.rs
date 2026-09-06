@@ -14,7 +14,6 @@ pub extern "C" fn s2r_abi_fingerprint() -> u64 {
 /// `host` must be aligned and point to a readable [`S2RHostApi`] for this call.
 pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi) -> bool {
     panic_guard::catch_or_default("core_start", || {
-        // SAFETY: the caller guarantees that `host` points to a readable host API for this call.
         let Some(host) = (unsafe { host.as_ref() }).copied() else {
             return false;
         };
@@ -22,7 +21,16 @@ pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi) -> bool {
             return false;
         }
 
-        crate::start(host)
+        if !unsafe { source2rust_host::init_host(&host) } {
+            return false;
+        }
+
+        if !crate::start(host) {
+            source2rust_host::clear_host();
+            return false;
+        }
+
+        true
     })
 }
 

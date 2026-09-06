@@ -31,11 +31,6 @@ Source2RustPlugin::Source2RustPlugin()
     InitializeHostApi();
 }
 
-const void* Source2RustPlugin::GetInterface(const char*, int) noexcept
-{
-    return nullptr;
-}
-
 bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool /*late*/)
 {
     PLUGIN_SAVEVARS();

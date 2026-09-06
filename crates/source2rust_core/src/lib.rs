@@ -13,6 +13,7 @@ pub(crate) fn start(host: S2RHostApi) -> bool {
 }
 
 pub(crate) fn stop() {
+    source2rust_host::clear_host();
     logging::shutdown();
 }
 

@@ -1,0 +1,22 @@
+use core::mem::{align_of, offset_of, size_of};
+use source2rust_abi::{API_VERSION, S2RHostApi, S2RSchemaApi};
+
+#[test]
+#[cfg(target_pointer_width = "64")]
+fn version_one_layouts_match_native_tables() {
+    assert_eq!(API_VERSION, 1);
+    assert_eq!(size_of::<S2RHostApi>(), 24);
+    assert_eq!(align_of::<S2RHostApi>(), 8);
+    assert_eq!(offset_of!(S2RHostApi, version), 0);
+    assert_eq!(offset_of!(S2RHostApi, get_interface), 8);
+    assert_eq!(offset_of!(S2RHostApi, log), 16);
+
+    assert_eq!(size_of::<S2RSchemaApi>(), 48);
+    assert_eq!(align_of::<S2RSchemaApi>(), 8);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_get_int), 0);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_get_float), 8);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_get_bool), 16);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_set_int), 24);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_set_float), 32);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_set_bool), 40);
+}

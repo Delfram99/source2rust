@@ -25,6 +25,7 @@ include = [
     "LOG_WARN",
     "LOG_ERROR",
     "S2RHostApi",
+    "S2RSchemaApi",
 ]
 
 [fn]

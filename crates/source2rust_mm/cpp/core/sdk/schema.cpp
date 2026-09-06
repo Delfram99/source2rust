@@ -23,6 +23,7 @@
 #include "entity2/entitysystem.h"
 #include "entity2/entityclass.h"
 #include "schemasystem/schemasystem.h"
+#include "interfaces/interfaces.h"
 
 #include <map>
 
@@ -69,6 +70,13 @@ static void InitChainOffset(SchemaClassInfoData_t* pClassInfo, SchemaKeyValueMap
         keyValuePair.first = g_ChainKey;
         keyValuePair.second.offset = field.m_nSingleInheritanceOffset;
         keyValuePair.second.networked = IsFieldNetworked(pClassInfo->m_pszName, field);
+        keyValuePair.second.field = &field;
+        keyValuePair.second.owner = pClassInfo;
+
+        int size = 0;
+        uint8 alignment = 0;
+        if (field.m_pType && field.m_pType->GetSizeAndAlignment(size, alignment))
+            keyValuePair.second.size = size;
 
         keyValueMap.insert(keyValuePair);
         return;
@@ -97,6 +105,13 @@ static void InitSchemaKeyValueMap(SchemaClassInfoData_t* pClassInfo, SchemaKeyVa
         keyValuePair.first = hash_32_fnv1a_const(field.m_pszName);
         keyValuePair.second.offset = field.m_nSingleInheritanceOffset;
         keyValuePair.second.networked = IsFieldNetworked(pClassInfo->m_pszName, field);
+        keyValuePair.second.field = &field;
+        keyValuePair.second.owner = pClassInfo;
+
+        int size = 0;
+        uint8 alignment = 0;
+        if (field.m_pType && field.m_pType->GetSizeAndAlignment(size, alignment))
+            keyValuePair.second.size = size;
 
         keyValueMap.insert(keyValuePair);
     }
@@ -108,6 +123,13 @@ static void InitSchemaKeyValueMap(SchemaClassInfoData_t* pClassInfo, SchemaKeyVa
 
 static bool InitSchemaFieldsForClass(SchemaTableMap_t& tableMap, const char* className, uint32_t classKey)
 {
+    if (!g_pSchemaSystem || !g_pGameResourceServiceServer || !GameEntitySystem())
+        return false;
+
+    auto* entityClass = GameEntitySystem()->FindClassByName("CBaseEntity");
+    if (!entityClass || !entityClass->m_NetworkSerializerInfo || !entityClass->m_NetworkSerializerInfo->m_pDatabase)
+        return false;
+
     CSchemaSystemTypeScope* pType = g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT);
 
     if (!pType)
