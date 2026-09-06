@@ -29,9 +29,19 @@ cargo xtask build --release
 
 For a debug build, run `cargo xtask build` without `--release`.
 
+## Schema generation
+
+```sh
+cargo schema
+```
+
+Downloads the latest [GameTracking-CS2 schemas](https://github.com/SteamTracking/GameTracking-CS2/tree/master/DumpSource2/schemas) and generates Rust descriptions in `crates/source2rust_sdk/src/schema/generated`. See [Schema generator](tools/generate-schema/README.md).
+
 ## Credits
 
 Parts of this project are based on code from [CS2Fixes](https://github.com/Source2ZE/CS2Fixes). Thanks to Source2ZE and its contributors for their work.
+
+Schema generator based on [CounterStrikeSharp](https://github.com/roflmuffin/CounterStrikeSharp) and [demofile-net](https://github.com/saul/demofile-net).
 
 ## License
 

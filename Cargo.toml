@@ -4,6 +4,8 @@ members = [
     "crates/source2rust_core",
     "crates/source2rust_mm",
     "crates/source2rust_runtime",
+    "crates/source2rust_sdk",
+    "tools/generate-schema",
     "xtask",
 ]
 resolver = "3"
