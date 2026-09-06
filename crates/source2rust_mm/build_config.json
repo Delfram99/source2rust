@@ -4,9 +4,13 @@
   "project_sources": [
     "cpp/core/host_api_init.cpp",
     "cpp/core/logger.cpp",
+    "cpp/core/sdk/schema.cpp",
+    "cpp/core/utils/utils.cpp",
     "cpp/plugin.cpp"
   ],
   "sdk_sources": [
+    "entity2/entityidentity.cpp",
+    "entity2/entitysystem.cpp",
     "public/tier0/memoverride.cpp",
     "tier1/convar.cpp"
   ],

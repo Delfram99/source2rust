@@ -29,6 +29,10 @@ cargo xtask build --release
 
 For a debug build, run `cargo xtask build` without `--release`.
 
+## Credits
+
+Parts of this project are based on code from [CS2Fixes](https://github.com/Source2ZE/CS2Fixes). Thanks to Source2ZE and its contributors for their work.
+
 ## License
 
 Copyright (c) 2026 Delfram99. Licensed under [GPL-3.0-only](LICENSE).

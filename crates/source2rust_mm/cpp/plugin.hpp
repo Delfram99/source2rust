@@ -19,7 +19,7 @@ class Source2RustPlugin final : public ISmmPlugin, public IMetamodListener
 public:
     Source2RustPlugin();
 
-    bool Load(PluginId id, ISmmAPI* ismm, char* error, size_t max_length, bool late) override;
+    bool Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool late) override;
     bool Unload(char* error, size_t max_length) override;
 
     const char* GetAuthor() override
