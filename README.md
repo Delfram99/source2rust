@@ -28,3 +28,8 @@ cargo xtask build --release
 ```
 
 For a debug build, run `cargo xtask build` without `--release`.
+
+## License
+
+Copyright (c) 2026 Delfram99. Licensed under [GPL-3.0-only](LICENSE).
+Third-party components retain their own licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md).

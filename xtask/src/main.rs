@@ -204,8 +204,7 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
     fs::create_dir_all(&licenses_directory)?;
     let protobuf_license = find_protobuf_license(root, sdk)?;
     for (source, name) in [
-        (root.join("LICENSE-MIT"), "LICENSE-MIT"),
-        (root.join("LICENSE-APACHE"), "LICENSE-APACHE"),
+        (root.join("LICENSE"), "LICENSE"),
         (root.join("THIRD_PARTY_NOTICES.md"), "THIRD_PARTY_NOTICES.md"),
         (root.join("external/metamod-source/LICENSE.txt"), "metamod-source-LICENSE.txt"),
         (root.join("external/khook/LICENSE"), "khook-LICENSE.txt"),
