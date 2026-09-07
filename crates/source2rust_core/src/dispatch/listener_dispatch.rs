@@ -1,3 +1,4 @@
+use std::ffi::c_void;
 use std::mem::MaybeUninit;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{LazyLock, RwLock};
@@ -9,6 +10,7 @@ static LISTENER_COUNTS: [AtomicUsize; LISTENER_COUNT] = [const { AtomicUsize::ne
 struct ListenerEntry {
     callback: usize,
     priority: i32,
+    plugin_id: usize,
 }
 
 pub(crate) struct ListenerDispatcher {
@@ -26,27 +28,42 @@ impl ListenerDispatcher {
         }
     }
 
-    pub(crate) fn register(&mut self, listener_id: i32, callback: usize, priority: i32) -> bool {
+    pub(crate) fn register(&mut self, listener_id: i32, callback: usize, priority: i32, plugin_id: usize) -> bool {
         let Some(index) = listener_index(listener_id) else {
             return false;
         };
         let listeners = &mut self.listeners[index];
-        if callback == 0 || listeners.iter().any(|entry| entry.callback == callback) {
+        if plugin_id == 0
+            || callback == 0
+            || listeners
+                .iter()
+                .any(|entry| entry.callback == callback && entry.plugin_id == plugin_id)
+        {
             return false;
         }
 
         let position = listeners.partition_point(|entry| entry.priority >= priority);
-        listeners.insert(position, ListenerEntry { callback, priority });
+        listeners.insert(
+            position,
+            ListenerEntry {
+                callback,
+                priority,
+                plugin_id,
+            },
+        );
         LISTENER_COUNTS[index].store(listeners.len(), Ordering::Relaxed);
         true
     }
 
-    pub(crate) fn unregister(&mut self, listener_id: i32, callback: usize) -> bool {
+    pub(crate) fn unregister(&mut self, listener_id: i32, callback: usize, plugin_id: usize) -> bool {
         let Some(index) = listener_index(listener_id) else {
             return false;
         };
         let listeners = &mut self.listeners[index];
-        let Some(position) = listeners.iter().position(|entry| entry.callback == callback) else {
+        let Some(position) = listeners
+            .iter()
+            .position(|entry| entry.callback == callback && entry.plugin_id == plugin_id)
+        else {
             return false;
         };
 
@@ -55,13 +72,19 @@ impl ListenerDispatcher {
         true
     }
 
-    pub(crate) fn collect_into(&self, listener_id: i32, callbacks: &mut [MaybeUninit<usize>]) -> usize {
+    pub(crate) fn collect_into(
+        &self,
+        listener_id: i32,
+        callbacks: &mut [MaybeUninit<*const c_void>],
+        owners: &mut [MaybeUninit<usize>],
+    ) -> usize {
         let Some(index) = listener_index(listener_id) else {
             return 0;
         };
         let listeners = &self.listeners[index];
-        for (callback, entry) in callbacks.iter_mut().zip(listeners) {
-            callback.write(entry.callback);
+        for ((callback, owner), entry) in callbacks.iter_mut().zip(owners).zip(listeners) {
+            callback.write(entry.callback as *const c_void);
+            owner.write(entry.plugin_id);
         }
         listeners.len()
     }
@@ -70,6 +93,13 @@ impl ListenerDispatcher {
         for (index, listeners) in self.listeners.iter_mut().enumerate() {
             *listeners = Vec::new();
             LISTENER_COUNTS[index].store(0, Ordering::Relaxed);
+        }
+    }
+
+    fn clear_plugin(&mut self, plugin_id: usize) {
+        for (index, listeners) in self.listeners.iter_mut().enumerate() {
+            listeners.retain(|entry| entry.plugin_id != plugin_id);
+            LISTENER_COUNTS[index].store(listeners.len(), Ordering::Relaxed);
         }
     }
 }
@@ -82,4 +112,11 @@ pub(crate) fn count(listener_id: i32) -> usize {
 
 pub(crate) fn clear_all() {
     LISTENER_DISPATCHER.write().unwrap_or_else(|error| error.into_inner()).clear_all();
+}
+
+pub(crate) fn clear_plugin(plugin_id: usize) {
+    LISTENER_DISPATCHER
+        .write()
+        .unwrap_or_else(|error| error.into_inner())
+        .clear_plugin(plugin_id);
 }

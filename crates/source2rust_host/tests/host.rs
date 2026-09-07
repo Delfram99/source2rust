@@ -1,7 +1,8 @@
 use std::cell::Cell;
 use std::ffi::{CStr, c_char, c_void};
 
-use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RSchemaApi};
+use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RSchemaApi};
+use source2rust_host::players::get_player_controller_handle;
 use source2rust_host::{ApiError, clear_host, init_host, schema::*};
 
 thread_local! {
@@ -11,6 +12,7 @@ thread_local! {
     static CHANGE: Cell<bool> = const { Cell::new(false) };
     static CALLS: Cell<usize> = const { Cell::new(0) };
     static FAIL: Cell<bool> = const { Cell::new(false) };
+    static MISSING_INTERFACE: Cell<&'static CStr> = const { Cell::new(c"S2RPlayerApi") };
 }
 
 unsafe fn check_arguments(handle: i32, class: *const c_char, field: *const c_char) {
@@ -46,6 +48,16 @@ callbacks!(get_int, set_int, i32, INT);
 callbacks!(get_float, set_float, f32, FLOAT);
 callbacks!(get_bool, set_bool, u8, BOOL);
 
+static PLAYER: S2RPlayerApi = S2RPlayerApi {
+    get_player_controller_handle: None,
+};
+
+static LISTENER: S2RListenerApi = S2RListenerApi {
+    register_listener: None,
+    unregister_listener: None,
+    register_listener_with_priority: None,
+};
+
 static SCHEMA: S2RSchemaApi = S2RSchemaApi {
     schema_get_int: Some(get_int),
     schema_get_float: Some(get_float),
@@ -55,23 +67,22 @@ static SCHEMA: S2RSchemaApi = S2RSchemaApi {
     schema_set_bool: Some(set_bool),
 };
 
-static LISTENER: S2RListenerApi = S2RListenerApi {
-    register_listener: None,
-    unregister_listener: None,
-    register_listener_with_priority: None,
-};
-
 unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
     assert_eq!(version, API_VERSION as i32);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RSchemaApi" => (&raw const SCHEMA).cast(),
+        b"S2RPlayerApi" => (&raw const PLAYER).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
+        b"S2RSchemaApi" => (&raw const SCHEMA).cast(),
         _ => core::ptr::null(),
     }
 }
 
-unsafe extern "C" fn no_interface(_: *const c_char, _: i32) -> *const c_void {
-    core::ptr::null()
+unsafe extern "C" fn missing_interface(name: *const c_char, version: i32) -> *const c_void {
+    if unsafe { CStr::from_ptr(name) } == MISSING_INTERFACE.get() {
+        core::ptr::null()
+    } else {
+        unsafe { get_interface(name, version) }
+    }
 }
 
 unsafe extern "C" fn no_log(_: u32, _: *const c_char) {}
@@ -91,15 +102,22 @@ fn lifecycle_and_thread_binding() {
     for version in [-1, 0, API_VERSION as i32 + 1] {
         assert!(!unsafe { init_host(&S2RHostApi { version, ..host() }) });
     }
-    assert!(!unsafe {
-        init_host(&S2RHostApi {
-            get_interface: no_interface,
-            ..host()
-        })
-    });
+    for name in [c"S2RPlayerApi", c"S2RListenerApi", c"S2RSchemaApi"] {
+        MISSING_INTERFACE.set(name);
+        assert!(!unsafe {
+            init_host(&S2RHostApi {
+                get_interface: missing_interface,
+                ..host()
+            })
+        });
+        assert_eq!(get_player_controller_handle(0), Err(ApiError::NotInitialized));
+        assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
+    }
     assert!(unsafe { init_host(&host()) });
+    assert_eq!(get_player_controller_handle(0), Err(ApiError::FunctionNotAvailable));
     assert!(!unsafe { init_host(&host()) });
     std::thread::spawn(|| {
+        assert_eq!(get_player_controller_handle(0), Err(ApiError::NotInitialized));
         assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
         assert_eq!(schema_set_bool(0, "C", "f", true, true), Err(ApiError::NotInitialized));
     })
@@ -112,7 +130,7 @@ fn lifecycle_and_thread_binding() {
 }
 
 #[test]
-fn scalar_roundtrips_and_network_flag() {
+fn scalar_access_preserves_values_and_reports_failures() {
     clear_host();
     assert!(unsafe { init_host(&host()) });
     let handle = i32::MIN + 17;
@@ -142,18 +160,9 @@ fn scalar_roundtrips_and_network_flag() {
         assert_eq!(schema_set_int(handle, class, field, 42, true), Err(ApiError::InvalidString));
     }
     assert_eq!(CALLS.get(), calls);
-    clear_host();
-}
-
-#[test]
-fn native_failures_are_distinct_from_zero_and_false() {
-    clear_host();
-    assert!(unsafe { init_host(&host()) });
-    let handle = i32::MIN + 17;
-    schema_set_int(handle, "CBaseEntity", "test_field", 0, false).unwrap();
-    schema_set_float(handle, "CBaseEntity", "test_field", 0.0, false).unwrap();
-    schema_set_bool(handle, "CBaseEntity", "test_field", false, false).unwrap();
-
+    INT.set(0);
+    FLOAT.set(0.0);
+    BOOL.set(0);
     assert_eq!(schema_get_int(handle, "CBaseEntity", "test_field"), Ok(0));
     assert_eq!(schema_get_float(handle, "CBaseEntity", "test_field"), Ok(0.0));
     assert_eq!(schema_get_bool(handle, "CBaseEntity", "test_field"), Ok(false));
@@ -171,51 +180,14 @@ fn native_failures_are_distinct_from_zero_and_false() {
         schema_get_bool(handle, "CBaseEntity", "test_field"),
         Err(ApiError::SchemaAccessFailed)
     );
-    assert_eq!(
+    for result in [
         schema_set_int(handle, "CBaseEntity", "test_field", 42, true),
-        Err(ApiError::SchemaAccessFailed)
-    );
-    assert_eq!(
         schema_set_float(handle, "CBaseEntity", "test_field", 1.5, true),
-        Err(ApiError::SchemaAccessFailed)
-    );
-    assert_eq!(
         schema_set_bool(handle, "CBaseEntity", "test_field", true, true),
-        Err(ApiError::SchemaAccessFailed)
-    );
-    FAIL.set(false);
-
-    assert_eq!(schema_get_int(handle, "CBaseEntity", "test_field"), Ok(0));
-    assert_eq!(schema_get_float(handle, "CBaseEntity", "test_field"), Ok(0.0));
-    assert_eq!(schema_get_bool(handle, "CBaseEntity", "test_field"), Ok(false));
-    assert!(!CHANGE.get());
-    clear_host();
-}
-
-#[test]
-fn missing_callback_is_reported() {
-    static MISSING: S2RSchemaApi = S2RSchemaApi {
-        schema_set_int: None,
-        ..SCHEMA
-    };
-    unsafe extern "C" fn incomplete(name: *const c_char, version: i32) -> *const c_void {
-        if unsafe { CStr::from_ptr(name) } == c"S2RSchemaApi" {
-            (&raw const MISSING).cast()
-        } else {
-            unsafe { get_interface(name, version) }
-        }
+    ] {
+        assert_eq!(result, Err(ApiError::SchemaAccessFailed));
     }
-    clear_host();
-    assert!(unsafe {
-        init_host(&S2RHostApi {
-            get_interface: incomplete,
-            ..host()
-        })
-    });
-    assert_eq!(schema_set_int(0, "C", "f", 1, false), Err(ApiError::FunctionNotAvailable));
-    assert_eq!(
-        unsafe { source2rust_host::events::listeners::register_listener(0, core::ptr::null()) },
-        Err(ApiError::FunctionNotAvailable)
-    );
+    assert_eq!((INT.get(), FLOAT.get(), BOOL.get()), (0, 0.0, 0));
+    FAIL.set(false);
     clear_host();
 }

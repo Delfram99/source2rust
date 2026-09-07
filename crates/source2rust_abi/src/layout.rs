@@ -1,6 +1,6 @@
 //! ABI layout registry for matching C++ declarations.
 
-use crate::{S2RHostApi, S2RListenerApi, S2RSchemaApi};
+use crate::{S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi};
 
 pub struct AbiField {
     pub name: &'static str,
@@ -38,6 +38,27 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         get_interface,
         log,
     }),
+    abi_struct!(S2RPluginInfo {
+        name,
+        version,
+        author,
+        description,
+    }),
+    abi_struct!(S2RPluginApi {
+        version,
+        struct_size,
+        info,
+        on_load,
+        on_unload,
+    }),
+    abi_struct!(S2RPlayerApi {
+        get_player_controller_handle,
+    }),
+    abi_struct!(S2RListenerApi {
+        register_listener,
+        unregister_listener,
+        register_listener_with_priority,
+    }),
     abi_struct!(S2RSchemaApi {
         schema_get_int,
         schema_get_float,
@@ -45,10 +66,5 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         schema_set_int,
         schema_set_float,
         schema_set_bool,
-    }),
-    abi_struct!(S2RListenerApi {
-        register_listener,
-        unregister_listener,
-        register_listener_with_priority,
     }),
 ];

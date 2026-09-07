@@ -91,8 +91,9 @@ private:
 
     CEntityListener m_EntityListener;
     S2RHostApi m_hostApi{};
-    S2RSchemaApi m_schemaApi{};
+    S2RPlayerApi m_PlayerApi{};
     S2RListenerApi m_ListenerApi{};
+    S2RSchemaApi m_schemaApi{};
 };
 
 extern Source2RustPlugin gPlugin;

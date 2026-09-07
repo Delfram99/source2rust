@@ -5,29 +5,25 @@
 namespace source2rust
 {
 
-KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char* pszName, uint64 xuid,
-                                                              const char* pszNetworkID, const char* pszAddress, bool bFakePlayer)
+KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*,
+                                                              const char*, bool)
 {
-    S2RDispatchListeners<void (*)(int32_t, const char*, uint64_t, const char*, const char*, bool)>(
-        LISTENER_ON_CLIENT_CONNECTED, slot.Get(), pszName, xuid, pszNetworkID, pszAddress, bFakePlayer);
+    S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_CONNECTED, slot.Get());
 
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients*, CPlayerSlot slot, const char* pszName, int type,
-                                                              uint64 xuid)
+KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients*, CPlayerSlot slot, const char*, int, uint64)
 {
-    S2RDispatchListeners<void (*)(int32_t, const char*, int32_t, uint64_t)>(LISTENER_ON_CLIENT_PUT_IN_SERVER, slot.Get(), pszName, type,
-                                                                            xuid);
+    S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_PUT_IN_SERVER, slot.Get());
 
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason,
-                                                             const char* pszName, uint64 xuid, const char* pszNetworkID)
+                                                             const char*, uint64, const char*)
 {
-    S2RDispatchListeners<void (*)(int32_t, int32_t, const char*, uint64_t, const char*)>(
-        LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason), pszName, xuid, pszNetworkID);
+    S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason));
 
     return {KHook::Action::Ignore};
 }

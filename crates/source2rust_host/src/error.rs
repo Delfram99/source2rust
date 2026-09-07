@@ -6,6 +6,7 @@ pub enum ApiError {
     FunctionNotAvailable,
     InvalidString,
     SchemaAccessFailed,
+    ListenerRegistrationFailed,
 }
 
 impl fmt::Display for ApiError {
@@ -13,8 +14,9 @@ impl fmt::Display for ApiError {
         formatter.write_str(match self {
             Self::NotInitialized => "host API is not initialized on this thread",
             Self::FunctionNotAvailable => "host function is not available",
-            Self::InvalidString => "class or field name is empty or contains a null byte",
+            Self::InvalidString => "invalid string argument",
             Self::SchemaAccessFailed => "native schema access failed",
+            Self::ListenerRegistrationFailed => "listener registration failed",
         })
     }
 }

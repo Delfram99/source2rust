@@ -1,5 +1,5 @@
 use core::mem::{align_of, offset_of, size_of};
-use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RSchemaApi};
+use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi};
 
 #[test]
 #[cfg(target_pointer_width = "64")]
@@ -11,6 +11,23 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RHostApi, get_interface), 8);
     assert_eq!(offset_of!(S2RHostApi, log), 16);
 
+    assert_eq!(size_of::<S2RPluginInfo>(), 32);
+    assert_eq!(size_of::<S2RPluginApi>(), 56);
+    assert_eq!(offset_of!(S2RPluginApi, struct_size), 4);
+    assert_eq!(offset_of!(S2RPluginApi, info), 8);
+    assert_eq!(offset_of!(S2RPluginApi, on_load), 40);
+    assert_eq!(offset_of!(S2RPluginApi, on_unload), 48);
+
+    assert_eq!(size_of::<S2RPlayerApi>(), 8);
+    assert_eq!(align_of::<S2RPlayerApi>(), 8);
+    assert_eq!(offset_of!(S2RPlayerApi, get_player_controller_handle), 0);
+
+    assert_eq!(size_of::<S2RListenerApi>(), 24);
+    assert_eq!(align_of::<S2RListenerApi>(), 8);
+    assert_eq!(offset_of!(S2RListenerApi, register_listener), 0);
+    assert_eq!(offset_of!(S2RListenerApi, unregister_listener), 8);
+    assert_eq!(offset_of!(S2RListenerApi, register_listener_with_priority), 16);
+
     assert_eq!(size_of::<S2RSchemaApi>(), 48);
     assert_eq!(align_of::<S2RSchemaApi>(), 8);
     assert_eq!(offset_of!(S2RSchemaApi, schema_get_int), 0);
@@ -19,10 +36,4 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RSchemaApi, schema_set_int), 24);
     assert_eq!(offset_of!(S2RSchemaApi, schema_set_float), 32);
     assert_eq!(offset_of!(S2RSchemaApi, schema_set_bool), 40);
-
-    assert_eq!(size_of::<S2RListenerApi>(), 24);
-    assert_eq!(align_of::<S2RListenerApi>(), 8);
-    assert_eq!(offset_of!(S2RListenerApi, register_listener), 0);
-    assert_eq!(offset_of!(S2RListenerApi, unregister_listener), 8);
-    assert_eq!(offset_of!(S2RListenerApi, register_listener_with_priority), 16);
 }

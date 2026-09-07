@@ -2,6 +2,8 @@
 
 #include "source2rust_ffi.hpp"
 
+#include <cstddef>
+#include <cstdint>
 #include <vector>
 
 namespace source2rust
@@ -9,27 +11,52 @@ namespace source2rust
 
 struct ListenerCollector
 {
-    static constexpr int32_t kStackSize = 128;
+    static constexpr std::size_t kStackSize = 128;
 
     const void* callbacksStack[kStackSize];
+    std::uintptr_t ownersStack[kStackSize];
     std::vector<const void*> callbacksHeap;
-    const void** callbacks;
-    int32_t total;
+    std::vector<std::uintptr_t> ownersHeap;
+    const void* const* callbacks;
+    const std::uintptr_t* owners;
+    std::size_t total;
 
     explicit ListenerCollector(int32_t listenerId)
         : callbacks(callbacksStack),
-          total(s2r_listener_collect(listenerId, callbacksStack, kStackSize))
+          owners(ownersStack),
+          total(s2r_listener_collect(listenerId, callbacksStack, ownersStack, kStackSize))
     {
         if (total > kStackSize)
         {
-            const int32_t capacity = total;
+            const std::size_t capacity = total;
             callbacksHeap.resize(capacity);
+            ownersHeap.resize(capacity);
 
-            const int32_t collected = s2r_listener_collect(listenerId, callbacksHeap.data(), capacity);
+            const std::size_t collected = s2r_listener_collect(listenerId, callbacksHeap.data(), ownersHeap.data(), capacity);
             total = collected < capacity ? collected : capacity;
             callbacks = callbacksHeap.data();
+            owners = ownersHeap.data();
         }
     }
+};
+
+class ActivePluginScope
+{
+public:
+    explicit ActivePluginScope(std::uintptr_t pluginId) : m_Previous(s2r_plugin_set_active(pluginId))
+    {
+    }
+
+    ~ActivePluginScope()
+    {
+        s2r_plugin_set_active(m_Previous);
+    }
+
+    ActivePluginScope(const ActivePluginScope&) = delete;
+    ActivePluginScope& operator=(const ActivePluginScope&) = delete;
+
+private:
+    std::uintptr_t m_Previous;
 };
 
 template <typename Fn, typename... Args>
@@ -40,8 +67,11 @@ inline void S2RDispatchListeners(int32_t listenerId, Args... args)
 
     ListenerCollector listeners(listenerId);
 
-    for (int32_t index = 0; index < listeners.total; ++index)
+    for (std::size_t index = 0; index < listeners.total; ++index)
+    {
+        ActivePluginScope scope(listeners.owners[index]);
         reinterpret_cast<Fn>(listeners.callbacks[index])(args...);
+    }
 }
 
 }  // namespace source2rust

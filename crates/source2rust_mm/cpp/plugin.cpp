@@ -100,7 +100,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     GET_V_IFACE_ANY(GetServerFactory, g_pSource2GameClients, IServerGameClients, SOURCE2GAMECLIENTS_INTERFACE_VERSION);
     GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkServerService, INetworkServerService, NETWORKSERVERSERVICE_INTERFACE_VERSION);
 
-    if (!s2r_core_start(&m_hostApi))
+    if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
         utils::SetError(error, maxlen, "Source2Rust Rust core failed to start");
@@ -115,11 +115,16 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     return true;
 }
 
-bool Source2RustPlugin::Unload(char* /*error*/, size_t /*max_length*/)
+bool Source2RustPlugin::Unload(char* error, size_t max_length)
 {
+    if (!s2r_core_stop())
+    {
+        utils::SetError(error, max_length, "Source2Rust cannot unload while a plugin callback is running");
+        return false;
+    }
+
     RemoveHooks();
     RemoveEntityListener();
-    s2r_core_stop();
 
     return true;
 }

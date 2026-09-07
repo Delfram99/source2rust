@@ -9,6 +9,7 @@
     "cpp/core/sdk/schema.cpp",
     "cpp/core/utils/utils.cpp",
     "cpp/natives/schema.cpp",
+    "cpp/natives/players.cpp",
     "cpp/plugin.cpp"
   ],
   "sdk_sources": [

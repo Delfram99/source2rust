@@ -1,5 +1,7 @@
 use source2rust_abi::{ABI_MAGIC, API_VERSION, S2RHostApi};
 use source2rust_runtime::panic_guard;
+use std::ffi::{CStr, c_char};
+use std::path::Path;
 
 pub(crate) mod listeners;
 
@@ -14,7 +16,8 @@ pub extern "C" fn s2r_abi_fingerprint() -> u64 {
 /// # Safety
 ///
 /// `host` must be aligned and point to a readable [`S2RHostApi`] for this call.
-pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi) -> bool {
+/// `base_dir` must be a null-terminated UTF-8 game directory.
+pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi, base_dir: *const c_char) -> bool {
     panic_guard::catch_or_default("core_start", || {
         let Some(host) = (unsafe { host.as_ref() }).copied() else {
             return false;
@@ -23,11 +26,21 @@ pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi) -> bool {
             return false;
         }
 
+        if base_dir.is_null() {
+            return false;
+        }
+        let Ok(base_dir) = (unsafe { CStr::from_ptr(base_dir) }).to_str() else {
+            return false;
+        };
+        if !Path::new(base_dir).is_absolute() {
+            return false;
+        }
+
         if !unsafe { source2rust_host::init_host(&host) } {
             return false;
         }
 
-        if !crate::start(host) {
+        if !crate::start(host, Path::new(base_dir)) {
             source2rust_host::clear_host();
             return false;
         }
@@ -37,6 +50,11 @@ pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi) -> bool {
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_core_stop() {
-    panic_guard::catch_or_ignore("core_stop", crate::stop);
+pub extern "C" fn s2r_core_stop() -> bool {
+    panic_guard::catch_or_default("core_stop", crate::stop)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn s2r_plugin_set_active(plugin_id: usize) -> usize {
+    crate::plugins::set_active(plugin_id)
 }

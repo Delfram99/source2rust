@@ -1,6 +1,8 @@
 #[rustfmt::skip]
 pub mod generated;
 
+pub use source2rust_host::schema::{schema_get_bool, schema_get_float, schema_get_int, schema_set_bool, schema_set_float, schema_set_int};
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TypeCategory {
     Builtin,

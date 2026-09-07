@@ -28,6 +28,7 @@ include = [
     "s2r_listener_unregister",
     "s2r_listener_collect",
     "s2r_listener_count",
+    "s2r_plugin_set_active",
 ]
 
 [fn]

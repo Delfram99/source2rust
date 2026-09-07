@@ -26,8 +26,11 @@ include = [
     "LOG_ERROR",
     "LISTENER_COUNT",
     "S2RHostApi",
-    "S2RSchemaApi",
+    "S2RPluginInfo",
+    "S2RPluginApi",
+    "S2RPlayerApi",
     "S2RListenerApi",
+    "S2RSchemaApi",
 ]
 
 [fn]

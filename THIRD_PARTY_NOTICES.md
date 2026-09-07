@@ -78,11 +78,34 @@ Exact dependency versions are recorded in `Cargo.lock`.
 
 ### License overview
 
-- MIT License: 38 package(s)
+- MIT License: 39 package(s)
+- ISC License: 1 package(s)
 - Mozilla Public License 2.0: 1 package(s)
 - Unicode License v3: 1 package(s)
 
 ### License texts
+
+<details>
+<summary><strong>libloading 0.9.0</strong> - ISC License</summary>
+
+Used by:
+
+- [libloading 0.9.0](https://github.com/nagisa/rust_libloading/)
+
+<pre>Copyright © 2015, Simonas Kazlauskas
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+fee is hereby granted, provided that the above copyright notice and this permission notice appear
+in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+</pre>
+</details>
 
 <details>
 <summary><strong>cc 1.4.5 and related packages</strong> - MIT License</summary>
@@ -505,6 +528,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 
 - [fastrand 2.5.0](https://github.com/smol-rs/fastrand)
+- [inventory 0.3.24](https://github.com/dtolnay/inventory)
 - [itoa 1.0.18](https://github.com/dtolnay/itoa)
 - [linux-raw-sys 0.12.1](https://github.com/sunfishcode/linux-raw-sys)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)

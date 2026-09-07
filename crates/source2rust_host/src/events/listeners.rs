@@ -1,6 +1,49 @@
 use std::ffi::c_void;
+use std::marker::PhantomData;
+use std::rc::Rc;
 
 use crate::{ApiError, host};
+
+#[doc(hidden)]
+pub struct ListenerRegistration {
+    pub register: fn() -> Result<ListenerHandle, ApiError>,
+}
+
+inventory::collect!(ListenerRegistration);
+
+#[doc(hidden)]
+pub fn register_all() -> Result<(), ApiError> {
+    for listener in inventory::iter::<ListenerRegistration> {
+        (listener.register)()?;
+    }
+    Ok(())
+}
+
+#[derive(Clone, Copy)]
+pub struct ListenerHandle {
+    id: i32,
+    callback: *const c_void,
+    _thread: PhantomData<Rc<()>>,
+}
+
+impl ListenerHandle {
+    pub fn unregister(self) -> Result<bool, ApiError> {
+        unsafe { unregister_listener(self.id, self.callback) }
+    }
+}
+
+/// # Safety
+/// `callback` must match `id`, must not unwind, and must remain valid until unload.
+pub unsafe fn register(id: i32, callback: *const c_void, priority: i32) -> Result<ListenerHandle, ApiError> {
+    if !unsafe { register_listener_with_priority(id, callback, priority) }? {
+        return Err(ApiError::ListenerRegistrationFailed);
+    }
+    Ok(ListenerHandle {
+        id,
+        callback,
+        _thread: PhantomData,
+    })
+}
 
 /// # Safety
 /// `callback` must match the listener's ABI signature, must not unwind, and must

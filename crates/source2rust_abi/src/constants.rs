@@ -1,5 +1,6 @@
 pub const API_VERSION: u32 = 1;
 pub const ABI_MAGIC: u32 = 0x5332_5255;
+pub const INVALID_ENTITY_HANDLE: i32 = -1;
 
 pub const LOG_INFO: u32 = 1;
 pub const LOG_WARN: u32 = 2;

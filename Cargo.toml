@@ -3,11 +3,13 @@ members = [
     "crates/source2rust_abi",
     "crates/source2rust_core",
     "crates/source2rust_host",
+    "crates/source2rust_macros",
     "crates/source2rust_mm",
     "crates/source2rust_runtime",
     "crates/source2rust_sdk",
     "tools/generate-schema",
     "xtask",
+    "examples/hello_plugin",
 ]
 resolver = "3"
 
@@ -24,12 +26,16 @@ publish = false
 cbindgen = { version = "0.29", default-features = false }
 cc = "1"
 log = "0.4"
+libloading = "0.9"
+inventory = "0.3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 source2rust_abi = { path = "crates/source2rust_abi" }
 source2rust_core = { path = "crates/source2rust_core" }
 source2rust_host = { path = "crates/source2rust_host" }
+source2rust_macros = { path = "crates/source2rust_macros" }
 source2rust_runtime = { path = "crates/source2rust_runtime" }
+source2rust_sdk = { path = "crates/source2rust_sdk" }
 
 [profile.dev]
 panic = "unwind"

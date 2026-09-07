@@ -12,7 +12,8 @@ publish.workspace = true
 doctest = false
 
 [dependencies]
-log.workspace = true
+source2rust_abi.workspace = true
+source2rust_host.workspace = true
 
 [lints]
 workspace = true

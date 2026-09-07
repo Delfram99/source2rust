@@ -186,6 +186,7 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
     let metamod_directory = addons.join("metamod");
     let mut managed_files = BTreeSet::new();
     fs::create_dir_all(&binary_directory)?;
+    fs::create_dir_all(plugin_directory.join("plugins"))?;
     fs::create_dir_all(&metamod_directory)?;
     let binary_destination = binary_directory.join(format!("{}.{}", metadata.alias, extension));
     fs::copy(&source_binary, &binary_destination)?;

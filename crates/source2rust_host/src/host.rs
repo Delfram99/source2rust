@@ -1,13 +1,17 @@
+use std::borrow::Cow;
 use std::cell::Cell;
+use std::ffi::{CStr, c_char};
 
-use source2rust_abi::{API_VERSION, IFACE_LISTENER, IFACE_SCHEMA, S2RHostApi, S2RListenerApi, S2RSchemaApi};
+use source2rust_abi::{API_VERSION, IFACE_LISTENER, IFACE_PLAYER, IFACE_SCHEMA, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RSchemaApi};
 
 use crate::ApiError;
 
 #[derive(Clone, Copy)]
 struct InterfaceTable {
-    schema: S2RSchemaApi,
+    host: S2RHostApi,
+    player: S2RPlayerApi,
     listener: S2RListenerApi,
+    schema: S2RSchemaApi,
 }
 
 thread_local! {
@@ -22,8 +26,8 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     }
 
-    let pointer = unsafe { (host.get_interface)(IFACE_SCHEMA.as_ptr().cast(), API_VERSION as i32) };
-    let Some(schema) = (unsafe { pointer.cast::<S2RSchemaApi>().as_ref() }).copied() else {
+    let pointer = unsafe { (host.get_interface)(IFACE_PLAYER.as_ptr().cast(), API_VERSION as i32) };
+    let Some(player) = (unsafe { pointer.cast::<S2RPlayerApi>().as_ref() }).copied() else {
         return false;
     };
 
@@ -32,7 +36,19 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
-    INTERFACES.with(|interfaces| interfaces.set(Some(InterfaceTable { schema, listener })));
+    let pointer = unsafe { (host.get_interface)(IFACE_SCHEMA.as_ptr().cast(), API_VERSION as i32) };
+    let Some(schema) = (unsafe { pointer.cast::<S2RSchemaApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    INTERFACES.with(|interfaces| {
+        interfaces.set(Some(InterfaceTable {
+            host: *host,
+            player,
+            listener,
+            schema,
+        }))
+    });
     true
 }
 
@@ -40,10 +56,35 @@ pub fn clear_host() {
     INTERFACES.with(|interfaces| interfaces.set(None));
 }
 
-pub(crate) fn schema_api() -> Result<S2RSchemaApi, ApiError> {
-    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.schema).ok_or(ApiError::NotInitialized))
+pub fn is_initialized() -> bool {
+    INTERFACES.with(|interfaces| interfaces.get().is_some())
+}
+
+pub(crate) fn player_api() -> Result<S2RPlayerApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.player).ok_or(ApiError::NotInitialized))
 }
 
 pub(crate) fn listener_api() -> Result<S2RListenerApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.listener).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn schema_api() -> Result<S2RSchemaApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.schema).ok_or(ApiError::NotInitialized))
+}
+
+pub fn log(level: u32, message: &str) -> Result<(), ApiError> {
+    let api = INTERFACES.with(|interfaces| interfaces.get().map(|table| table.host).ok_or(ApiError::NotInitialized))?;
+    let message = std::ffi::CString::new(message).map_err(|_| ApiError::InvalidString)?;
+    unsafe { (api.log)(level, message.as_ptr()) };
+    Ok(())
+}
+
+/// # Safety
+/// A non-null `pointer` must reference a C string valid for `'a`.
+pub unsafe fn string_from_c_ptr<'a>(pointer: *const c_char) -> Cow<'a, str> {
+    if pointer.is_null() {
+        Cow::Borrowed("")
+    } else {
+        unsafe { CStr::from_ptr(pointer) }.to_string_lossy()
+    }
 }

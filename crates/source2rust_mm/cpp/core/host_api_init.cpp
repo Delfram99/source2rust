@@ -1,6 +1,7 @@
 #include "../plugin.hpp"
 
 #include "logger.hpp"
+#include "../natives/players.hpp"
 #include "../natives/schema.hpp"
 #include "source2rust_ffi.hpp"
 
@@ -36,8 +37,9 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         return nullptr;
 
     static const InterfaceEntry kInterfaces[] = {
-        {"S2RSchemaApi", &gPlugin.m_schemaApi},
+        {"S2RPlayerApi", &gPlugin.m_PlayerApi},
         {"S2RListenerApi", &gPlugin.m_ListenerApi},
+        {"S2RSchemaApi", &gPlugin.m_schemaApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -53,16 +55,18 @@ void Source2RustPlugin::InitializeHostApi()
     m_hostApi.get_interface = &GetInterface;
     m_hostApi.log = &logger::Write;
 
+    m_PlayerApi.get_player_controller_handle = &GetPlayerControllerHandle;
+
+    m_ListenerApi.register_listener = &RegisterListener;
+    m_ListenerApi.unregister_listener = &UnregisterListener;
+    m_ListenerApi.register_listener_with_priority = &RegisterListenerWithPriority;
+
     m_schemaApi.schema_get_int = &SchemaGetInt;
     m_schemaApi.schema_get_float = &SchemaGetFloat;
     m_schemaApi.schema_get_bool = &SchemaGetBool;
     m_schemaApi.schema_set_int = &SchemaSetInt;
     m_schemaApi.schema_set_float = &SchemaSetFloat;
     m_schemaApi.schema_set_bool = &SchemaSetBool;
-
-    m_ListenerApi.register_listener = &RegisterListener;
-    m_ListenerApi.unregister_listener = &UnregisterListener;
-    m_ListenerApi.register_listener_with_priority = &RegisterListenerWithPriority;
 }
 
 }  // namespace source2rust

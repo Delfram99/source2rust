@@ -2,20 +2,33 @@
 //! Internal Rust core linked into the native MetaMod plugin.
 
 use source2rust_abi::S2RHostApi;
+use std::path::Path;
 
-pub(crate) fn start(host: S2RHostApi) -> bool {
+pub(crate) fn start(host: S2RHostApi, base_dir: &Path) -> bool {
     if !logging::initialize(host) {
         return false;
     }
 
     log::info!("Rust core loaded successfully.");
+
+    if let Err(error) = plugins::load(&host, base_dir) {
+        log::error!("Cannot initialize plugin directory: {error}");
+        return false;
+    }
+
     true
 }
 
-pub(crate) fn stop() {
+pub(crate) fn stop() -> bool {
+    if plugins::active_plugin() != 0 {
+        return false;
+    }
+
+    plugins::unload();
     dispatch::listener_dispatch::clear_all();
     source2rust_host::clear_host();
     logging::shutdown();
+    true
 }
 
 mod dispatch;
@@ -23,3 +36,5 @@ mod dispatch;
 mod exports;
 #[allow(unsafe_code)]
 mod logging;
+#[allow(unsafe_code)]
+mod plugins;
