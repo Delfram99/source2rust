@@ -30,3 +30,79 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "DMG_HEADSHOT", value: 0x80000 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct DamageTypes_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl DamageTypes_t {
+    pub const DMG_GENERIC: Self = Self(0i64 as u32);
+    pub const DMG_CRUSH: Self = Self(1i64 as u32);
+    pub const DMG_BULLET: Self = Self(2i64 as u32);
+    pub const DMG_SLASH: Self = Self(4i64 as u32);
+    pub const DMG_BURN: Self = Self(8i64 as u32);
+    pub const DMG_VEHICLE: Self = Self(16i64 as u32);
+    pub const DMG_FALL: Self = Self(32i64 as u32);
+    pub const DMG_BLAST: Self = Self(64i64 as u32);
+    pub const DMG_CLUB: Self = Self(128i64 as u32);
+    pub const DMG_SHOCK: Self = Self(256i64 as u32);
+    pub const DMG_SONIC: Self = Self(512i64 as u32);
+    pub const DMG_ENERGYBEAM: Self = Self(1024i64 as u32);
+    pub const DMG_BUCKSHOT: Self = Self(2048i64 as u32);
+    pub const DMG_BLAST_SURFACE: Self = Self(4096i64 as u32);
+    pub const DMG_DISSOLVE: Self = Self(8192i64 as u32);
+    pub const DMG_DROWN: Self = Self(16384i64 as u32);
+    pub const DMG_POISON: Self = Self(32768i64 as u32);
+    pub const DMG_RADIATION: Self = Self(65536i64 as u32);
+    pub const DMG_DROWNRECOVER: Self = Self(131072i64 as u32);
+    pub const DMG_ACID: Self = Self(262144i64 as u32);
+    pub const DMG_LASTGENERICFLAG: Self = Self(262144i64 as u32);
+    pub const DMG_HEADSHOT: Self = Self(524288i64 as u32);
+}
+
+impl crate::schema::SchemaRead for DamageTypes_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for DamageTypes_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for DamageTypes_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for DamageTypes_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for DamageTypes_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for DamageTypes_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

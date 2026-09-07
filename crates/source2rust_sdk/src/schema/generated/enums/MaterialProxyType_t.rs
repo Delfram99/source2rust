@@ -10,3 +10,59 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "MATERIAL_PROXY_TINT", value: 0x1 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct MaterialProxyType_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl MaterialProxyType_t {
+    pub const MATERIAL_PROXY_STATUS_EFFECT: Self = Self(0i64 as u32);
+    pub const MATERIAL_PROXY_TINT: Self = Self(1i64 as u32);
+}
+
+impl crate::schema::SchemaRead for MaterialProxyType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for MaterialProxyType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for MaterialProxyType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for MaterialProxyType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for MaterialProxyType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for MaterialProxyType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

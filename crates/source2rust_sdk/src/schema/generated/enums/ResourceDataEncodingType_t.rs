@@ -23,3 +23,72 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "RESOURCE_ENCODING_COUNT", value: 0xD },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ResourceDataEncodingType_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ResourceDataEncodingType_t {
+    pub const RESOURCE_ENCODING_INVALID: Self = Self(-1i64 as u32);
+    pub const RESOURCE_ENCODING_INTROSPECTED: Self = Self(0i64 as u32);
+    pub const RESOURCE_ENCODING_KV3: Self = Self(1i64 as u32);
+    pub const RESOURCE_ENCODING_VTEX: Self = Self(2i64 as u32);
+    pub const RESOURCE_ENCODING_RAW_BYTES: Self = Self(3i64 as u32);
+    pub const RESOURCE_ENCODING_VSNAP: Self = Self(4i64 as u32);
+    pub const RESOURCE_ENCODING_VRMAN: Self = Self(5i64 as u32);
+    pub const RESOURCE_ENCODING_COMPILEIMAGEUTILS_TEXT: Self = Self(6i64 as u32);
+    pub const RESOURCE_ENCODING_TEXT: Self = Self(7i64 as u32);
+    pub const RESOURCE_ENCODING_MBUF: Self = Self(8i64 as u32);
+    pub const RESOURCE_ENCODING_MVTX: Self = Self(9i64 as u32);
+    pub const RESOURCE_ENCODING_MIDX: Self = Self(10i64 as u32);
+    pub const RESOURCE_ENCODING_MSLT: Self = Self(11i64 as u32);
+    pub const RESOURCE_ENCODING_LEGACY_VSND: Self = Self(12i64 as u32);
+    pub const RESOURCE_ENCODING_COUNT: Self = Self(13i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ResourceDataEncodingType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ResourceDataEncodingType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ResourceDataEncodingType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ResourceDataEncodingType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ResourceDataEncodingType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ResourceDataEncodingType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

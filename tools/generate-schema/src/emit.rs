@@ -17,7 +17,7 @@ pub fn generate(schema: &Schema) -> Result<BTreeMap<String, String>> {
         writeln!(class_refs, "    &{ident}::CLASS,")?;
         let mut out = String::from(HEADER);
         out.push_str(
-            "#[allow(unused_imports)]\nuse crate::schema::{AtomicCategory, SchemaClass, SchemaField, SchemaType, TypeCategory};\n\n",
+            "#[allow(unused_imports)]\nuse crate::schema::{AtomicCategory, SchemaClass, SchemaFieldInfo, SchemaType, TypeCategory};\n\n",
         );
         writeln!(
             out,
@@ -31,7 +31,7 @@ pub fn generate(schema: &Schema) -> Result<BTreeMap<String, String>> {
         for field in &class.fields {
             writeln!(
                 out,
-                "        SchemaField {{ name: {}, ty: {} }},",
+                "        SchemaFieldInfo {{ name: {}, ty: {} }},",
                 literal(&field.name),
                 emit_type(&field.ty)
             )?;
@@ -45,6 +45,7 @@ pub fn generate(schema: &Schema) -> Result<BTreeMap<String, String>> {
     let mut enums_mod = String::from(HEADER);
     enums_mod.push_str("use crate::schema::SchemaEnum;\n\n");
     let mut enum_refs = String::new();
+    let mut enum_types = format!("{HEADER}#![allow(non_camel_case_types)]\n\n");
     for (name, en) in &schema.enums {
         let ident = identifier(name)?;
         writeln!(enums_mod, "pub mod {ident};")?;
@@ -66,18 +67,22 @@ pub fn generate(schema: &Schema) -> Result<BTreeMap<String, String>> {
             )?;
         }
         out.push_str("    ],\n};\n");
+        crate::enums::append(&mut out, name, en)?;
+        writeln!(enum_types, "pub use super::enums::{ident}::{ident};")?;
         insert(&mut files, format!("enums/{ident}.rs"), out)?;
     }
     writeln!(enums_mod, "\npub const ALL: &[&SchemaEnum] = &[\n{enum_refs}];")?;
     insert(&mut files, "enums/mod.rs".into(), enums_mod)?;
+    insert(&mut files, "enum_types.rs".into(), enum_types)?;
     files.insert(
         "mod.rs".into(),
-        format!("{HEADER}#![allow(non_snake_case)]\n\npub mod classes;\npub mod enums;\n"),
+        format!("{HEADER}#![allow(non_snake_case, non_camel_case_types)]\n\npub mod classes;\npub mod enums;\npub mod enum_types;\n"),
     );
+    crate::wrappers::generate(schema, &mut files)?;
     Ok(files)
 }
 
-fn insert(files: &mut BTreeMap<String, String>, path: String, contents: String) -> Result<()> {
+pub(crate) fn insert(files: &mut BTreeMap<String, String>, path: String, contents: String) -> Result<()> {
     if files.keys().any(|existing| existing.eq_ignore_ascii_case(&path)) {
         return Err(format!("generated filename collision: {path}").into());
     }
@@ -99,7 +104,7 @@ fn emit_type(ty: &FieldType) -> String {
     )
 }
 
-fn literal(value: &str) -> String {
+pub(crate) fn literal(value: &str) -> String {
     format!("{value:?}")
 }
 
@@ -114,7 +119,7 @@ pub fn enum_value(value: i64, size: u8) -> u64 {
     value as u64 & mask
 }
 
-fn identifier(name: &str) -> Result<String> {
+pub(crate) fn identifier(name: &str) -> Result<String> {
     let name = name.replace(':', "");
     let mut chars = name.chars();
     if !chars.next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_')

@@ -16,3 +16,65 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "DOOR_CLOSING", value: 0x3 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct TOGGLE_STATE(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl TOGGLE_STATE {
+    pub const TS_AT_TOP: Self = Self(0i64 as u32);
+    pub const TS_AT_BOTTOM: Self = Self(1i64 as u32);
+    pub const TS_GOING_UP: Self = Self(2i64 as u32);
+    pub const TS_GOING_DOWN: Self = Self(3i64 as u32);
+    pub const DOOR_OPEN: Self = Self(0i64 as u32);
+    pub const DOOR_CLOSED: Self = Self(1i64 as u32);
+    pub const DOOR_OPENING: Self = Self(2i64 as u32);
+    pub const DOOR_CLOSING: Self = Self(3i64 as u32);
+}
+
+impl crate::schema::SchemaRead for TOGGLE_STATE {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for TOGGLE_STATE {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for TOGGLE_STATE {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for TOGGLE_STATE {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for TOGGLE_STATE {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for TOGGLE_STATE {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

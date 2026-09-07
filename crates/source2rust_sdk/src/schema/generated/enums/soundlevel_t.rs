@@ -38,3 +38,87 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "SNDLVL_180dB", value: 0xB4 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct soundlevel_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl soundlevel_t {
+    pub const SNDLVL_NONE: Self = Self(0i64 as u32);
+    pub const SNDLVL_20dB: Self = Self(20i64 as u32);
+    pub const SNDLVL_25dB: Self = Self(25i64 as u32);
+    pub const SNDLVL_30dB: Self = Self(30i64 as u32);
+    pub const SNDLVL_35dB: Self = Self(35i64 as u32);
+    pub const SNDLVL_40dB: Self = Self(40i64 as u32);
+    pub const SNDLVL_45dB: Self = Self(45i64 as u32);
+    pub const SNDLVL_50dB: Self = Self(50i64 as u32);
+    pub const SNDLVL_55dB: Self = Self(55i64 as u32);
+    pub const SNDLVL_IDLE: Self = Self(60i64 as u32);
+    pub const SNDLVL_60dB: Self = Self(60i64 as u32);
+    pub const SNDLVL_65dB: Self = Self(65i64 as u32);
+    pub const SNDLVL_STATIC: Self = Self(66i64 as u32);
+    pub const SNDLVL_70dB: Self = Self(70i64 as u32);
+    pub const SNDLVL_NORM: Self = Self(75i64 as u32);
+    pub const SNDLVL_75dB: Self = Self(75i64 as u32);
+    pub const SNDLVL_80dB: Self = Self(80i64 as u32);
+    pub const SNDLVL_TALKING: Self = Self(80i64 as u32);
+    pub const SNDLVL_85dB: Self = Self(85i64 as u32);
+    pub const SNDLVL_90dB: Self = Self(90i64 as u32);
+    pub const SNDLVL_95dB: Self = Self(95i64 as u32);
+    pub const SNDLVL_100dB: Self = Self(100i64 as u32);
+    pub const SNDLVL_105dB: Self = Self(105i64 as u32);
+    pub const SNDLVL_110dB: Self = Self(110i64 as u32);
+    pub const SNDLVL_120dB: Self = Self(120i64 as u32);
+    pub const SNDLVL_130dB: Self = Self(130i64 as u32);
+    pub const SNDLVL_GUNFIRE: Self = Self(140i64 as u32);
+    pub const SNDLVL_140dB: Self = Self(140i64 as u32);
+    pub const SNDLVL_150dB: Self = Self(150i64 as u32);
+    pub const SNDLVL_180dB: Self = Self(180i64 as u32);
+}
+
+impl crate::schema::SchemaRead for soundlevel_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for soundlevel_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for soundlevel_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for soundlevel_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for soundlevel_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for soundlevel_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

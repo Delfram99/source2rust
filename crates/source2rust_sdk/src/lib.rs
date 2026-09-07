@@ -17,5 +17,6 @@ pub use source2rust_runtime as __runtime;
 
 pub mod prelude {
     pub use crate::CCSPlayerController;
+    pub use crate::schema::wrappers;
     pub use crate::{ApiError, error, info, listener, listeners, plugin, register_listener, schema, warn};
 }

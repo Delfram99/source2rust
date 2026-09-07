@@ -18,3 +18,67 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "SOLID_LAST", value: 0x9 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct SolidType_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl SolidType_t {
+    pub const SOLID_NONE: Self = Self(0i64 as u8);
+    pub const SOLID_BSP: Self = Self(1i64 as u8);
+    pub const SOLID_BBOX: Self = Self(2i64 as u8);
+    pub const SOLID_OBB: Self = Self(3i64 as u8);
+    pub const SOLID_SPHERE: Self = Self(4i64 as u8);
+    pub const SOLID_POINT: Self = Self(5i64 as u8);
+    pub const SOLID_VPHYSICS: Self = Self(6i64 as u8);
+    pub const SOLID_CAPSULE: Self = Self(7i64 as u8);
+    pub const SOLID_CYLINDER: Self = Self(8i64 as u8);
+    pub const SOLID_LAST: Self = Self(9i64 as u8);
+}
+
+impl crate::schema::SchemaRead for SolidType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for SolidType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for SolidType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for SolidType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for SolidType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for SolidType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

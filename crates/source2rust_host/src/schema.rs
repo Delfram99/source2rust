@@ -1,47 +1,290 @@
-//! Scalar access by entity handle, using the class that declares the field.
+//! Schema access through re-resolvable paths rooted at entity handles.
 
-use std::ffi::CString;
+use std::ffi::{CStr, c_char};
 
 use crate::{ApiError, host};
+use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RSchemaField, S2RSchemaObject};
+pub use source2rust_abi::{S2RSchemaCollectionAction as CollectionAction, S2RSchemaValueType as ValueType};
 
-fn field_names(class_name: &str, field_name: &str) -> Result<(CString, CString), ApiError> {
-    if class_name.is_empty() || field_name.is_empty() {
-        return Err(ApiError::InvalidString);
-    }
-    let class = CString::new(class_name).map_err(|_| ApiError::InvalidString)?;
-    let field = CString::new(field_name).map_err(|_| ApiError::InvalidString)?;
-    Ok((class, field))
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+enum PathStep {
+    Field(&'static CStr, &'static CStr),
+    Index(i32),
 }
 
-macro_rules! scalar_accessors {
-    ($get:ident, $set:ident, $ty:ty, $abi_ty:ty, $from_abi:expr) => {
-        pub fn $get(entity_handle: i32, class_name: &str, field_name: &str) -> Result<$ty, ApiError> {
-            let api = host::schema_api()?;
-            let function = api.$get.ok_or(ApiError::FunctionNotAvailable)?;
-            let (class, field) = field_names(class_name, field_name)?;
-            let mut value: $abi_ty = Default::default();
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct SchemaObject {
+    entity_handle: i32,
+    path: Vec<PathStep>,
+    error: Option<ApiError>,
+}
 
-            if !unsafe { function(entity_handle, class.as_ptr(), field.as_ptr(), &mut value) } {
-                return Err(ApiError::SchemaAccessFailed);
-            }
-
-            Ok(($from_abi)(value))
+impl SchemaObject {
+    pub const fn from_entity(entity_handle: i32) -> Self {
+        Self {
+            entity_handle,
+            path: Vec::new(),
+            error: None,
         }
+    }
 
-        pub fn $set(entity_handle: i32, class_name: &str, field_name: &str, value: $ty, change_state: bool) -> Result<(), ApiError> {
-            let api = host::schema_api()?;
-            let function = api.$set.ok_or(ApiError::FunctionNotAvailable)?;
-            let (class, field) = field_names(class_name, field_name)?;
+    pub fn follow(&self, class: &'static CStr, field: &'static CStr) -> Self {
+        let mut result = self.clone();
+        result.path.push(PathStep::Field(class, field));
+        result
+    }
 
-            if !unsafe { function(entity_handle, class.as_ptr(), field.as_ptr(), value as $abi_ty, change_state) } {
+    pub fn entity(&self, class: &CStr, field: &CStr) -> Self {
+        match self.get_handle(class, field) {
+            Ok(handle) => Self::from_entity(handle),
+            Err(error) => Self {
+                error: Some(error),
+                ..Self::from_entity(INVALID_ENTITY_HANDLE)
+            },
+        }
+    }
+
+    pub fn is_valid(&self, class: &CStr) -> bool {
+        self.with_object(|object| {
+            let function = host::schema_api()?.schema_is_valid.ok_or(ApiError::FunctionNotAvailable)?;
+            Ok(unsafe { function(object, class.as_ptr()) })
+        })
+        .unwrap_or(false)
+    }
+
+    pub fn element(&self, index: usize) -> Result<Self, ApiError> {
+        let index = i32::try_from(index).map_err(|_| ApiError::SchemaAccessFailed)?;
+        let mut value = self.clone();
+        value.path.push(PathStep::Index(index));
+        Ok(value)
+    }
+
+    pub fn read_value<const N: usize>(&self, kind: ValueType) -> Result<[u8; N], ApiError> {
+        self.with_object(|object| {
+            let function = host::schema_api()?.schema_read.ok_or(ApiError::FunctionNotAvailable)?;
+            let size = u32::try_from(N).map_err(|_| ApiError::SchemaAccessFailed)?;
+            let mut output = [0; N];
+            if !unsafe { function(object, kind, output.as_mut_ptr(), size) } {
                 return Err(ApiError::SchemaAccessFailed);
             }
+            Ok(output)
+        })
+    }
 
+    pub fn write_value(&self, kind: ValueType, input: &[u8], change_state: bool) -> Result<(), ApiError> {
+        self.with_object(|object| {
+            let function = host::schema_api()?.schema_write.ok_or(ApiError::FunctionNotAvailable)?;
+            let size = u32::try_from(input.len()).map_err(|_| ApiError::SchemaAccessFailed)?;
+            if !unsafe { function(object, kind, input.as_ptr(), size, change_state) } {
+                return Err(ApiError::SchemaAccessFailed);
+            }
             Ok(())
+        })
+    }
+
+    pub fn read_string(&self) -> Result<String, ApiError> {
+        self.with_object(|object| {
+            let function = host::schema_api()?.schema_read_string.ok_or(ApiError::FunctionNotAvailable)?;
+            let mut length = 0;
+            if !unsafe { function(object, std::ptr::null_mut(), 0, &mut length) } {
+                return Err(ApiError::SchemaAccessFailed);
+            }
+            let mut bytes = vec![0; length as usize];
+            if !unsafe { function(object, bytes.as_mut_ptr(), length, &mut length) } {
+                return Err(ApiError::SchemaAccessFailed);
+            }
+            bytes.truncate(length as usize);
+            Ok(String::from_utf8(bytes).unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned()))
+        })
+    }
+
+    pub fn write_string(&self, input: &str, change_state: bool) -> Result<(), ApiError> {
+        host::with_c_str(input, |input| {
+            self.with_object(|object| {
+                let function = host::schema_api()?.schema_write_string.ok_or(ApiError::FunctionNotAvailable)?;
+                if !unsafe { function(object, input.as_ptr(), change_state) } {
+                    return Err(ApiError::SchemaAccessFailed);
+                }
+                Ok(())
+            })
+        })
+    }
+
+    pub fn collection_count(&self) -> Result<usize, ApiError> {
+        self.with_object(|object| {
+            let function = host::schema_api()?.schema_collection_count.ok_or(ApiError::FunctionNotAvailable)?;
+            let mut count = 0;
+            if !unsafe { function(object, &mut count) } {
+                return Err(ApiError::SchemaAccessFailed);
+            }
+            Ok(count as usize)
+        })
+    }
+
+    pub fn edit_collection(&self, action: CollectionAction, index: usize, count: usize) -> Result<(), ApiError> {
+        let index = u32::try_from(index).map_err(|_| ApiError::SchemaAccessFailed)?;
+        let count = u32::try_from(count).map_err(|_| ApiError::SchemaAccessFailed)?;
+        self.with_object(|object| {
+            let function = host::schema_api()?.schema_collection_edit.ok_or(ApiError::FunctionNotAvailable)?;
+            if !unsafe { function(object, action, index, count, true) } {
+                return Err(ApiError::SchemaAccessFailed);
+            }
+            Ok(())
+        })
+    }
+
+    pub fn state_changed(&self) -> Result<(), ApiError> {
+        self.with_object(|object| {
+            let function = host::schema_api()?.schema_state_changed.ok_or(ApiError::FunctionNotAvailable)?;
+            if !unsafe { function(object) } {
+                return Err(ApiError::SchemaAccessFailed);
+            }
+            Ok(())
+        })
+    }
+
+    fn with_object<T>(&self, call: impl FnOnce(&S2RSchemaObject) -> Result<T, ApiError>) -> Result<T, ApiError> {
+        if let Some(error) = self.error {
+            return Err(error);
+        }
+        let path: Vec<_> = self
+            .path
+            .iter()
+            .map(|step| match step {
+                PathStep::Field(class, field) => S2RSchemaField {
+                    class_name: class.as_ptr(),
+                    field_name: field.as_ptr(),
+                    index: -1,
+                },
+                PathStep::Index(index) => S2RSchemaField {
+                    class_name: std::ptr::null(),
+                    field_name: std::ptr::null(),
+                    index: *index,
+                },
+            })
+            .collect();
+        call(&S2RSchemaObject {
+            entity_handle: self.entity_handle,
+            path: path.as_ptr(),
+            path_length: u32::try_from(path.len()).map_err(|_| ApiError::SchemaAccessFailed)?,
+        })
+    }
+}
+
+macro_rules! object_accessors {
+    ($get:ident, $set:ident, $api_get:ident, $api_set:ident, $ty:ty, $abi_ty:ty, $from_abi:expr) => {
+        impl SchemaObject {
+            pub fn $get(&self, class: &CStr, field: &CStr) -> Result<$ty, ApiError> {
+                self.with_object(|object| {
+                    let function = host::schema_api()?.$api_get.ok_or(ApiError::FunctionNotAvailable)?;
+                    let mut value: $abi_ty = Default::default();
+                    if !unsafe { function(object, class.as_ptr(), field.as_ptr(), &mut value) } {
+                        return Err(ApiError::SchemaAccessFailed);
+                    }
+                    Ok(($from_abi)(value))
+                })
+            }
+
+            pub fn $set(&self, class: &CStr, field: &CStr, value: $ty, change_state: bool) -> Result<(), ApiError> {
+                self.with_object(|object| {
+                    let function = host::schema_api()?.$api_set.ok_or(ApiError::FunctionNotAvailable)?;
+                    if !unsafe { function(object, class.as_ptr(), field.as_ptr(), value as $abi_ty, change_state) } {
+                        return Err(ApiError::SchemaAccessFailed);
+                    }
+                    Ok(())
+                })
+            }
         }
     };
 }
 
-scalar_accessors!(schema_get_int, schema_set_int, i32, i32, |value| value);
-scalar_accessors!(schema_get_float, schema_set_float, f32, f32, |value| value);
-scalar_accessors!(schema_get_bool, schema_set_bool, bool, u8, |value| value != 0);
+object_accessors!(get_int, set_int, schema_get_int, schema_set_int, i32, i32, |value| value);
+object_accessors!(get_float, set_float, schema_get_float, schema_set_float, f32, f32, |value| value);
+object_accessors!(get_bool, set_bool, schema_get_bool, schema_set_bool, bool, u8, |value| value != 0);
+object_accessors!(get_handle, set_handle, schema_get_handle, schema_set_handle, i32, i32, |value| {
+    value
+});
+
+fn with_field_names<T>(class_name: &str, field_name: &str, call: impl FnOnce(&CStr, &CStr) -> Result<T, ApiError>) -> Result<T, ApiError> {
+    if class_name.is_empty() || field_name.is_empty() {
+        return Err(ApiError::InvalidString);
+    }
+    host::with_c_str(class_name, |class| host::with_c_str(field_name, |field| call(class, field)))
+}
+
+macro_rules! scalar_accessors {
+    ($get:ident, $set:ident, $method_get:ident, $method_set:ident, $ty:ty) => {
+        pub fn $get(entity_handle: i32, class_name: &str, field_name: &str) -> Result<$ty, ApiError> {
+            with_field_names(class_name, field_name, |class, field| {
+                SchemaObject::from_entity(entity_handle).$method_get(class, field)
+            })
+        }
+
+        pub fn $set(entity_handle: i32, class_name: &str, field_name: &str, value: $ty, change_state: bool) -> Result<(), ApiError> {
+            with_field_names(class_name, field_name, |class, field| {
+                SchemaObject::from_entity(entity_handle).$method_set(class, field, value, change_state)
+            })
+        }
+    };
+}
+
+scalar_accessors!(schema_get_int, schema_set_int, get_int, set_int, i32);
+scalar_accessors!(schema_get_float, schema_set_float, get_float, set_float, f32);
+scalar_accessors!(schema_get_bool, schema_set_bool, get_bool, set_bool, bool);
+
+fn query_class<T: Default>(class_name: &str, function: Option<unsafe extern "C" fn(*const c_char, *mut T) -> bool>) -> Result<T, ApiError> {
+    if class_name.is_empty() {
+        return Err(ApiError::InvalidString);
+    }
+    let function = function.ok_or(ApiError::FunctionNotAvailable)?;
+    host::with_c_str(class_name, |class| {
+        let mut value = T::default();
+        if !unsafe { function(class.as_ptr(), &mut value) } {
+            return Err(ApiError::SchemaAccessFailed);
+        }
+        Ok(value)
+    })
+}
+
+fn query_field<T: Default>(
+    class_name: &str,
+    field_name: &str,
+    function: Option<unsafe extern "C" fn(*const c_char, *const c_char, *mut T) -> bool>,
+) -> Result<T, ApiError> {
+    let function = function.ok_or(ApiError::FunctionNotAvailable)?;
+    with_field_names(class_name, field_name, |class, field| {
+        let mut value = T::default();
+        if !unsafe { function(class.as_ptr(), field.as_ptr(), &mut value) } {
+            return Err(ApiError::SchemaAccessFailed);
+        }
+        Ok(value)
+    })
+}
+
+/// Offset in bytes from the named class, including inherited fields.
+pub fn schema_get_offset(class_name: &str, field_name: &str) -> Result<i32, ApiError> {
+    query_field(class_name, field_name, host::schema_api()?.schema_get_offset)
+}
+
+pub fn schema_get_class_size(class_name: &str) -> Result<i32, ApiError> {
+    query_class(class_name, host::schema_api()?.schema_get_class_size)
+}
+
+/// Field storage size in bytes; pointer fields report the pointer size.
+pub fn schema_get_field_size(class_name: &str, field_name: &str) -> Result<i32, ApiError> {
+    query_field(class_name, field_name, host::schema_api()?.schema_get_field_size)
+}
+
+pub fn schema_class_exists(class_name: &str) -> Result<bool, ApiError> {
+    query_class(class_name, host::schema_api()?.schema_class_exists).map(|value| value != 0)
+}
+
+/// Missing classes and fields return `Ok(false)`.
+pub fn schema_has_field(class_name: &str, field_name: &str) -> Result<bool, ApiError> {
+    query_field(class_name, field_name, host::schema_api()?.schema_has_field).map(|value| value != 0)
+}
+
+/// Missing fields or unavailable network metadata return an error.
+pub fn schema_is_networked(class_name: &str, field_name: &str) -> Result<bool, ApiError> {
+    query_field(class_name, field_name, host::schema_api()?.schema_is_networked).map(|value| value != 0)
+}

@@ -17,3 +17,66 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "eTransitionComplete", value: 0x80 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct FuncMoverMovementSummaryFlags_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl FuncMoverMovementSummaryFlags_t {
+    pub const eNone: Self = Self(0i64 as u32);
+    pub const eMovementBegin: Self = Self(1i64 as u32);
+    pub const eStopBegin: Self = Self(2i64 as u32);
+    pub const eStopComplete: Self = Self(4i64 as u32);
+    pub const eReversing: Self = Self(8i64 as u32);
+    pub const eEventsDispatched: Self = Self(16i64 as u32);
+    pub const eLoopToStart: Self = Self(32i64 as u32);
+    pub const eLoopToEnd: Self = Self(64i64 as u32);
+    pub const eTransitionComplete: Self = Self(128i64 as u32);
+}
+
+impl crate::schema::SchemaRead for FuncMoverMovementSummaryFlags_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for FuncMoverMovementSummaryFlags_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for FuncMoverMovementSummaryFlags_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for FuncMoverMovementSummaryFlags_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for FuncMoverMovementSummaryFlags_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for FuncMoverMovementSummaryFlags_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

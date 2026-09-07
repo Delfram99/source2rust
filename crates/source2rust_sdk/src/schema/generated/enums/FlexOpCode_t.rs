@@ -34,3 +34,83 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "FLEX_OP_ABS", value: 0x1A },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct FlexOpCode_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl FlexOpCode_t {
+    pub const FLEX_OP_CONST: Self = Self(1i64 as u32);
+    pub const FLEX_OP_FETCH1: Self = Self(2i64 as u32);
+    pub const FLEX_OP_FETCH2: Self = Self(3i64 as u32);
+    pub const FLEX_OP_ADD: Self = Self(4i64 as u32);
+    pub const FLEX_OP_SUB: Self = Self(5i64 as u32);
+    pub const FLEX_OP_MUL: Self = Self(6i64 as u32);
+    pub const FLEX_OP_DIV: Self = Self(7i64 as u32);
+    pub const FLEX_OP_NEG: Self = Self(8i64 as u32);
+    pub const FLEX_OP_EXP: Self = Self(9i64 as u32);
+    pub const FLEX_OP_OPEN: Self = Self(10i64 as u32);
+    pub const FLEX_OP_CLOSE: Self = Self(11i64 as u32);
+    pub const FLEX_OP_COMMA: Self = Self(12i64 as u32);
+    pub const FLEX_OP_MAX: Self = Self(13i64 as u32);
+    pub const FLEX_OP_MIN: Self = Self(14i64 as u32);
+    pub const FLEX_OP_2WAY_0: Self = Self(15i64 as u32);
+    pub const FLEX_OP_2WAY_1: Self = Self(16i64 as u32);
+    pub const FLEX_OP_NWAY: Self = Self(17i64 as u32);
+    pub const FLEX_OP_COMBO: Self = Self(18i64 as u32);
+    pub const FLEX_OP_DOMINATE: Self = Self(19i64 as u32);
+    pub const FLEX_OP_DME_LOWER_EYELID: Self = Self(20i64 as u32);
+    pub const FLEX_OP_DME_UPPER_EYELID: Self = Self(21i64 as u32);
+    pub const FLEX_OP_SQRT: Self = Self(22i64 as u32);
+    pub const FLEX_OP_REMAPVALCLAMPED: Self = Self(23i64 as u32);
+    pub const FLEX_OP_SIN: Self = Self(24i64 as u32);
+    pub const FLEX_OP_COS: Self = Self(25i64 as u32);
+    pub const FLEX_OP_ABS: Self = Self(26i64 as u32);
+}
+
+impl crate::schema::SchemaRead for FlexOpCode_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for FlexOpCode_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for FlexOpCode_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for FlexOpCode_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for FlexOpCode_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for FlexOpCode_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

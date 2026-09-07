@@ -22,3 +22,71 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "ManualTarget_WorldSpace", value: 0xD },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct AnimVectorSource(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl AnimVectorSource {
+    pub const MoveDirection: Self = Self(0i64 as u32);
+    pub const FacingPosition: Self = Self(1i64 as u32);
+    pub const LookDirection: Self = Self(2i64 as u32);
+    pub const VectorParameter: Self = Self(3i64 as u32);
+    pub const WayPointDirection: Self = Self(4i64 as u32);
+    pub const Acceleration: Self = Self(5i64 as u32);
+    pub const SlopeNormal: Self = Self(6i64 as u32);
+    pub const SlopeNormal_WorldSpace: Self = Self(7i64 as u32);
+    pub const LookTarget: Self = Self(8i64 as u32);
+    pub const LookTarget_WorldSpace: Self = Self(9i64 as u32);
+    pub const WayPointPosition: Self = Self(10i64 as u32);
+    pub const GoalPosition: Self = Self(11i64 as u32);
+    pub const RootMotionVelocity: Self = Self(12i64 as u32);
+    pub const ManualTarget_WorldSpace: Self = Self(13i64 as u32);
+}
+
+impl crate::schema::SchemaRead for AnimVectorSource {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for AnimVectorSource {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for AnimVectorSource {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for AnimVectorSource {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for AnimVectorSource {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for AnimVectorSource {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

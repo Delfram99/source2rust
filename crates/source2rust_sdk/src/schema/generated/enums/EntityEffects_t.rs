@@ -15,3 +15,64 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "EF_MAX_BITS", value: 0xA },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EntityEffects_t(pub u16);
+
+#[allow(non_upper_case_globals)]
+impl EntityEffects_t {
+    pub const DEPRICATED_EF_NOINTERP: Self = Self(8i64 as u16);
+    pub const EF_NOSHADOW: Self = Self(16i64 as u16);
+    pub const EF_NODRAW: Self = Self(32i64 as u16);
+    pub const EF_NORECEIVESHADOW: Self = Self(64i64 as u16);
+    pub const EF_PARENT_ANIMATES: Self = Self(512i64 as u16);
+    pub const EF_NODRAW_BUT_TRANSMIT: Self = Self(1024i64 as u16);
+    pub const EF_MAX_BITS: Self = Self(10i64 as u16);
+}
+
+impl crate::schema::SchemaRead for EntityEffects_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u16::from_ne_bytes(object.read_value::<2>(ValueType::Enum16)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EntityEffects_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum16, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EntityEffects_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EntityEffects_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EntityEffects_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EntityEffects_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

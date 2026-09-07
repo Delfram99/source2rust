@@ -41,3 +41,90 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "PF_TYPE_COUNT", value: 0x1F },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ParticleFloatType_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ParticleFloatType_t {
+    pub const PF_TYPE_INVALID: Self = Self(-1i64 as u32);
+    pub const PF_TYPE_LITERAL: Self = Self(0i64 as u32);
+    pub const PF_TYPE_NAMED_VALUE: Self = Self(1i64 as u32);
+    pub const PF_TYPE_RANDOM_UNIFORM: Self = Self(2i64 as u32);
+    pub const PF_TYPE_RANDOM_BIASED: Self = Self(3i64 as u32);
+    pub const PF_TYPE_COLLECTION_AGE: Self = Self(4i64 as u32);
+    pub const PF_TYPE_ENDCAP_AGE: Self = Self(5i64 as u32);
+    pub const PF_TYPE_CONTROL_POINT_COMPONENT: Self = Self(6i64 as u32);
+    pub const PF_TYPE_CONTROL_POINT_CHANGE_AGE: Self = Self(7i64 as u32);
+    pub const PF_TYPE_CONTROL_POINT_SPEED: Self = Self(8i64 as u32);
+    pub const PF_TYPE_PARTICLE_DETAIL_LEVEL: Self = Self(9i64 as u32);
+    pub const PF_TYPE_CONCURRENT_DEF_COUNT: Self = Self(10i64 as u32);
+    pub const PF_TYPE_CLOSEST_CAMERA_DISTANCE: Self = Self(11i64 as u32);
+    pub const PF_TYPE_SNAPSHOT_COUNT: Self = Self(12i64 as u32);
+    pub const PF_TYPE_SNAPSHOT_CHANGED: Self = Self(13i64 as u32);
+    pub const PF_TYPE_CONTROL_POINT_IS_SET: Self = Self(14i64 as u32);
+    pub const PF_TYPE_RENDERER_CAMERA_DISTANCE: Self = Self(15i64 as u32);
+    pub const PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT: Self = Self(16i64 as u32);
+    pub const PF_TYPE_PARTICLE_NOISE: Self = Self(17i64 as u32);
+    pub const PF_TYPE_PARTICLE_AGE: Self = Self(18i64 as u32);
+    pub const PF_TYPE_PARTICLE_AGE_NORMALIZED: Self = Self(19i64 as u32);
+    pub const PF_TYPE_PARTICLE_FLOAT: Self = Self(20i64 as u32);
+    pub const PF_TYPE_PARTICLE_INITIAL_FLOAT: Self = Self(21i64 as u32);
+    pub const PF_TYPE_PARTICLE_VECTOR_COMPONENT: Self = Self(22i64 as u32);
+    pub const PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT: Self = Self(23i64 as u32);
+    pub const PF_TYPE_PARTICLE_SPEED: Self = Self(24i64 as u32);
+    pub const PF_TYPE_PARTICLE_NUMBER: Self = Self(25i64 as u32);
+    pub const PF_TYPE_PARTICLE_NUMBER_NORMALIZED: Self = Self(26i64 as u32);
+    pub const PF_TYPE_PARTICLE_ROPE_SEGMENT: Self = Self(27i64 as u32);
+    pub const PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED: Self = Self(28i64 as u32);
+    pub const PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE: Self = Self(29i64 as u32);
+    pub const PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT: Self = Self(30i64 as u32);
+    pub const PF_TYPE_COUNT: Self = Self(31i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ParticleFloatType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ParticleFloatType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ParticleFloatType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ParticleFloatType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ParticleFloatType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ParticleFloatType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

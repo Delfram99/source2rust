@@ -92,3 +92,141 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "FIELD_TYPECOUNT", value: 0x53 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct fieldtype_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl fieldtype_t {
+    pub const FIELD_VOID: Self = Self(0i64 as u8);
+    pub const FIELD_FLOAT32: Self = Self(1i64 as u8);
+    pub const FIELD_STRING: Self = Self(2i64 as u8);
+    pub const FIELD_VECTOR: Self = Self(3i64 as u8);
+    pub const FIELD_QUATERNION: Self = Self(4i64 as u8);
+    pub const FIELD_INT32: Self = Self(5i64 as u8);
+    pub const FIELD_BOOLEAN: Self = Self(6i64 as u8);
+    pub const FIELD_INT16: Self = Self(7i64 as u8);
+    pub const FIELD_CHARACTER: Self = Self(8i64 as u8);
+    pub const FIELD_COLOR32: Self = Self(9i64 as u8);
+    pub const FIELD_EMBEDDED: Self = Self(10i64 as u8);
+    pub const FIELD_CUSTOM: Self = Self(11i64 as u8);
+    pub const FIELD_CLASSPTR: Self = Self(12i64 as u8);
+    pub const FIELD_EHANDLE: Self = Self(13i64 as u8);
+    pub const FIELD_POSITION_VECTOR: Self = Self(14i64 as u8);
+    pub const FIELD_TIME: Self = Self(15i64 as u8);
+    pub const FIELD_TICK: Self = Self(16i64 as u8);
+    pub const FIELD_SOUNDNAME: Self = Self(17i64 as u8);
+    pub const FIELD_INPUT: Self = Self(18i64 as u8);
+    pub const FIELD_FUNCTION: Self = Self(19i64 as u8);
+    pub const FIELD_VMATRIX: Self = Self(20i64 as u8);
+    pub const FIELD_VMATRIX_WORLDSPACE: Self = Self(21i64 as u8);
+    pub const FIELD_MATRIX3X4_WORLDSPACE: Self = Self(22i64 as u8);
+    pub const FIELD_INTERVAL: Self = Self(23i64 as u8);
+    pub const FIELD_UNUSED: Self = Self(24i64 as u8);
+    pub const FIELD_VECTOR2D: Self = Self(25i64 as u8);
+    pub const FIELD_INT64: Self = Self(26i64 as u8);
+    pub const FIELD_VECTOR4D: Self = Self(27i64 as u8);
+    pub const FIELD_RESOURCE: Self = Self(28i64 as u8);
+    pub const FIELD_TYPEUNKNOWN: Self = Self(29i64 as u8);
+    pub const FIELD_CSTRING: Self = Self(30i64 as u8);
+    pub const FIELD_HSCRIPT: Self = Self(31i64 as u8);
+    pub const FIELD_VARIANT: Self = Self(32i64 as u8);
+    pub const FIELD_UINT64: Self = Self(33i64 as u8);
+    pub const FIELD_FLOAT64: Self = Self(34i64 as u8);
+    pub const FIELD_POSITIVEINTEGER_OR_NULL: Self = Self(35i64 as u8);
+    pub const FIELD_HSCRIPT_NEW_INSTANCE: Self = Self(36i64 as u8);
+    pub const FIELD_UINT32: Self = Self(37i64 as u8);
+    pub const FIELD_UTLSTRINGTOKEN: Self = Self(38i64 as u8);
+    pub const FIELD_QANGLE: Self = Self(39i64 as u8);
+    pub const FIELD_NETWORK_ORIGIN_CELL_QUANTIZED_VECTOR: Self = Self(40i64 as u8);
+    pub const FIELD_HMATERIAL: Self = Self(41i64 as u8);
+    pub const FIELD_HMODEL: Self = Self(42i64 as u8);
+    pub const FIELD_NETWORK_QUANTIZED_VECTOR: Self = Self(43i64 as u8);
+    pub const FIELD_NETWORK_QUANTIZED_FLOAT: Self = Self(44i64 as u8);
+    pub const FIELD_DIRECTION_VECTOR_WORLDSPACE: Self = Self(45i64 as u8);
+    pub const FIELD_QANGLE_WORLDSPACE: Self = Self(46i64 as u8);
+    pub const FIELD_QUATERNION_WORLDSPACE: Self = Self(47i64 as u8);
+    pub const FIELD_HSCRIPT_LIGHTBINDING: Self = Self(48i64 as u8);
+    pub const FIELD_V8_VALUE: Self = Self(49i64 as u8);
+    pub const FIELD_V8_OBJECT: Self = Self(50i64 as u8);
+    pub const FIELD_V8_ARRAY: Self = Self(51i64 as u8);
+    pub const FIELD_V8_CALLBACK_INFO: Self = Self(52i64 as u8);
+    pub const FIELD_UTLSTRING: Self = Self(53i64 as u8);
+    pub const FIELD_NETWORK_ORIGIN_CELL_QUANTIZED_POSITION_VECTOR: Self = Self(54i64 as u8);
+    pub const FIELD_HRENDERTEXTURE: Self = Self(55i64 as u8);
+    pub const FIELD_HPARTICLESYSTEMDEFINITION: Self = Self(56i64 as u8);
+    pub const FIELD_UINT8: Self = Self(57i64 as u8);
+    pub const FIELD_UINT16: Self = Self(58i64 as u8);
+    pub const FIELD_CTRANSFORM: Self = Self(59i64 as u8);
+    pub const FIELD_CTRANSFORM_WORLDSPACE: Self = Self(60i64 as u8);
+    pub const FIELD_HPOSTPROCESSING: Self = Self(61i64 as u8);
+    pub const FIELD_MATRIX3X4: Self = Self(62i64 as u8);
+    pub const FIELD_SHIM: Self = Self(63i64 as u8);
+    pub const FIELD_CMOTIONTRANSFORM: Self = Self(64i64 as u8);
+    pub const FIELD_CMOTIONTRANSFORM_WORLDSPACE: Self = Self(65i64 as u8);
+    pub const FIELD_ATTACHMENT_HANDLE: Self = Self(66i64 as u8);
+    pub const FIELD_AMMO_INDEX: Self = Self(67i64 as u8);
+    pub const FIELD_CONDITION_ID: Self = Self(68i64 as u8);
+    pub const DEPRECATED_FIELD_AI_SCHEDULE_BITS: Self = Self(69i64 as u8);
+    pub const FIELD_MODIFIER_HANDLE: Self = Self(70i64 as u8);
+    pub const FIELD_ROTATION_VECTOR: Self = Self(71i64 as u8);
+    pub const FIELD_ROTATION_VECTOR_WORLDSPACE: Self = Self(72i64 as u8);
+    pub const FIELD_HVDATA: Self = Self(73i64 as u8);
+    pub const FIELD_SCALE32: Self = Self(74i64 as u8);
+    pub const FIELD_STRING_AND_TOKEN: Self = Self(75i64 as u8);
+    pub const FIELD_ENGINE_TIME: Self = Self(76i64 as u8);
+    pub const FIELD_ENGINE_TICK: Self = Self(77i64 as u8);
+    pub const FIELD_WORLD_GROUP_ID: Self = Self(78i64 as u8);
+    pub const FIELD_GLOBALSYMBOL: Self = Self(79i64 as u8);
+    pub const FIELD_HNMGRAPHDEFINITION: Self = Self(80i64 as u8);
+    pub const FIELD_NETWORK_QUANTIZED_VECTORWS: Self = Self(81i64 as u8);
+    pub const FIELD_NETWORK_ORIGIN_CELL_QUANTIZED_VECTORWS: Self = Self(82i64 as u8);
+    pub const FIELD_TYPECOUNT: Self = Self(83i64 as u8);
+}
+
+impl crate::schema::SchemaRead for fieldtype_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for fieldtype_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for fieldtype_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for fieldtype_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for fieldtype_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for fieldtype_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

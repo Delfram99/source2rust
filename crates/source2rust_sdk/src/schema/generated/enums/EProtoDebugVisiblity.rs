@@ -13,3 +13,62 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EProtoDebugVisibility_Never", value: 0x64 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EProtoDebugVisiblity(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EProtoDebugVisiblity {
+    pub const k_EProtoDebugVisibility_Always: Self = Self(0i64 as u32);
+    pub const k_EProtoDebugVisibility_Server: Self = Self(70i64 as u32);
+    pub const k_EProtoDebugVisibility_ValveServer: Self = Self(80i64 as u32);
+    pub const k_EProtoDebugVisibility_GC: Self = Self(90i64 as u32);
+    pub const k_EProtoDebugVisibility_Never: Self = Self(100i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EProtoDebugVisiblity {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EProtoDebugVisiblity {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EProtoDebugVisiblity {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EProtoDebugVisiblity {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EProtoDebugVisiblity {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EProtoDebugVisiblity {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

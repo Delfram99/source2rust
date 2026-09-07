@@ -21,3 +21,70 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "Count", value: 0xC },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EMidiNote(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl EMidiNote {
+    pub const C: Self = Self(0i64 as u8);
+    pub const C_Sharp: Self = Self(1i64 as u8);
+    pub const D: Self = Self(2i64 as u8);
+    pub const D_Sharp: Self = Self(3i64 as u8);
+    pub const E: Self = Self(4i64 as u8);
+    pub const F: Self = Self(5i64 as u8);
+    pub const F_Sharp: Self = Self(6i64 as u8);
+    pub const G: Self = Self(7i64 as u8);
+    pub const G_Sharp: Self = Self(8i64 as u8);
+    pub const A: Self = Self(9i64 as u8);
+    pub const A_Sharp: Self = Self(10i64 as u8);
+    pub const B: Self = Self(11i64 as u8);
+    pub const Count: Self = Self(12i64 as u8);
+}
+
+impl crate::schema::SchemaRead for EMidiNote {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EMidiNote {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EMidiNote {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EMidiNote {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EMidiNote {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EMidiNote {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

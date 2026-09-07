@@ -16,3 +16,65 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "MESH_DRAW_FLAGS_DRAW_LAST", value: 0x80 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct MeshDrawPrimitiveFlags_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl MeshDrawPrimitiveFlags_t {
+    pub const MESH_DRAW_FLAGS_NONE: Self = Self(0i64 as u32);
+    pub const MESH_DRAW_FLAGS_USE_SHADOW_FAST_PATH: Self = Self(1i64 as u32);
+    pub const MESH_DRAW_FLAGS_USE_COMPRESSED_NORMAL_TANGENT: Self = Self(2i64 as u32);
+    pub const MESH_DRAW_INPUT_LAYOUT_IS_NOT_MATCHED_TO_MATERIAL: Self = Self(8i64 as u32);
+    pub const MESH_DRAW_FLAGS_USE_COMPRESSED_PER_VERTEX_LIGHTING: Self = Self(16i64 as u32);
+    pub const MESH_DRAW_FLAGS_USE_UNCOMPRESSED_PER_VERTEX_LIGHTING: Self = Self(32i64 as u32);
+    pub const MESH_DRAW_FLAGS_CAN_BATCH_WITH_DYNAMIC_SHADER_CONSTANTS: Self = Self(64i64 as u32);
+    pub const MESH_DRAW_FLAGS_DRAW_LAST: Self = Self(128i64 as u32);
+}
+
+impl crate::schema::SchemaRead for MeshDrawPrimitiveFlags_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for MeshDrawPrimitiveFlags_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for MeshDrawPrimitiveFlags_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for MeshDrawPrimitiveFlags_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for MeshDrawPrimitiveFlags_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for MeshDrawPrimitiveFlags_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

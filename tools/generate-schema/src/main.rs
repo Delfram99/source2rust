@@ -1,8 +1,10 @@
 mod emit;
+mod enums;
 mod headers;
 mod model;
 mod select;
 mod source;
+mod wrappers;
 
 #[cfg(test)]
 mod tests;
@@ -82,7 +84,7 @@ fn run() -> Result<()> {
 
 fn write_output(output: &Path, files: &BTreeMap<String, String>, check: bool) -> Result<()> {
     let mut existing = BTreeMap::new();
-    for folder in ["", "classes", "enums"] {
+    for folder in ["", "classes", "enums", "wrappers"] {
         let path = output.join(folder);
         if path.is_symlink() {
             return Err(format!("refusing generated directory symlink: {}", path.display()).into());
@@ -123,6 +125,7 @@ fn write_output(output: &Path, files: &BTreeMap<String, String>, check: bool) ->
     }
     fs::create_dir_all(output.join("classes"))?;
     fs::create_dir_all(output.join("enums"))?;
+    fs::create_dir_all(output.join("wrappers"))?;
     for (path, contents) in files {
         if existing.get(path) != Some(contents) {
             fs::write(output.join(path), contents)?;

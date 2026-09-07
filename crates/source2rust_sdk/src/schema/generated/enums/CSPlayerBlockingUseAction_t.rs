@@ -16,3 +16,65 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_CSPlayerBlockingUseAction_MaxCount", value: 0x7 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct CSPlayerBlockingUseAction_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl CSPlayerBlockingUseAction_t {
+    pub const k_CSPlayerBlockingUseAction_None: Self = Self(0i64 as u32);
+    pub const k_CSPlayerBlockingUseAction_DefusingDefault: Self = Self(1i64 as u32);
+    pub const k_CSPlayerBlockingUseAction_DefusingWithKit: Self = Self(2i64 as u32);
+    pub const k_CSPlayerBlockingUseAction_HostageGrabbing: Self = Self(3i64 as u32);
+    pub const k_CSPlayerBlockingUseAction_HostageDropping: Self = Self(4i64 as u32);
+    pub const k_CSPlayerBlockingUseAction_MapLongUseEntity_Pickup: Self = Self(5i64 as u32);
+    pub const k_CSPlayerBlockingUseAction_MapLongUseEntity_Place: Self = Self(6i64 as u32);
+    pub const k_CSPlayerBlockingUseAction_MaxCount: Self = Self(7i64 as u32);
+}
+
+impl crate::schema::SchemaRead for CSPlayerBlockingUseAction_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for CSPlayerBlockingUseAction_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for CSPlayerBlockingUseAction_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for CSPlayerBlockingUseAction_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for CSPlayerBlockingUseAction_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for CSPlayerBlockingUseAction_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

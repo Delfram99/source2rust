@@ -58,3 +58,107 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "AE_COUNT", value: 0x31 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct GameAnimEventIndex_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl GameAnimEventIndex_t {
+    pub const AE_EMPTY: Self = Self(0i64 as u32);
+    pub const AE_CL_PLAYSOUND: Self = Self(1i64 as u32);
+    pub const AE_CL_PLAYSOUND_ATTACHMENT: Self = Self(2i64 as u32);
+    pub const AE_CL_PLAYSOUND_POSITION: Self = Self(3i64 as u32);
+    pub const AE_SV_PLAYSOUND: Self = Self(4i64 as u32);
+    pub const AE_CL_STOPSOUND: Self = Self(5i64 as u32);
+    pub const AE_CL_PLAYSOUND_LOOPING: Self = Self(6i64 as u32);
+    pub const AE_CL_CREATE_PARTICLE_EFFECT: Self = Self(7i64 as u32);
+    pub const AE_CL_STOP_PARTICLE_EFFECT: Self = Self(8i64 as u32);
+    pub const AE_CL_CREATE_PARTICLE_EFFECT_CFG: Self = Self(9i64 as u32);
+    pub const AE_SV_CREATE_PARTICLE_EFFECT_CFG: Self = Self(10i64 as u32);
+    pub const AE_SV_STOP_PARTICLE_EFFECT: Self = Self(11i64 as u32);
+    pub const AE_FOOTSTEP: Self = Self(12i64 as u32);
+    pub const AE_CL_STOP_RAGDOLL_CONTROL: Self = Self(13i64 as u32);
+    pub const AE_CL_ENABLE_BODYGROUP: Self = Self(14i64 as u32);
+    pub const AE_CL_DISABLE_BODYGROUP: Self = Self(15i64 as u32);
+    pub const AE_BODYGROUP_SET_VALUE: Self = Self(16i64 as u32);
+    pub const AE_WEAPON_PERFORM_ATTACK: Self = Self(17i64 as u32);
+    pub const AE_FIRE_INPUT: Self = Self(18i64 as u32);
+    pub const AE_CL_CLOTH_ATTR: Self = Self(19i64 as u32);
+    pub const AE_CL_CLOTH_GROUND_OFFSET: Self = Self(20i64 as u32);
+    pub const AE_CL_CLOTH_STIFFEN: Self = Self(21i64 as u32);
+    pub const AE_CL_CLOTH_EFFECT: Self = Self(22i64 as u32);
+    pub const AE_CL_CREATE_ANIM_SCOPE_PROP: Self = Self(23i64 as u32);
+    pub const AE_SV_IKLOCK: Self = Self(24i64 as u32);
+    pub const AE_PULSE_GRAPH: Self = Self(25i64 as u32);
+    pub const AE_DISABLE_PLATFORM: Self = Self(26i64 as u32);
+    pub const AE_ENABLE_PLATFORM_PLAYER_FOLLOWS_YAW: Self = Self(27i64 as u32);
+    pub const AE_ENABLE_PLATFORM_PLAYER_IGNORES_YAW: Self = Self(28i64 as u32);
+    pub const AE_DESTRUCTIBLE_PART_DESTROY: Self = Self(29i64 as u32);
+    pub const AE_VEHICLE_ENTER_FINISHED: Self = Self(30i64 as u32);
+    pub const AE_VEHICLE_EXIT_FINISHED: Self = Self(31i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_01: Self = Self(32i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_02: Self = Self(33i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_03: Self = Self(34i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_04: Self = Self(35i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_05: Self = Self(36i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_06: Self = Self(37i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_07: Self = Self(38i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_08: Self = Self(39i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_09: Self = Self(40i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_10: Self = Self(41i64 as u32);
+    pub const AE_CL_WEAPON_TRANSITION_INTO_HAND: Self = Self(42i64 as u32);
+    pub const AE_SV_ATTACH_SILENCER_COMPLETE: Self = Self(43i64 as u32);
+    pub const AE_SV_DETACH_SILENCER_COMPLETE: Self = Self(44i64 as u32);
+    pub const AE_CL_EJECT_MAG: Self = Self(45i64 as u32);
+    pub const AE_WPN_COMPLETE_RELOAD: Self = Self(46i64 as u32);
+    pub const AE_WPN_HEALTHSHOT_INJECT: Self = Self(47i64 as u32);
+    pub const AE_GRENADE_THROW_COMPLETE: Self = Self(48i64 as u32);
+    pub const AE_COUNT: Self = Self(49i64 as u32);
+}
+
+impl crate::schema::SchemaRead for GameAnimEventIndex_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for GameAnimEventIndex_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for GameAnimEventIndex_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for GameAnimEventIndex_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for GameAnimEventIndex_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for GameAnimEventIndex_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

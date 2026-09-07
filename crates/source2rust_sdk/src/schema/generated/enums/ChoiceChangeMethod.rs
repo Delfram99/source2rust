@@ -11,3 +11,60 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "OnResetOrCycleEnd", value: 0x2 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ChoiceChangeMethod(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ChoiceChangeMethod {
+    pub const OnReset: Self = Self(0i64 as u32);
+    pub const OnCycleEnd: Self = Self(1i64 as u32);
+    pub const OnResetOrCycleEnd: Self = Self(2i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ChoiceChangeMethod {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ChoiceChangeMethod {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ChoiceChangeMethod {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ChoiceChangeMethod {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ChoiceChangeMethod {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ChoiceChangeMethod {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -87,3 +87,136 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "CS_UM_CustomHudClicked", value: 0x186 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ECstrike15UserMessages(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ECstrike15UserMessages {
+    pub const CS_UM_VGUIMenu: Self = Self(301i64 as u32);
+    pub const CS_UM_Geiger: Self = Self(302i64 as u32);
+    pub const CS_UM_Train: Self = Self(303i64 as u32);
+    pub const CS_UM_HudText: Self = Self(304i64 as u32);
+    pub const CS_UM_SayText: Self = Self(305i64 as u32);
+    pub const CS_UM_SayText2: Self = Self(306i64 as u32);
+    pub const CS_UM_TextMsg: Self = Self(307i64 as u32);
+    pub const CS_UM_HudMsg: Self = Self(308i64 as u32);
+    pub const CS_UM_ResetHud: Self = Self(309i64 as u32);
+    pub const CS_UM_GameTitle: Self = Self(310i64 as u32);
+    pub const CS_UM_Shake: Self = Self(312i64 as u32);
+    pub const CS_UM_Fade: Self = Self(313i64 as u32);
+    pub const CS_UM_Rumble: Self = Self(314i64 as u32);
+    pub const CS_UM_CloseCaption: Self = Self(315i64 as u32);
+    pub const CS_UM_CloseCaptionDirect: Self = Self(316i64 as u32);
+    pub const CS_UM_SendAudio: Self = Self(317i64 as u32);
+    pub const CS_UM_RawAudio: Self = Self(318i64 as u32);
+    pub const CS_UM_VoiceMask: Self = Self(319i64 as u32);
+    pub const CS_UM_RequestState: Self = Self(320i64 as u32);
+    pub const CS_UM_Damage: Self = Self(321i64 as u32);
+    pub const CS_UM_RadioText: Self = Self(322i64 as u32);
+    pub const CS_UM_HintText: Self = Self(323i64 as u32);
+    pub const CS_UM_KeyHintText: Self = Self(324i64 as u32);
+    pub const CS_UM_ProcessSpottedEntityUpdate: Self = Self(325i64 as u32);
+    pub const CS_UM_ReloadEffect: Self = Self(326i64 as u32);
+    pub const CS_UM_AdjustMoney: Self = Self(327i64 as u32);
+    pub const CS_UM_UpdateTeamMoney: Self = Self(328i64 as u32);
+    pub const CS_UM_StopSpectatorMode: Self = Self(329i64 as u32);
+    pub const CS_UM_KillCam: Self = Self(330i64 as u32);
+    pub const CS_UM_DesiredTimescale: Self = Self(331i64 as u32);
+    pub const CS_UM_CurrentTimescale: Self = Self(332i64 as u32);
+    pub const CS_UM_AchievementEvent: Self = Self(333i64 as u32);
+    pub const CS_UM_MatchEndConditions: Self = Self(334i64 as u32);
+    pub const CS_UM_DisconnectToLobby: Self = Self(335i64 as u32);
+    pub const CS_UM_PlayerStatsUpdate: Self = Self(336i64 as u32);
+    pub const CS_UM_ClientInfo: Self = Self(339i64 as u32);
+    pub const CS_UM_XRankGet: Self = Self(340i64 as u32);
+    pub const CS_UM_XRankUpd: Self = Self(341i64 as u32);
+    pub const CS_UM_CallVoteFailed: Self = Self(345i64 as u32);
+    pub const CS_UM_VoteStart: Self = Self(346i64 as u32);
+    pub const CS_UM_VotePass: Self = Self(347i64 as u32);
+    pub const CS_UM_VoteFailed: Self = Self(348i64 as u32);
+    pub const CS_UM_VoteSetup: Self = Self(349i64 as u32);
+    pub const CS_UM_ServerRankRevealAll: Self = Self(350i64 as u32);
+    pub const CS_UM_SendLastKillerDamageToClient: Self = Self(351i64 as u32);
+    pub const CS_UM_ServerRankUpdate: Self = Self(352i64 as u32);
+    pub const CS_UM_ItemPickup: Self = Self(353i64 as u32);
+    pub const CS_UM_ShowMenu: Self = Self(354i64 as u32);
+    pub const CS_UM_BarTime: Self = Self(355i64 as u32);
+    pub const CS_UM_AmmoDenied: Self = Self(356i64 as u32);
+    pub const CS_UM_MarkAchievement: Self = Self(357i64 as u32);
+    pub const CS_UM_MatchStatsUpdate: Self = Self(358i64 as u32);
+    pub const CS_UM_ItemDrop: Self = Self(359i64 as u32);
+    pub const CS_UM_SendPlayerItemDrops: Self = Self(361i64 as u32);
+    pub const CS_UM_RoundBackupFilenames: Self = Self(362i64 as u32);
+    pub const CS_UM_SendPlayerItemFound: Self = Self(363i64 as u32);
+    pub const CS_UM_ReportHit: Self = Self(364i64 as u32);
+    pub const CS_UM_XpUpdate: Self = Self(365i64 as u32);
+    pub const CS_UM_QuestProgress: Self = Self(366i64 as u32);
+    pub const CS_UM_ScoreLeaderboardData: Self = Self(367i64 as u32);
+    pub const CS_UM_PlayerDecalDigitalSignature: Self = Self(368i64 as u32);
+    pub const CS_UM_WeaponSound: Self = Self(369i64 as u32);
+    pub const CS_UM_UpdateScreenHealthBar: Self = Self(370i64 as u32);
+    pub const CS_UM_EntityOutlineHighlight: Self = Self(371i64 as u32);
+    pub const CS_UM_SSUI: Self = Self(372i64 as u32);
+    pub const CS_UM_SurvivalStats: Self = Self(373i64 as u32);
+    pub const CS_UM_DisconnectToLobby2: Self = Self(374i64 as u32);
+    pub const CS_UM_EndOfMatchAllPlayersData: Self = Self(375i64 as u32);
+    pub const CS_UM_PostRoundDamageReport: Self = Self(376i64 as u32);
+    pub const CS_UM_RoundEndReportData: Self = Self(379i64 as u32);
+    pub const CS_UM_CurrentRoundOdds: Self = Self(380i64 as u32);
+    pub const CS_UM_DeepStats: Self = Self(381i64 as u32);
+    pub const CS_UM_ShootInfo: Self = Self(383i64 as u32);
+    pub const CS_UM_CounterStrafe: Self = Self(385i64 as u32);
+    pub const CS_UM_DamagePrediction: Self = Self(386i64 as u32);
+    pub const CS_UM_RecurringMissionSchema: Self = Self(387i64 as u32);
+    pub const CS_UM_SendPlayerLoadout: Self = Self(388i64 as u32);
+    pub const CS_UM_WeaponMagDrop: Self = Self(389i64 as u32);
+    pub const CS_UM_CustomHudClicked: Self = Self(390i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ECstrike15UserMessages {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ECstrike15UserMessages {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ECstrike15UserMessages {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ECstrike15UserMessages {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ECstrike15UserMessages {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ECstrike15UserMessages {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

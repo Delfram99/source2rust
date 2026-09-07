@@ -21,3 +21,70 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "QUEST_REASON_MAX", value: 0xC },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct QuestProgressReason(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl QuestProgressReason {
+    pub const QUEST_NONINITIALIZED: Self = Self(0i64 as u32);
+    pub const QUEST_OK: Self = Self(1i64 as u32);
+    pub const QUEST_NOT_ENOUGH_PLAYERS: Self = Self(2i64 as u32);
+    pub const QUEST_WARMUP: Self = Self(3i64 as u32);
+    pub const QUEST_NOT_CONNECTED_TO_STEAM: Self = Self(4i64 as u32);
+    pub const QUEST_NONOFFICIAL_SERVER: Self = Self(5i64 as u32);
+    pub const QUEST_NO_ENTITLEMENT: Self = Self(6i64 as u32);
+    pub const QUEST_NO_QUEST: Self = Self(7i64 as u32);
+    pub const QUEST_PLAYER_IS_BOT: Self = Self(8i64 as u32);
+    pub const QUEST_WRONG_MAP: Self = Self(9i64 as u32);
+    pub const QUEST_WRONG_MODE: Self = Self(10i64 as u32);
+    pub const QUEST_NOT_SYNCED_WITH_SERVER: Self = Self(11i64 as u32);
+    pub const QUEST_REASON_MAX: Self = Self(12i64 as u32);
+}
+
+impl crate::schema::SchemaRead for QuestProgressReason {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for QuestProgressReason {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for QuestProgressReason {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for QuestProgressReason {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for QuestProgressReason {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for QuestProgressReason {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

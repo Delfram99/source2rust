@@ -37,3 +37,86 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "WPN_ANIMSTATE_END_VALID", value: 0x7D0 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct WeaponGameplayAnimState(pub u16);
+
+#[allow(non_upper_case_globals)]
+impl WeaponGameplayAnimState {
+    pub const WPN_ANIMSTATE_UNINITIALIZED: Self = Self(0i64 as u16);
+    pub const WPN_ANIMSTATE_DROPPED: Self = Self(1i64 as u16);
+    pub const WPN_ANIMSTATE_HOLSTERED: Self = Self(10i64 as u16);
+    pub const WPN_ANIMSTATE_DEPLOY: Self = Self(11i64 as u16);
+    pub const WPN_ANIMSTATE_IDLE: Self = Self(50i64 as u16);
+    pub const WPN_ANIMSTATE_SHOOT_PRIMARY: Self = Self(100i64 as u16);
+    pub const WPN_ANIMSTATE_SHOOT_SECONDARY: Self = Self(101i64 as u16);
+    pub const WPN_ANIMSTATE_SHOOT_DRYFIRE: Self = Self(102i64 as u16);
+    pub const WPN_ANIMSTATE_CHARGE: Self = Self(103i64 as u16);
+    pub const WPN_ANIMSTATE_GRENADE_PULL_PIN: Self = Self(200i64 as u16);
+    pub const WPN_ANIMSTATE_GRENADE_READY: Self = Self(201i64 as u16);
+    pub const WPN_ANIMSTATE_GRENADE_THROW: Self = Self(202i64 as u16);
+    pub const WPN_ANIMSTATE_C4_PLANT: Self = Self(300i64 as u16);
+    pub const WPN_ANIMSTATE_HEALTHSHOT_INJECT: Self = Self(400i64 as u16);
+    pub const WPN_ANIMSTATE_KNIFE_PRIMARY_HIT: Self = Self(500i64 as u16);
+    pub const WPN_ANIMSTATE_KNIFE_PRIMARY_MISS: Self = Self(501i64 as u16);
+    pub const WPN_ANIMSTATE_KNIFE_SECONDARY_HIT: Self = Self(502i64 as u16);
+    pub const WPN_ANIMSTATE_KNIFE_SECONDARY_MISS: Self = Self(503i64 as u16);
+    pub const WPN_ANIMSTATE_KNIFE_PRIMARY_STAB: Self = Self(504i64 as u16);
+    pub const WPN_ANIMSTATE_KNIFE_SECONDARY_STAB: Self = Self(505i64 as u16);
+    pub const WPN_ANIMSTATE_SILENCER_APPLY: Self = Self(600i64 as u16);
+    pub const WPN_ANIMSTATE_SILENCER_REMOVE: Self = Self(601i64 as u16);
+    pub const WPN_ANIMSTATE_RELOAD: Self = Self(800i64 as u16);
+    pub const WPN_ANIMSTATE_RELOAD_OUTRO: Self = Self(801i64 as u16);
+    pub const WPN_ANIMSTATE_INSPECT: Self = Self(1000i64 as u16);
+    pub const WPN_ANIMSTATE_INSPECT_OUTRO: Self = Self(1001i64 as u16);
+    pub const WPN_ANIMSTATE_INVENTORY_UI_TUMBLE: Self = Self(1500i64 as u16);
+    pub const WPN_ANIMSTATE_INVENTORY_UI_KEYCHAIN_APPLY: Self = Self(1501i64 as u16);
+    pub const WPN_ANIMSTATE_END_VALID: Self = Self(2000i64 as u16);
+}
+
+impl crate::schema::SchemaRead for WeaponGameplayAnimState {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u16::from_ne_bytes(object.read_value::<2>(ValueType::Enum16)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for WeaponGameplayAnimState {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum16, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for WeaponGameplayAnimState {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for WeaponGameplayAnimState {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for WeaponGameplayAnimState {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for WeaponGameplayAnimState {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

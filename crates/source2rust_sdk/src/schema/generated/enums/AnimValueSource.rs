@@ -45,3 +45,94 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "FingerSplay_Ring_Pinky", value: 0x24 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct AnimValueSource(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl AnimValueSource {
+    pub const MoveHeading: Self = Self(0i64 as u32);
+    pub const MoveSpeed: Self = Self(1i64 as u32);
+    pub const ForwardSpeed: Self = Self(2i64 as u32);
+    pub const StrafeSpeed: Self = Self(3i64 as u32);
+    pub const FacingHeading: Self = Self(4i64 as u32);
+    pub const LookHeading: Self = Self(5i64 as u32);
+    pub const LookHeadingNormalized: Self = Self(6i64 as u32);
+    pub const LookPitch: Self = Self(7i64 as u32);
+    pub const LookDistance: Self = Self(8i64 as u32);
+    pub const Parameter: Self = Self(9i64 as u32);
+    pub const WayPointHeading: Self = Self(10i64 as u32);
+    pub const WayPointDistance: Self = Self(11i64 as u32);
+    pub const BoundaryRadius: Self = Self(12i64 as u32);
+    pub const TargetMoveHeading: Self = Self(13i64 as u32);
+    pub const TargetMoveSpeed: Self = Self(14i64 as u32);
+    pub const AccelerationHeading: Self = Self(15i64 as u32);
+    pub const AccelerationSpeed: Self = Self(16i64 as u32);
+    pub const SlopeHeading: Self = Self(17i64 as u32);
+    pub const SlopeAngle: Self = Self(18i64 as u32);
+    pub const SlopePitch: Self = Self(19i64 as u32);
+    pub const SlopeYaw: Self = Self(20i64 as u32);
+    pub const GoalDistance: Self = Self(21i64 as u32);
+    pub const AccelerationLeftRight: Self = Self(22i64 as u32);
+    pub const AccelerationFrontBack: Self = Self(23i64 as u32);
+    pub const RootMotionSpeed: Self = Self(24i64 as u32);
+    pub const RootMotionTurnSpeed: Self = Self(25i64 as u32);
+    pub const MoveHeadingRelativeToLookHeading: Self = Self(26i64 as u32);
+    pub const MaxMoveSpeed: Self = Self(27i64 as u32);
+    pub const FingerCurl_Thumb: Self = Self(28i64 as u32);
+    pub const FingerCurl_Index: Self = Self(29i64 as u32);
+    pub const FingerCurl_Middle: Self = Self(30i64 as u32);
+    pub const FingerCurl_Ring: Self = Self(31i64 as u32);
+    pub const FingerCurl_Pinky: Self = Self(32i64 as u32);
+    pub const FingerSplay_Thumb_Index: Self = Self(33i64 as u32);
+    pub const FingerSplay_Index_Middle: Self = Self(34i64 as u32);
+    pub const FingerSplay_Middle_Ring: Self = Self(35i64 as u32);
+    pub const FingerSplay_Ring_Pinky: Self = Self(36i64 as u32);
+}
+
+impl crate::schema::SchemaRead for AnimValueSource {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for AnimValueSource {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for AnimValueSource {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for AnimValueSource {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for AnimValueSource {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for AnimValueSource {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

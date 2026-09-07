@@ -59,3 +59,108 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "UM_MAX_BASE", value: 0xC8 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EBaseUserMessages(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EBaseUserMessages {
+    pub const UM_AchievementEvent: Self = Self(101i64 as u32);
+    pub const UM_CurrentTimescale: Self = Self(104i64 as u32);
+    pub const UM_DesiredTimescale: Self = Self(105i64 as u32);
+    pub const UM_Fade: Self = Self(106i64 as u32);
+    pub const UM_GameTitle: Self = Self(107i64 as u32);
+    pub const UM_HudMsg: Self = Self(110i64 as u32);
+    pub const UM_HudText: Self = Self(111i64 as u32);
+    pub const UM_ColoredText: Self = Self(113i64 as u32);
+    pub const UM_RequestState: Self = Self(114i64 as u32);
+    pub const UM_ResetHUD: Self = Self(115i64 as u32);
+    pub const UM_Rumble: Self = Self(116i64 as u32);
+    pub const UM_SayText: Self = Self(117i64 as u32);
+    pub const UM_SayText2: Self = Self(118i64 as u32);
+    pub const UM_SayTextChannel: Self = Self(119i64 as u32);
+    pub const UM_Shake: Self = Self(120i64 as u32);
+    pub const UM_ShakeDir: Self = Self(121i64 as u32);
+    pub const UM_WaterShake: Self = Self(122i64 as u32);
+    pub const UM_TextMsg: Self = Self(124i64 as u32);
+    pub const UM_ScreenTilt: Self = Self(125i64 as u32);
+    pub const UM_VoiceMask: Self = Self(128i64 as u32);
+    pub const UM_SendAudio: Self = Self(130i64 as u32);
+    pub const UM_ItemPickup: Self = Self(131i64 as u32);
+    pub const UM_AmmoDenied: Self = Self(132i64 as u32);
+    pub const UM_ShowMenu: Self = Self(134i64 as u32);
+    pub const UM_CreditsMsg: Self = Self(135i64 as u32);
+    pub const UM_CloseCaptionPlaceholder: Self = Self(142i64 as u32);
+    pub const UM_CameraTransition: Self = Self(143i64 as u32);
+    pub const UM_AudioParameter: Self = Self(144i64 as u32);
+    pub const UM_ParticleManager: Self = Self(145i64 as u32);
+    pub const UM_HudError: Self = Self(146i64 as u32);
+    pub const UM_CustomGameEvent: Self = Self(148i64 as u32);
+    pub const UM_AnimGraphUpdate: Self = Self(149i64 as u32);
+    pub const UM_HapticsManagerPulse: Self = Self(150i64 as u32);
+    pub const UM_HapticsManagerEffect: Self = Self(151i64 as u32);
+    pub const UM_UpdateCssClasses: Self = Self(153i64 as u32);
+    pub const UM_ServerFrameTime: Self = Self(154i64 as u32);
+    pub const UM_LagCompensationError: Self = Self(155i64 as u32);
+    pub const UM_RequestDllStatus: Self = Self(156i64 as u32);
+    pub const UM_RequestUtilAction: Self = Self(157i64 as u32);
+    pub const UM_UtilActionResponse: Self = Self(158i64 as u32);
+    pub const UM_DllStatusResponse: Self = Self(159i64 as u32);
+    pub const UM_RequestInventory: Self = Self(160i64 as u32);
+    pub const UM_InventoryResponse: Self = Self(161i64 as u32);
+    pub const UM_RequestDiagnostic: Self = Self(162i64 as u32);
+    pub const UM_DiagnosticResponse: Self = Self(163i64 as u32);
+    pub const UM_ExtraUserData: Self = Self(164i64 as u32);
+    pub const UM_NotifyResponseFound: Self = Self(165i64 as u32);
+    pub const UM_PlayResponseConditional: Self = Self(166i64 as u32);
+    pub const UM_UserSentBugBug: Self = Self(167i64 as u32);
+    pub const UM_UsageReport: Self = Self(168i64 as u32);
+    pub const UM_MAX_BASE: Self = Self(200i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EBaseUserMessages {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EBaseUserMessages {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EBaseUserMessages {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EBaseUserMessages {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EBaseUserMessages {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EBaseUserMessages {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

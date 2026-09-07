@@ -39,3 +39,88 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "svc_NextMsgPredicted", value: 0x4D },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct SVC_Messages(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl SVC_Messages {
+    pub const svc_ServerInfo: Self = Self(40i64 as u32);
+    pub const svc_FlattenedSerializer: Self = Self(41i64 as u32);
+    pub const svc_ClassInfo: Self = Self(42i64 as u32);
+    pub const svc_SetPause: Self = Self(43i64 as u32);
+    pub const svc_CreateStringTable: Self = Self(44i64 as u32);
+    pub const svc_UpdateStringTable: Self = Self(45i64 as u32);
+    pub const svc_VoiceInit: Self = Self(46i64 as u32);
+    pub const svc_VoiceData: Self = Self(47i64 as u32);
+    pub const svc_Print: Self = Self(48i64 as u32);
+    pub const svc_Sounds: Self = Self(49i64 as u32);
+    pub const svc_SetView: Self = Self(50i64 as u32);
+    pub const svc_ClearAllStringTables: Self = Self(51i64 as u32);
+    pub const svc_CmdKeyValues: Self = Self(52i64 as u32);
+    pub const svc_BSPDecal: Self = Self(53i64 as u32);
+    pub const svc_SplitScreen: Self = Self(54i64 as u32);
+    pub const svc_PacketEntities: Self = Self(55i64 as u32);
+    pub const svc_Prefetch: Self = Self(56i64 as u32);
+    pub const svc_Menu: Self = Self(57i64 as u32);
+    pub const svc_GetCvarValue: Self = Self(58i64 as u32);
+    pub const svc_StopSound: Self = Self(59i64 as u32);
+    pub const svc_PeerList: Self = Self(60i64 as u32);
+    pub const svc_PacketReliable: Self = Self(61i64 as u32);
+    pub const svc_HLTVStatus: Self = Self(62i64 as u32);
+    pub const svc_ServerSteamID: Self = Self(63i64 as u32);
+    pub const svc_FullFrameSplit: Self = Self(70i64 as u32);
+    pub const svc_RconServerDetails: Self = Self(71i64 as u32);
+    pub const svc_UserMessage: Self = Self(72i64 as u32);
+    pub const svc_Broadcast_Command: Self = Self(74i64 as u32);
+    pub const svc_HltvFixupOperatorStatus: Self = Self(75i64 as u32);
+    pub const svc_UserCmds: Self = Self(76i64 as u32);
+    pub const svc_NextMsgPredicted: Self = Self(77i64 as u32);
+}
+
+impl crate::schema::SchemaRead for SVC_Messages {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for SVC_Messages {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for SVC_Messages {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for SVC_Messages {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for SVC_Messages {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for SVC_Messages {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

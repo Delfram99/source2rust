@@ -117,3 +117,166 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_SetClanId", value: 0x240D },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ECsgoGCMsg(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ECsgoGCMsg {
+    pub const k_EMsgGCCStrike15_v2_Base: Self = Self(9100i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingStart: Self = Self(9101i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingStop: Self = Self(9102i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingClient2ServerPing: Self = Self(9103i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingGC2ClientUpdate: Self = Self(9104i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingServerReservationResponse: Self = Self(9106i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingGC2ClientReserve: Self = Self(9107i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingClient2GCHello: Self = Self(9109i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingGC2ClientHello: Self = Self(9110i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingGC2ClientAbandon: Self = Self(9112i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingOperator2GCBlogUpdate: Self = Self(9117i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ServerNotificationForUserPenalty: Self = Self(9118i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientReportPlayer: Self = Self(9119i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientReportServer: Self = Self(9120i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientCommendPlayer: Self = Self(9121i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientReportResponse: Self = Self(9122i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientCommendPlayerQuery: Self = Self(9123i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientCommendPlayerQueryResponse: Self = Self(9124i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_WatchInfoUsers: Self = Self(9126i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRequestPlayersProfile: Self = Self(9127i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_PlayersProfile: Self = Self(9128i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_PlayerOverwatchCaseUpdate: Self = Self(9131i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_PlayerOverwatchCaseAssignment: Self = Self(9132i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_PlayerOverwatchCaseStatus: Self = Self(9133i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientTextMsg: Self = Self(9134i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Client2GCTextMsg: Self = Self(9135i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchEndRunRewardDrops: Self = Self(9136i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchEndRewardDropsNotification: Self = Self(9137i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRequestWatchInfoFriends2: Self = Self(9138i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchList: Self = Self(9139i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListRequestCurrentLiveGames: Self = Self(9140i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListRequestRecentUserGames: Self = Self(9141i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ServerReservationUpdate: Self = Self(9142i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientVarValueNotificationInfo: Self = Self(9144i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListRequestTournamentGames: Self = Self(9146i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListRequestFullGameInfo: Self = Self(9147i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GiftsLeaderboardRequest: Self = Self(9148i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GiftsLeaderboardResponse: Self = Self(9149i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ServerVarValueNotificationInfo: Self = Self(9150i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientSubmitSurveyVote: Self = Self(9152i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Server2GCClientValidate: Self = Self(9153i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListRequestLiveGameForUser: Self = Self(9154i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Client2GCEconPreviewDataBlockRequest: Self = Self(9156i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Client2GCEconPreviewDataBlockResponse: Self = Self(9157i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_AccountPrivacySettings: Self = Self(9158i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_SetMyActivityInfo: Self = Self(9159i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListRequestTournamentPredictions: Self = Self(9160i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListUploadTournamentPredictions: Self = Self(9161i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_DraftSummary: Self = Self(9162i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRequestJoinFriendData: Self = Self(9163i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRequestJoinServerData: Self = Self(9164i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientTournamentInfo: Self = Self(9167i64 as u32);
+    pub const k_EMsgGC_GlobalGame_Subscribe: Self = Self(9168i64 as u32);
+    pub const k_EMsgGC_GlobalGame_Unsubscribe: Self = Self(9169i64 as u32);
+    pub const k_EMsgGC_GlobalGame_Play: Self = Self(9170i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_AcknowledgePenalty: Self = Self(9171i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Client2GCRequestPrestigeCoin: Self = Self(9172i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientGlobalStats: Self = Self(9173i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Client2GCStreamUnlock: Self = Self(9174i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_FantasyRequestClientData: Self = Self(9175i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_FantasyUpdateClientData: Self = Self(9176i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GCToClientSteamdatagramTicket: Self = Self(9177i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientToGCRequestTicket: Self = Self(9178i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientToGCRequestElevate: Self = Self(9179i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GlobalChat: Self = Self(9180i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GlobalChat_Subscribe: Self = Self(9181i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GlobalChat_Unsubscribe: Self = Self(9182i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientAuthKeyCode: Self = Self(9183i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GotvSyncPacket: Self = Self(9184i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientPlayerDecalSign: Self = Self(9185i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientLogonFatalError: Self = Self(9187i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientPollState: Self = Self(9188i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Party_Register: Self = Self(9189i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Party_Unregister: Self = Self(9190i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Party_Search: Self = Self(9191i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Party_Invite: Self = Self(9192i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Account_RequestCoPlays: Self = Self(9193i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientGCRankUpdate: Self = Self(9194i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRequestOffers: Self = Self(9195i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientAccountBalance: Self = Self(9196i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientPartyJoinRelay: Self = Self(9197i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientPartyWarning: Self = Self(9198i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_SetEventFavorite: Self = Self(9200i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GetEventFavorites_Request: Self = Self(9201i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientPerfReport: Self = Self(9202i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GetEventFavorites_Response: Self = Self(9203i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRequestSouvenir: Self = Self(9204i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientRefuseSecureMode: Self = Self(9206i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientRequestValidation: Self = Self(9207i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRedeemMissionReward: Self = Self(9209i64 as u32);
+    pub const k_EMsgGCCStrike15_ClientDeepStats: Self = Self(9210i64 as u32);
+    pub const k_EMsgGCCStrike15_StartAgreementSessionInGame: Self = Self(9211i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientInitSystem: Self = Self(9212i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientInitSystem_Response: Self = Self(9213i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_PrivateQueues: Self = Self(9214i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchListTournamentOperatorMgmt: Self = Self(9215i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_BetaEnrollment: Self = Self(9217i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_SetPlayerLeaderboardSafeName: Self = Self(9218i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientRedeemFreeReward: Self = Self(9219i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_ClientNetworkConfig: Self = Self(9220i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_GC2ClientNotifyXPShop: Self = Self(9221i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_Client2GcAckXPShopTracks: Self = Self(9222i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_MatchmakingGC2ClientSearchStats: Self = Self(9223i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_PremierSeasonSummary: Self = Self(9224i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_RequestRecurringMissionSchedule: Self = Self(9225i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_RecurringMissionSchema: Self = Self(9226i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_VolatileItemClaimReward: Self = Self(9227i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_VolatileShopSubscribe: Self = Self(9228i64 as u32);
+    pub const k_EMsgGCCStrike15_v2_SetClanId: Self = Self(9229i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ECsgoGCMsg {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ECsgoGCMsg {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ECsgoGCMsg {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ECsgoGCMsg {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ECsgoGCMsg {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ECsgoGCMsg {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

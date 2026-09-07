@@ -12,3 +12,61 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "IkTarget_Parameter_WorldSpace", value: 0x3 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct IkTargetType(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl IkTargetType {
+    pub const IkTarget_Attachment: Self = Self(0i64 as u32);
+    pub const IkTarget_Bone: Self = Self(1i64 as u32);
+    pub const IkTarget_Parameter_ModelSpace: Self = Self(2i64 as u32);
+    pub const IkTarget_Parameter_WorldSpace: Self = Self(3i64 as u32);
+}
+
+impl crate::schema::SchemaRead for IkTargetType {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for IkTargetType {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for IkTargetType {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for IkTargetType {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for IkTargetType {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for IkTargetType {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

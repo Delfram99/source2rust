@@ -23,3 +23,72 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "GE_ClothEffectAnimEvent", value: 0xD6 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EBaseGameEvents(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EBaseGameEvents {
+    pub const GE_VDebugGameSessionIDEvent: Self = Self(200i64 as u32);
+    pub const GE_PlaceDecalEvent: Self = Self(201i64 as u32);
+    pub const GE_ClearWorldDecalsEvent: Self = Self(202i64 as u32);
+    pub const GE_ClearEntityDecalsEvent: Self = Self(203i64 as u32);
+    pub const GE_ClearDecalsForEntityEvent: Self = Self(204i64 as u32);
+    pub const GE_Source1LegacyGameEventList: Self = Self(205i64 as u32);
+    pub const GE_Source1LegacyListenEvents: Self = Self(206i64 as u32);
+    pub const GE_Source1LegacyGameEvent: Self = Self(207i64 as u32);
+    pub const GE_SosStartSoundEvent: Self = Self(208i64 as u32);
+    pub const GE_SosStopSoundEvent: Self = Self(209i64 as u32);
+    pub const GE_SosSetSoundEventParams: Self = Self(210i64 as u32);
+    pub const GE_SosSetLibraryStackFields: Self = Self(211i64 as u32);
+    pub const GE_SosStopSoundEventHash: Self = Self(212i64 as u32);
+    pub const GE_ClothStiffenAnimEvent: Self = Self(213i64 as u32);
+    pub const GE_ClothEffectAnimEvent: Self = Self(214i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EBaseGameEvents {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EBaseGameEvents {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EBaseGameEvents {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EBaseGameEvents {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EBaseGameEvents {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EBaseGameEvents {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

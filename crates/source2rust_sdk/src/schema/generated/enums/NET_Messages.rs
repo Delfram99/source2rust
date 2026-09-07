@@ -21,3 +21,70 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "net_DebugOverlay", value: 0xF },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct NET_Messages(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl NET_Messages {
+    pub const net_NOP: Self = Self(0i64 as u32);
+    pub const net_Disconnect_Legacy: Self = Self(1i64 as u32);
+    pub const net_SplitScreenUser: Self = Self(3i64 as u32);
+    pub const net_Tick: Self = Self(4i64 as u32);
+    pub const net_StringCmd: Self = Self(5i64 as u32);
+    pub const net_SetConVar: Self = Self(6i64 as u32);
+    pub const net_SignonState: Self = Self(7i64 as u32);
+    pub const net_SpawnGroup_Load: Self = Self(8i64 as u32);
+    pub const net_SpawnGroup_ManifestUpdate: Self = Self(9i64 as u32);
+    pub const net_SpawnGroup_SetCreationTick: Self = Self(11i64 as u32);
+    pub const net_SpawnGroup_Unload: Self = Self(12i64 as u32);
+    pub const net_SpawnGroup_LoadCompleted: Self = Self(13i64 as u32);
+    pub const net_DebugOverlay: Self = Self(15i64 as u32);
+}
+
+impl crate::schema::SchemaRead for NET_Messages {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for NET_Messages {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for NET_Messages {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for NET_Messages {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for NET_Messages {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for NET_Messages {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

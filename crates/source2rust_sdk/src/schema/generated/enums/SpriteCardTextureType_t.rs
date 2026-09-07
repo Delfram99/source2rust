@@ -20,3 +20,69 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "SPRITECARD_TEXTURE_ILLUMINATION_GRADIENT", value: 0xB },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct SpriteCardTextureType_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl SpriteCardTextureType_t {
+    pub const SPRITECARD_TEXTURE_DIFFUSE: Self = Self(0i64 as u32);
+    pub const SPRITECARD_TEXTURE_ZOOM: Self = Self(1i64 as u32);
+    pub const SPRITECARD_TEXTURE_1D_COLOR_LOOKUP: Self = Self(2i64 as u32);
+    pub const SPRITECARD_TEXTURE_UVDISTORTION: Self = Self(3i64 as u32);
+    pub const SPRITECARD_TEXTURE_UVDISTORTION_ZOOM: Self = Self(4i64 as u32);
+    pub const SPRITECARD_TEXTURE_NORMALMAP: Self = Self(5i64 as u32);
+    pub const SPRITECARD_TEXTURE_ANIMMOTIONVEC: Self = Self(6i64 as u32);
+    pub const SPRITECARD_TEXTURE_SPHERICAL_HARMONICS_A: Self = Self(7i64 as u32);
+    pub const SPRITECARD_TEXTURE_SPHERICAL_HARMONICS_B: Self = Self(8i64 as u32);
+    pub const SPRITECARD_TEXTURE_SPHERICAL_HARMONICS_C: Self = Self(9i64 as u32);
+    pub const SPRITECARD_TEXTURE_DEPTH: Self = Self(10i64 as u32);
+    pub const SPRITECARD_TEXTURE_ILLUMINATION_GRADIENT: Self = Self(11i64 as u32);
+}
+
+impl crate::schema::SchemaRead for SpriteCardTextureType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for SpriteCardTextureType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for SpriteCardTextureType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for SpriteCardTextureType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for SpriteCardTextureType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for SpriteCardTextureType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

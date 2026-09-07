@@ -82,3 +82,131 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "LOADOUT_SLOT_COUNT", value: 0x39 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct loadout_slot_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl loadout_slot_t {
+    pub const LOADOUT_SLOT_PROMOTED: Self = Self(-2i64 as u32);
+    pub const LOADOUT_SLOT_INVALID: Self = Self(-1i64 as u32);
+    pub const LOADOUT_SLOT_MELEE: Self = Self(0i64 as u32);
+    pub const LOADOUT_SLOT_C4: Self = Self(1i64 as u32);
+    pub const LOADOUT_SLOT_FIRST_AUTO_BUY_WEAPON: Self = Self(0i64 as u32);
+    pub const LOADOUT_SLOT_LAST_AUTO_BUY_WEAPON: Self = Self(1i64 as u32);
+    pub const LOADOUT_SLOT_SECONDARY0: Self = Self(2i64 as u32);
+    pub const LOADOUT_SLOT_SECONDARY1: Self = Self(3i64 as u32);
+    pub const LOADOUT_SLOT_SECONDARY2: Self = Self(4i64 as u32);
+    pub const LOADOUT_SLOT_SECONDARY3: Self = Self(5i64 as u32);
+    pub const LOADOUT_SLOT_SECONDARY4: Self = Self(6i64 as u32);
+    pub const LOADOUT_SLOT_SECONDARY5: Self = Self(7i64 as u32);
+    pub const LOADOUT_SLOT_SMG0: Self = Self(8i64 as u32);
+    pub const LOADOUT_SLOT_SMG1: Self = Self(9i64 as u32);
+    pub const LOADOUT_SLOT_SMG2: Self = Self(10i64 as u32);
+    pub const LOADOUT_SLOT_SMG3: Self = Self(11i64 as u32);
+    pub const LOADOUT_SLOT_SMG4: Self = Self(12i64 as u32);
+    pub const LOADOUT_SLOT_SMG5: Self = Self(13i64 as u32);
+    pub const LOADOUT_SLOT_RIFLE0: Self = Self(14i64 as u32);
+    pub const LOADOUT_SLOT_RIFLE1: Self = Self(15i64 as u32);
+    pub const LOADOUT_SLOT_RIFLE2: Self = Self(16i64 as u32);
+    pub const LOADOUT_SLOT_RIFLE3: Self = Self(17i64 as u32);
+    pub const LOADOUT_SLOT_RIFLE4: Self = Self(18i64 as u32);
+    pub const LOADOUT_SLOT_RIFLE5: Self = Self(19i64 as u32);
+    pub const LOADOUT_SLOT_HEAVY0: Self = Self(20i64 as u32);
+    pub const LOADOUT_SLOT_HEAVY1: Self = Self(21i64 as u32);
+    pub const LOADOUT_SLOT_HEAVY2: Self = Self(22i64 as u32);
+    pub const LOADOUT_SLOT_HEAVY3: Self = Self(23i64 as u32);
+    pub const LOADOUT_SLOT_HEAVY4: Self = Self(24i64 as u32);
+    pub const LOADOUT_SLOT_HEAVY5: Self = Self(25i64 as u32);
+    pub const LOADOUT_SLOT_FIRST_WHEEL_WEAPON: Self = Self(2i64 as u32);
+    pub const LOADOUT_SLOT_LAST_WHEEL_WEAPON: Self = Self(25i64 as u32);
+    pub const LOADOUT_SLOT_FIRST_PRIMARY_WEAPON: Self = Self(8i64 as u32);
+    pub const LOADOUT_SLOT_LAST_PRIMARY_WEAPON: Self = Self(25i64 as u32);
+    pub const LOADOUT_SLOT_FIRST_WHEEL_GRENADE: Self = Self(26i64 as u32);
+    pub const LOADOUT_SLOT_GRENADE0: Self = Self(26i64 as u32);
+    pub const LOADOUT_SLOT_GRENADE1: Self = Self(27i64 as u32);
+    pub const LOADOUT_SLOT_GRENADE2: Self = Self(28i64 as u32);
+    pub const LOADOUT_SLOT_GRENADE3: Self = Self(29i64 as u32);
+    pub const LOADOUT_SLOT_GRENADE4: Self = Self(30i64 as u32);
+    pub const LOADOUT_SLOT_GRENADE5: Self = Self(31i64 as u32);
+    pub const LOADOUT_SLOT_LAST_WHEEL_GRENADE: Self = Self(31i64 as u32);
+    pub const LOADOUT_SLOT_EQUIPMENT0: Self = Self(32i64 as u32);
+    pub const LOADOUT_SLOT_EQUIPMENT1: Self = Self(33i64 as u32);
+    pub const LOADOUT_SLOT_EQUIPMENT2: Self = Self(34i64 as u32);
+    pub const LOADOUT_SLOT_EQUIPMENT3: Self = Self(35i64 as u32);
+    pub const LOADOUT_SLOT_EQUIPMENT4: Self = Self(36i64 as u32);
+    pub const LOADOUT_SLOT_EQUIPMENT5: Self = Self(37i64 as u32);
+    pub const LOADOUT_SLOT_FIRST_WHEEL_EQUIPMENT: Self = Self(32i64 as u32);
+    pub const LOADOUT_SLOT_LAST_WHEEL_EQUIPMENT: Self = Self(37i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_CUSTOMPLAYER: Self = Self(38i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_CUSTOMHEAD: Self = Self(39i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_FACEMASK: Self = Self(40i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_HANDS: Self = Self(41i64 as u32);
+    pub const LOADOUT_SLOT_FIRST_COSMETIC: Self = Self(41i64 as u32);
+    pub const LOADOUT_SLOT_LAST_COSMETIC: Self = Self(41i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_EYEWEAR: Self = Self(42i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_HAT: Self = Self(43i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_LOWERBODY: Self = Self(44i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_TORSO: Self = Self(45i64 as u32);
+    pub const LOADOUT_SLOT_CLOTHING_APPEARANCE: Self = Self(46i64 as u32);
+    pub const LOADOUT_SLOT_MISC0: Self = Self(47i64 as u32);
+    pub const LOADOUT_SLOT_MISC1: Self = Self(48i64 as u32);
+    pub const LOADOUT_SLOT_MISC2: Self = Self(49i64 as u32);
+    pub const LOADOUT_SLOT_MISC3: Self = Self(50i64 as u32);
+    pub const LOADOUT_SLOT_MISC4: Self = Self(51i64 as u32);
+    pub const LOADOUT_SLOT_MISC5: Self = Self(52i64 as u32);
+    pub const LOADOUT_SLOT_MISC6: Self = Self(53i64 as u32);
+    pub const LOADOUT_SLOT_MUSICKIT: Self = Self(54i64 as u32);
+    pub const LOADOUT_SLOT_FLAIR0: Self = Self(55i64 as u32);
+    pub const LOADOUT_SLOT_SPRAY0: Self = Self(56i64 as u32);
+    pub const LOADOUT_SLOT_FIRST_ALL_CHARACTER: Self = Self(54i64 as u32);
+    pub const LOADOUT_SLOT_LAST_ALL_CHARACTER: Self = Self(56i64 as u32);
+    pub const LOADOUT_SLOT_COUNT: Self = Self(57i64 as u32);
+}
+
+impl crate::schema::SchemaRead for loadout_slot_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for loadout_slot_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for loadout_slot_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for loadout_slot_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for loadout_slot_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for loadout_slot_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

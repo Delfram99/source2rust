@@ -35,3 +35,84 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "NUM_RUMBLE_EFFECTS", value: 0x19 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct RumbleEffect_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl RumbleEffect_t {
+    pub const RUMBLE_INVALID: Self = Self(-1i64 as u32);
+    pub const RUMBLE_STOP_ALL: Self = Self(0i64 as u32);
+    pub const RUMBLE_PISTOL: Self = Self(1i64 as u32);
+    pub const RUMBLE_357: Self = Self(2i64 as u32);
+    pub const RUMBLE_SMG1: Self = Self(3i64 as u32);
+    pub const RUMBLE_AR2: Self = Self(4i64 as u32);
+    pub const RUMBLE_SHOTGUN_SINGLE: Self = Self(5i64 as u32);
+    pub const RUMBLE_SHOTGUN_DOUBLE: Self = Self(6i64 as u32);
+    pub const RUMBLE_AR2_ALT_FIRE: Self = Self(7i64 as u32);
+    pub const RUMBLE_RPG_MISSILE: Self = Self(8i64 as u32);
+    pub const RUMBLE_CROWBAR_SWING: Self = Self(9i64 as u32);
+    pub const RUMBLE_AIRBOAT_GUN: Self = Self(10i64 as u32);
+    pub const RUMBLE_JEEP_ENGINE_LOOP: Self = Self(11i64 as u32);
+    pub const RUMBLE_FLAT_LEFT: Self = Self(12i64 as u32);
+    pub const RUMBLE_FLAT_RIGHT: Self = Self(13i64 as u32);
+    pub const RUMBLE_FLAT_BOTH: Self = Self(14i64 as u32);
+    pub const RUMBLE_DMG_LOW: Self = Self(15i64 as u32);
+    pub const RUMBLE_DMG_MED: Self = Self(16i64 as u32);
+    pub const RUMBLE_DMG_HIGH: Self = Self(17i64 as u32);
+    pub const RUMBLE_FALL_LONG: Self = Self(18i64 as u32);
+    pub const RUMBLE_FALL_SHORT: Self = Self(19i64 as u32);
+    pub const RUMBLE_PHYSCANNON_OPEN: Self = Self(20i64 as u32);
+    pub const RUMBLE_PHYSCANNON_PUNT: Self = Self(21i64 as u32);
+    pub const RUMBLE_PHYSCANNON_LOW: Self = Self(22i64 as u32);
+    pub const RUMBLE_PHYSCANNON_MEDIUM: Self = Self(23i64 as u32);
+    pub const RUMBLE_PHYSCANNON_HIGH: Self = Self(24i64 as u32);
+    pub const NUM_RUMBLE_EFFECTS: Self = Self(25i64 as u32);
+}
+
+impl crate::schema::SchemaRead for RumbleEffect_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for RumbleEffect_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for RumbleEffect_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for RumbleEffect_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for RumbleEffect_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for RumbleEffect_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -36,3 +36,85 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EGCItemCustomizationNotification_XpShopAckTracks", value: 0x2406 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EGCItemCustomizationNotification(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EGCItemCustomizationNotification {
+    pub const k_EGCItemCustomizationNotification_NameItem: Self = Self(1006i64 as u32);
+    pub const k_EGCItemCustomizationNotification_UnlockCrate: Self = Self(1007i64 as u32);
+    pub const k_EGCItemCustomizationNotification_XRayItemReveal: Self = Self(1008i64 as u32);
+    pub const k_EGCItemCustomizationNotification_XRayItemClaim: Self = Self(1009i64 as u32);
+    pub const k_EGCItemCustomizationNotification_CasketTooFull: Self = Self(1011i64 as u32);
+    pub const k_EGCItemCustomizationNotification_CasketContents: Self = Self(1012i64 as u32);
+    pub const k_EGCItemCustomizationNotification_CasketAdded: Self = Self(1013i64 as u32);
+    pub const k_EGCItemCustomizationNotification_CasketRemoved: Self = Self(1014i64 as u32);
+    pub const k_EGCItemCustomizationNotification_CasketInvFull: Self = Self(1015i64 as u32);
+    pub const k_EGCItemCustomizationNotification_NameBaseItem: Self = Self(1019i64 as u32);
+    pub const k_EGCItemCustomizationNotification_RemoveItemName: Self = Self(1030i64 as u32);
+    pub const k_EGCItemCustomizationNotification_RemoveSticker: Self = Self(1053i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ExtractSticker: Self = Self(1054i64 as u32);
+    pub const k_EGCItemCustomizationNotification_EncapsulateSticker: Self = Self(1055i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ApplySticker: Self = Self(1086i64 as u32);
+    pub const k_EGCItemCustomizationNotification_StatTrakSwap: Self = Self(1088i64 as u32);
+    pub const k_EGCItemCustomizationNotification_RemovePatch: Self = Self(1089i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ApplyPatch: Self = Self(1090i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ApplyKeychain: Self = Self(1091i64 as u32);
+    pub const k_EGCItemCustomizationNotification_RemoveKeychain: Self = Self(1092i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ActivateFanToken: Self = Self(9178i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ActivateOperationCoin: Self = Self(9179i64 as u32);
+    pub const k_EGCItemCustomizationNotification_GraffitiUnseal: Self = Self(9185i64 as u32);
+    pub const k_EGCItemCustomizationNotification_GenerateSouvenir: Self = Self(9204i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ClientRedeemMissionReward: Self = Self(9209i64 as u32);
+    pub const k_EGCItemCustomizationNotification_ClientRedeemFreeReward: Self = Self(9219i64 as u32);
+    pub const k_EGCItemCustomizationNotification_XpShopUseTicket: Self = Self(9221i64 as u32);
+    pub const k_EGCItemCustomizationNotification_XpShopAckTracks: Self = Self(9222i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EGCItemCustomizationNotification {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EGCItemCustomizationNotification {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EGCItemCustomizationNotification {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EGCItemCustomizationNotification {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EGCItemCustomizationNotification {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EGCItemCustomizationNotification {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -1,6 +1,6 @@
 use std::borrow::Cow;
 use std::cell::Cell;
-use std::ffi::{CStr, c_char};
+use std::ffi::{CStr, CString, c_char};
 
 use source2rust_abi::{API_VERSION, IFACE_LISTENER, IFACE_PLAYER, IFACE_SCHEMA, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RSchemaApi};
 
@@ -74,9 +74,22 @@ pub(crate) fn schema_api() -> Result<S2RSchemaApi, ApiError> {
 
 pub fn log(level: u32, message: &str) -> Result<(), ApiError> {
     let api = INTERFACES.with(|interfaces| interfaces.get().map(|table| table.host).ok_or(ApiError::NotInitialized))?;
-    let message = std::ffi::CString::new(message).map_err(|_| ApiError::InvalidString)?;
-    unsafe { (api.log)(level, message.as_ptr()) };
-    Ok(())
+    with_c_str(message, |message| {
+        unsafe { (api.log)(level, message.as_ptr()) };
+        Ok(())
+    })
+}
+
+pub fn with_c_str<T>(text: &str, call: impl FnOnce(&CStr) -> Result<T, ApiError>) -> Result<T, ApiError> {
+    let mut buffer = [0; 512];
+    if text.len() < buffer.len() {
+        buffer[..text.len()].copy_from_slice(text.as_bytes());
+        let text = CStr::from_bytes_with_nul(&buffer[..=text.len()]).map_err(|_| ApiError::InvalidString)?;
+        call(text)
+    } else {
+        let text = CString::new(text).map_err(|_| ApiError::InvalidString)?;
+        call(&text)
+    }
 }
 
 /// # Safety

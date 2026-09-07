@@ -18,3 +18,67 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "SURROUNDING_TYPE_BIT_COUNT", value: 0x3 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct SurroundingBoundsType_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl SurroundingBoundsType_t {
+    pub const USE_OBB_COLLISION_BOUNDS: Self = Self(0i64 as u8);
+    pub const USE_BEST_COLLISION_BOUNDS: Self = Self(1i64 as u8);
+    pub const USE_HITBOXES: Self = Self(2i64 as u8);
+    pub const USE_SPECIFIED_BOUNDS: Self = Self(3i64 as u8);
+    pub const USE_GAME_CODE: Self = Self(4i64 as u8);
+    pub const USE_ROTATION_EXPANDED_BOUNDS: Self = Self(5i64 as u8);
+    pub const USE_ROTATION_EXPANDED_ORIENTED_BOUNDS: Self = Self(6i64 as u8);
+    pub const USE_COLLISION_BOUNDS_NEVER_VPHYSICS: Self = Self(7i64 as u8);
+    pub const USE_ROTATION_EXPANDED_SEQUENCE_BOUNDS: Self = Self(8i64 as u8);
+    pub const SURROUNDING_TYPE_BIT_COUNT: Self = Self(3i64 as u8);
+}
+
+impl crate::schema::SchemaRead for SurroundingBoundsType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for SurroundingBoundsType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for SurroundingBoundsType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for SurroundingBoundsType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for SurroundingBoundsType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for SurroundingBoundsType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

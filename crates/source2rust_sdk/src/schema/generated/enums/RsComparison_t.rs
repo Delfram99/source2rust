@@ -22,3 +22,71 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "RS_CMP_FARTHER_EQUAL", value: 0xE },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct RsComparison_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl RsComparison_t {
+    pub const RS_CMP_NEVER: Self = Self(0i64 as u8);
+    pub const RS_CMP_LESS: Self = Self(1i64 as u8);
+    pub const RS_CMP_EQUAL: Self = Self(2i64 as u8);
+    pub const RS_CMP_LESS_EQUAL: Self = Self(3i64 as u8);
+    pub const RS_CMP_GREATER: Self = Self(4i64 as u8);
+    pub const RS_CMP_NOT_EQUAL: Self = Self(5i64 as u8);
+    pub const RS_CMP_GREATER_EQUAL: Self = Self(6i64 as u8);
+    pub const RS_CMP_ALWAYS: Self = Self(7i64 as u8);
+    pub const RS_CMP_FUNC_MASK: Self = Self(7i64 as u8);
+    pub const RS_CMP_CLOSER_FARTHER_FLAG: Self = Self(8i64 as u8);
+    pub const RS_CMP_CLOSER: Self = Self(9i64 as u8);
+    pub const RS_CMP_CLOSER_EQUAL: Self = Self(11i64 as u8);
+    pub const RS_CMP_FARTHER: Self = Self(12i64 as u8);
+    pub const RS_CMP_FARTHER_EQUAL: Self = Self(14i64 as u8);
+}
+
+impl crate::schema::SchemaRead for RsComparison_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for RsComparison_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for RsComparison_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for RsComparison_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for RsComparison_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for RsComparison_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

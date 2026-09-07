@@ -129,3 +129,178 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "NETWORK_DISCONNECT_KICKED_INSECURECLIENT", value: 0xA4 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ENetworkDisconnectionReason(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ENetworkDisconnectionReason {
+    pub const NETWORK_DISCONNECT_INVALID: Self = Self(0i64 as u32);
+    pub const NETWORK_DISCONNECT_SHUTDOWN: Self = Self(1i64 as u32);
+    pub const NETWORK_DISCONNECT_DISCONNECT_BY_USER: Self = Self(2i64 as u32);
+    pub const NETWORK_DISCONNECT_DISCONNECT_BY_SERVER: Self = Self(3i64 as u32);
+    pub const NETWORK_DISCONNECT_LOST: Self = Self(4i64 as u32);
+    pub const NETWORK_DISCONNECT_OVERFLOW: Self = Self(5i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_BANNED: Self = Self(6i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_INUSE: Self = Self(7i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_TICKET: Self = Self(8i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_LOGON: Self = Self(9i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_AUTHCANCELLED: Self = Self(10i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_AUTHALREADYUSED: Self = Self(11i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_AUTHINVALID: Self = Self(12i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_VACBANSTATE: Self = Self(13i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_LOGGED_IN_ELSEWHERE: Self = Self(14i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_VAC_CHECK_TIMEDOUT: Self = Self(15i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_DROPPED: Self = Self(16i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_OWNERSHIP: Self = Self(17i64 as u32);
+    pub const NETWORK_DISCONNECT_SERVERINFO_OVERFLOW: Self = Self(18i64 as u32);
+    pub const NETWORK_DISCONNECT_TICKMSG_OVERFLOW: Self = Self(19i64 as u32);
+    pub const NETWORK_DISCONNECT_STRINGTABLEMSG_OVERFLOW: Self = Self(20i64 as u32);
+    pub const NETWORK_DISCONNECT_DELTAENTMSG_OVERFLOW: Self = Self(21i64 as u32);
+    pub const NETWORK_DISCONNECT_TEMPENTMSG_OVERFLOW: Self = Self(22i64 as u32);
+    pub const NETWORK_DISCONNECT_SOUNDSMSG_OVERFLOW: Self = Self(23i64 as u32);
+    pub const NETWORK_DISCONNECT_SNAPSHOTOVERFLOW: Self = Self(24i64 as u32);
+    pub const NETWORK_DISCONNECT_SNAPSHOTERROR: Self = Self(25i64 as u32);
+    pub const NETWORK_DISCONNECT_RELIABLEOVERFLOW: Self = Self(26i64 as u32);
+    pub const NETWORK_DISCONNECT_BADDELTATICK: Self = Self(27i64 as u32);
+    pub const NETWORK_DISCONNECT_NOMORESPLITS: Self = Self(28i64 as u32);
+    pub const NETWORK_DISCONNECT_TIMEDOUT: Self = Self(29i64 as u32);
+    pub const NETWORK_DISCONNECT_DISCONNECTED: Self = Self(30i64 as u32);
+    pub const NETWORK_DISCONNECT_LEAVINGSPLIT: Self = Self(31i64 as u32);
+    pub const NETWORK_DISCONNECT_DIFFERENTCLASSTABLES: Self = Self(32i64 as u32);
+    pub const NETWORK_DISCONNECT_BADRELAYPASSWORD: Self = Self(33i64 as u32);
+    pub const NETWORK_DISCONNECT_BADSPECTATORPASSWORD: Self = Self(34i64 as u32);
+    pub const NETWORK_DISCONNECT_HLTVRESTRICTED: Self = Self(35i64 as u32);
+    pub const NETWORK_DISCONNECT_NOSPECTATORS: Self = Self(36i64 as u32);
+    pub const NETWORK_DISCONNECT_HLTVUNAVAILABLE: Self = Self(37i64 as u32);
+    pub const NETWORK_DISCONNECT_HLTVSTOP: Self = Self(38i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED: Self = Self(39i64 as u32);
+    pub const NETWORK_DISCONNECT_BANADDED: Self = Self(40i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKBANADDED: Self = Self(41i64 as u32);
+    pub const NETWORK_DISCONNECT_HLTVDIRECT: Self = Self(42i64 as u32);
+    pub const NETWORK_DISCONNECT_PURESERVER_CLIENTEXTRA: Self = Self(43i64 as u32);
+    pub const NETWORK_DISCONNECT_PURESERVER_MISMATCH: Self = Self(44i64 as u32);
+    pub const NETWORK_DISCONNECT_USERCMD: Self = Self(45i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECTED_BY_GAME: Self = Self(46i64 as u32);
+    pub const NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR: Self = Self(47i64 as u32);
+    pub const NETWORK_DISCONNECT_INVALID_MESSAGE_ERROR: Self = Self(48i64 as u32);
+    pub const NETWORK_DISCONNECT_BAD_SERVER_PASSWORD: Self = Self(49i64 as u32);
+    pub const NETWORK_DISCONNECT_DIRECT_CONNECT_RESERVATION: Self = Self(50i64 as u32);
+    pub const NETWORK_DISCONNECT_CONNECTION_FAILURE: Self = Self(51i64 as u32);
+    pub const NETWORK_DISCONNECT_NO_PEER_GROUP_HANDLERS: Self = Self(52i64 as u32);
+    pub const NETWORK_DISCONNECT_RECONNECTION: Self = Self(53i64 as u32);
+    pub const NETWORK_DISCONNECT_LOOPSHUTDOWN: Self = Self(54i64 as u32);
+    pub const NETWORK_DISCONNECT_LOOPDEACTIVATE: Self = Self(55i64 as u32);
+    pub const NETWORK_DISCONNECT_HOST_ENDGAME: Self = Self(56i64 as u32);
+    pub const NETWORK_DISCONNECT_LOOP_LEVELLOAD_ACTIVATE: Self = Self(57i64 as u32);
+    pub const NETWORK_DISCONNECT_CREATE_SERVER_FAILED: Self = Self(58i64 as u32);
+    pub const NETWORK_DISCONNECT_EXITING: Self = Self(59i64 as u32);
+    pub const NETWORK_DISCONNECT_REQUEST_HOSTSTATE_IDLE: Self = Self(60i64 as u32);
+    pub const NETWORK_DISCONNECT_REQUEST_HOSTSTATE_HLTVRELAY: Self = Self(61i64 as u32);
+    pub const NETWORK_DISCONNECT_CLIENT_CONSISTENCY_FAIL: Self = Self(62i64 as u32);
+    pub const NETWORK_DISCONNECT_CLIENT_UNABLE_TO_CRC_MAP: Self = Self(63i64 as u32);
+    pub const NETWORK_DISCONNECT_CLIENT_NO_MAP: Self = Self(64i64 as u32);
+    pub const NETWORK_DISCONNECT_CLIENT_DIFFERENT_MAP: Self = Self(65i64 as u32);
+    pub const NETWORK_DISCONNECT_SERVER_REQUIRES_STEAM: Self = Self(66i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_DENY_MISC: Self = Self(67i64 as u32);
+    pub const NETWORK_DISCONNECT_STEAM_DENY_BAD_ANTI_CHEAT: Self = Self(68i64 as u32);
+    pub const NETWORK_DISCONNECT_SERVER_SHUTDOWN: Self = Self(69i64 as u32);
+    pub const NETWORK_DISCONNECT_REPLAY_INCOMPATIBLE: Self = Self(71i64 as u32);
+    pub const NETWORK_DISCONNECT_CONNECT_REQUEST_TIMEDOUT: Self = Self(72i64 as u32);
+    pub const NETWORK_DISCONNECT_SERVER_INCOMPATIBLE: Self = Self(73i64 as u32);
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_MANYRELAYS: Self = Self(74i64 as u32);
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_HOSTEDSERVERPRIMARYRELAY: Self = Self(75i64 as u32);
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_NETWORKCONFIG: Self = Self(76i64 as u32);
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_OTHER: Self = Self(77i64 as u32);
+    pub const NETWORK_DISCONNECT_REMOTE_TIMEOUT: Self = Self(79i64 as u32);
+    pub const NETWORK_DISCONNECT_REMOTE_TIMEOUT_CONNECTING: Self = Self(80i64 as u32);
+    pub const NETWORK_DISCONNECT_REMOTE_OTHER: Self = Self(81i64 as u32);
+    pub const NETWORK_DISCONNECT_REMOTE_BADCRYPT: Self = Self(82i64 as u32);
+    pub const NETWORK_DISCONNECT_REMOTE_CERTNOTTRUSTED: Self = Self(83i64 as u32);
+    pub const NETWORK_DISCONNECT_UNUSUAL: Self = Self(84i64 as u32);
+    pub const NETWORK_DISCONNECT_INTERNAL_ERROR: Self = Self(85i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_BADCHALLENGE: Self = Self(128i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_NOLOBBY: Self = Self(129i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_BACKGROUND_MAP: Self = Self(130i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_SINGLE_PLAYER: Self = Self(131i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_HIDDEN_GAME: Self = Self(132i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_LANRESTRICT: Self = Self(133i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_BADPASSWORD: Self = Self(134i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_SERVERFULL: Self = Self(135i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDRESERVATION: Self = Self(136i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_FAILEDCHANNEL: Self = Self(137i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_CONNECT_FROM_LOBBY: Self = Self(138i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_RESERVED_FOR_LOBBY: Self = Self(139i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDKEYLENGTH: Self = Self(140i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_OLDPROTOCOL: Self = Self(141i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_NEWPROTOCOL: Self = Self(142i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDCONNECTION: Self = Self(143i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDCERTLEN: Self = Self(144i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDSTEAMCERTLEN: Self = Self(145i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_STEAM: Self = Self(146i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_SERVERAUTHDISABLED: Self = Self(147i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_SERVERCDKEYAUTHINVALID: Self = Self(148i64 as u32);
+    pub const NETWORK_DISCONNECT_REJECT_BANNED: Self = Self(149i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_TEAMKILLING: Self = Self(150i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_TK_START: Self = Self(151i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_UNTRUSTEDACCOUNT: Self = Self(152i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_CONVICTEDACCOUNT: Self = Self(153i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_COMPETITIVECOOLDOWN: Self = Self(154i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_TEAMHURTING: Self = Self(155i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_HOSTAGEKILLING: Self = Self(156i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_VOTEDOFF: Self = Self(157i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_IDLE: Self = Self(158i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_SUICIDE: Self = Self(159i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN: Self = Self(160i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET: Self = Self(161i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION: Self = Self(162i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR: Self = Self(163i64 as u32);
+    pub const NETWORK_DISCONNECT_KICKED_INSECURECLIENT: Self = Self(164i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ENetworkDisconnectionReason {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ENetworkDisconnectionReason {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ENetworkDisconnectionReason {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ENetworkDisconnectionReason {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ENetworkDisconnectionReason {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ENetworkDisconnectionReason {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

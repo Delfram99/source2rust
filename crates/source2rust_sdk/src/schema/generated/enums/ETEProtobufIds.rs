@@ -31,3 +31,80 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "TE_SmokeId", value: 0x1AA },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ETEProtobufIds(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ETEProtobufIds {
+    pub const TE_EffectDispatchId: Self = Self(400i64 as u32);
+    pub const TE_ArmorRicochetId: Self = Self(401i64 as u32);
+    pub const TE_BeamEntPointId: Self = Self(402i64 as u32);
+    pub const TE_BeamEntsId: Self = Self(403i64 as u32);
+    pub const TE_BeamPointsId: Self = Self(404i64 as u32);
+    pub const TE_BeamRingId: Self = Self(405i64 as u32);
+    pub const TE_BubblesId: Self = Self(408i64 as u32);
+    pub const TE_BubbleTrailId: Self = Self(409i64 as u32);
+    pub const TE_DecalId: Self = Self(410i64 as u32);
+    pub const TE_WorldDecalId: Self = Self(411i64 as u32);
+    pub const TE_EnergySplashId: Self = Self(412i64 as u32);
+    pub const TE_FizzId: Self = Self(413i64 as u32);
+    pub const TE_ShatterSurfaceId: Self = Self(414i64 as u32);
+    pub const TE_GlowSpriteId: Self = Self(415i64 as u32);
+    pub const TE_ImpactId: Self = Self(416i64 as u32);
+    pub const TE_MuzzleFlashId: Self = Self(417i64 as u32);
+    pub const TE_BloodStreamId: Self = Self(418i64 as u32);
+    pub const TE_ExplosionId: Self = Self(419i64 as u32);
+    pub const TE_DustId: Self = Self(420i64 as u32);
+    pub const TE_LargeFunnelId: Self = Self(421i64 as u32);
+    pub const TE_SparksId: Self = Self(422i64 as u32);
+    pub const TE_PhysicsPropId: Self = Self(423i64 as u32);
+    pub const TE_SmokeId: Self = Self(426i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ETEProtobufIds {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ETEProtobufIds {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ETEProtobufIds {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ETEProtobufIds {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ETEProtobufIds {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ETEProtobufIds {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

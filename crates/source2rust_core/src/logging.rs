@@ -1,4 +1,4 @@
-use std::ffi::CString;
+use std::borrow::Cow;
 use std::sync::{Condvar, Mutex, OnceLock};
 
 use log::{Level, LevelFilter, Log, Metadata, Record};
@@ -62,10 +62,14 @@ impl Log for CoreLogger {
             _ => LOG_INFO,
         };
 
-        if let Ok(message) = CString::new(record.args().to_string()) {
-            // SAFETY: `message` is null-terminated and remains alive for the callback.
+        let message = match record.args().as_str() {
+            Some(message) => Cow::Borrowed(message),
+            None => Cow::Owned(record.args().to_string()),
+        };
+        let _ = source2rust_host::with_c_str(&message, |message| {
             unsafe { (host.api.log)(level, message.as_ptr()) };
-        }
+            Ok(())
+        });
     }
 
     fn flush(&self) {}

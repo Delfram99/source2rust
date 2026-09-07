@@ -100,3 +100,149 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EGCMsgDirectServiceMethodResponse", value: 0x214 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EGCSystemMsg(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EGCSystemMsg {
+    pub const k_EGCMsgInvalid: Self = Self(0i64 as u32);
+    pub const k_EGCMsgMulti: Self = Self(1i64 as u32);
+    pub const k_EGCMsgGenericReply: Self = Self(10i64 as u32);
+    pub const k_EGCMsgSystemBase: Self = Self(50i64 as u32);
+    pub const k_EGCMsgAchievementAwarded: Self = Self(51i64 as u32);
+    pub const k_EGCMsgConCommand: Self = Self(52i64 as u32);
+    pub const k_EGCMsgStartPlaying: Self = Self(53i64 as u32);
+    pub const k_EGCMsgStopPlaying: Self = Self(54i64 as u32);
+    pub const k_EGCMsgStartGameserver: Self = Self(55i64 as u32);
+    pub const k_EGCMsgStopGameserver: Self = Self(56i64 as u32);
+    pub const k_EGCMsgWGRequest: Self = Self(57i64 as u32);
+    pub const k_EGCMsgWGResponse: Self = Self(58i64 as u32);
+    pub const k_EGCMsgGetUserGameStatsSchema: Self = Self(59i64 as u32);
+    pub const k_EGCMsgGetUserGameStatsSchemaResponse: Self = Self(60i64 as u32);
+    pub const k_EGCMsgGetUserStatsDEPRECATED: Self = Self(61i64 as u32);
+    pub const k_EGCMsgGetUserStatsResponse: Self = Self(62i64 as u32);
+    pub const k_EGCMsgAppInfoUpdated: Self = Self(63i64 as u32);
+    pub const k_EGCMsgValidateSession: Self = Self(64i64 as u32);
+    pub const k_EGCMsgValidateSessionResponse: Self = Self(65i64 as u32);
+    pub const k_EGCMsgLookupAccountFromInput: Self = Self(66i64 as u32);
+    pub const k_EGCMsgSendHTTPRequest: Self = Self(67i64 as u32);
+    pub const k_EGCMsgSendHTTPRequestResponse: Self = Self(68i64 as u32);
+    pub const k_EGCMsgPreTestSetup: Self = Self(69i64 as u32);
+    pub const k_EGCMsgRecordSupportAction: Self = Self(70i64 as u32);
+    pub const k_EGCMsgGetAccountDetails_DEPRECATED: Self = Self(71i64 as u32);
+    pub const k_EGCMsgReceiveInterAppMessage: Self = Self(73i64 as u32);
+    pub const k_EGCMsgFindAccounts: Self = Self(74i64 as u32);
+    pub const k_EGCMsgPostAlert: Self = Self(75i64 as u32);
+    pub const k_EGCMsgGetLicenses: Self = Self(76i64 as u32);
+    pub const k_EGCMsgGetUserStats: Self = Self(77i64 as u32);
+    pub const k_EGCMsgGetCommands: Self = Self(78i64 as u32);
+    pub const k_EGCMsgGetCommandsResponse: Self = Self(79i64 as u32);
+    pub const k_EGCMsgAddFreeLicense: Self = Self(80i64 as u32);
+    pub const k_EGCMsgAddFreeLicenseResponse: Self = Self(81i64 as u32);
+    pub const k_EGCMsgGetIPLocation: Self = Self(82i64 as u32);
+    pub const k_EGCMsgGetIPLocationResponse: Self = Self(83i64 as u32);
+    pub const k_EGCMsgSystemStatsSchema: Self = Self(84i64 as u32);
+    pub const k_EGCMsgGetSystemStats: Self = Self(85i64 as u32);
+    pub const k_EGCMsgGetSystemStatsResponse: Self = Self(86i64 as u32);
+    pub const k_EGCMsgSendEmail: Self = Self(87i64 as u32);
+    pub const k_EGCMsgSendEmailResponse: Self = Self(88i64 as u32);
+    pub const k_EGCMsgGetEmailTemplate: Self = Self(89i64 as u32);
+    pub const k_EGCMsgGetEmailTemplateResponse: Self = Self(90i64 as u32);
+    pub const k_EGCMsgGrantGuestPass: Self = Self(91i64 as u32);
+    pub const k_EGCMsgGrantGuestPassResponse: Self = Self(92i64 as u32);
+    pub const k_EGCMsgGetAccountDetails: Self = Self(93i64 as u32);
+    pub const k_EGCMsgGetAccountDetailsResponse: Self = Self(94i64 as u32);
+    pub const k_EGCMsgGetPersonaNames: Self = Self(95i64 as u32);
+    pub const k_EGCMsgGetPersonaNamesResponse: Self = Self(96i64 as u32);
+    pub const k_EGCMsgMultiplexMsg: Self = Self(97i64 as u32);
+    pub const k_EGCMsgMultiplexMsgResponse: Self = Self(98i64 as u32);
+    pub const k_EGCMsgWebAPIRegisterInterfaces: Self = Self(101i64 as u32);
+    pub const k_EGCMsgWebAPIJobRequest: Self = Self(102i64 as u32);
+    pub const k_EGCMsgWebAPIJobRequestHttpResponse: Self = Self(104i64 as u32);
+    pub const k_EGCMsgWebAPIJobRequestForwardResponse: Self = Self(105i64 as u32);
+    pub const k_EGCMsgMemCachedGet: Self = Self(200i64 as u32);
+    pub const k_EGCMsgMemCachedGetResponse: Self = Self(201i64 as u32);
+    pub const k_EGCMsgMemCachedSet: Self = Self(202i64 as u32);
+    pub const k_EGCMsgMemCachedDelete: Self = Self(203i64 as u32);
+    pub const k_EGCMsgMemCachedStats: Self = Self(204i64 as u32);
+    pub const k_EGCMsgMemCachedStatsResponse: Self = Self(205i64 as u32);
+    pub const k_EGCMsgMasterSetDirectory: Self = Self(220i64 as u32);
+    pub const k_EGCMsgMasterSetDirectoryResponse: Self = Self(221i64 as u32);
+    pub const k_EGCMsgMasterSetWebAPIRouting: Self = Self(222i64 as u32);
+    pub const k_EGCMsgMasterSetWebAPIRoutingResponse: Self = Self(223i64 as u32);
+    pub const k_EGCMsgMasterSetClientMsgRouting: Self = Self(224i64 as u32);
+    pub const k_EGCMsgMasterSetClientMsgRoutingResponse: Self = Self(225i64 as u32);
+    pub const k_EGCMsgSetOptions: Self = Self(226i64 as u32);
+    pub const k_EGCMsgSetOptionsResponse: Self = Self(227i64 as u32);
+    pub const k_EGCMsgSystemBase2: Self = Self(500i64 as u32);
+    pub const k_EGCMsgGetPurchaseTrustStatus: Self = Self(501i64 as u32);
+    pub const k_EGCMsgGetPurchaseTrustStatusResponse: Self = Self(502i64 as u32);
+    pub const k_EGCMsgUpdateSession: Self = Self(503i64 as u32);
+    pub const k_EGCMsgGCAccountVacStatusChange: Self = Self(504i64 as u32);
+    pub const k_EGCMsgCheckFriendship: Self = Self(505i64 as u32);
+    pub const k_EGCMsgCheckFriendshipResponse: Self = Self(506i64 as u32);
+    pub const k_EGCMsgGetPartnerAccountLink: Self = Self(507i64 as u32);
+    pub const k_EGCMsgGetPartnerAccountLinkResponse: Self = Self(508i64 as u32);
+    pub const k_EGCMsgDPPartnerMicroTxns: Self = Self(512i64 as u32);
+    pub const k_EGCMsgDPPartnerMicroTxnsResponse: Self = Self(513i64 as u32);
+    pub const k_EGCMsgVacVerificationChange: Self = Self(518i64 as u32);
+    pub const k_EGCMsgAccountPhoneNumberChange: Self = Self(519i64 as u32);
+    pub const k_EGCMsgInviteUserToLobby: Self = Self(523i64 as u32);
+    pub const k_EGCMsgGetGamePersonalDataCategoriesRequest: Self = Self(524i64 as u32);
+    pub const k_EGCMsgGetGamePersonalDataCategoriesResponse: Self = Self(525i64 as u32);
+    pub const k_EGCMsgGetGamePersonalDataEntriesRequest: Self = Self(526i64 as u32);
+    pub const k_EGCMsgGetGamePersonalDataEntriesResponse: Self = Self(527i64 as u32);
+    pub const k_EGCMsgTerminateGamePersonalDataEntriesRequest: Self = Self(528i64 as u32);
+    pub const k_EGCMsgTerminateGamePersonalDataEntriesResponse: Self = Self(529i64 as u32);
+    pub const k_EGCMsgRecurringSubscriptionStatusChange: Self = Self(530i64 as u32);
+    pub const k_EGCMsgDirectServiceMethod: Self = Self(531i64 as u32);
+    pub const k_EGCMsgDirectServiceMethodResponse: Self = Self(532i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EGCSystemMsg {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EGCSystemMsg {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EGCSystemMsg {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EGCSystemMsg {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EGCSystemMsg {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EGCSystemMsg {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

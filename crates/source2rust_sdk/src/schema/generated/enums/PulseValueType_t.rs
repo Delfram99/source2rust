@@ -43,3 +43,92 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "PVAL_COUNT", value: 0x21 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct PulseValueType_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl PulseValueType_t {
+    pub const PVAL_VOID: Self = Self(-1i64 as u32);
+    pub const PVAL_BOOL: Self = Self(0i64 as u32);
+    pub const PVAL_INT: Self = Self(1i64 as u32);
+    pub const PVAL_FLOAT: Self = Self(2i64 as u32);
+    pub const PVAL_STRING: Self = Self(3i64 as u32);
+    pub const PVAL_VEC2: Self = Self(4i64 as u32);
+    pub const PVAL_VEC3: Self = Self(5i64 as u32);
+    pub const PVAL_QANGLE: Self = Self(6i64 as u32);
+    pub const PVAL_VEC3_WORLDSPACE: Self = Self(7i64 as u32);
+    pub const PVAL_VEC4: Self = Self(8i64 as u32);
+    pub const PVAL_TRANSFORM: Self = Self(9i64 as u32);
+    pub const PVAL_TRANSFORM_WORLDSPACE: Self = Self(10i64 as u32);
+    pub const PVAL_COLOR_RGB: Self = Self(11i64 as u32);
+    pub const PVAL_GAMETIME: Self = Self(12i64 as u32);
+    pub const PVAL_EHANDLE: Self = Self(13i64 as u32);
+    pub const PVAL_RESOURCE: Self = Self(14i64 as u32);
+    pub const PVAL_RESOURCE_NAME: Self = Self(15i64 as u32);
+    pub const PVAL_SNDEVT_GUID: Self = Self(16i64 as u32);
+    pub const PVAL_SNDEVT_NAME: Self = Self(17i64 as u32);
+    pub const PVAL_ENTITY_NAME: Self = Self(18i64 as u32);
+    pub const PVAL_OPAQUE_HANDLE: Self = Self(19i64 as u32);
+    pub const PVAL_TYPESAFE_INT: Self = Self(20i64 as u32);
+    pub const PVAL_MODEL_MATERIAL_GROUP: Self = Self(21i64 as u32);
+    pub const PVAL_CURSOR_FLOW: Self = Self(22i64 as u32);
+    pub const PVAL_VARIANT: Self = Self(23i64 as u32);
+    pub const PVAL_UNKNOWN: Self = Self(24i64 as u32);
+    pub const PVAL_SCHEMA_ENUM: Self = Self(25i64 as u32);
+    pub const PVAL_PANORAMA_PANEL_HANDLE: Self = Self(26i64 as u32);
+    pub const PVAL_TEST_HANDLE: Self = Self(27i64 as u32);
+    pub const PVAL_ARRAY: Self = Self(28i64 as u32);
+    pub const PVAL_TYPESAFE_INT64: Self = Self(29i64 as u32);
+    pub const PVAL_PARTICLE_EHANDLE: Self = Self(30i64 as u32);
+    pub const PVAL_ANIM_SEQUENCE: Self = Self(31i64 as u32);
+    pub const PVAL_VDATA_CHOICE: Self = Self(32i64 as u32);
+    pub const PVAL_COUNT: Self = Self(33i64 as u32);
+}
+
+impl crate::schema::SchemaRead for PulseValueType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for PulseValueType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for PulseValueType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for PulseValueType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for PulseValueType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for PulseValueType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

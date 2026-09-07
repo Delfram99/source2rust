@@ -22,3 +22,71 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "clc_Diagnostic", value: 0x25 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct CLC_Messages(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl CLC_Messages {
+    pub const clc_ClientInfo: Self = Self(20i64 as u32);
+    pub const clc_Move: Self = Self(21i64 as u32);
+    pub const clc_VoiceData: Self = Self(22i64 as u32);
+    pub const clc_BaselineAck: Self = Self(23i64 as u32);
+    pub const clc_RespondCvarValue: Self = Self(25i64 as u32);
+    pub const clc_LoadingProgress: Self = Self(27i64 as u32);
+    pub const clc_SplitPlayerConnect: Self = Self(28i64 as u32);
+    pub const clc_SplitPlayerDisconnect: Self = Self(30i64 as u32);
+    pub const clc_ServerStatus: Self = Self(31i64 as u32);
+    pub const clc_RequestPause: Self = Self(33i64 as u32);
+    pub const clc_CmdKeyValues: Self = Self(34i64 as u32);
+    pub const clc_RconServerDetails: Self = Self(35i64 as u32);
+    pub const clc_HltvReplay: Self = Self(36i64 as u32);
+    pub const clc_Diagnostic: Self = Self(37i64 as u32);
+}
+
+impl crate::schema::SchemaRead for CLC_Messages {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for CLC_Messages {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for CLC_Messages {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for CLC_Messages {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for CLC_Messages {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for CLC_Messages {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

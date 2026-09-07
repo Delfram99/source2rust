@@ -19,3 +19,68 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCClientHelloR4", value: 0xFAF },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EGCBaseClientMsg(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EGCBaseClientMsg {
+    pub const k_EMsgGCClientWelcome: Self = Self(4004i64 as u32);
+    pub const k_EMsgGCServerWelcome: Self = Self(4005i64 as u32);
+    pub const k_EMsgGCClientHello: Self = Self(4006i64 as u32);
+    pub const k_EMsgGCServerHello: Self = Self(4007i64 as u32);
+    pub const k_EMsgGCClientConnectionStatus: Self = Self(4009i64 as u32);
+    pub const k_EMsgGCServerConnectionStatus: Self = Self(4010i64 as u32);
+    pub const k_EMsgGCClientHelloPartner: Self = Self(4011i64 as u32);
+    pub const k_EMsgGCClientHelloPW: Self = Self(4012i64 as u32);
+    pub const k_EMsgGCClientHelloR2: Self = Self(4013i64 as u32);
+    pub const k_EMsgGCClientHelloR3: Self = Self(4014i64 as u32);
+    pub const k_EMsgGCClientHelloR4: Self = Self(4015i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EGCBaseClientMsg {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EGCBaseClientMsg {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EGCBaseClientMsg {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EGCBaseClientMsg {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EGCBaseClientMsg {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EGCBaseClientMsg {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

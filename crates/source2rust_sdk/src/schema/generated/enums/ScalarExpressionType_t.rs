@@ -20,3 +20,69 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "SCALAR_EXPRESSION_LT", value: 0xA },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ScalarExpressionType_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ScalarExpressionType_t {
+    pub const SCALAR_EXPRESSION_UNINITIALIZED: Self = Self(-1i64 as u32);
+    pub const SCALAR_EXPRESSION_ADD: Self = Self(0i64 as u32);
+    pub const SCALAR_EXPRESSION_SUBTRACT: Self = Self(1i64 as u32);
+    pub const SCALAR_EXPRESSION_MUL: Self = Self(2i64 as u32);
+    pub const SCALAR_EXPRESSION_DIVIDE: Self = Self(3i64 as u32);
+    pub const SCALAR_EXPRESSION_INPUT_1: Self = Self(4i64 as u32);
+    pub const SCALAR_EXPRESSION_MIN: Self = Self(5i64 as u32);
+    pub const SCALAR_EXPRESSION_MAX: Self = Self(6i64 as u32);
+    pub const SCALAR_EXPRESSION_MOD: Self = Self(7i64 as u32);
+    pub const SCALAR_EXPRESSION_EQUAL: Self = Self(8i64 as u32);
+    pub const SCALAR_EXPRESSION_GT: Self = Self(9i64 as u32);
+    pub const SCALAR_EXPRESSION_LT: Self = Self(10i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ScalarExpressionType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ScalarExpressionType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ScalarExpressionType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ScalarExpressionType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ScalarExpressionType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ScalarExpressionType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

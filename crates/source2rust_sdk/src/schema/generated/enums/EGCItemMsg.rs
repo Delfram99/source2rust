@@ -141,3 +141,190 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCVolatileItemLoadContents", value: 0x9E8 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EGCItemMsg(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EGCItemMsg {
+    pub const k_EMsgGCBase: Self = Self(1000i64 as u32);
+    pub const k_EMsgGCSetItemPosition: Self = Self(1001i64 as u32);
+    pub const k_EMsgGCCraft: Self = Self(1002i64 as u32);
+    pub const k_EMsgGCCraftResponse: Self = Self(1003i64 as u32);
+    pub const k_EMsgGCDelete: Self = Self(1004i64 as u32);
+    pub const k_EMsgGCVerifyCacheSubscription: Self = Self(1005i64 as u32);
+    pub const k_EMsgGCNameItem: Self = Self(1006i64 as u32);
+    pub const k_EMsgGCUnlockCrate_DEPRECATED: Self = Self(1007i64 as u32);
+    pub const k_EMsgGCUnlockCrateResponse: Self = Self(1008i64 as u32);
+    pub const k_EMsgGCPaintItem: Self = Self(1009i64 as u32);
+    pub const k_EMsgGCPaintItemResponse: Self = Self(1010i64 as u32);
+    pub const k_EMsgGCGoldenWrenchBroadcast: Self = Self(1011i64 as u32);
+    pub const k_EMsgGCMOTDRequest: Self = Self(1012i64 as u32);
+    pub const k_EMsgGCMOTDRequestResponse: Self = Self(1013i64 as u32);
+    pub const k_EMsgGCAddItemToSocket_DEPRECATED: Self = Self(1014i64 as u32);
+    pub const k_EMsgGCAddItemToSocketResponse_DEPRECATED: Self = Self(1015i64 as u32);
+    pub const k_EMsgGCAddSocketToBaseItem_DEPRECATED: Self = Self(1016i64 as u32);
+    pub const k_EMsgGCAddSocketToItem_DEPRECATED: Self = Self(1017i64 as u32);
+    pub const k_EMsgGCAddSocketToItemResponse_DEPRECATED: Self = Self(1018i64 as u32);
+    pub const k_EMsgGCNameBaseItem: Self = Self(1019i64 as u32);
+    pub const k_EMsgGCNameBaseItemResponse: Self = Self(1020i64 as u32);
+    pub const k_EMsgGCRemoveSocketItem_DEPRECATED: Self = Self(1021i64 as u32);
+    pub const k_EMsgGCRemoveSocketItemResponse_DEPRECATED: Self = Self(1022i64 as u32);
+    pub const k_EMsgGCCustomizeItemTexture: Self = Self(1023i64 as u32);
+    pub const k_EMsgGCCustomizeItemTextureResponse: Self = Self(1024i64 as u32);
+    pub const k_EMsgGCUseItemRequest: Self = Self(1025i64 as u32);
+    pub const k_EMsgGCUseItemResponse: Self = Self(1026i64 as u32);
+    pub const k_EMsgGCGiftedItems_DEPRECATED: Self = Self(1027i64 as u32);
+    pub const k_EMsgGCRemoveItemName: Self = Self(1030i64 as u32);
+    pub const k_EMsgGCRemoveItemPaint: Self = Self(1031i64 as u32);
+    pub const k_EMsgGCGiftWrapItem: Self = Self(1032i64 as u32);
+    pub const k_EMsgGCGiftWrapItemResponse: Self = Self(1033i64 as u32);
+    pub const k_EMsgGCDeliverGift: Self = Self(1034i64 as u32);
+    pub const k_EMsgGCDeliverGiftResponseGiver: Self = Self(1035i64 as u32);
+    pub const k_EMsgGCDeliverGiftResponseReceiver: Self = Self(1036i64 as u32);
+    pub const k_EMsgGCUnwrapGiftRequest: Self = Self(1037i64 as u32);
+    pub const k_EMsgGCUnwrapGiftResponse: Self = Self(1038i64 as u32);
+    pub const k_EMsgGCSetItemStyle: Self = Self(1039i64 as u32);
+    pub const k_EMsgGCUsedClaimCodeItem: Self = Self(1040i64 as u32);
+    pub const k_EMsgGCSortItems: Self = Self(1041i64 as u32);
+    pub const k_EMsgGC_RevolvingLootList_DEPRECATED: Self = Self(1042i64 as u32);
+    pub const k_EMsgGCLookupAccount: Self = Self(1043i64 as u32);
+    pub const k_EMsgGCLookupAccountResponse: Self = Self(1044i64 as u32);
+    pub const k_EMsgGCLookupAccountName: Self = Self(1045i64 as u32);
+    pub const k_EMsgGCLookupAccountNameResponse: Self = Self(1046i64 as u32);
+    pub const k_EMsgGCUpdateItemSchema: Self = Self(1049i64 as u32);
+    pub const k_EMsgGCRemoveCustomTexture: Self = Self(1051i64 as u32);
+    pub const k_EMsgGCRemoveCustomTextureResponse: Self = Self(1052i64 as u32);
+    pub const k_EMsgGCRemoveMakersMark: Self = Self(1053i64 as u32);
+    pub const k_EMsgGCRemoveMakersMarkResponse: Self = Self(1054i64 as u32);
+    pub const k_EMsgGCRemoveUniqueCraftIndex: Self = Self(1055i64 as u32);
+    pub const k_EMsgGCRemoveUniqueCraftIndexResponse: Self = Self(1056i64 as u32);
+    pub const k_EMsgGCSaxxyBroadcast: Self = Self(1057i64 as u32);
+    pub const k_EMsgGCBackpackSortFinished: Self = Self(1058i64 as u32);
+    pub const k_EMsgGCCollectItem: Self = Self(1061i64 as u32);
+    pub const k_EMsgGCItemAcknowledged__DEPRECATED: Self = Self(1062i64 as u32);
+    pub const k_EMsgGC_ReportAbuse: Self = Self(1065i64 as u32);
+    pub const k_EMsgGC_ReportAbuseResponse: Self = Self(1066i64 as u32);
+    pub const k_EMsgGCNameItemNotification: Self = Self(1068i64 as u32);
+    pub const k_EMsgGCApplyConsumableEffects: Self = Self(1069i64 as u32);
+    pub const k_EMsgGCConsumableExhausted: Self = Self(1070i64 as u32);
+    pub const k_EMsgGCShowItemsPickedUp: Self = Self(1071i64 as u32);
+    pub const k_EMsgGCClientDisplayNotification: Self = Self(1072i64 as u32);
+    pub const k_EMsgGCApplyStrangePart: Self = Self(1073i64 as u32);
+    pub const k_EMsgGC_IncrementKillCountAttribute: Self = Self(1074i64 as u32);
+    pub const k_EMsgGC_IncrementKillCountResponse: Self = Self(1075i64 as u32);
+    pub const k_EMsgGCApplyPennantUpgrade: Self = Self(1076i64 as u32);
+    pub const k_EMsgGCSetItemPositions: Self = Self(1077i64 as u32);
+    pub const k_EMsgGCApplyEggEssence: Self = Self(1078i64 as u32);
+    pub const k_EMsgGCNameEggEssenceResponse: Self = Self(1079i64 as u32);
+    pub const k_EMsgGCPaintKitItem: Self = Self(1080i64 as u32);
+    pub const k_EMsgGCPaintKitBaseItem: Self = Self(1081i64 as u32);
+    pub const k_EMsgGCPaintKitItemResponse: Self = Self(1082i64 as u32);
+    pub const k_EMsgGCGiftedItems: Self = Self(1083i64 as u32);
+    pub const k_EMsgGCUnlockItemStyle: Self = Self(1084i64 as u32);
+    pub const k_EMsgGCUnlockItemStyleResponse: Self = Self(1085i64 as u32);
+    pub const k_EMsgGCApplySticker: Self = Self(1086i64 as u32);
+    pub const k_EMsgGCItemAcknowledged: Self = Self(1087i64 as u32);
+    pub const k_EMsgGCStatTrakSwap: Self = Self(1088i64 as u32);
+    pub const k_EMsgGCUserTrackTimePlayedConsecutively: Self = Self(1089i64 as u32);
+    pub const k_EMsgGCItemCustomizationNotification: Self = Self(1090i64 as u32);
+    pub const k_EMsgGCModifyItemAttribute: Self = Self(1091i64 as u32);
+    pub const k_EMsgGCCasketItemAdd: Self = Self(1092i64 as u32);
+    pub const k_EMsgGCCasketItemExtract: Self = Self(1093i64 as u32);
+    pub const k_EMsgGCCasketItemLoadContents: Self = Self(1094i64 as u32);
+    pub const k_EMsgGCServerBrowser_FavoriteServer: Self = Self(1601i64 as u32);
+    pub const k_EMsgGCServerBrowser_BlacklistServer: Self = Self(1602i64 as u32);
+    pub const k_EMsgGCServerRentalsBase: Self = Self(1700i64 as u32);
+    pub const k_EMsgGCItemPreviewCheckStatus: Self = Self(1701i64 as u32);
+    pub const k_EMsgGCItemPreviewStatusResponse: Self = Self(1702i64 as u32);
+    pub const k_EMsgGCItemPreviewRequest: Self = Self(1703i64 as u32);
+    pub const k_EMsgGCItemPreviewRequestResponse: Self = Self(1704i64 as u32);
+    pub const k_EMsgGCItemPreviewExpire: Self = Self(1705i64 as u32);
+    pub const k_EMsgGCItemPreviewExpireNotification: Self = Self(1706i64 as u32);
+    pub const k_EMsgGCItemPreviewItemBoughtNotification: Self = Self(1707i64 as u32);
+    pub const k_EMsgGCDev_NewItemRequest: Self = Self(2001i64 as u32);
+    pub const k_EMsgGCDev_NewItemRequestResponse: Self = Self(2002i64 as u32);
+    pub const k_EMsgGCDev_PaintKitDropItem: Self = Self(2003i64 as u32);
+    pub const k_EMsgGCDev_SchemaReservationRequest: Self = Self(2004i64 as u32);
+    pub const k_EMsgGCStoreGetUserData: Self = Self(2500i64 as u32);
+    pub const k_EMsgGCStoreGetUserDataResponse: Self = Self(2501i64 as u32);
+    pub const k_EMsgGCStorePurchaseInit_DEPRECATED: Self = Self(2502i64 as u32);
+    pub const k_EMsgGCStorePurchaseInitResponse_DEPRECATED: Self = Self(2503i64 as u32);
+    pub const k_EMsgGCStorePurchaseFinalize: Self = Self(2504i64 as u32);
+    pub const k_EMsgGCStorePurchaseFinalizeResponse: Self = Self(2505i64 as u32);
+    pub const k_EMsgGCStorePurchaseCancel: Self = Self(2506i64 as u32);
+    pub const k_EMsgGCStorePurchaseCancelResponse: Self = Self(2507i64 as u32);
+    pub const k_EMsgGCStorePurchaseQueryTxn: Self = Self(2508i64 as u32);
+    pub const k_EMsgGCStorePurchaseQueryTxnResponse: Self = Self(2509i64 as u32);
+    pub const k_EMsgGCStorePurchaseInit: Self = Self(2510i64 as u32);
+    pub const k_EMsgGCStorePurchaseInitResponse: Self = Self(2511i64 as u32);
+    pub const k_EMsgGCBannedWordListRequest: Self = Self(2512i64 as u32);
+    pub const k_EMsgGCBannedWordListResponse: Self = Self(2513i64 as u32);
+    pub const k_EMsgGCToGCBannedWordListBroadcast: Self = Self(2514i64 as u32);
+    pub const k_EMsgGCToGCBannedWordListUpdated: Self = Self(2515i64 as u32);
+    pub const k_EMsgGCToGCDirtySDOCache: Self = Self(2516i64 as u32);
+    pub const k_EMsgGCToGCDirtyMultipleSDOCache: Self = Self(2517i64 as u32);
+    pub const k_EMsgGCToGCUpdateSQLKeyValue: Self = Self(2518i64 as u32);
+    pub const k_EMsgGCToGCIsTrustedServer: Self = Self(2519i64 as u32);
+    pub const k_EMsgGCToGCIsTrustedServerResponse: Self = Self(2520i64 as u32);
+    pub const k_EMsgGCToGCBroadcastConsoleCommand: Self = Self(2521i64 as u32);
+    pub const k_EMsgGCServerVersionUpdated: Self = Self(2522i64 as u32);
+    pub const k_EMsgGCToGCWebAPIAccountChanged: Self = Self(2524i64 as u32);
+    pub const k_EMsgGCRequestAnnouncements: Self = Self(2525i64 as u32);
+    pub const k_EMsgGCRequestAnnouncementsResponse: Self = Self(2526i64 as u32);
+    pub const k_EMsgGCRequestPassportItemGrant: Self = Self(2527i64 as u32);
+    pub const k_EMsgGCClientVersionUpdated: Self = Self(2528i64 as u32);
+    pub const k_EMsgGCRecurringSubscriptionStatus: Self = Self(2530i64 as u32);
+    pub const k_EMsgGCAdjustEquipSlotsManual: Self = Self(2531i64 as u32);
+    pub const k_EMsgGCAdjustEquipSlotsShuffle: Self = Self(2532i64 as u32);
+    pub const k_EMsgGCOpenCrate: Self = Self(2534i64 as u32);
+    pub const k_EMsgGCAcknowledgeRentalExpiration: Self = Self(2535i64 as u32);
+    pub const k_EMsgGCVolatileItemLoadContents: Self = Self(2536i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EGCItemMsg {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EGCItemMsg {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EGCItemMsg {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EGCItemMsg {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EGCItemMsg {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EGCItemMsg {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

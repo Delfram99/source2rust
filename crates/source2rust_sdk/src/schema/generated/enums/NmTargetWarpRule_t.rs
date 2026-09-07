@@ -13,3 +13,62 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "FixedSection", value: 0x4 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct NmTargetWarpRule_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl NmTargetWarpRule_t {
+    pub const WarpXY: Self = Self(0i64 as u8);
+    pub const WarpZ: Self = Self(1i64 as u8);
+    pub const WarpXYZ: Self = Self(2i64 as u8);
+    pub const RotationOnly: Self = Self(3i64 as u8);
+    pub const FixedSection: Self = Self(4i64 as u8);
+}
+
+impl crate::schema::SchemaRead for NmTargetWarpRule_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for NmTargetWarpRule_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for NmTargetWarpRule_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for NmTargetWarpRule_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for NmTargetWarpRule_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for NmTargetWarpRule_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -29,17 +29,35 @@ pub struct S2RListenerApi {
 /// Callbacks return true on success. Failed getters leave the output unchanged.
 /// Boolean field values use bytes: getters write 0/1, setters treat nonzero as true.
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Default)]
 pub struct S2RSchemaApi {
-    pub schema_get_int:
-        Option<unsafe extern "C" fn(entity_handle: i32, class_name: *const c_char, field_name: *const c_char, out_value: *mut i32) -> bool>,
-    pub schema_get_float:
-        Option<unsafe extern "C" fn(entity_handle: i32, class_name: *const c_char, field_name: *const c_char, out_value: *mut f32) -> bool>,
-    pub schema_get_bool:
-        Option<unsafe extern "C" fn(entity_handle: i32, class_name: *const c_char, field_name: *const c_char, out_value: *mut u8) -> bool>,
+    pub schema_get_int: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            class_name: *const c_char,
+            field_name: *const c_char,
+            out_value: *mut i32,
+        ) -> bool,
+    >,
+    pub schema_get_float: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            class_name: *const c_char,
+            field_name: *const c_char,
+            out_value: *mut f32,
+        ) -> bool,
+    >,
+    pub schema_get_bool: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            class_name: *const c_char,
+            field_name: *const c_char,
+            out_value: *mut u8,
+        ) -> bool,
+    >,
     pub schema_set_int: Option<
         unsafe extern "C" fn(
-            entity_handle: i32,
+            object: *const S2RSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             value: i32,
@@ -48,7 +66,7 @@ pub struct S2RSchemaApi {
     >,
     pub schema_set_float: Option<
         unsafe extern "C" fn(
-            entity_handle: i32,
+            object: *const S2RSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             value: f32,
@@ -57,11 +75,120 @@ pub struct S2RSchemaApi {
     >,
     pub schema_set_bool: Option<
         unsafe extern "C" fn(
-            entity_handle: i32,
+            object: *const S2RSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             value: u8,
             change_state: bool,
         ) -> bool,
     >,
+    pub schema_get_handle: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            class_name: *const c_char,
+            field_name: *const c_char,
+            out_value: *mut i32,
+        ) -> bool,
+    >,
+    pub schema_set_handle: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            class_name: *const c_char,
+            field_name: *const c_char,
+            value: i32,
+            change_state: bool,
+        ) -> bool,
+    >,
+    pub schema_is_valid: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, class_name: *const c_char) -> bool>,
+    pub schema_read:
+        Option<unsafe extern "C" fn(value: *const S2RSchemaObject, kind: S2RSchemaValueType, output: *mut u8, size: u32) -> bool>,
+    pub schema_write: Option<
+        unsafe extern "C" fn(
+            value: *const S2RSchemaObject,
+            kind: S2RSchemaValueType,
+            input: *const u8,
+            size: u32,
+            change_state: bool,
+        ) -> bool,
+    >,
+    pub schema_read_string:
+        Option<unsafe extern "C" fn(value: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool>,
+    pub schema_write_string: Option<unsafe extern "C" fn(value: *const S2RSchemaObject, input: *const c_char, change_state: bool) -> bool>,
+    pub schema_collection_count: Option<unsafe extern "C" fn(value: *const S2RSchemaObject, count: *mut u32) -> bool>,
+    pub schema_collection_edit: Option<
+        unsafe extern "C" fn(
+            value: *const S2RSchemaObject,
+            action: S2RSchemaCollectionAction,
+            index: u32,
+            count: u32,
+            change_state: bool,
+        ) -> bool,
+    >,
+    pub schema_state_changed: Option<unsafe extern "C" fn(value: *const S2RSchemaObject) -> bool>,
+    pub schema_get_offset: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut i32) -> bool>,
+    pub schema_get_class_size: Option<unsafe extern "C" fn(class_name: *const c_char, output: *mut i32) -> bool>,
+    pub schema_get_field_size: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut i32) -> bool>,
+    pub schema_class_exists: Option<unsafe extern "C" fn(class_name: *const c_char, output: *mut u8) -> bool>,
+    pub schema_has_field: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut u8) -> bool>,
+    pub schema_is_networked: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut u8) -> bool>,
+}
+
+#[repr(u32)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum S2RSchemaValueType {
+    Int8,
+    UInt8,
+    Int16,
+    UInt16,
+    Int32,
+    UInt32,
+    Int64,
+    UInt64,
+    Float32,
+    Float64,
+    Bool,
+    Char,
+    Enum8,
+    Enum16,
+    Enum32,
+    Enum64,
+    Vector2D,
+    Vector,
+    Vector4D,
+    QAngle,
+    Quaternion,
+    Color,
+    Transform,
+    Matrix3x4,
+    StringToken,
+    EntityIndex,
+    WorldGroupId,
+    EntityHandle,
+    ResourceHandle,
+}
+
+#[repr(u32)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum S2RSchemaCollectionAction {
+    Resize,
+    Insert,
+    Remove,
+    Swap,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RSchemaField {
+    pub class_name: *const c_char,
+    pub field_name: *const c_char,
+    /// A nonnegative index selects an element; names are null for an index step.
+    pub index: i32,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RSchemaObject {
+    pub entity_handle: i32,
+    pub path: *const S2RSchemaField,
+    pub path_length: u32,
 }

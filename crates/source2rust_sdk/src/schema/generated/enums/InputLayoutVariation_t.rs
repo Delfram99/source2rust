@@ -12,3 +12,61 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "INPUT_LAYOUT_VARIATION_MAX", value: 0x3 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct InputLayoutVariation_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl InputLayoutVariation_t {
+    pub const INPUT_LAYOUT_VARIATION_DEFAULT: Self = Self(0i64 as u8);
+    pub const INPUT_LAYOUT_VARIATION_STREAM1_INSTANCEID: Self = Self(1i64 as u8);
+    pub const INPUT_LAYOUT_VARIATION_STREAM1_INSTANCEID_MORPH_VERT_ID: Self = Self(2i64 as u8);
+    pub const INPUT_LAYOUT_VARIATION_MAX: Self = Self(3i64 as u8);
+}
+
+impl crate::schema::SchemaRead for InputLayoutVariation_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for InputLayoutVariation_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for InputLayoutVariation_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for InputLayoutVariation_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for InputLayoutVariation_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for InputLayoutVariation_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

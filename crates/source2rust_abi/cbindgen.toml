@@ -31,6 +31,10 @@ include = [
     "S2RPlayerApi",
     "S2RListenerApi",
     "S2RSchemaApi",
+    "S2RSchemaField",
+    "S2RSchemaObject",
+    "S2RSchemaValueType",
+    "S2RSchemaCollectionAction",
 ]
 
 [fn]

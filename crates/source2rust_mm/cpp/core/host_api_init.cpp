@@ -67,6 +67,22 @@ void Source2RustPlugin::InitializeHostApi()
     m_schemaApi.schema_set_int = &SchemaSetInt;
     m_schemaApi.schema_set_float = &SchemaSetFloat;
     m_schemaApi.schema_set_bool = &SchemaSetBool;
+    m_schemaApi.schema_get_handle = &SchemaGetHandle;
+    m_schemaApi.schema_set_handle = &SchemaSetHandle;
+    m_schemaApi.schema_is_valid = &SchemaIsValid;
+    m_schemaApi.schema_read = &SchemaRead;
+    m_schemaApi.schema_write = &SchemaWrite;
+    m_schemaApi.schema_read_string = &SchemaReadString;
+    m_schemaApi.schema_write_string = &SchemaWriteString;
+    m_schemaApi.schema_collection_count = &SchemaCollectionCount;
+    m_schemaApi.schema_collection_edit = &SchemaCollectionEdit;
+    m_schemaApi.schema_state_changed = &SchemaStateChanged;
+    m_schemaApi.schema_get_offset = &SchemaGetOffset;
+    m_schemaApi.schema_get_class_size = &SchemaGetClassSize;
+    m_schemaApi.schema_get_field_size = &SchemaGetFieldSize;
+    m_schemaApi.schema_class_exists = &SchemaClassExists;
+    m_schemaApi.schema_has_field = &SchemaHasField;
+    m_schemaApi.schema_is_networked = &SchemaIsNetworked;
 }
 
 }  // namespace source2rust

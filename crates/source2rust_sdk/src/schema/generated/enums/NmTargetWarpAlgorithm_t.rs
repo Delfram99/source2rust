@@ -12,3 +12,61 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "Bezier", value: 0x3 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct NmTargetWarpAlgorithm_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl NmTargetWarpAlgorithm_t {
+    pub const Lerp: Self = Self(0i64 as u8);
+    pub const Hermite: Self = Self(1i64 as u8);
+    pub const HermiteFeaturePreserving: Self = Self(2i64 as u8);
+    pub const Bezier: Self = Self(3i64 as u8);
+}
+
+impl crate::schema::SchemaRead for NmTargetWarpAlgorithm_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for NmTargetWarpAlgorithm_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for NmTargetWarpAlgorithm_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for NmTargetWarpAlgorithm_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for NmTargetWarpAlgorithm_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for NmTargetWarpAlgorithm_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -23,3 +23,72 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCLANServerAvailable", value: 0x119F },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct EGCBaseMsg(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl EGCBaseMsg {
+    pub const k_EMsgGCSystemMessage: Self = Self(4001i64 as u32);
+    pub const k_EMsgGCReplicateConVars: Self = Self(4002i64 as u32);
+    pub const k_EMsgGCConVarUpdated: Self = Self(4003i64 as u32);
+    pub const k_EMsgGCInQueue: Self = Self(4008i64 as u32);
+    pub const k_EMsgGCInviteToParty: Self = Self(4501i64 as u32);
+    pub const k_EMsgGCInvitationCreated: Self = Self(4502i64 as u32);
+    pub const k_EMsgGCPartyInviteResponse: Self = Self(4503i64 as u32);
+    pub const k_EMsgGCKickFromParty: Self = Self(4504i64 as u32);
+    pub const k_EMsgGCLeaveParty: Self = Self(4505i64 as u32);
+    pub const k_EMsgGCServerAvailable: Self = Self(4506i64 as u32);
+    pub const k_EMsgGCClientConnectToServer: Self = Self(4507i64 as u32);
+    pub const k_EMsgGCGameServerInfo: Self = Self(4508i64 as u32);
+    pub const k_EMsgGCError: Self = Self(4509i64 as u32);
+    pub const k_EMsgGCReplay_UploadedToYouTube: Self = Self(4510i64 as u32);
+    pub const k_EMsgGCLANServerAvailable: Self = Self(4511i64 as u32);
+}
+
+impl crate::schema::SchemaRead for EGCBaseMsg {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for EGCBaseMsg {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for EGCBaseMsg {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for EGCBaseMsg {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for EGCBaseMsg {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for EGCBaseMsg {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -51,3 +51,100 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "OVERLAY_NPC_PATH_QUERIES_BIT", value: 0x100000000000 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct DebugOverlayBits_t(pub u64);
+
+#[allow(non_upper_case_globals)]
+impl DebugOverlayBits_t {
+    pub const OVERLAY_TEXT_BIT: Self = Self(1i64 as u64);
+    pub const OVERLAY_NAME_BIT: Self = Self(2i64 as u64);
+    pub const OVERLAY_BBOX_BIT: Self = Self(4i64 as u64);
+    pub const OVERLAY_PIVOT_BIT: Self = Self(8i64 as u64);
+    pub const OVERLAY_MESSAGE_BIT: Self = Self(16i64 as u64);
+    pub const OVERLAY_ABSBOX_BIT: Self = Self(32i64 as u64);
+    pub const OVERLAY_RBOX_BIT: Self = Self(64i64 as u64);
+    pub const OVERLAY_SHOW_BLOCKSLOS: Self = Self(128i64 as u64);
+    pub const OVERLAY_ATTACHMENTS_BIT: Self = Self(256i64 as u64);
+    pub const OVERLAY_INTERPOLATED_ATTACHMENTS_BIT: Self = Self(512i64 as u64);
+    pub const OVERLAY_INTERPOLATED_PIVOT_BIT: Self = Self(1024i64 as u64);
+    pub const OVERLAY_SKELETON_BIT: Self = Self(2048i64 as u64);
+    pub const OVERLAY_INTERPOLATED_SKELETON_BIT: Self = Self(4096i64 as u64);
+    pub const OVERLAY_TRIGGER_BOUNDS_BIT: Self = Self(8192i64 as u64);
+    pub const OVERLAY_HITBOX_BIT: Self = Self(16384i64 as u64);
+    pub const OVERLAY_INTERPOLATED_HITBOX_BIT: Self = Self(32768i64 as u64);
+    pub const OVERLAY_AUTOAIM_BIT: Self = Self(65536i64 as u64);
+    pub const OVERLAY_NPC_SELECTED_BIT: Self = Self(131072i64 as u64);
+    pub const OVERLAY_JOINT_INFO_BIT: Self = Self(262144i64 as u64);
+    pub const OVERLAY_NPC_ROUTE_BIT: Self = Self(524288i64 as u64);
+    pub const OVERLAY_VISIBILITY_TRACES_BIT: Self = Self(1048576i64 as u64);
+    pub const OVERLAY_NPC_ENEMIES_BIT: Self = Self(4194304i64 as u64);
+    pub const OVERLAY_NPC_CONDITIONS_BIT: Self = Self(8388608i64 as u64);
+    pub const OVERLAY_NPC_COMBAT_BIT: Self = Self(16777216i64 as u64);
+    pub const OVERLAY_NPC_TASK_BIT: Self = Self(33554432i64 as u64);
+    pub const OVERLAY_NPC_BODYLOCATIONS: Self = Self(67108864i64 as u64);
+    pub const OVERLAY_NPC_VIEWCONE_BIT: Self = Self(134217728i64 as u64);
+    pub const OVERLAY_NPC_KILL_BIT: Self = Self(268435456i64 as u64);
+    pub const OVERLAY_BUDDHA_MODE: Self = Self(1073741824i64 as u64);
+    pub const OVERLAY_NPC_STEERING_REGULATIONS: Self = Self(2147483648i64 as u64);
+    pub const OVERLAY_NPC_TASK_TEXT_BIT: Self = Self(4294967296i64 as u64);
+    pub const OVERLAY_PROP_DEBUG: Self = Self(8589934592i64 as u64);
+    pub const OVERLAY_NPC_RELATION_BIT: Self = Self(17179869184i64 as u64);
+    pub const OVERLAY_VIEWOFFSET: Self = Self(34359738368i64 as u64);
+    pub const OVERLAY_VCOLLIDE_WIREFRAME_BIT: Self = Self(68719476736i64 as u64);
+    pub const OVERLAY_NPC_SCRIPTED_COMMANDS_BIT: Self = Self(137438953472i64 as u64);
+    pub const OVERLAY_ACTORNAME_BIT: Self = Self(274877906944i64 as u64);
+    pub const OVERLAY_NPC_CONDITIONS_TEXT_BIT: Self = Self(549755813888i64 as u64);
+    pub const OVERLAY_NPC_ABILITY_RANGE_DEBUG_BIT: Self = Self(1099511627776i64 as u64);
+    pub const OVERLAY_MINIMAL_TEXT: Self = Self(2199023255552i64 as u64);
+    pub const OVERLAY_NPC_GOD_MODE: Self = Self(4398046511104i64 as u64);
+    pub const OVERLAY_NPC_ANIM_AI_HANDSHAKES_BIT: Self = Self(8796093022208i64 as u64);
+    pub const OVERLAY_NPC_PATH_QUERIES_BIT: Self = Self(17592186044416i64 as u64);
+}
+
+impl crate::schema::SchemaRead for DebugOverlayBits_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u64::from_ne_bytes(object.read_value::<8>(ValueType::Enum64)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for DebugOverlayBits_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum64, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for DebugOverlayBits_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for DebugOverlayBits_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for DebugOverlayBits_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for DebugOverlayBits_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -24,3 +24,73 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "OBJECT_TYPE_HAS_AGGREGATE_RTPROXY", value: 0x80000 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ObjectTypeFlags_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ObjectTypeFlags_t {
+    pub const OBJECT_TYPE_NONE: Self = Self(0i64 as u32);
+    pub const OBJECT_TYPE_MODEL: Self = Self(8i64 as u32);
+    pub const OBJECT_TYPE_BLOCK_LIGHT: Self = Self(16i64 as u32);
+    pub const OBJECT_TYPE_NO_SHADOWS: Self = Self(32i64 as u32);
+    pub const OBJECT_TYPE_WORLDSPACE_TEXURE_BLEND: Self = Self(64i64 as u32);
+    pub const OBJECT_TYPE_DISABLED_IN_LOW_QUALITY: Self = Self(128i64 as u32);
+    pub const OBJECT_TYPE_RENDER_WITH_DYNAMIC: Self = Self(512i64 as u32);
+    pub const OBJECT_TYPE_RENDER_TO_CUBEMAPS: Self = Self(1024i64 as u32);
+    pub const OBJECT_TYPE_MODEL_HAS_LODS: Self = Self(2048i64 as u32);
+    pub const OBJECT_TYPE_OVERLAY: Self = Self(8192i64 as u32);
+    pub const OBJECT_TYPE_PRECOMPUTED_VISMEMBERS: Self = Self(16384i64 as u32);
+    pub const OBJECT_TYPE_STATIC_CUBE_MAP: Self = Self(32768i64 as u32);
+    pub const OBJECT_TYPE_DISABLE_VIS_CULLING: Self = Self(65536i64 as u32);
+    pub const OBJECT_TYPE_BAKED_GEOMETRY: Self = Self(131072i64 as u32);
+    pub const OBJECT_TYPE_NEEDS_DYNAMIC_SHADOWS: Self = Self(262144i64 as u32);
+    pub const OBJECT_TYPE_HAS_AGGREGATE_RTPROXY: Self = Self(524288i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ObjectTypeFlags_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ObjectTypeFlags_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ObjectTypeFlags_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ObjectTypeFlags_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ObjectTypeFlags_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ObjectTypeFlags_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

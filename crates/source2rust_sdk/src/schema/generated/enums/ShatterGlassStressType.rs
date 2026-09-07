@@ -12,3 +12,61 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "SHATTERGLASS_EXPLOSIVE", value: 0x3 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ShatterGlassStressType(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl ShatterGlassStressType {
+    pub const SHATTERGLASS_BLUNT: Self = Self(0i64 as u8);
+    pub const SHATTERGLASS_BALLISTIC: Self = Self(1i64 as u8);
+    pub const SHATTERGLASS_PULSE: Self = Self(2i64 as u8);
+    pub const SHATTERGLASS_EXPLOSIVE: Self = Self(3i64 as u8);
+}
+
+impl crate::schema::SchemaRead for ShatterGlassStressType {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ShatterGlassStressType {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ShatterGlassStressType {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ShatterGlassStressType {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ShatterGlassStressType {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ShatterGlassStressType {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

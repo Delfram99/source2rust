@@ -18,3 +18,67 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "NUM_PLAYER_STATES", value: 0x9 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct CSPlayerState(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl CSPlayerState {
+    pub const STATE_ACTIVE: Self = Self(0i64 as u32);
+    pub const STATE_WELCOME: Self = Self(1i64 as u32);
+    pub const STATE_PICKINGTEAM: Self = Self(2i64 as u32);
+    pub const STATE_PICKINGCLASS: Self = Self(3i64 as u32);
+    pub const STATE_DEATH_ANIM: Self = Self(4i64 as u32);
+    pub const STATE_DEATH_WAIT_FOR_KEY: Self = Self(5i64 as u32);
+    pub const STATE_OBSERVER_MODE: Self = Self(6i64 as u32);
+    pub const STATE_GUNGAME_RESPAWN: Self = Self(7i64 as u32);
+    pub const STATE_DORMANT: Self = Self(8i64 as u32);
+    pub const NUM_PLAYER_STATES: Self = Self(9i64 as u32);
+}
+
+impl crate::schema::SchemaRead for CSPlayerState {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for CSPlayerState {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for CSPlayerState {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for CSPlayerState {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for CSPlayerState {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for CSPlayerState {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

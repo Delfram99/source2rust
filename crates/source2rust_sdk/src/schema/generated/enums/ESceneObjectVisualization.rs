@@ -14,3 +14,63 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "SCENEOBJECT_VIS_INSTANCING", value: 0x5 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ESceneObjectVisualization(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ESceneObjectVisualization {
+    pub const SCENEOBJECT_VIS_NONE: Self = Self(0i64 as u32);
+    pub const SCENEOBJECT_VIS_OBJECT: Self = Self(1i64 as u32);
+    pub const SCENEOBJECT_VIS_MATERIAL: Self = Self(2i64 as u32);
+    pub const SCENEOBJECT_VIS_TEXTURE_SIZE: Self = Self(3i64 as u32);
+    pub const SCENEOBJECT_VIS_LOD: Self = Self(4i64 as u32);
+    pub const SCENEOBJECT_VIS_INSTANCING: Self = Self(5i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ESceneObjectVisualization {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ESceneObjectVisualization {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ESceneObjectVisualization {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ESceneObjectVisualization {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ESceneObjectVisualization {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ESceneObjectVisualization {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

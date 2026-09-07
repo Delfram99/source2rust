@@ -26,3 +26,75 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "MAX_PATTACH_TYPES", value: 0x10 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ParticleAttachment_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ParticleAttachment_t {
+    pub const PATTACH_INVALID: Self = Self(-1i64 as u32);
+    pub const PATTACH_ABSORIGIN: Self = Self(0i64 as u32);
+    pub const PATTACH_ABSORIGIN_FOLLOW: Self = Self(1i64 as u32);
+    pub const PATTACH_CUSTOMORIGIN: Self = Self(2i64 as u32);
+    pub const PATTACH_CUSTOMORIGIN_FOLLOW: Self = Self(3i64 as u32);
+    pub const PATTACH_POINT: Self = Self(4i64 as u32);
+    pub const PATTACH_POINT_FOLLOW: Self = Self(5i64 as u32);
+    pub const PATTACH_EYES_FOLLOW: Self = Self(6i64 as u32);
+    pub const PATTACH_OVERHEAD_FOLLOW: Self = Self(7i64 as u32);
+    pub const PATTACH_WORLDORIGIN: Self = Self(8i64 as u32);
+    pub const PATTACH_ROOTBONE_FOLLOW: Self = Self(9i64 as u32);
+    pub const PATTACH_RENDERORIGIN_FOLLOW: Self = Self(10i64 as u32);
+    pub const PATTACH_MAIN_VIEW: Self = Self(11i64 as u32);
+    pub const PATTACH_WATERWAKE: Self = Self(12i64 as u32);
+    pub const PATTACH_CENTER_FOLLOW: Self = Self(13i64 as u32);
+    pub const PATTACH_CUSTOM_GAME_STATE_1: Self = Self(14i64 as u32);
+    pub const PATTACH_HEALTHBAR: Self = Self(15i64 as u32);
+    pub const MAX_PATTACH_TYPES: Self = Self(16i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ParticleAttachment_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ParticleAttachment_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ParticleAttachment_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ParticleAttachment_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ParticleAttachment_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ParticleAttachment_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

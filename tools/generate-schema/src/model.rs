@@ -77,6 +77,10 @@ impl FieldType {
                 self.name = "uint8".into();
                 self.category = Category::Builtin;
             }
+            "AttachmentHandle_t" => {
+                self.name = "int8".into();
+                self.category = Category::Builtin;
+            }
             "CBitVec< 64 >" | "CTypedBitVec< 64 >" => {
                 self.name = "uint8[8]".into();
                 self.category = Category::FixedArray;

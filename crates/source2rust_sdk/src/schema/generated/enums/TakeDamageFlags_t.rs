@@ -30,3 +30,79 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "DFLAG_SUPPRESS_UTILREMOVE", value: 0x80000 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct TakeDamageFlags_t(pub u64);
+
+#[allow(non_upper_case_globals)]
+impl TakeDamageFlags_t {
+    pub const DFLAG_NONE: Self = Self(0i64 as u64);
+    pub const DFLAG_SUPPRESS_HEALTH_CHANGES: Self = Self(1i64 as u64);
+    pub const DFLAG_SUPPRESS_PHYSICS_FORCE: Self = Self(2i64 as u64);
+    pub const DFLAG_SUPPRESS_EFFECTS: Self = Self(4i64 as u64);
+    pub const DFLAG_PREVENT_DEATH: Self = Self(8i64 as u64);
+    pub const DFLAG_FORCE_DEATH: Self = Self(16i64 as u64);
+    pub const DFLAG_ALWAYS_GIB: Self = Self(32i64 as u64);
+    pub const DFLAG_NEVER_GIB: Self = Self(64i64 as u64);
+    pub const DFLAG_REMOVE_NO_RAGDOLL: Self = Self(128i64 as u64);
+    pub const DFLAG_SUPPRESS_DAMAGE_MODIFICATION: Self = Self(256i64 as u64);
+    pub const DFLAG_ALWAYS_FIRE_DAMAGE_EVENTS: Self = Self(512i64 as u64);
+    pub const DFLAG_RADIUS_DMG: Self = Self(1024i64 as u64);
+    pub const DFLAG_FORCEREDUCEARMOR_DMG: Self = Self(2048i64 as u64);
+    pub const DFLAG_SUPPRESS_INTERRUPT_FLINCH: Self = Self(4096i64 as u64);
+    pub const DFLAG_IGNORE_DESTRUCTIBLE_PARTS: Self = Self(8192i64 as u64);
+    pub const DFLAG_SUPPRESS_BREAKABLES: Self = Self(16384i64 as u64);
+    pub const DFLAG_FORCE_PHYSICS_FORCE: Self = Self(32768i64 as u64);
+    pub const DFLAG_SUPPRESS_SCREENSPACE_DAMAGE_FX: Self = Self(65536i64 as u64);
+    pub const DFLAG_ALLOW_NON_AUTHORITATIVE: Self = Self(131072i64 as u64);
+    pub const DMG_LASTDFLAG: Self = Self(131072i64 as u64);
+    pub const DFLAG_IGNORE_ARMOR: Self = Self(262144i64 as u64);
+    pub const DFLAG_SUPPRESS_UTILREMOVE: Self = Self(524288i64 as u64);
+}
+
+impl crate::schema::SchemaRead for TakeDamageFlags_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u64::from_ne_bytes(object.read_value::<8>(ValueType::Enum64)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for TakeDamageFlags_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum64, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for TakeDamageFlags_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for TakeDamageFlags_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for TakeDamageFlags_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for TakeDamageFlags_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

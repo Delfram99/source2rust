@@ -17,3 +17,66 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "Special", value: 0x8 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct NmGraphValueType_t(pub u8);
+
+#[allow(non_upper_case_globals)]
+impl NmGraphValueType_t {
+    pub const Unknown: Self = Self(0i64 as u8);
+    pub const Bool: Self = Self(1i64 as u8);
+    pub const ID: Self = Self(2i64 as u8);
+    pub const Float: Self = Self(3i64 as u8);
+    pub const Vector: Self = Self(4i64 as u8);
+    pub const Target: Self = Self(5i64 as u8);
+    pub const BoneMask: Self = Self(6i64 as u8);
+    pub const Pose: Self = Self(7i64 as u8);
+    pub const Special: Self = Self(8i64 as u8);
+}
+
+impl crate::schema::SchemaRead for NmGraphValueType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for NmGraphValueType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for NmGraphValueType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for NmGraphValueType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for NmGraphValueType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for NmGraphValueType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

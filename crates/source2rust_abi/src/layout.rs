@@ -1,6 +1,6 @@
 //! ABI layout registry for matching C++ declarations.
 
-use crate::{S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi};
+use crate::{S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi, S2RSchemaField, S2RSchemaObject};
 
 pub struct AbiField {
     pub name: &'static str,
@@ -66,5 +66,31 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         schema_set_int,
         schema_set_float,
         schema_set_bool,
+        schema_get_handle,
+        schema_set_handle,
+        schema_is_valid,
+        schema_read,
+        schema_write,
+        schema_read_string,
+        schema_write_string,
+        schema_collection_count,
+        schema_collection_edit,
+        schema_state_changed,
+        schema_get_offset,
+        schema_get_class_size,
+        schema_get_field_size,
+        schema_class_exists,
+        schema_has_field,
+        schema_is_networked,
+    }),
+    abi_struct!(S2RSchemaField {
+        class_name,
+        field_name,
+        index
+    }),
+    abi_struct!(S2RSchemaObject {
+        entity_handle,
+        path,
+        path_length
     }),
 ];

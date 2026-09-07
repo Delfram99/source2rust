@@ -14,3 +14,63 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "MATCH_FILTER_MATERIAL_PROPERTY_EQUALS", value: 0x5 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct CompositeMaterialMatchFilterType_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl CompositeMaterialMatchFilterType_t {
+    pub const MATCH_FILTER_MATERIAL_ATTRIBUTE_EXISTS: Self = Self(0i64 as u32);
+    pub const MATCH_FILTER_MATERIAL_SHADER: Self = Self(1i64 as u32);
+    pub const MATCH_FILTER_MATERIAL_NAME_SUBSTR: Self = Self(2i64 as u32);
+    pub const MATCH_FILTER_MATERIAL_ATTRIBUTE_EQUALS: Self = Self(3i64 as u32);
+    pub const MATCH_FILTER_MATERIAL_PROPERTY_EXISTS: Self = Self(4i64 as u32);
+    pub const MATCH_FILTER_MATERIAL_PROPERTY_EQUALS: Self = Self(5i64 as u32);
+}
+
+impl crate::schema::SchemaRead for CompositeMaterialMatchFilterType_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for CompositeMaterialMatchFilterType_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for CompositeMaterialMatchFilterType_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for CompositeMaterialMatchFilterType_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for CompositeMaterialMatchFilterType_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for CompositeMaterialMatchFilterType_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

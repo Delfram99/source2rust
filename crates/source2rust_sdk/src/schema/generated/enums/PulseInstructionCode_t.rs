@@ -134,3 +134,183 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "GET_CONST_INLINE_STORAGE", value: 0x7D },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct PulseInstructionCode_t(pub u16);
+
+#[allow(non_upper_case_globals)]
+impl PulseInstructionCode_t {
+    pub const INVALID: Self = Self(0i64 as u16);
+    pub const IMMEDIATE_HALT: Self = Self(1i64 as u16);
+    pub const RETURN_VOID: Self = Self(2i64 as u16);
+    pub const RETURN_VALUE: Self = Self(3i64 as u16);
+    pub const NOP: Self = Self(4i64 as u16);
+    pub const JUMP: Self = Self(5i64 as u16);
+    pub const JUMP_COND: Self = Self(6i64 as u16);
+    pub const CHUNK_LEAP: Self = Self(7i64 as u16);
+    pub const CHUNK_LEAP_COND: Self = Self(8i64 as u16);
+    pub const PULSE_CALL_SYNC: Self = Self(9i64 as u16);
+    pub const PULSE_CALL_ASYNC_FIRE: Self = Self(10i64 as u16);
+    pub const CREATE_CHILD_CURSOR_OUTFLOW: Self = Self(11i64 as u16);
+    pub const CELL_INVOKE: Self = Self(12i64 as u16);
+    pub const LIBRARY_INVOKE: Self = Self(13i64 as u16);
+    pub const SET_VAR: Self = Self(14i64 as u16);
+    pub const GET_VAR: Self = Self(15i64 as u16);
+    pub const GET_VAR_DETACH: Self = Self(16i64 as u16);
+    pub const DETACH_REGISTER: Self = Self(17i64 as u16);
+    pub const SET_VAR_ARRAY_ELEMENT_1D: Self = Self(18i64 as u16);
+    pub const SET_VAR_OBSERVABLE: Self = Self(19i64 as u16);
+    pub const GET_CONST: Self = Self(20i64 as u16);
+    pub const GET_ARRAY_ELEMENT: Self = Self(21i64 as u16);
+    pub const GET_DOMAIN_VALUE: Self = Self(22i64 as u16);
+    pub const COPY: Self = Self(23i64 as u16);
+    pub const NOT: Self = Self(24i64 as u16);
+    pub const NEGATE: Self = Self(25i64 as u16);
+    pub const ADD: Self = Self(26i64 as u16);
+    pub const SUB: Self = Self(27i64 as u16);
+    pub const MUL: Self = Self(28i64 as u16);
+    pub const DIV: Self = Self(29i64 as u16);
+    pub const MOD: Self = Self(30i64 as u16);
+    pub const LT: Self = Self(31i64 as u16);
+    pub const LTE: Self = Self(32i64 as u16);
+    pub const EQ: Self = Self(33i64 as u16);
+    pub const NE: Self = Self(34i64 as u16);
+    pub const AND: Self = Self(35i64 as u16);
+    pub const OR: Self = Self(36i64 as u16);
+    pub const SCALE: Self = Self(37i64 as u16);
+    pub const SCALE_INV: Self = Self(38i64 as u16);
+    pub const ELEMENT_ACCESS: Self = Self(39i64 as u16);
+    pub const CONVERT_VALUE: Self = Self(40i64 as u16);
+    pub const REINTERPRET_INSTANCE: Self = Self(41i64 as u16);
+    pub const GET_BLACKBOARD_REFERENCE: Self = Self(42i64 as u16);
+    pub const SET_BLACKBOARD_REFERENCE: Self = Self(43i64 as u16);
+    pub const LAST_SERIALIZED_CODE: Self = Self(44i64 as u16);
+    pub const NEGATE_INT: Self = Self(45i64 as u16);
+    pub const NEGATE_FLOAT: Self = Self(46i64 as u16);
+    pub const NEGATE_VEC2: Self = Self(47i64 as u16);
+    pub const NEGATE_VEC3: Self = Self(48i64 as u16);
+    pub const NEGATE_VEC4: Self = Self(49i64 as u16);
+    pub const ADD_INT: Self = Self(50i64 as u16);
+    pub const ADD_FLOAT: Self = Self(51i64 as u16);
+    pub const ADD_STRING: Self = Self(52i64 as u16);
+    pub const ADD_VEC2: Self = Self(53i64 as u16);
+    pub const ADD_VEC3: Self = Self(54i64 as u16);
+    pub const ADD_VEC3WS_VEC3: Self = Self(55i64 as u16);
+    pub const ADD_VEC3_VEC3WS: Self = Self(56i64 as u16);
+    pub const ADD_VEC4: Self = Self(57i64 as u16);
+    pub const ADD_GAMETIME_FLOAT: Self = Self(58i64 as u16);
+    pub const ADD_FLOAT_GAMETIME: Self = Self(59i64 as u16);
+    pub const SUB_INT: Self = Self(60i64 as u16);
+    pub const SUB_FLOAT: Self = Self(61i64 as u16);
+    pub const SUB_VEC2: Self = Self(62i64 as u16);
+    pub const SUB_VEC3: Self = Self(63i64 as u16);
+    pub const SUB_VEC3WS_VEC3: Self = Self(64i64 as u16);
+    pub const SUB_VEC3WS_VEC3WS: Self = Self(65i64 as u16);
+    pub const SUB_VEC4: Self = Self(66i64 as u16);
+    pub const SUB_GAMETIME_FLOAT: Self = Self(67i64 as u16);
+    pub const SUB_GAMETIME: Self = Self(68i64 as u16);
+    pub const MUL_INT: Self = Self(69i64 as u16);
+    pub const MUL_FLOAT: Self = Self(70i64 as u16);
+    pub const DIV_FLOAT: Self = Self(71i64 as u16);
+    pub const MOD_INT: Self = Self(72i64 as u16);
+    pub const MOD_FLOAT: Self = Self(73i64 as u16);
+    pub const LT_INT: Self = Self(74i64 as u16);
+    pub const LT_FLOAT: Self = Self(75i64 as u16);
+    pub const LT_GAMETIME: Self = Self(76i64 as u16);
+    pub const LTE_INT: Self = Self(77i64 as u16);
+    pub const LTE_FLOAT: Self = Self(78i64 as u16);
+    pub const LTE_GAMETIME: Self = Self(79i64 as u16);
+    pub const EQ_BOOL: Self = Self(80i64 as u16);
+    pub const EQ_INT: Self = Self(81i64 as u16);
+    pub const EQ_FLOAT: Self = Self(82i64 as u16);
+    pub const EQ_VEC2: Self = Self(83i64 as u16);
+    pub const EQ_VEC3: Self = Self(84i64 as u16);
+    pub const EQ_VEC3WS: Self = Self(85i64 as u16);
+    pub const EQ_VEC4: Self = Self(86i64 as u16);
+    pub const EQ_STRING: Self = Self(87i64 as u16);
+    pub const EQ_ENTITY_NAME: Self = Self(88i64 as u16);
+    pub const EQ_SCHEMA_ENUM: Self = Self(89i64 as u16);
+    pub const EQ_EHANDLE: Self = Self(90i64 as u16);
+    pub const EQ_PANEL_HANDLE: Self = Self(91i64 as u16);
+    pub const EQ_OPAQUE_HANDLE: Self = Self(92i64 as u16);
+    pub const EQ_TEST_HANDLE: Self = Self(93i64 as u16);
+    pub const EQ_COLOR_RGB: Self = Self(94i64 as u16);
+    pub const EQ_ARRAY: Self = Self(95i64 as u16);
+    pub const EQ_GAMETIME: Self = Self(96i64 as u16);
+    pub const NE_BOOL: Self = Self(97i64 as u16);
+    pub const NE_INT: Self = Self(98i64 as u16);
+    pub const NE_FLOAT: Self = Self(99i64 as u16);
+    pub const NE_VEC2: Self = Self(100i64 as u16);
+    pub const NE_VEC3: Self = Self(101i64 as u16);
+    pub const NE_VEC3WS: Self = Self(102i64 as u16);
+    pub const NE_VEC4: Self = Self(103i64 as u16);
+    pub const NE_STRING: Self = Self(104i64 as u16);
+    pub const NE_ENTITY_NAME: Self = Self(105i64 as u16);
+    pub const NE_SCHEMA_ENUM: Self = Self(106i64 as u16);
+    pub const NE_EHANDLE: Self = Self(107i64 as u16);
+    pub const NE_PANEL_HANDLE: Self = Self(108i64 as u16);
+    pub const NE_OPAQUE_HANDLE: Self = Self(109i64 as u16);
+    pub const NE_TEST_HANDLE: Self = Self(110i64 as u16);
+    pub const NE_COLOR_RGB: Self = Self(111i64 as u16);
+    pub const NE_ARRAY: Self = Self(112i64 as u16);
+    pub const NE_GAMETIME: Self = Self(113i64 as u16);
+    pub const SCALE_VEC3: Self = Self(114i64 as u16);
+    pub const SCALE_VEC2: Self = Self(115i64 as u16);
+    pub const SCALE_VEC4: Self = Self(116i64 as u16);
+    pub const SCALE_INV_VEC3: Self = Self(117i64 as u16);
+    pub const SCALE_INV_VEC2: Self = Self(118i64 as u16);
+    pub const SCALE_INV_VEC4: Self = Self(119i64 as u16);
+    pub const ELEMENT_ACCESS_VEC2: Self = Self(120i64 as u16);
+    pub const ELEMENT_ACCESS_VEC3: Self = Self(121i64 as u16);
+    pub const ELEMENT_ACCESS_VEC3WS: Self = Self(122i64 as u16);
+    pub const ELEMENT_ACCESS_VEC4: Self = Self(123i64 as u16);
+    pub const ELEMENT_ACCESS_COLOR_RGB: Self = Self(124i64 as u16);
+    pub const GET_CONST_INLINE_STORAGE: Self = Self(125i64 as u16);
+}
+
+impl crate::schema::SchemaRead for PulseInstructionCode_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u16::from_ne_bytes(object.read_value::<2>(ValueType::Enum16)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for PulseInstructionCode_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum16, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for PulseInstructionCode_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for PulseInstructionCode_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for PulseInstructionCode_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for PulseInstructionCode_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

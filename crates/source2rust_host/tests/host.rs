@@ -1,7 +1,7 @@
 use std::cell::Cell;
 use std::ffi::{CStr, c_char, c_void};
 
-use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RSchemaApi};
+use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RSchemaApi, S2RSchemaObject};
 use source2rust_host::players::get_player_controller_handle;
 use source2rust_host::{ApiError, clear_host, init_host, schema::*};
 
@@ -15,8 +15,10 @@ thread_local! {
     static MISSING_INTERFACE: Cell<&'static CStr> = const { Cell::new(c"S2RPlayerApi") };
 }
 
-unsafe fn check_arguments(handle: i32, class: *const c_char, field: *const c_char) {
-    assert_eq!(handle, i32::MIN + 17);
+unsafe fn check_arguments(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char) {
+    let object = unsafe { &*object };
+    assert_eq!(object.entity_handle, i32::MIN + 17);
+    assert_eq!(object.path_length, 0);
     assert_eq!(unsafe { CStr::from_ptr(class) }, c"CBaseEntity");
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"test_field");
     CALLS.set(CALLS.get() + 1);
@@ -24,16 +26,22 @@ unsafe fn check_arguments(handle: i32, class: *const c_char, field: *const c_cha
 
 macro_rules! callbacks {
     ($get:ident, $set:ident, $ty:ty, $state:ident) => {
-        unsafe extern "C" fn $get(handle: i32, class: *const c_char, field: *const c_char, out: *mut $ty) -> bool {
-            unsafe { check_arguments(handle, class, field) };
+        unsafe extern "C" fn $get(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, out: *mut $ty) -> bool {
+            unsafe { check_arguments(object, class, field) };
             if FAIL.get() {
                 return false;
             }
             unsafe { out.write($state.get()) };
             true
         }
-        unsafe extern "C" fn $set(handle: i32, class: *const c_char, field: *const c_char, value: $ty, change: bool) -> bool {
-            unsafe { check_arguments(handle, class, field) };
+        unsafe extern "C" fn $set(
+            object: *const S2RSchemaObject,
+            class: *const c_char,
+            field: *const c_char,
+            value: $ty,
+            change: bool,
+        ) -> bool {
+            unsafe { check_arguments(object, class, field) };
             if FAIL.get() {
                 return false;
             }
@@ -47,6 +55,65 @@ macro_rules! callbacks {
 callbacks!(get_int, set_int, i32, INT);
 callbacks!(get_float, set_float, f32, FLOAT);
 callbacks!(get_bool, set_bool, u8, BOOL);
+
+unsafe fn metadata_field(class: *const c_char, field: *const c_char) -> Option<i32> {
+    if FAIL.get() || unsafe { CStr::from_ptr(class) } != c"Example" {
+        return None;
+    }
+    match unsafe { CStr::from_ptr(field) }.to_bytes() {
+        b"zero" => Some(0),
+        b"wide" => Some(70000),
+        _ => None,
+    }
+}
+
+unsafe extern "C" fn get_offset(class: *const c_char, field: *const c_char, output: *mut i32) -> bool {
+    let Some(offset) = (unsafe { metadata_field(class, field) }) else {
+        return false;
+    };
+    unsafe { output.write(offset) };
+    true
+}
+
+unsafe extern "C" fn get_field_size(class: *const c_char, field: *const c_char, output: *mut i32) -> bool {
+    if unsafe { metadata_field(class, field) }.is_none() {
+        return false;
+    }
+    unsafe { output.write(8) };
+    true
+}
+
+unsafe extern "C" fn class_exists(class: *const c_char, output: *mut u8) -> bool {
+    if FAIL.get() {
+        return false;
+    }
+    unsafe { output.write(u8::from(CStr::from_ptr(class) == c"Example")) };
+    true
+}
+
+unsafe extern "C" fn get_class_size(class: *const c_char, output: *mut i32) -> bool {
+    if FAIL.get() || unsafe { CStr::from_ptr(class) } != c"Example" {
+        return false;
+    }
+    unsafe { output.write(131072) };
+    true
+}
+
+unsafe extern "C" fn has_field(class: *const c_char, field: *const c_char, output: *mut u8) -> bool {
+    if FAIL.get() {
+        return false;
+    }
+    unsafe { output.write(u8::from(metadata_field(class, field).is_some())) };
+    true
+}
+
+unsafe extern "C" fn is_networked(class: *const c_char, field: *const c_char, output: *mut u8) -> bool {
+    let Some(offset) = (unsafe { metadata_field(class, field) }) else {
+        return false;
+    };
+    unsafe { output.write(u8::from(offset != 0)) };
+    true
+}
 
 static PLAYER: S2RPlayerApi = S2RPlayerApi {
     get_player_controller_handle: None,
@@ -65,6 +132,22 @@ static SCHEMA: S2RSchemaApi = S2RSchemaApi {
     schema_set_int: Some(set_int),
     schema_set_float: Some(set_float),
     schema_set_bool: Some(set_bool),
+    schema_get_handle: None,
+    schema_set_handle: None,
+    schema_is_valid: None,
+    schema_read: None,
+    schema_write: None,
+    schema_read_string: None,
+    schema_write_string: None,
+    schema_collection_count: None,
+    schema_collection_edit: None,
+    schema_state_changed: None,
+    schema_get_offset: Some(get_offset),
+    schema_get_class_size: Some(get_class_size),
+    schema_get_field_size: Some(get_field_size),
+    schema_class_exists: Some(class_exists),
+    schema_has_field: Some(has_field),
+    schema_is_networked: Some(is_networked),
 };
 
 unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
@@ -190,4 +273,35 @@ fn scalar_access_preserves_values_and_reports_failures() {
     assert_eq!((INT.get(), FLOAT.get(), BOOL.get()), (0, 0.0, 0));
     FAIL.set(false);
     clear_host();
+}
+
+#[test]
+fn metadata_distinguishes_missing_fields_zero_offsets_and_query_failures() {
+    clear_host();
+    assert!(unsafe { init_host(&host()) });
+    assert_eq!(schema_class_exists("Example"), Ok(true));
+    assert_eq!(schema_class_exists("Missing"), Ok(false));
+    assert_eq!(schema_get_class_size("Example"), Ok(131072));
+    assert_eq!(schema_get_class_size("Missing"), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(schema_get_offset("Example", "zero"), Ok(0));
+    assert_eq!(schema_get_offset("Example", "wide"), Ok(70000));
+    assert_eq!(schema_get_field_size("Example", "zero"), Ok(8));
+    assert_eq!(schema_has_field("Example", "zero"), Ok(true));
+    assert_eq!(schema_has_field("Example", "missing"), Ok(false));
+    assert_eq!(schema_has_field("Missing", "zero"), Ok(false));
+    assert_eq!(schema_get_offset("Example", "missing"), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(schema_get_field_size("Example", "missing"), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(schema_is_networked("Example", "zero"), Ok(false));
+    assert_eq!(schema_is_networked("Example", "wide"), Ok(true));
+    assert_eq!(schema_is_networked("Example", "missing"), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(schema_class_exists(""), Err(ApiError::InvalidString));
+    assert_eq!(schema_has_field("Example", "bad\0field"), Err(ApiError::InvalidString));
+
+    FAIL.set(true);
+    assert_eq!(schema_class_exists("Example"), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(schema_has_field("Example", "zero"), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(schema_is_networked("Example", "zero"), Err(ApiError::SchemaAccessFailed));
+    FAIL.set(false);
+    clear_host();
+    assert_eq!(schema_get_class_size("Example"), Err(ApiError::NotInitialized));
 }

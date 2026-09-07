@@ -1,7 +1,65 @@
+//! Generated fields and typed object access.
+//!
+//! Getters and setters return a result; setters notify the game for networked fields.
+//! Object paths resolve from the entity handle on each access.
+//!
+//! ```no_run
+//! use source2rust_sdk::{ApiError, CCSPlayerController};
+//!
+//! fn update_player(player: &CCSPlayerController) -> Result<(), ApiError> {
+//!     let pawn = player.pawn();
+//!     pawn.set_health(10)?;
+//!     pawn.set_gravity_scale(1.0)?;
+//!     pawn.set_takes_damage(true)?;
+//!     pawn.c_body_component().scene_node().set_scale(0.1)?;
+//!     Ok(())
+//! }
+//! ```
+
+//! Runtime metadata queries do not require an entity:
+//! ```no_run
+//! use source2rust_sdk::{ApiError, schema};
+//!
+//! fn inspect_health() -> Result<(), ApiError> {
+//!     if schema::schema_has_field("CCSPlayerPawn", "m_iHealth")? {
+//!         let offset = schema::schema_get_offset("CCSPlayerPawn", "m_iHealth")?;
+//!         let size = schema::schema_get_field_size("CCSPlayerPawn", "m_iHealth")?;
+//!         let networked = schema::schema_is_networked("CCSPlayerPawn", "m_iHealth")?;
+//!         println!("Health: offset={offset}, size={size}, networked={networked}");
+//!     }
+//!     Ok(())
+//! }
+//! ```
+//!
+//! Manual access with a separate network notification:
+//! ```no_run
+//! use source2rust_sdk::{ApiError, CCSPlayerController, schema::SchemaField};
+//!
+//! fn update_health(player: &CCSPlayerController) -> Result<(), ApiError> {
+//!     const HEALTH: SchemaField<i32> = SchemaField::new(c"CBaseEntity", c"m_iHealth");
+//!     let pawn = player.pawn();
+//!     HEALTH.set(pawn.schema(), &75, false)?;
+//!     HEALTH.state_changed(pawn.schema())?;
+//!     Ok(())
+//! }
+//! ```
+
 #[rustfmt::skip]
 pub mod generated;
 
-pub use source2rust_host::schema::{schema_get_bool, schema_get_float, schema_get_int, schema_set_bool, schema_set_float, schema_set_int};
+mod collections;
+mod schema_types;
+mod values;
+pub use collections::{SchemaArray, SchemaVector};
+pub use generated::enum_types as enums;
+pub use generated::wrappers;
+pub use schema_types::{EntityHandle, SchemaField};
+pub use values::*;
+
+pub use source2rust_host::schema::{
+    SchemaObject, schema_class_exists, schema_get_bool, schema_get_class_size, schema_get_field_size, schema_get_float, schema_get_int,
+    schema_get_offset, schema_has_field, schema_is_networked, schema_set_bool, schema_set_float, schema_set_int,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TypeCategory {
@@ -32,7 +90,7 @@ pub struct SchemaType {
 }
 
 #[derive(Debug)]
-pub struct SchemaField {
+pub struct SchemaFieldInfo {
     pub name: &'static str,
     pub ty: SchemaType,
 }
@@ -41,7 +99,7 @@ pub struct SchemaField {
 pub struct SchemaClass {
     pub name: &'static str,
     pub parent: Option<&'static str>,
-    pub fields: &'static [SchemaField],
+    pub fields: &'static [SchemaFieldInfo],
 }
 
 #[derive(Debug)]

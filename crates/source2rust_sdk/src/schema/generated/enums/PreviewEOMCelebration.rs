@@ -32,3 +32,81 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "VYPA_DEFEAT", value: 0x16 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct PreviewEOMCelebration(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl PreviewEOMCelebration {
+    pub const INVALID: Self = Self(-1i64 as u32);
+    pub const WALKUP: Self = Self(0i64 as u32);
+    pub const PUNCHING: Self = Self(1i64 as u32);
+    pub const SWAGGER: Self = Self(2i64 as u32);
+    pub const DROPDOWN: Self = Self(3i64 as u32);
+    pub const STRETCH: Self = Self(4i64 as u32);
+    pub const SWAT_FEMALE: Self = Self(5i64 as u32);
+    pub const MASK_F: Self = Self(6i64 as u32);
+    pub const GUERILLA: Self = Self(7i64 as u32);
+    pub const GUERILLA02: Self = Self(8i64 as u32);
+    pub const GENDARMERIE: Self = Self(9i64 as u32);
+    pub const SCUBA_FEMALE: Self = Self(10i64 as u32);
+    pub const SCUBA_MALE: Self = Self(11i64 as u32);
+    pub const AVA_DEFEAT: Self = Self(12i64 as u32);
+    pub const GENDARMERIE_DEFEAT: Self = Self(13i64 as u32);
+    pub const MAE_DEFEAT: Self = Self(14i64 as u32);
+    pub const RICKSAW_DEFEAT: Self = Self(15i64 as u32);
+    pub const SCUBA_FEMALE_DEFEAT: Self = Self(16i64 as u32);
+    pub const SCUBA_MALE_DEFEAT: Self = Self(17i64 as u32);
+    pub const CRASSWATER_DEFEAT: Self = Self(18i64 as u32);
+    pub const DARRYL_DEFEAT: Self = Self(19i64 as u32);
+    pub const DOCTOR_DEFEAT: Self = Self(20i64 as u32);
+    pub const MUHLIK_DEFEAT: Self = Self(21i64 as u32);
+    pub const VYPA_DEFEAT: Self = Self(22i64 as u32);
+}
+
+impl crate::schema::SchemaRead for PreviewEOMCelebration {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for PreviewEOMCelebration {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for PreviewEOMCelebration {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for PreviewEOMCelebration {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for PreviewEOMCelebration {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for PreviewEOMCelebration {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

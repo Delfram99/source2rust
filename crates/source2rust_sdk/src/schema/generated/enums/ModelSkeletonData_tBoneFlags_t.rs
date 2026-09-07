@@ -30,3 +30,79 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "FLAG_PROCEDURAL", value: 0x400000 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ModelSkeletonData_tBoneFlags_t(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl ModelSkeletonData_tBoneFlags_t {
+    pub const FLAG_NO_BONE_FLAGS: Self = Self(0i64 as u32);
+    pub const FLAG_BONEFLEXDRIVER: Self = Self(4i64 as u32);
+    pub const FLAG_CLOTH: Self = Self(8i64 as u32);
+    pub const FLAG_PHYSICS: Self = Self(16i64 as u32);
+    pub const FLAG_ATTACHMENT: Self = Self(32i64 as u32);
+    pub const FLAG_ANIMATION: Self = Self(64i64 as u32);
+    pub const FLAG_MESH: Self = Self(128i64 as u32);
+    pub const FLAG_HITBOX: Self = Self(256i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD0: Self = Self(1024i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD1: Self = Self(2048i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD2: Self = Self(4096i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD3: Self = Self(8192i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD4: Self = Self(16384i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD5: Self = Self(32768i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD6: Self = Self(65536i64 as u32);
+    pub const FLAG_BONE_USED_BY_VERTEX_LOD7: Self = Self(131072i64 as u32);
+    pub const FLAG_BONE_MERGE_READ: Self = Self(262144i64 as u32);
+    pub const FLAG_BONE_MERGE_WRITE: Self = Self(524288i64 as u32);
+    pub const FLAG_ALL_BONE_FLAGS: Self = Self(1048575i64 as u32);
+    pub const BLEND_PREALIGNED: Self = Self(1048576i64 as u32);
+    pub const FLAG_RIGIDLENGTH: Self = Self(2097152i64 as u32);
+    pub const FLAG_PROCEDURAL: Self = Self(4194304i64 as u32);
+}
+
+impl crate::schema::SchemaRead for ModelSkeletonData_tBoneFlags_t {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for ModelSkeletonData_tBoneFlags_t {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for ModelSkeletonData_tBoneFlags_t {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for ModelSkeletonData_tBoneFlags_t {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for ModelSkeletonData_tBoneFlags_t {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for ModelSkeletonData_tBoneFlags_t {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

@@ -10,7 +10,7 @@ pub mod players;
 pub mod schema;
 
 pub use error::ApiError;
-pub use host::{clear_host, init_host, is_initialized, log, string_from_c_ptr};
+pub use host::{clear_host, init_host, is_initialized, log, string_from_c_ptr, with_c_str};
 
 #[doc(hidden)]
 pub use inventory as __inventory;

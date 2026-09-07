@@ -30,3 +30,79 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "NAV_AREA_LINK_AUTO_ADJUST", value: 0x100000 },
     ],
 };
+
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct NavAttributeDynamicType(pub u32);
+
+#[allow(non_upper_case_globals)]
+impl NavAttributeDynamicType {
+    pub const NAV_AREA_NONE: Self = Self(0i64 as u32);
+    pub const NAV_AREA_UNDER_WATER: Self = Self(1i64 as u32);
+    pub const NAV_AREA_UNDER_WATER_DEEP: Self = Self(2i64 as u32);
+    pub const NAV_AREA_EXTERNALLY_CREATED: Self = Self(4i64 as u32);
+    pub const NAV_AREA_SHOULD_BE_DESTROYED: Self = Self(8i64 as u32);
+    pub const NAV_AREA_CREATED_BY_OBSTACLE_MGR: Self = Self(16i64 as u32);
+    pub const NAV_AREA_SPLIT_BY_OBSTACLE_MGR: Self = Self(32i64 as u32);
+    pub const NAV_AREA_SPLIT_OBS_CONTAINED: Self = Self(64i64 as u32);
+    pub const NAV_AREA_SPLIT_OBS_BASE_CONTAINED: Self = Self(128i64 as u32);
+    pub const NAV_AREA_HAS_LADDERS: Self = Self(256i64 as u32);
+    pub const NAV_AREA_NAV_LINK: Self = Self(512i64 as u32);
+    pub const NAV_AREA_NAV_LINK_TERMINUS: Self = Self(1024i64 as u32);
+    pub const NAV_AREA_CONNECTED_TO_NAV_LINK_OUT: Self = Self(2048i64 as u32);
+    pub const NAV_AREA_CONNECTED_TO_NAV_LINK_IN: Self = Self(4096i64 as u32);
+    pub const NAV_AREA_MOVABLE: Self = Self(8192i64 as u32);
+    pub const NAV_AREA_DOCK: Self = Self(16384i64 as u32);
+    pub const NAV_AREA_DOCKING_CANDIDATE: Self = Self(32768i64 as u32);
+    pub const NAV_AREA_BOUNDARY: Self = Self(65536i64 as u32);
+    pub const NAV_AREA_HAS_TACTICAL_SEARCH_ANNOTATIONS: Self = Self(131072i64 as u32);
+    pub const NAV_AREA_DEFORMABLE: Self = Self(262144i64 as u32);
+    pub const NAV_AREA_DEFORMABLE_DOCK: Self = Self(524288i64 as u32);
+    pub const NAV_AREA_LINK_AUTO_ADJUST: Self = Self(1048576i64 as u32);
+}
+
+impl crate::schema::SchemaRead for NavAttributeDynamicType {
+    fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        Ok(Self(u32::from_ne_bytes(object.read_value::<4>(ValueType::Enum32)?)))
+    }
+}
+
+impl crate::schema::SchemaWrite for NavAttributeDynamicType {
+    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
+        use source2rust_host::schema::ValueType;
+        object.write_value(ValueType::Enum32, &self.0.to_ne_bytes(), change_state)
+    }
+}
+
+impl core::ops::BitOr for NavAttributeDynamicType {
+    type Output = Self;
+
+    fn bitor(self, rhs: Self) -> Self {
+        Self(self.0 | rhs.0)
+    }
+}
+
+impl core::ops::BitAnd for NavAttributeDynamicType {
+    type Output = Self;
+
+    fn bitand(self, rhs: Self) -> Self {
+        Self(self.0 & rhs.0)
+    }
+}
+
+impl core::ops::BitXor for NavAttributeDynamicType {
+    type Output = Self;
+
+    fn bitxor(self, rhs: Self) -> Self {
+        Self(self.0 ^ rhs.0)
+    }
+}
+
+impl core::ops::Not for NavAttributeDynamicType {
+    type Output = Self;
+
+    fn not(self) -> Self {
+        Self(!self.0)
+    }
+}

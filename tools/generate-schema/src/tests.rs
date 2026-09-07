@@ -2,8 +2,54 @@ use crate::{emit, headers, model, select, write_output};
 use std::collections::BTreeMap;
 use std::fs;
 
+#[test]
+fn generated_accessors_keep_field_types_inheritance_and_unique_names() {
+    let schema = schema(&[
+        "class CEntityInstance\n{\n};",
+        "class CBaseEntity : public CEntityInstance\n{\nint32 m_iHealth;\nfloat32 m_flScale;\nbool m_bTakesDamage;\nint32 m_health;\nint32 m_Class;\nuint32 m_nFlags;\n};",
+        "class Pawn : public CBaseEntity\n{\nBody* m_CBodyComponent;\n};",
+        "class Body\n{\nInline m_inline;\n};",
+        "class Inline\n{\nfloat32 m_flValue;\n};",
+        "class Controller : public CBaseEntity\n{\nCHandle< Pawn > m_hPawn;\n};",
+    ]);
+    let files = emit::generate(&schema).unwrap();
+    let entity = &files["wrappers/CBaseEntity.rs"];
+    assert!(entity.contains("fn health(&self) -> Result<i32, crate::ApiError>"));
+    assert!(entity.contains("fn set_health(&self, value: i32) -> Result<(), crate::ApiError>"));
+    assert!(entity.contains("fn health_2(&self)"));
+    assert!(entity.contains("fn takes_damage(&self) -> Result<bool, crate::ApiError>"));
+    assert!(entity.contains("fn flags(&self) -> Result<u32, crate::ApiError>"));
+    assert!(files["classes/CBaseEntity.rs"].contains("pub const CLASS_2:"));
+    assert!(files["classes/CBaseEntity.rs"].contains("c\"CBaseEntity\", c\"m_iHealth\""));
+    assert!(files["wrappers/Pawn.rs"].contains("type Target = super::CBaseEntity;"));
+    assert!(files["wrappers/Pawn.rs"].contains("fn c_body_component(&self) -> super::Body"));
+    assert!(files["wrappers/Controller.rs"].contains("self.object().entity("));
+    assert!(files["wrappers/Body.rs"].contains("self.object().follow("));
+    assert!(!files.values().any(|file| file.contains("unsafe {")));
+}
+
 fn schema(definitions: &[&str]) -> model::Schema {
     headers::convert(definitions.iter().map(|text| headers::parse(text).unwrap()).collect()).unwrap()
+}
+
+#[test]
+fn generates_nested_collections_strings_math_and_open_enum_values() {
+    let schema = schema(&[
+        "enum Flags : uint64\n{\nAll = -1,\nAlias = -1,\n};",
+        "class Example\n{\nuint64 m_nWide;\nfloat64 m_flDouble;\nFlags m_Flags;\nchar[8] m_Name;\nchar* m_Text;\nCTransform m_Transform;\nCUtlVector< Flags >[2] m_Values;\nCStrongHandle< Resource > m_Resource;\n};",
+    ]);
+    let files = emit::generate(&schema).unwrap();
+    let wrapper = &files["wrappers/Example.rs"];
+    assert!(wrapper.contains("fn wide(&self) -> Result<u64"));
+    assert!(wrapper.contains("fn double(&self) -> Result<f64"));
+    assert!(wrapper.contains("fn set_name(&self, value: &str)"));
+    assert!(wrapper.contains("fn text(&self) -> Result<String"));
+    assert!(!wrapper.contains("fn set_text("));
+    assert!(!wrapper.contains("fn set_resource("));
+    assert!(wrapper.contains("SchemaArray<crate::schema::SchemaVector<crate::schema::enums::Flags>>"));
+    assert!(wrapper.contains("fn set_transform(&self, value: crate::schema::Transform)"));
+    assert!(files["enums/Flags.rs"].contains("pub struct Flags(pub u64)"));
+    assert!(files["enums/Flags.rs"].contains("pub const Alias: Self = Self(-1i64 as u64)"));
 }
 
 #[test]
@@ -162,7 +208,10 @@ fn loads_all_modules_prefers_server_and_keeps_additional_enums() {
 fn regeneration_removes_stale_generated_files_and_protects_manual_files() {
     let root = std::env::temp_dir().join(format!("source2rust-schema-test-{}", std::process::id()));
     fs::create_dir_all(&root).unwrap();
-    let old = BTreeMap::from([("classes/Old.rs".into(), format!("{}old\n", emit::HEADER))]);
+    let old = BTreeMap::from([
+        ("classes/Old.rs".into(), format!("{}old\n", emit::HEADER)),
+        ("wrappers/Old.rs".into(), format!("{}wrapper\n", emit::HEADER)),
+    ]);
     write_output(&root, &old, false).unwrap();
     fs::write(root.join("classes/Old.rs"), old["classes/Old.rs"].replace('\n', "\r\n")).unwrap();
     write_output(&root, &old, true).unwrap();
@@ -171,13 +220,14 @@ fn regeneration_removes_stale_generated_files_and_protects_manual_files() {
     assert!(root.join("classes/Old.rs").exists());
     write_output(&root, &new, false).unwrap();
     assert!(!root.join("classes/Old.rs").exists());
+    assert!(!root.join("wrappers/Old.rs").exists());
     fs::write(root.join("classes/Manual.rs"), "manual").unwrap();
     assert!(write_output(&root, &old, false).is_err());
     assert_eq!(fs::read_to_string(root.join("classes/Manual.rs")).unwrap(), "manual");
     for file in ["classes/New.rs", "classes/Manual.rs"] {
         fs::remove_file(root.join(file)).unwrap();
     }
-    for dir in ["classes", "enums"] {
+    for dir in ["classes", "enums", "wrappers"] {
         fs::remove_dir(root.join(dir)).unwrap();
     }
     fs::remove_dir(root).unwrap();

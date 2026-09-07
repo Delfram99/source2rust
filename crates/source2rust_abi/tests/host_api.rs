@@ -1,5 +1,7 @@
 use core::mem::{align_of, offset_of, size_of};
-use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi};
+use source2rust_abi::{
+    API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi, S2RSchemaField, S2RSchemaObject,
+};
 
 #[test]
 #[cfg(target_pointer_width = "64")]
@@ -28,7 +30,7 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RListenerApi, unregister_listener), 8);
     assert_eq!(offset_of!(S2RListenerApi, register_listener_with_priority), 16);
 
-    assert_eq!(size_of::<S2RSchemaApi>(), 48);
+    assert_eq!(size_of::<S2RSchemaApi>(), 176);
     assert_eq!(align_of::<S2RSchemaApi>(), 8);
     assert_eq!(offset_of!(S2RSchemaApi, schema_get_int), 0);
     assert_eq!(offset_of!(S2RSchemaApi, schema_get_float), 8);
@@ -36,4 +38,21 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RSchemaApi, schema_set_int), 24);
     assert_eq!(offset_of!(S2RSchemaApi, schema_set_float), 32);
     assert_eq!(offset_of!(S2RSchemaApi, schema_set_bool), 40);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_get_handle), 48);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_set_handle), 56);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_is_valid), 64);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_state_changed), 120);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_get_offset), 128);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_get_class_size), 136);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_get_field_size), 144);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_class_exists), 152);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_has_field), 160);
+    assert_eq!(offset_of!(S2RSchemaApi, schema_is_networked), 168);
+    assert_eq!(offset_of!(S2RSchemaField, index), 16);
+    assert_eq!(size_of::<S2RSchemaField>(), 24);
+    assert_eq!(offset_of!(S2RSchemaField, field_name), 8);
+    assert_eq!(size_of::<S2RSchemaObject>(), 24);
+    assert_eq!(offset_of!(S2RSchemaObject, entity_handle), 0);
+    assert_eq!(offset_of!(S2RSchemaObject, path), 8);
+    assert_eq!(offset_of!(S2RSchemaObject, path_length), 16);
 }
