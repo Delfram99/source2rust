@@ -23,6 +23,11 @@ include = [
     "s2r_abi_fingerprint",
     "s2r_core_start",
     "s2r_core_stop",
+    "s2r_listener_register",
+    "s2r_listener_register_with_priority",
+    "s2r_listener_unregister",
+    "s2r_listener_collect",
+    "s2r_listener_count",
 ]
 
 [fn]

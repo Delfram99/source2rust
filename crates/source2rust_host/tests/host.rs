@@ -1,7 +1,7 @@
 use std::cell::Cell;
 use std::ffi::{CStr, c_char, c_void};
 
-use source2rust_abi::{API_VERSION, S2RHostApi, S2RSchemaApi};
+use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RSchemaApi};
 use source2rust_host::{ApiError, clear_host, init_host, schema::*};
 
 thread_local! {
@@ -55,10 +55,19 @@ static SCHEMA: S2RSchemaApi = S2RSchemaApi {
     schema_set_bool: Some(set_bool),
 };
 
+static LISTENER: S2RListenerApi = S2RListenerApi {
+    register_listener: None,
+    unregister_listener: None,
+    register_listener_with_priority: None,
+};
+
 unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
-    assert_eq!(unsafe { CStr::from_ptr(name) }, c"S2RSchemaApi");
     assert_eq!(version, API_VERSION as i32);
-    (&raw const SCHEMA).cast()
+    match unsafe { CStr::from_ptr(name) }.to_bytes() {
+        b"S2RSchemaApi" => (&raw const SCHEMA).cast(),
+        b"S2RListenerApi" => (&raw const LISTENER).cast(),
+        _ => core::ptr::null(),
+    }
 }
 
 unsafe extern "C" fn no_interface(_: *const c_char, _: i32) -> *const c_void {
@@ -189,8 +198,12 @@ fn missing_callback_is_reported() {
         schema_set_int: None,
         ..SCHEMA
     };
-    unsafe extern "C" fn incomplete(_: *const c_char, _: i32) -> *const c_void {
-        (&raw const MISSING).cast()
+    unsafe extern "C" fn incomplete(name: *const c_char, version: i32) -> *const c_void {
+        if unsafe { CStr::from_ptr(name) } == c"S2RSchemaApi" {
+            (&raw const MISSING).cast()
+        } else {
+            unsafe { get_interface(name, version) }
+        }
     }
     clear_host();
     assert!(unsafe {
@@ -200,5 +213,9 @@ fn missing_callback_is_reported() {
         })
     });
     assert_eq!(schema_set_int(0, "C", "f", 1, false), Err(ApiError::FunctionNotAvailable));
+    assert_eq!(
+        unsafe { source2rust_host::events::listeners::register_listener(0, core::ptr::null()) },
+        Err(ApiError::FunctionNotAvailable)
+    );
     clear_host();
 }

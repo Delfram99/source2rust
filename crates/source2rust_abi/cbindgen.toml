@@ -24,8 +24,10 @@ include = [
     "LOG_INFO",
     "LOG_WARN",
     "LOG_ERROR",
+    "LISTENER_COUNT",
     "S2RHostApi",
     "S2RSchemaApi",
+    "S2RListenerApi",
 ]
 
 [fn]

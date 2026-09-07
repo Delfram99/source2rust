@@ -2,6 +2,8 @@
   "sdk": "cs2",
   "cxx_standard": "c++20",
   "project_sources": [
+    "cpp/core/clients.cpp",
+    "cpp/core/entity_listener.cpp",
     "cpp/core/host_api_init.cpp",
     "cpp/core/logger.cpp",
     "cpp/core/sdk/schema.cpp",

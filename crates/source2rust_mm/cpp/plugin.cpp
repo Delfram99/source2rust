@@ -1,5 +1,6 @@
 #include "plugin.hpp"
 
+#include "core/dispatch.hpp"
 #include "core/logger.hpp"
 #include "core/utils/utils.hpp"
 #include "rust_abi_layout.inl"
@@ -8,6 +9,10 @@
 #include "entity2/entitysystem.h"
 
 #include <cstdint>
+
+class GameSessionConfiguration_t
+{
+};
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
@@ -27,11 +32,56 @@ namespace source2rust
 Source2RustPlugin gPlugin;
 
 Source2RustPlugin::Source2RustPlugin()
+    : m_GameFrame(&IServerGameDLL::GameFrame, this, nullptr, &Source2RustPlugin::Hook_GameFrame),
+      m_StartupServer(&INetworkServerService::StartupServer, this, nullptr, &Source2RustPlugin::Hook_StartupServer),
+      m_OnClientConnected(&IServerGameClients::OnClientConnected, this, nullptr, &Source2RustPlugin::Hook_OnClientConnected),
+      m_ClientPutInServer(&IServerGameClients::ClientPutInServer, this, nullptr, &Source2RustPlugin::Hook_ClientPutInServer),
+      m_ClientDisconnect(&IServerGameClients::ClientDisconnect, this, &Source2RustPlugin::Hook_ClientDisconnect, nullptr)
 {
     InitializeHostApi();
 }
 
-bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool /*late*/)
+void Source2RustPlugin::InstallHooks()
+{
+    m_GameFrame.Add(g_pSource2Server);
+    m_StartupServer.Add(g_pNetworkServerService);
+    m_OnClientConnected.Add(g_pSource2GameClients);
+    m_ClientPutInServer.Add(g_pSource2GameClients);
+    m_ClientDisconnect.Add(g_pSource2GameClients);
+}
+
+void Source2RustPlugin::RemoveHooks()
+{
+    m_GameFrame.Remove(g_pSource2Server);
+    m_StartupServer.Remove(g_pNetworkServerService);
+    m_OnClientConnected.Remove(g_pSource2GameClients);
+    m_ClientPutInServer.Remove(g_pSource2GameClients);
+    m_ClientDisconnect.Remove(g_pSource2GameClients);
+}
+
+void Source2RustPlugin::AddEntityListener()
+{
+    CGameEntitySystem* pEntitySystem = GameEntitySystem();
+    if (!pEntitySystem)
+    {
+        Warning("[Source2Rust] Cannot add entity listener: entity system is unavailable\n");
+        return;
+    }
+
+    pEntitySystem->AddListenerEntity(&m_EntityListener);
+}
+
+void Source2RustPlugin::RemoveEntityListener()
+{
+    if (!g_pGameResourceServiceServer)
+        return;
+
+    CGameEntitySystem* pEntitySystem = GameEntitySystem();
+    if (pEntitySystem)
+        pEntitySystem->RemoveListenerEntity(&m_EntityListener);
+}
+
+bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool late)
 {
     PLUGIN_SAVEVARS();
     g_SMAPI->AddListener(this, this);
@@ -46,6 +96,9 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
     GET_V_IFACE_CURRENT(GetEngineFactory, g_pGameResourceServiceServer, IGameResourceService, GAMERESOURCESERVICESERVER_INTERFACE_VERSION);
     GET_V_IFACE_CURRENT(GetEngineFactory, g_pSchemaSystem, ISchemaSystem, SCHEMASYSTEM_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetServerFactory, g_pSource2Server, ISource2Server, SOURCE2SERVER_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetServerFactory, g_pSource2GameClients, IServerGameClients, SOURCE2GAMECLIENTS_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkServerService, INetworkServerService, NETWORKSERVERSERVICE_INTERFACE_VERSION);
 
     if (!s2r_core_start(&m_hostApi))
     {
@@ -54,14 +107,37 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
+    InstallHooks();
+
+    if (late)
+        AddEntityListener();
+
     return true;
 }
 
 bool Source2RustPlugin::Unload(char* /*error*/, size_t /*max_length*/)
 {
+    RemoveHooks();
+    RemoveEntityListener();
     s2r_core_stop();
 
     return true;
+}
+
+KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
+{
+    S2RDispatchListeners<void (*)(bool, bool, bool)>(LISTENER_ON_GAME_FRAME, simulating, bFirstTick, bLastTick);
+
+    return {KHook::Action::Ignore};
+}
+
+KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t&, ISource2WorldSession*,
+                                                          const char* pszMapName)
+{
+    AddEntityListener();
+    S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_STARTUP, pszMapName);
+
+    return {KHook::Action::Ignore};
 }
 
 }  // namespace source2rust

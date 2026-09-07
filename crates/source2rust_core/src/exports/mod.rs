@@ -1,6 +1,8 @@
 use source2rust_abi::{ABI_MAGIC, API_VERSION, S2RHostApi};
 use source2rust_runtime::panic_guard;
 
+pub(crate) mod listeners;
+
 #[unsafe(no_mangle)]
 pub extern "C" fn s2r_abi_fingerprint() -> u64 {
     panic_guard::catch_or_default("abi_fingerprint", || ((ABI_MAGIC as u64) << u32::BITS) | u64::from(API_VERSION))

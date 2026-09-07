@@ -2,11 +2,27 @@
 
 #include "logger.hpp"
 #include "../natives/schema.hpp"
+#include "source2rust_ffi.hpp"
 
 #include <cstring>
 
 namespace source2rust
 {
+
+static bool RegisterListener(int32_t listenerId, const void* callback)
+{
+    return s2r_listener_register(listenerId, callback);
+}
+
+static bool UnregisterListener(int32_t listenerId, const void* callback)
+{
+    return s2r_listener_unregister(listenerId, callback);
+}
+
+static bool RegisterListenerWithPriority(int32_t listenerId, const void* callback, int32_t priority)
+{
+    return s2r_listener_register_with_priority(listenerId, callback, priority);
+}
 
 struct InterfaceEntry
 {
@@ -21,6 +37,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
 
     static const InterfaceEntry kInterfaces[] = {
         {"S2RSchemaApi", &gPlugin.m_schemaApi},
+        {"S2RListenerApi", &gPlugin.m_ListenerApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -42,6 +59,10 @@ void Source2RustPlugin::InitializeHostApi()
     m_schemaApi.schema_set_int = &SchemaSetInt;
     m_schemaApi.schema_set_float = &SchemaSetFloat;
     m_schemaApi.schema_set_bool = &SchemaSetBool;
+
+    m_ListenerApi.register_listener = &RegisterListener;
+    m_ListenerApi.unregister_listener = &UnregisterListener;
+    m_ListenerApi.register_listener_with_priority = &RegisterListenerWithPriority;
 }
 
 }  // namespace source2rust

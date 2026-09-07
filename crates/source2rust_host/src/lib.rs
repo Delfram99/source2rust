@@ -1,6 +1,7 @@
 #![deny(unsafe_code)]
 
 mod error;
+pub mod events;
 #[allow(unsafe_code)]
 mod host;
 #[allow(unsafe_code)]

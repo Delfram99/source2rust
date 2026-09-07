@@ -9,6 +9,7 @@ pub struct S2RHostApi {
 }
 
 pub const IFACE_SCHEMA: &[u8] = b"S2RSchemaApi\0";
+pub const IFACE_LISTENER: &[u8] = b"S2RListenerApi\0";
 
 /// Callbacks return true on success. Failed getters leave the output unchanged.
 /// Boolean field values use bytes: getters write 0/1, setters treat nonzero as true.
@@ -48,4 +49,12 @@ pub struct S2RSchemaApi {
             change_state: bool,
         ) -> bool,
     >,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RListenerApi {
+    pub register_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
+    pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
+    pub register_listener_with_priority: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void, priority: i32) -> bool>,
 }
