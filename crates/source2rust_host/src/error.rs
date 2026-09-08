@@ -7,6 +7,7 @@ pub enum ApiError {
     InvalidString,
     SchemaAccessFailed,
     ListenerRegistrationFailed,
+    EventOperationFailed,
 }
 
 impl fmt::Display for ApiError {
@@ -16,6 +17,7 @@ impl fmt::Display for ApiError {
             Self::FunctionNotAvailable => "host function is not available",
             Self::InvalidString => "invalid string argument",
             Self::SchemaAccessFailed => "native schema access failed",
+            Self::EventOperationFailed => "event operation failed",
             Self::ListenerRegistrationFailed => "listener registration failed",
         })
     }

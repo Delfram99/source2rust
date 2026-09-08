@@ -58,3 +58,8 @@ pub extern "C" fn s2r_core_stop() -> bool {
 pub extern "C" fn s2r_plugin_set_active(plugin_id: usize) -> usize {
     crate::plugins::set_active(plugin_id)
 }
+
+#[unsafe(no_mangle)]
+pub extern "C" fn s2r_plugin_get_active() -> usize {
+    crate::plugins::active_plugin()
+}

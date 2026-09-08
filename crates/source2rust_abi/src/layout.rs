@@ -1,6 +1,9 @@
 //! ABI layout registry for matching C++ declarations.
 
-use crate::{S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi, S2RSchemaField, S2RSchemaObject};
+use crate::{
+    S2REventApi, S2REventContext, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi, S2RSchemaField,
+    S2RSchemaObject,
+};
 
 pub struct AbiField {
     pub name: &'static str,
@@ -83,6 +86,37 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         schema_has_field,
         schema_is_networked,
     }),
+    abi_struct!(S2REventApi {
+        hook_event,
+        unhook_event,
+        create_event,
+        fire_event,
+        cancel_event,
+        load_events_from_file,
+        fire_event_to_client,
+        event_intern_key,
+        event_get_bool_by_key,
+        event_get_int_by_key,
+        event_get_float_by_key,
+        event_get_string_by_key,
+        event_get_uint64_by_key,
+        event_get_ptr_by_key,
+        event_get_player_slot_by_key,
+        event_get_player_pawn_handle_by_key,
+        event_get_entity_handle_by_key,
+        event_get_player_controller_handle_by_key,
+        event_set_bool_by_key,
+        event_set_int_by_key,
+        event_set_float_by_key,
+        event_set_string_by_key,
+        event_set_uint64_by_key,
+        event_set_player_slot_by_key,
+        event_set_entity_handle_by_key,
+        event_set_player_controller_handle_by_key,
+        clear_plugin_events,
+        event_get_name,
+    }),
+    abi_struct!(S2REventContext { dont_broadcast }),
     abi_struct!(S2RSchemaField {
         class_name,
         field_name,

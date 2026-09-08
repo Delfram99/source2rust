@@ -4,6 +4,8 @@
   "project_sources": [
     "cpp/core/clients.cpp",
     "cpp/core/entity_listener.cpp",
+    "cpp/core/events.cpp",
+    "cpp/core/gamedata.cpp",
     "cpp/core/host_api_init.cpp",
     "cpp/core/logger.cpp",
     "cpp/core/sdk/schema.cpp",
@@ -11,9 +13,11 @@
     "cpp/core/sdk/schema_collections.cpp",
     "cpp/core/sdk/schema_metadata.cpp",
     "cpp/core/sdk/schema_values.cpp",
+    "cpp/core/utils/module.cpp",
     "cpp/core/utils/utils.cpp",
-    "cpp/natives/schema.cpp",
+    "cpp/natives/events.cpp",
     "cpp/natives/players.cpp",
+    "cpp/natives/schema.cpp",
     "cpp/plugin.cpp"
   ],
   "sdk_sources": [
@@ -26,7 +30,9 @@
     "network_connection.proto"
   ],
   "proto_optional_files": [],
-  "additional_include_paths": [],
+  "additional_include_paths": [
+    "external"
+  ],
   "defines": [],
   "windows_exports": [
     "CreateInterface"
@@ -34,5 +40,7 @@
   "linux_exports": [
     "CreateInterface"
   ],
-  "addon_copy_dirs": []
+  "addon_copy_dirs": [
+    "gamedata"
+  ]
 }

@@ -60,7 +60,7 @@ pub(crate) fn expand_attribute(event: Ident, function: ItemFn) -> syn::Result<To
     })
 }
 
-fn configuration_meta(meta: &Meta) -> syn::Result<Option<Meta>> {
+pub(crate) fn configuration_meta(meta: &Meta) -> syn::Result<Option<Meta>> {
     if meta.path().is_ident("cfg") {
         return Ok(Some(meta.clone()));
     }

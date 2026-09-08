@@ -1,3 +1,7 @@
+use source2rust_abi::S2REventApi;
+use std::sync::LazyLock as EventLazyLock;
+static EVENT: EventLazyLock<S2REventApi> = EventLazyLock::new(S2REventApi::default);
+
 use std::cell::Cell;
 use std::ffi::{CStr, c_char, c_void};
 
@@ -154,6 +158,7 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
     assert_eq!(version, API_VERSION as i32);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER).cast(),
+        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
         b"S2RSchemaApi" => (&raw const SCHEMA).cast(),
         _ => core::ptr::null(),
@@ -185,7 +190,7 @@ fn lifecycle_and_thread_binding() {
     for version in [-1, 0, API_VERSION as i32 + 1] {
         assert!(!unsafe { init_host(&S2RHostApi { version, ..host() }) });
     }
-    for name in [c"S2RPlayerApi", c"S2RListenerApi", c"S2RSchemaApi"] {
+    for name in [c"S2RPlayerApi", c"S2RListenerApi", c"S2RSchemaApi", c"S2REventApi"] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {
             init_host(&S2RHostApi {

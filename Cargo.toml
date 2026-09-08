@@ -8,6 +8,7 @@ members = [
     "crates/source2rust_runtime",
     "crates/source2rust_sdk",
     "tools/generate-schema",
+    "tools/generate-events",
     "xtask",
     "examples/hello_plugin",
 ]

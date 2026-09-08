@@ -1,3 +1,7 @@
+use source2rust_abi::S2REventApi;
+use std::sync::LazyLock as EventLazyLock;
+static EVENT: EventLazyLock<S2REventApi> = EventLazyLock::new(S2REventApi::default);
+
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::ffi::{CStr, c_char, c_void};
@@ -122,6 +126,7 @@ static LISTENER: S2RListenerApi = S2RListenerApi {
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER).cast(),
+        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
         b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
         _ => std::ptr::null(),

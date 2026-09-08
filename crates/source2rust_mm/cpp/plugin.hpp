@@ -94,6 +94,7 @@ private:
     S2RPlayerApi m_PlayerApi{};
     S2RListenerApi m_ListenerApi{};
     S2RSchemaApi m_schemaApi{};
+    S2REventApi m_EventApi{};
 };
 
 extern Source2RustPlugin gPlugin;

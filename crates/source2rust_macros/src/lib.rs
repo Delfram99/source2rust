@@ -4,8 +4,25 @@ use proc_macro::TokenStream;
 use quote::quote;
 use syn::parse_macro_input;
 
+mod event_gen;
 mod listener_gen;
 mod plugin_macro;
+
+/// Registers a typed game event handler: `register_event!(PlayerDeathEvent, pre, handler)`.
+#[proc_macro]
+pub fn register_event(input: TokenStream) -> TokenStream {
+    event_gen::expand(parse_macro_input!(input as event_gen::EventInput))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
+
+/// Registers a typed game event handler automatically. Defaults to Post.
+#[proc_macro_attribute]
+pub fn game_event_handler(attr: TokenStream, item: TokenStream) -> TokenStream {
+    event_gen::attribute(attr.into(), parse_macro_input!(item as syn::ItemFn))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
 
 /// Declares plugin metadata and lifecycle functions.
 #[proc_macro]

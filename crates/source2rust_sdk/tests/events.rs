@@ -1,0 +1,165 @@
+use std::cell::{Cell, RefCell};
+use std::ffi::{CStr, CString, c_char, c_void};
+use std::sync::LazyLock;
+
+use source2rust_abi::*;
+use source2rust_sdk::prelude::*;
+
+thread_local! {
+    static KEYS: RefCell<Vec<CString>> = const { RefCell::new(Vec::new()) };
+    static HOOKS: RefCell<Vec<S2REventCallback>> = const { RefCell::new(Vec::new()) };
+    static FREED: Cell<usize> = const { Cell::new(0) };
+    static SENT: Cell<usize> = const { Cell::new(0) };
+    static SNAPSHOT: RefCell<String> = const { RefCell::new(String::new()) };
+}
+
+struct MockEvent {
+    text: CString,
+}
+
+unsafe extern "C" fn intern(key: *const c_char) -> u32 {
+    let key = unsafe { CStr::from_ptr(key) };
+    KEYS.with_borrow_mut(|keys| {
+        if let Some(index) = keys.iter().position(|existing| existing == key) {
+            return index as u32;
+        }
+        keys.push(key.to_owned());
+        (keys.len() - 1) as u32
+    })
+}
+
+unsafe extern "C" fn get_string(event: *mut c_void, _: u32) -> *const c_char {
+    unsafe { &*event.cast::<MockEvent>() }.text.as_ptr()
+}
+
+unsafe extern "C" fn set_string(event: *mut c_void, _: u32, value: *const c_char) -> bool {
+    unsafe { &mut *event.cast::<MockEvent>() }.text = unsafe { CStr::from_ptr(value) }.to_owned();
+    true
+}
+
+unsafe extern "C" fn get_bool(_: *mut c_void, _: u32) -> bool {
+    false
+}
+unsafe extern "C" fn get_handle(_: *mut c_void, _: u32) -> i32 {
+    -1
+}
+unsafe extern "C" fn get_int(_: *mut c_void, _: u32) -> i32 {
+    0
+}
+
+unsafe extern "C" fn create(_: *const c_char, _: bool) -> *mut c_void {
+    Box::into_raw(Box::new(MockEvent { text: c"ak47".to_owned() })).cast()
+}
+
+unsafe extern "C" fn cancel(event: *mut c_void) -> bool {
+    drop(unsafe { Box::from_raw(event.cast::<MockEvent>()) });
+    FREED.set(FREED.get() + 1);
+    true
+}
+
+unsafe extern "C" fn fire(event: *mut c_void, _: bool) -> bool {
+    unsafe { cancel(event) };
+    false
+}
+
+unsafe extern "C" fn fire_to_client(event: *mut c_void, slot: i32) -> bool {
+    assert!(!event.is_null());
+    assert_eq!(slot, 0);
+    SENT.set(SENT.get() + 1);
+    true
+}
+
+unsafe extern "C" fn hook(_: *const c_char, _: i32, callback: S2REventCallback) -> bool {
+    HOOKS.with_borrow_mut(|hooks| hooks.push(callback));
+    true
+}
+
+static EVENT: LazyLock<S2REventApi> = LazyLock::new(|| S2REventApi {
+    hook_event: Some(hook),
+    event_intern_key: Some(intern),
+    event_get_string_by_key: Some(get_string),
+    event_set_string_by_key: Some(set_string),
+    event_get_bool_by_key: Some(get_bool),
+    event_get_int_by_key: Some(get_int),
+    event_get_player_controller_handle_by_key: Some(get_handle),
+    event_get_player_pawn_handle_by_key: Some(get_handle),
+    event_get_player_slot_by_key: Some(get_handle),
+    create_event: Some(create),
+    fire_event: Some(fire),
+    fire_event_to_client: Some(fire_to_client),
+    cancel_event: Some(cancel),
+    ..S2REventApi::default()
+});
+static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(S2RSchemaApi::default);
+static PLAYER: S2RPlayerApi = S2RPlayerApi {
+    get_player_controller_handle: None,
+};
+static LISTENER: S2RListenerApi = S2RListenerApi {
+    register_listener: None,
+    unregister_listener: None,
+    register_listener_with_priority: None,
+};
+
+unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+    match unsafe { CStr::from_ptr(name) }.to_bytes() {
+        b"S2RPlayerApi" => (&raw const PLAYER).cast(),
+        b"S2RListenerApi" => (&raw const LISTENER).cast(),
+        b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
+        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
+        _ => std::ptr::null(),
+    }
+}
+unsafe extern "C" fn log(_: u32, _: *const c_char) {}
+
+#[game_event_handler(pre)]
+fn weapon_fire(event: WeaponFireEvent, info: GameEventInfo<'_>) -> Action {
+    assert!(event.userid.is_none());
+    assert!(event.userid_pawn.is_none());
+    info.event().set_string("weapon", "changed").unwrap();
+    assert_eq!(event.weapon, "ak47");
+    SNAPSHOT.set(event.weapon);
+    info.set_dont_broadcast(true);
+    Action::Handled
+}
+
+fn round_start(event: RoundStartEvent, _: GameEventInfo<'_>) {
+    assert_eq!(event.timelimit, 0);
+}
+
+#[test]
+fn typed_callbacks_copy_strings_and_created_events_are_consumed_once() {
+    let host = S2RHostApi {
+        version: 1,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { source2rust_host::init_host(&host) });
+    source2rust_host::events::game_events::register_all().unwrap();
+    let callback = HOOKS.with_borrow(|hooks| hooks[0]);
+    let mut context = S2REventContext { dont_broadcast: false };
+    let pointer = unsafe { create(c"weapon_fire".as_ptr(), true) };
+    assert_eq!(unsafe { callback(pointer, &mut context) }, Action::Handled as i32);
+    assert!(context.dont_broadcast);
+    assert_eq!(SNAPSHOT.take(), "ak47");
+    unsafe { cancel(pointer) };
+
+    register_event!(RoundStartEvent, post, round_start).unwrap();
+    let owned = RoundStartEvent::create(true).unwrap();
+    assert_eq!(owned.event().get_int("timelimit").unwrap(), 0);
+    let callback = HOOKS.with_borrow(|hooks| hooks[1]);
+    let pointer = unsafe { create(c"round_start".as_ptr(), true) };
+    assert_eq!(unsafe { callback(pointer, &mut context) }, 0);
+    unsafe { cancel(pointer) };
+    let before = FREED.get();
+    owned.event().fire_to_client(0).unwrap();
+    owned.event().fire_to_client(0).unwrap();
+    assert_eq!(SENT.get(), 2);
+    assert_eq!(FREED.get(), before);
+    assert!(!owned.fire(false).unwrap());
+    assert_eq!(FREED.get(), before + 1);
+    drop(OwnedEvent::create("round_start", true).unwrap());
+    assert_eq!(FREED.get(), before + 2);
+    OwnedEvent::create("round_start", true).unwrap().cancel().unwrap();
+    assert_eq!(FREED.get(), before + 3);
+    source2rust_host::clear_host();
+}

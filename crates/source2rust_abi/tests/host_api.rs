@@ -1,12 +1,16 @@
 use core::mem::{align_of, offset_of, size_of};
 use source2rust_abi::{
-    API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi, S2RSchemaField, S2RSchemaObject,
+    API_VERSION, S2REventApi, S2REventContext, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi,
+    S2RSchemaField, S2RSchemaObject,
 };
 
 #[test]
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
     assert_eq!(API_VERSION, 1);
+    assert_eq!(size_of::<S2REventApi>(), 224);
+    assert_eq!(offset_of!(S2REventApi, event_get_name), 216);
+    assert_eq!(size_of::<S2REventContext>(), 1);
     assert_eq!(size_of::<S2RHostApi>(), 24);
     assert_eq!(align_of::<S2RHostApi>(), 8);
     assert_eq!(offset_of!(S2RHostApi, version), 0);

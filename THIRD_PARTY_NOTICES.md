@@ -13,12 +13,28 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 
 ## Native dependencies
 
+### CounterStrikeSharp / SourceMod
+
+- Source: <https://github.com/roflmuffin/CounterStrikeSharp>
+- Components: native event handling and event signatures
+- Event handling originates from SourceMod, Copyright (C) 2004-2016 AlliedModders LLC.
+- License: GPL-3.0 with the original linking exception preserved in `crates/source2rust_mm/cpp/core/events.cpp`
+
 ### CS2Fixes
 
 - Source: <https://github.com/Source2ZE/CS2Fixes>
 - License: GPL-3.0-only (see `LICENSE`)
 - Copyright: 2023-2026, Source2ZE
-- Components: schema, virtual calls
+- Components: schema, virtual calls, gamedata, module lookup and signature scanning
+- Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
+
+### nlohmann/json
+
+- Source: <https://github.com/nlohmann/json/tree/v3.12.0>
+- Version: 3.12.0
+- License: MIT
+- Copyright: 2013-2025, Niels Lohmann
+- Local license: `external/nlohmann/LICENSE.MIT`
 
 ### MetaMod:Source
 

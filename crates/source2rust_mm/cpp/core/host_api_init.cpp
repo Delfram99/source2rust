@@ -3,6 +3,7 @@
 #include "logger.hpp"
 #include "../natives/players.hpp"
 #include "../natives/schema.hpp"
+#include "../natives/events.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -40,6 +41,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RPlayerApi", &gPlugin.m_PlayerApi},
         {"S2RListenerApi", &gPlugin.m_ListenerApi},
         {"S2RSchemaApi", &gPlugin.m_schemaApi},
+        {"S2REventApi", &gPlugin.m_EventApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -83,6 +85,35 @@ void Source2RustPlugin::InitializeHostApi()
     m_schemaApi.schema_class_exists = &SchemaClassExists;
     m_schemaApi.schema_has_field = &SchemaHasField;
     m_schemaApi.schema_is_networked = &SchemaIsNetworked;
+
+    m_EventApi.hook_event = &HookEvent;
+    m_EventApi.unhook_event = &UnhookEvent;
+    m_EventApi.create_event = &CreateEvent;
+    m_EventApi.fire_event = &FireEvent;
+    m_EventApi.cancel_event = &CancelEvent;
+    m_EventApi.load_events_from_file = &LoadEventsFromFile;
+    m_EventApi.fire_event_to_client = &FireEventToClient;
+    m_EventApi.event_intern_key = &EventInternKey;
+    m_EventApi.event_get_bool_by_key = &EventGetBoolByKey;
+    m_EventApi.event_get_int_by_key = &EventGetIntByKey;
+    m_EventApi.event_get_float_by_key = &EventGetFloatByKey;
+    m_EventApi.event_get_string_by_key = &EventGetStringByKey;
+    m_EventApi.event_get_uint64_by_key = &EventGetUint64ByKey;
+    m_EventApi.event_get_ptr_by_key = &EventGetPtrByKey;
+    m_EventApi.event_get_player_slot_by_key = &EventGetPlayerSlotByKey;
+    m_EventApi.event_get_player_pawn_handle_by_key = &EventGetPlayerPawnHandleByKey;
+    m_EventApi.event_get_entity_handle_by_key = &EventGetEntityHandleByKey;
+    m_EventApi.event_get_player_controller_handle_by_key = &EventGetPlayerControllerHandleByKey;
+    m_EventApi.event_set_bool_by_key = &EventSetBoolByKey;
+    m_EventApi.event_set_int_by_key = &EventSetIntByKey;
+    m_EventApi.event_set_float_by_key = &EventSetFloatByKey;
+    m_EventApi.event_set_string_by_key = &EventSetStringByKey;
+    m_EventApi.event_set_uint64_by_key = &EventSetUint64ByKey;
+    m_EventApi.event_set_player_slot_by_key = &EventSetPlayerSlotByKey;
+    m_EventApi.event_set_entity_handle_by_key = &EventSetEntityHandleByKey;
+    m_EventApi.event_set_player_controller_handle_by_key = &EventSetPlayerControllerHandleByKey;
+    m_EventApi.clear_plugin_events = &ClearPluginEvents;
+    m_EventApi.event_get_name = &EventGetName;
 }
 
 }  // namespace source2rust

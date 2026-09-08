@@ -2,7 +2,10 @@ use std::borrow::Cow;
 use std::cell::Cell;
 use std::ffi::{CStr, CString, c_char};
 
-use source2rust_abi::{API_VERSION, IFACE_LISTENER, IFACE_PLAYER, IFACE_SCHEMA, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RSchemaApi};
+use source2rust_abi::{
+    API_VERSION, IFACE_EVENT, IFACE_LISTENER, IFACE_PLAYER, IFACE_SCHEMA, S2REventApi, S2RHostApi, S2RListenerApi, S2RPlayerApi,
+    S2RSchemaApi,
+};
 
 use crate::ApiError;
 
@@ -12,6 +15,7 @@ struct InterfaceTable {
     player: S2RPlayerApi,
     listener: S2RListenerApi,
     schema: S2RSchemaApi,
+    event: S2REventApi,
 }
 
 thread_local! {
@@ -41,12 +45,18 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
+    let pointer = unsafe { (host.get_interface)(IFACE_EVENT.as_ptr().cast(), API_VERSION as i32) };
+    let Some(event) = (unsafe { pointer.cast::<S2REventApi>().as_ref() }).copied() else {
+        return false;
+    };
+
     INTERFACES.with(|interfaces| {
         interfaces.set(Some(InterfaceTable {
             host: *host,
             player,
             listener,
             schema,
+            event,
         }))
     });
     true
@@ -100,4 +110,8 @@ pub unsafe fn string_from_c_ptr<'a>(pointer: *const c_char) -> Cow<'a, str> {
     } else {
         unsafe { CStr::from_ptr(pointer) }.to_string_lossy()
     }
+}
+
+pub(crate) fn event_api() -> Result<S2REventApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.event).ok_or(ApiError::NotInitialized))
 }

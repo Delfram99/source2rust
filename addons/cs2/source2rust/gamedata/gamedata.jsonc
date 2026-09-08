@@ -1,0 +1,22 @@
+{
+  "Signatures": {
+    "CGameEventManager_Init": {
+      "library": "server",
+      "windows": "40 53 48 83 EC ? 48 8B 01 48 8B D9 FF 50 ? 48 8B 03",
+      "linux": "55 48 89 E5 53 48 89 FB 48 83 EC ? 48 8B 07 FF 50 ? 48 8B 03"
+    },
+
+    "LegacyGameEventListener": {
+      "library": "server",
+      "windows": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 85 C9",
+      "linux": "48 8B 05 ? ? ? ? 48 85 C0 74 ? 83 FF ? 77 ? 48 63 FF 48 C1 E7 ? 48 8D 44 38"
+    }
+  },
+
+  "Offsets": {
+    "GameEntitySystem": {
+      "windows": 88,
+      "linux": 80
+    }
+  }
+}

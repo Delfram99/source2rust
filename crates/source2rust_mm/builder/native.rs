@@ -466,6 +466,7 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
     println!("cargo::rerun-if-changed={}", paths.metamod.join("core").display());
     println!("cargo::rerun-if-changed={}", paths.khook_include.display());
     println!("cargo::rerun-if-changed={}", paths.manifests.display());
+    println!("cargo::rerun-if-changed={}", paths.root.join("external/nlohmann").display());
     println!("cargo::rerun-if-env-changed=SOURCE2RUST_SDK");
     println!("cargo::rerun-if-env-changed=CC");
     println!("cargo::rerun-if-env-changed=CXX");

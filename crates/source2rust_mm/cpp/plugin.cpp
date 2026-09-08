@@ -1,6 +1,8 @@
 #include "plugin.hpp"
 
 #include "core/dispatch.hpp"
+#include "core/events.hpp"
+#include "core/gamedata.hpp"
 #include "core/logger.hpp"
 #include "core/utils/utils.hpp"
 #include "rust_abi_layout.inl"
@@ -18,11 +20,7 @@ class GameSessionConfiguration_t
 // GPL-3.0-only; see LICENSE.
 CGameEntitySystem* GameEntitySystem()
 {
-#ifdef _WIN32
-    constexpr std::uintptr_t offset = 88;
-#else
-    constexpr std::uintptr_t offset = 80;
-#endif
+    static const auto offset = source2rust::g_GameData.GetOffset("GameEntitySystem");
     return *reinterpret_cast<CGameEntitySystem**>(reinterpret_cast<std::uintptr_t>(g_pGameResourceServiceServer) + offset);
 }
 
@@ -100,9 +98,22 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     GET_V_IFACE_ANY(GetServerFactory, g_pSource2GameClients, IServerGameClients, SOURCE2GAMECLIENTS_INTERFACE_VERSION);
     GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkServerService, INetworkServerService, NETWORKSERVERSERVICE_INTERFACE_VERSION);
 
+    if (!g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
+        return false;
+
+    if (g_GameData.GetOffset("GameEntitySystem") < 0)
+    {
+        utils::SetError(error, maxlen, "Source2Rust gamedata is missing offset 'GameEntitySystem'");
+        return false;
+    }
+
+    if (!g_Events.Initialize(error, maxlen))
+        return false;
+
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
+        g_Events.Shutdown();
         utils::SetError(error, maxlen, "Source2Rust Rust core failed to start");
         return false;
     }
@@ -125,6 +136,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
     RemoveHooks();
     RemoveEntityListener();
+    g_Events.Shutdown();
 
     return true;
 }

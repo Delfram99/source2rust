@@ -6,6 +6,13 @@ pub const LOG_INFO: u32 = 1;
 pub const LOG_WARN: u32 = 2;
 pub const LOG_ERROR: u32 = 3;
 
+pub const EVENT_HOOK_PRE: i32 = 0;
+pub const EVENT_HOOK_POST: i32 = 1;
+pub const HOOK_CONTINUE: i32 = 0;
+pub const HOOK_CHANGED: i32 = 1;
+pub const HOOK_HANDLED: i32 = 3;
+pub const HOOK_STOP: i32 = 4;
+
 pub const LISTENER_ON_GAME_FRAME: i32 = 0;
 pub const LISTENER_ON_MAP_START: i32 = 1;
 pub const LISTENER_ON_MAP_END: i32 = 2;
