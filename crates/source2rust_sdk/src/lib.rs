@@ -1,9 +1,16 @@
 #![forbid(unsafe_code)]
 
-pub mod events;
-pub mod listeners;
 pub mod players;
+
+pub mod listeners;
+
 pub mod schema;
+
+pub mod events;
+
+pub mod commands;
+
+pub mod console;
 
 pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
@@ -17,9 +24,28 @@ pub use source2rust_host as __host;
 pub use source2rust_runtime as __runtime;
 
 pub mod prelude {
+    pub use crate::{ApiError, error, info, plugin, warn};
+
     pub use crate::CCSPlayerController;
-    pub use crate::events::*;
+
+    pub use crate::{listener, listeners, register_listener};
+
+    pub use crate::schema;
     pub use crate::schema::wrappers;
-    pub use crate::{ApiError, error, info, listener, listeners, plugin, register_listener, schema, warn};
+
+    pub use crate::events::*;
     pub use crate::{events, game_event_handler, register_event};
+
+    pub use crate::commands::{CommandArgs, CommandCallingContext, CommandInfo, CommandUsage};
+    pub use crate::{
+        command_helper, command_listener, commands, console_command, hook_command, hook_command_listener, on_command, on_command_listener,
+        register_command,
+    };
+
+    pub use crate::console::{self, HudDestination};
 }
+
+pub use source2rust_macros::{
+    command_helper, command_listener, console_command, hook_command, hook_command_listener, on_command, on_command_listener,
+    register_command,
+};

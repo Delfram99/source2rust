@@ -29,18 +29,33 @@ impl CCSPlayer_ActionTrackingServices {
         super::CBasePlayerWeapon::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_last_weapon_before_c4_auto_switch(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_weapon_before_c4_auto_switch(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_weapon_before_c4_auto_switch(value), "CCSPlayer_ActionTrackingServices::m_hLastWeaponBeforeC4AutoSwitch");
+    }
+
+    pub fn try_set_last_weapon_before_c4_auto_switch(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_WEAPON_BEFORE_C4_AUTO_SWITCH;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_ActionTrackingServices::m_bIsRescuing`.
-    pub fn is_rescuing(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_rescuing(&self) -> bool {
+        crate::schema::expect_access(self.try_is_rescuing(), "CCSPlayer_ActionTrackingServices::m_bIsRescuing")
+    }
+
+    pub fn try_is_rescuing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_RESCUING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_rescuing(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_rescuing(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_rescuing(value), "CCSPlayer_ActionTrackingServices::m_bIsRescuing");
+    }
+
+    pub fn try_set_is_rescuing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_RESCUING;
         self.object().set_bool(field.class, field.field, value, true)
     }

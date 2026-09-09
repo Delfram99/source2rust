@@ -34,9 +34,14 @@ impl CTankTrainAI {
         super::CFuncTrackTrain::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_train(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_train(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_train(value), "CTankTrainAI::m_hTrain");
+    }
+
+    pub fn try_set_train(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TRAIN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTankTrainAI::m_hTargetEntity`.
@@ -45,62 +50,117 @@ impl CTankTrainAI {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_entity(value), "CTankTrainAI::m_hTargetEntity");
+    }
+
+    pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTankTrainAI::m_soundPlaying`.
-    pub fn sound_playing(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_playing(&self) -> i32 {
+        crate::schema::expect_access(self.try_sound_playing(), "CTankTrainAI::m_soundPlaying")
+    }
+
+    pub fn try_sound_playing(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUND_PLAYING;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_sound_playing(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_playing(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_sound_playing(value), "CTankTrainAI::m_soundPlaying");
+    }
+
+    pub fn try_set_sound_playing(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_PLAYING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTankTrainAI::m_startSoundName`.
-    pub fn start_sound_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn start_sound_name(&self) -> String {
+        crate::schema::expect_access(self.try_start_sound_name(), "CTankTrainAI::m_startSoundName")
+    }
+
+    pub fn try_start_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::START_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_start_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_sound_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_start_sound_name(value), "CTankTrainAI::m_startSoundName");
+    }
+
+    pub fn try_set_start_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::START_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTankTrainAI::m_engineSoundName`.
-    pub fn engine_sound_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn engine_sound_name(&self) -> String {
+        crate::schema::expect_access(self.try_engine_sound_name(), "CTankTrainAI::m_engineSoundName")
+    }
+
+    pub fn try_engine_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ENGINE_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_engine_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_engine_sound_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_engine_sound_name(value), "CTankTrainAI::m_engineSoundName");
+    }
+
+    pub fn try_set_engine_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ENGINE_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTankTrainAI::m_movementSoundName`.
-    pub fn movement_sound_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn movement_sound_name(&self) -> String {
+        crate::schema::expect_access(self.try_movement_sound_name(), "CTankTrainAI::m_movementSoundName")
+    }
+
+    pub fn try_movement_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MOVEMENT_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_movement_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_movement_sound_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_movement_sound_name(value), "CTankTrainAI::m_movementSoundName");
+    }
+
+    pub fn try_set_movement_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MOVEMENT_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTankTrainAI::m_targetEntityName`.
-    pub fn target_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_target_entity_name(), "CTankTrainAI::m_targetEntityName")
+    }
+
+    pub fn try_target_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target_entity_name(value), "CTankTrainAI::m_targetEntityName");
+    }
+
+    pub fn try_set_target_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

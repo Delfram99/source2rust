@@ -30,45 +30,85 @@ impl CRenderComponent {
     }
 
     /// `CRenderComponent::m_bIsRenderingWithViewModels`.
-    pub fn is_rendering_with_view_models(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_rendering_with_view_models(&self) -> bool {
+        crate::schema::expect_access(self.try_is_rendering_with_view_models(), "CRenderComponent::m_bIsRenderingWithViewModels")
+    }
+
+    pub fn try_is_rendering_with_view_models(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_RENDERING_WITH_VIEW_MODELS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_rendering_with_view_models(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_rendering_with_view_models(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_rendering_with_view_models(value), "CRenderComponent::m_bIsRenderingWithViewModels");
+    }
+
+    pub fn try_set_is_rendering_with_view_models(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_RENDERING_WITH_VIEW_MODELS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRenderComponent::m_nSplitscreenFlags`.
-    pub fn splitscreen_flags(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn splitscreen_flags(&self) -> u32 {
+        crate::schema::expect_access(self.try_splitscreen_flags(), "CRenderComponent::m_nSplitscreenFlags")
+    }
+
+    pub fn try_splitscreen_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_SPLITSCREEN_FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_splitscreen_flags(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_splitscreen_flags(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_splitscreen_flags(value), "CRenderComponent::m_nSplitscreenFlags");
+    }
+
+    pub fn try_set_splitscreen_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPLITSCREEN_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRenderComponent::m_bEnableRendering`.
-    pub fn enable_rendering(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_rendering(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_rendering(), "CRenderComponent::m_bEnableRendering")
+    }
+
+    pub fn try_enable_rendering(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_RENDERING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_rendering(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_rendering(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_rendering(value), "CRenderComponent::m_bEnableRendering");
+    }
+
+    pub fn try_set_enable_rendering(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_RENDERING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRenderComponent::m_bInterpolationReadyToDraw`.
-    pub fn interpolation_ready_to_draw(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn interpolation_ready_to_draw(&self) -> bool {
+        crate::schema::expect_access(self.try_interpolation_ready_to_draw(), "CRenderComponent::m_bInterpolationReadyToDraw")
+    }
+
+    pub fn try_interpolation_ready_to_draw(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INTERPOLATION_READY_TO_DRAW;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_interpolation_ready_to_draw(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interpolation_ready_to_draw(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_interpolation_ready_to_draw(value), "CRenderComponent::m_bInterpolationReadyToDraw");
+    }
+
+    pub fn try_set_interpolation_ready_to_draw(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INTERPOLATION_READY_TO_DRAW;
         self.object().set_bool(field.class, field.field, value, true)
     }

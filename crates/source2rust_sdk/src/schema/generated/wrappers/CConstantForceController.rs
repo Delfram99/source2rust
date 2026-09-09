@@ -24,45 +24,85 @@ impl CConstantForceController {
     }
 
     /// `CConstantForceController::m_linear`.
-    pub fn linear(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn linear(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_linear(), "CConstantForceController::m_linear")
+    }
+
+    pub fn try_linear(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LINEAR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_linear(value), "CConstantForceController::m_linear");
+    }
+
+    pub fn try_set_linear(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CConstantForceController::m_angular`.
-    pub fn angular(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn angular(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_angular(), "CConstantForceController::m_angular")
+    }
+
+    pub fn try_angular(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ANGULAR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_angular(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_angular(value), "CConstantForceController::m_angular");
+    }
+
+    pub fn try_set_angular(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CConstantForceController::m_linearSave`.
-    pub fn linear_save(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_save(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_linear_save(), "CConstantForceController::m_linearSave")
+    }
+
+    pub fn try_linear_save(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LINEAR_SAVE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear_save(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_save(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_linear_save(value), "CConstantForceController::m_linearSave");
+    }
+
+    pub fn try_set_linear_save(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_SAVE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CConstantForceController::m_angularSave`.
-    pub fn angular_save(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_save(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_angular_save(), "CConstantForceController::m_angularSave")
+    }
+
+    pub fn try_angular_save(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ANGULAR_SAVE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_angular_save(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_save(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_angular_save(value), "CConstantForceController::m_angularSave");
+    }
+
+    pub fn try_set_angular_save(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_SAVE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

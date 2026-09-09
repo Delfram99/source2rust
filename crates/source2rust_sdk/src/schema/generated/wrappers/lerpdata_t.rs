@@ -29,51 +29,96 @@ impl lerpdata_t {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_ent(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ent(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ent(value), "lerpdata_t::m_hEnt");
+    }
+
+    pub fn try_set_ent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `lerpdata_t::m_MoveType`.
-    pub fn move_type(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn move_type(&self) -> crate::schema::enums::MoveType_t {
+        crate::schema::expect_access(self.try_move_type(), "lerpdata_t::m_MoveType")
+    }
+
+    pub fn try_move_type(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
         let field = &fields::MOVE_TYPE;
         <crate::schema::enums::MoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_type(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_type(&self, value: crate::schema::enums::MoveType_t) {
+        crate::schema::expect_access(self.try_set_move_type(value), "lerpdata_t::m_MoveType");
+    }
+
+    pub fn try_set_move_type(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::MOVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `lerpdata_t::m_flStartTime`.
-    pub fn start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time(), "lerpdata_t::m_flStartTime")
+    }
+
+    pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time(value), "lerpdata_t::m_flStartTime");
+    }
+
+    pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `lerpdata_t::m_vecStartOrigin`.
-    pub fn start_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn start_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_start_origin(), "lerpdata_t::m_vecStartOrigin")
+    }
+
+    pub fn try_start_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_START_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_start_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_start_origin(value), "lerpdata_t::m_vecStartOrigin");
+    }
+
+    pub fn try_set_start_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_START_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `lerpdata_t::m_qStartRot`.
-    pub fn q_start_rot(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
+    #[track_caller]
+    pub fn q_start_rot(&self) -> crate::schema::Quaternion {
+        crate::schema::expect_access(self.try_q_start_rot(), "lerpdata_t::m_qStartRot")
+    }
+
+    pub fn try_q_start_rot(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_START_ROT;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_q_start_rot(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_q_start_rot(&self, value: crate::schema::Quaternion) {
+        crate::schema::expect_access(self.try_set_q_start_rot(value), "lerpdata_t::m_qStartRot");
+    }
+
+    pub fn try_set_q_start_rot(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_START_ROT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

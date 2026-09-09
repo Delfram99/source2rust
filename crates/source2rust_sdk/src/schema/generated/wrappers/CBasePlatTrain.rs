@@ -29,56 +29,106 @@ impl CBasePlatTrain {
     }
 
     /// `CBasePlatTrain::m_NoiseMoving`.
-    pub fn noise_moving(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn noise_moving(&self) -> String {
+        crate::schema::expect_access(self.try_noise_moving(), "CBasePlatTrain::m_NoiseMoving")
+    }
+
+    pub fn try_noise_moving(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_MOVING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_noise_moving(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_noise_moving(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_noise_moving(value), "CBasePlatTrain::m_NoiseMoving");
+    }
+
+    pub fn try_set_noise_moving(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_MOVING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePlatTrain::m_NoiseArrived`.
-    pub fn noise_arrived(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn noise_arrived(&self) -> String {
+        crate::schema::expect_access(self.try_noise_arrived(), "CBasePlatTrain::m_NoiseArrived")
+    }
+
+    pub fn try_noise_arrived(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_ARRIVED;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_noise_arrived(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_noise_arrived(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_noise_arrived(value), "CBasePlatTrain::m_NoiseArrived");
+    }
+
+    pub fn try_set_noise_arrived(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_ARRIVED;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePlatTrain::m_volume`.
-    pub fn volume(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn volume(&self) -> f32 {
+        crate::schema::expect_access(self.try_volume(), "CBasePlatTrain::m_volume")
+    }
+
+    pub fn try_volume(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VOLUME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_volume(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_volume(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_volume(value), "CBasePlatTrain::m_volume");
+    }
+
+    pub fn try_set_volume(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VOLUME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlatTrain::m_flTWidth`.
-    pub fn t_width(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn t_width(&self) -> f32 {
+        crate::schema::expect_access(self.try_t_width(), "CBasePlatTrain::m_flTWidth")
+    }
+
+    pub fn try_t_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_T_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_t_width(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_t_width(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_t_width(value), "CBasePlatTrain::m_flTWidth");
+    }
+
+    pub fn try_set_t_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_T_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlatTrain::m_flTLength`.
-    pub fn t_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn t_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_t_length(), "CBasePlatTrain::m_flTLength")
+    }
+
+    pub fn try_t_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_T_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_t_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_t_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_t_length(value), "CBasePlatTrain::m_flTLength");
+    }
+
+    pub fn try_set_t_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_T_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }

@@ -29,12 +29,22 @@ impl CScriptTriggerHurt {
     }
 
     /// `CScriptTriggerHurt::m_vExtent`.
-    pub fn extent(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn extent(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_extent(), "CScriptTriggerHurt::m_vExtent")
+    }
+
+    pub fn try_extent(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_EXTENT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_extent(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_extent(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_extent(value), "CScriptTriggerHurt::m_vExtent");
+    }
+
+    pub fn try_set_extent(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_EXTENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -30,67 +30,127 @@ impl CBuoyancyHelper {
     }
 
     /// `CBuoyancyHelper::m_nFluidType`.
-    pub fn fluid_type(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn fluid_type(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_fluid_type(), "CBuoyancyHelper::m_nFluidType")
+    }
+
+    pub fn try_fluid_type(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::N_FLUID_TYPE;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fluid_type(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fluid_type(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_fluid_type(value), "CBuoyancyHelper::m_nFluidType");
+    }
+
+    pub fn try_set_fluid_type(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::N_FLUID_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBuoyancyHelper::m_flFluidDensity`.
-    pub fn fluid_density(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fluid_density(&self) -> f32 {
+        crate::schema::expect_access(self.try_fluid_density(), "CBuoyancyHelper::m_flFluidDensity")
+    }
+
+    pub fn try_fluid_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLUID_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fluid_density(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fluid_density(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fluid_density(value), "CBuoyancyHelper::m_flFluidDensity");
+    }
+
+    pub fn try_set_fluid_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLUID_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBuoyancyHelper::m_flNeutrallyBuoyantGravity`.
-    pub fn neutrally_buoyant_gravity(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn neutrally_buoyant_gravity(&self) -> f32 {
+        crate::schema::expect_access(self.try_neutrally_buoyant_gravity(), "CBuoyancyHelper::m_flNeutrallyBuoyantGravity")
+    }
+
+    pub fn try_neutrally_buoyant_gravity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_GRAVITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_neutrally_buoyant_gravity(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_neutrally_buoyant_gravity(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_neutrally_buoyant_gravity(value), "CBuoyancyHelper::m_flNeutrallyBuoyantGravity");
+    }
+
+    pub fn try_set_neutrally_buoyant_gravity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_GRAVITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBuoyancyHelper::m_flNeutrallyBuoyantLinearDamping`.
-    pub fn neutrally_buoyant_linear_damping(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn neutrally_buoyant_linear_damping(&self) -> f32 {
+        crate::schema::expect_access(self.try_neutrally_buoyant_linear_damping(), "CBuoyancyHelper::m_flNeutrallyBuoyantLinearDamping")
+    }
+
+    pub fn try_neutrally_buoyant_linear_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_LINEAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_neutrally_buoyant_linear_damping(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_neutrally_buoyant_linear_damping(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_neutrally_buoyant_linear_damping(value), "CBuoyancyHelper::m_flNeutrallyBuoyantLinearDamping");
+    }
+
+    pub fn try_set_neutrally_buoyant_linear_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_LINEAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBuoyancyHelper::m_flNeutrallyBuoyantAngularDamping`.
-    pub fn neutrally_buoyant_angular_damping(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn neutrally_buoyant_angular_damping(&self) -> f32 {
+        crate::schema::expect_access(self.try_neutrally_buoyant_angular_damping(), "CBuoyancyHelper::m_flNeutrallyBuoyantAngularDamping")
+    }
+
+    pub fn try_neutrally_buoyant_angular_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_ANGULAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_neutrally_buoyant_angular_damping(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_neutrally_buoyant_angular_damping(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_neutrally_buoyant_angular_damping(value), "CBuoyancyHelper::m_flNeutrallyBuoyantAngularDamping");
+    }
+
+    pub fn try_set_neutrally_buoyant_angular_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_ANGULAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBuoyancyHelper::m_bNeutrallyBuoyant`.
-    pub fn neutrally_buoyant(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn neutrally_buoyant(&self) -> bool {
+        crate::schema::expect_access(self.try_neutrally_buoyant(), "CBuoyancyHelper::m_bNeutrallyBuoyant")
+    }
+
+    pub fn try_neutrally_buoyant(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEUTRALLY_BUOYANT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_neutrally_buoyant(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_neutrally_buoyant(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_neutrally_buoyant(value), "CBuoyancyHelper::m_bNeutrallyBuoyant");
+    }
+
+    pub fn try_set_neutrally_buoyant(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEUTRALLY_BUOYANT;
         self.object().set_bool(field.class, field.field, value, true)
     }

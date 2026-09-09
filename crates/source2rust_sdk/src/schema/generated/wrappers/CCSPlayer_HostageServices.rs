@@ -29,9 +29,14 @@ impl CCSPlayer_HostageServices {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_carried_hostage(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_carried_hostage(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_carried_hostage(value), "CCSPlayer_HostageServices::m_hCarriedHostage");
+    }
+
+    pub fn try_set_carried_hostage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CARRIED_HOSTAGE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_HostageServices::m_hCarriedHostageProp`.
@@ -40,9 +45,14 @@ impl CCSPlayer_HostageServices {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_carried_hostage_prop(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_carried_hostage_prop(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_carried_hostage_prop(value), "CCSPlayer_HostageServices::m_hCarriedHostageProp");
+    }
+
+    pub fn try_set_carried_hostage_prop(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CARRIED_HOSTAGE_PROP;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPlayerPawnComponent {

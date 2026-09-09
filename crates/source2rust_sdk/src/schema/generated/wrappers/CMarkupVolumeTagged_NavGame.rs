@@ -29,34 +29,64 @@ impl CMarkupVolumeTagged_NavGame {
     }
 
     /// `CMarkupVolumeTagged_NavGame::m_nScopes`.
-    pub fn scopes(&self) -> Result<crate::schema::enums::NavScopeFlags_t, crate::ApiError> {
+    #[track_caller]
+    pub fn scopes(&self) -> crate::schema::enums::NavScopeFlags_t {
+        crate::schema::expect_access(self.try_scopes(), "CMarkupVolumeTagged_NavGame::m_nScopes")
+    }
+
+    pub fn try_scopes(&self) -> Result<crate::schema::enums::NavScopeFlags_t, crate::ApiError> {
         let field = &fields::N_SCOPES;
         <crate::schema::enums::NavScopeFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) {
+        crate::schema::expect_access(self.try_set_scopes(value), "CMarkupVolumeTagged_NavGame::m_nScopes");
+    }
+
+    pub fn try_set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_SCOPES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CMarkupVolumeTagged_NavGame::m_bFloodFillAttribute`.
-    pub fn flood_fill_attribute(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn flood_fill_attribute(&self) -> bool {
+        crate::schema::expect_access(self.try_flood_fill_attribute(), "CMarkupVolumeTagged_NavGame::m_bFloodFillAttribute")
+    }
+
+    pub fn try_flood_fill_attribute(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FLOOD_FILL_ATTRIBUTE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_flood_fill_attribute(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flood_fill_attribute(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_flood_fill_attribute(value), "CMarkupVolumeTagged_NavGame::m_bFloodFillAttribute");
+    }
+
+    pub fn try_set_flood_fill_attribute(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FLOOD_FILL_ATTRIBUTE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMarkupVolumeTagged_NavGame::m_bSplitNavSpace`.
-    pub fn split_nav_space(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn split_nav_space(&self) -> bool {
+        crate::schema::expect_access(self.try_split_nav_space(), "CMarkupVolumeTagged_NavGame::m_bSplitNavSpace")
+    }
+
+    pub fn try_split_nav_space(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPLIT_NAV_SPACE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_split_nav_space(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_split_nav_space(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_split_nav_space(value), "CMarkupVolumeTagged_NavGame::m_bSplitNavSpace");
+    }
+
+    pub fn try_set_split_nav_space(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPLIT_NAV_SPACE;
         self.object().set_bool(field.class, field.field, value, true)
     }

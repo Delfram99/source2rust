@@ -24,45 +24,85 @@ impl constraint_axislimit_t {
     }
 
     /// `constraint_axislimit_t::flMinRotation`.
-    pub fn min_rotation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_rotation(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_rotation(), "constraint_axislimit_t::flMinRotation")
+    }
+
+    pub fn try_min_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_rotation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_rotation(value), "constraint_axislimit_t::flMinRotation");
+    }
+
+    pub fn try_set_min_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `constraint_axislimit_t::flMaxRotation`.
-    pub fn max_rotation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_rotation(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_rotation(), "constraint_axislimit_t::flMaxRotation")
+    }
+
+    pub fn try_max_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_rotation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_rotation(value), "constraint_axislimit_t::flMaxRotation");
+    }
+
+    pub fn try_set_max_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `constraint_axislimit_t::flMotorTargetAngSpeed`.
-    pub fn motor_target_ang_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn motor_target_ang_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_motor_target_ang_speed(), "constraint_axislimit_t::flMotorTargetAngSpeed")
+    }
+
+    pub fn try_motor_target_ang_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_TARGET_ANG_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_motor_target_ang_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_motor_target_ang_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_motor_target_ang_speed(value), "constraint_axislimit_t::flMotorTargetAngSpeed");
+    }
+
+    pub fn try_set_motor_target_ang_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_TARGET_ANG_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `constraint_axislimit_t::flMotorMaxTorque`.
-    pub fn motor_max_torque(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn motor_max_torque(&self) -> f32 {
+        crate::schema::expect_access(self.try_motor_max_torque(), "constraint_axislimit_t::flMotorMaxTorque")
+    }
+
+    pub fn try_motor_max_torque(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_MAX_TORQUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_motor_max_torque(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_motor_max_torque(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_motor_max_torque(value), "constraint_axislimit_t::flMotorMaxTorque");
+    }
+
+    pub fn try_set_motor_max_torque(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_MAX_TORQUE;
         self.object().set_float(field.class, field.field, value, true)
     }

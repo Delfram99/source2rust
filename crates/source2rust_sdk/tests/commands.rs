@@ -1,0 +1,264 @@
+use std::cell::{Cell, RefCell};
+use std::ffi::{CStr, c_char, c_void};
+use std::sync::LazyLock;
+
+use source2rust_abi::*;
+use source2rust_sdk::prelude::*;
+
+thread_local! {
+    static COMMANDS: RefCell<Vec<(String, S2RCommandCallback)>> = const { RefCell::new(Vec::new()) };
+    static LISTENERS: RefCell<Vec<(String, i32, S2RCommandListenerCallback)>> = const { RefCell::new(Vec::new()) };
+    static CALLS: Cell<usize> = const { Cell::new(0) };
+    static ERRORS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static OUTPUT: RefCell<Vec<(i32, i32, String)>> = const { RefCell::new(Vec::new()) };
+    static HTML: RefCell<Vec<(i32, String, i32)>> = const { RefCell::new(Vec::new()) };
+    static HTML_FIX: Cell<bool> = const { Cell::new(false) };
+    static PLAYER_HANDLE: Cell<i32> = const { Cell::new(12345) };
+    static CLIENT_COMMANDS: RefCell<Vec<(bool, i32, String)>> = const { RefCell::new(Vec::new()) };
+}
+
+unsafe extern "C" fn register(name: *const c_char, _: *const c_char, callback: S2RCommandCallback) -> bool {
+    COMMANDS.with_borrow_mut(|commands| commands.push((unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned(), callback)));
+    true
+}
+unsafe extern "C" fn listen(name: *const c_char, mode: i32, callback: S2RCommandListenerCallback) -> bool {
+    LISTENERS.with_borrow_mut(|listeners| listeners.push((unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned(), mode, callback)));
+    true
+}
+unsafe extern "C" fn print_to_client(slot: i32, destination: i32, message: *const c_char) {
+    let message = unsafe { CStr::from_ptr(message) }.to_str().unwrap().to_owned();
+    OUTPUT.with_borrow_mut(|output| output.push((slot, destination, message)));
+}
+unsafe extern "C" fn print_to_server(message: *const c_char) {
+    unsafe { print_to_client(-1, 0, message) };
+}
+
+unsafe extern "C" fn print_to_all_clients(destination: i32, message: *const c_char) {
+    unsafe { print_to_client(-1, destination, message) };
+}
+
+unsafe extern "C" fn print_center_html(slot: i32, message: *const c_char, duration: i32) {
+    let message = unsafe { CStr::from_ptr(message) }.to_str().unwrap().to_owned();
+    HTML.with_borrow_mut(|messages| messages.push((slot, message, duration)));
+}
+
+unsafe extern "C" fn print_center_html_all(message: *const c_char, duration: i32) {
+    unsafe { print_center_html(-1, message, duration) };
+}
+
+unsafe extern "C" fn enable_html_hud_fix() {
+    HTML_FIX.set(true);
+}
+
+unsafe extern "C" fn player_handle(slot: i32) -> i32 {
+    if slot == 7 { PLAYER_HANDLE.get() } else { -1 }
+}
+
+unsafe extern "C" fn client_command(slot: i32, command: *const c_char) {
+    let command = unsafe { CStr::from_ptr(command) }.to_str().unwrap().to_owned();
+    CLIENT_COMMANDS.with_borrow_mut(|commands| commands.push((false, slot, command)));
+}
+
+unsafe extern "C" fn fake_client_command(slot: i32, command: *const c_char) {
+    let command = unsafe { CStr::from_ptr(command) }.to_str().unwrap().to_owned();
+    CLIENT_COMMANDS.with_borrow_mut(|commands| commands.push((true, slot, command)));
+}
+
+static PLAYER_API: S2RPlayerApi = S2RPlayerApi {
+    get_player_controller_handle: Some(player_handle),
+};
+
+static LISTENER_API: S2RListenerApi = S2RListenerApi {
+    register_listener: None,
+    unregister_listener: None,
+    register_listener_with_priority: None,
+};
+
+static SCHEMA_API: LazyLock<S2RSchemaApi> = LazyLock::new(S2RSchemaApi::default);
+
+static EVENT_API: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+
+static COMMAND_API: LazyLock<S2RCommandApi> = LazyLock::new(|| S2RCommandApi {
+    register_command: Some(register),
+    add_command_listener: Some(listen),
+    client_command: Some(client_command),
+    fake_client_command: Some(fake_client_command),
+    ..S2RCommandApi::default()
+});
+
+static CONSOLE_API: S2RConsoleApi = S2RConsoleApi {
+    print_to_server: Some(print_to_server),
+    print_to_client: Some(print_to_client),
+    print_to_all_clients: Some(print_to_all_clients),
+    print_center_html: Some(print_center_html),
+    print_center_html_all: Some(print_center_html_all),
+    enable_html_hud_fix: Some(enable_html_hud_fix),
+};
+
+unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+    match unsafe { CStr::from_ptr(name) }.to_bytes() {
+        b"S2RPlayerApi" => (&raw const PLAYER_API).cast(),
+        b"S2RListenerApi" => (&raw const LISTENER_API).cast(),
+        b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA_API).cast(),
+        b"S2REventApi" => std::ptr::from_ref(&*EVENT_API).cast(),
+        b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND_API).cast(),
+        b"S2RConsoleApi" => (&raw const CONSOLE_API).cast(),
+        _ => std::ptr::null(),
+    }
+}
+unsafe extern "C" fn log(level: u32, message: *const c_char) {
+    if level == LOG_ERROR {
+        ERRORS.with_borrow_mut(|errors| errors.push(unsafe { CStr::from_ptr(message) }.to_string_lossy().into_owned()));
+    }
+}
+
+#[console_command("s2r_test", "Test parsed arguments")]
+#[command_helper(min_args = 2, usage = "<text> <number>", who_can_execute = ServerOnly)]
+fn test_command(player: Option<CCSPlayerController>, args: CommandArgs) {
+    assert!(player.is_none());
+    assert_eq!(args.count(), 2);
+    assert_eq!(args.get(0), Some("quoted value"));
+    assert_eq!(args.get_i32(1), Some(42));
+    assert_eq!(args.args_string(), "\"quoted value\" 42");
+    CALLS.set(CALLS.get() + 1);
+}
+
+#[console_command("s2r_client", "Requires a player")]
+fn client_only(_: CCSPlayerController, _: &str) {
+    panic!("must not run from server console");
+}
+
+#[console_command("s2r_echo", "Reply to the caller")]
+#[command_helper(min_args = 1, usage = "<message>")]
+fn echo(_: Option<CCSPlayerController>, command: &CommandInfo) {
+    command.reply(command.args()).unwrap();
+}
+
+#[command_listener("jointeam")]
+fn jointeam(_: Option<CCSPlayerController>, info: &commands::CommandInfo) -> Action {
+    assert!(info.is_console());
+    Action::Handled
+}
+
+fn panicking(_: Option<CCSPlayerController>, _: &commands::CommandInfo) -> Action {
+    panic!("callback panic");
+}
+
+#[test]
+fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
+    assert!(unsafe {
+        source2rust_host::init_host(&S2RHostApi {
+            version: 1,
+            get_interface: interface,
+            log,
+        })
+    });
+    source2rust_host::events::commands::register_all().unwrap();
+    hook_command_listener!("panic", panicking).unwrap();
+
+    let values = [c"s2r_test".as_ptr(), c"quoted value".as_ptr(), c"42".as_ptr()];
+    let args = S2RCommandArgs {
+        count: 3,
+        values: values.as_ptr(),
+        command_line: c"s2r_test \"quoted value\" 42".as_ptr(),
+        args_string: c"\"quoted value\" 42".as_ptr(),
+    };
+    let command = |name| COMMANDS.with_borrow(|commands| commands.iter().find(|(registered, _)| registered == name).unwrap().1.unwrap());
+    unsafe {
+        command("s2r_test")(-1, COMMAND_CONTEXT_CONSOLE, &args);
+        command("s2r_test")(0, COMMAND_CONTEXT_CONSOLE, &args);
+        command("s2r_client")(-1, COMMAND_CONTEXT_CONSOLE, &args);
+    }
+    assert_eq!(CALLS.get(), 1);
+    OUTPUT.with_borrow(|messages| {
+        assert!(
+            messages
+                .iter()
+                .any(|(_, _, message)| message.contains("only be executed by clients"))
+        );
+        assert!(messages.iter().any(|(_, _, message)| message.contains("server console")));
+    });
+
+    OUTPUT.with_borrow_mut(Vec::clear);
+    let echo = command("s2r_echo");
+    let values = [c"s2r_echo".as_ptr(), c"hello 100%".as_ptr()];
+    let missing = S2RCommandArgs {
+        count: 1,
+        values: values.as_ptr(),
+        command_line: c"s2r_echo".as_ptr(),
+        args_string: c"".as_ptr(),
+    };
+    unsafe {
+        echo(7, COMMAND_CONTEXT_CHAT, &missing);
+        echo(7, COMMAND_CONTEXT_CONSOLE, &missing);
+        echo(-1, COMMAND_CONTEXT_CONSOLE, &missing);
+        echo(
+            7,
+            COMMAND_CONTEXT_CHAT,
+            &S2RCommandArgs {
+                count: 2,
+                command_line: c"s2r_echo hello 100%".as_ptr(),
+                args_string: c"hello 100%".as_ptr(),
+                ..missing
+            },
+        );
+    }
+    OUTPUT.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[
+                (7, 3, "Usage: s2r_echo <message>".to_owned()),
+                (7, 2, "Usage: s2r_echo <message>\n".to_owned()),
+                (-1, 0, "Usage: s2r_echo <message>\n".to_owned()),
+                (7, 3, "hello 100%".to_owned()),
+            ]
+        )
+    });
+    ERRORS.with_borrow(|errors| assert!(errors.is_empty(), "unexpected callback errors: {errors:?}"));
+    for (name, expected_mode, expected) in [("jointeam", EVENT_HOOK_PRE, HOOK_HANDLED), ("panic", EVENT_HOOK_PRE, HOOK_CONTINUE)] {
+        let (mode, callback) = LISTENERS.with_borrow(|listeners| {
+            let (_, mode, callback) = listeners.iter().find(|(registered, _, _)| registered == name).unwrap();
+            (*mode, callback.unwrap())
+        });
+        assert_eq!(mode, expected_mode);
+        assert_eq!(unsafe { callback(-1, COMMAND_CONTEXT_CONSOLE, &args) }, expected);
+    }
+    ERRORS.with_borrow(|errors| {
+        assert_eq!(errors.len(), 1);
+        assert!(errors[0].contains("callback panic"));
+    });
+
+    OUTPUT.with_borrow_mut(Vec::clear);
+    let player = CCSPlayerController::from_slot(7).unwrap();
+    console::print_to_chat_all("Hello everyone").unwrap();
+    console::print_to_center(&player, "Ready").unwrap();
+    OUTPUT.with_borrow(|output| assert_eq!(output.as_slice(), &[(-1, 3, "Hello everyone".into()), (7, 4, "Ready".into())]));
+
+    console::print_center_html(&player, "<b>100%</b>", 5).unwrap();
+    console::print_center_html_all("<b>Round started</b>", 3).unwrap();
+    assert!(console::print_center_html(&player, "invalid\0message", 5).is_err());
+    HTML.with_borrow(|messages| {
+        assert_eq!(
+            messages.as_slice(),
+            &[(7, "<b>100%</b>".into(), 5), (-1, "<b>Round started</b>".into(), 3)]
+        )
+    });
+    assert!(!HTML_FIX.get());
+    console::enable_html_hud_fix().unwrap();
+    assert!(HTML_FIX.get());
+
+    commands::client_command(&player, "status").unwrap();
+    commands::fake_client_command(&player, "jointeam 2").unwrap();
+    CLIENT_COMMANDS.with_borrow(|commands| assert_eq!(commands.as_slice(), &[(false, 7, "status".into()), (true, 7, "jointeam 2".into())]));
+
+    PLAYER_HANDLE.set(54321);
+    assert!(!player.is_valid());
+    assert_eq!(console::print_to_chat(&player, "stale player"), Err(ApiError::InvalidPlayer));
+    assert_eq!(console::print_center_html(&player, "stale player", 5), Err(ApiError::InvalidPlayer));
+    assert_eq!(commands::client_command(&player, "status"), Err(ApiError::InvalidPlayer));
+    assert_eq!(commands::fake_client_command(&player, "jointeam 2"), Err(ApiError::InvalidPlayer));
+    OUTPUT.with_borrow(|messages| assert_eq!(messages.len(), 2));
+    HTML.with_borrow(|messages| assert_eq!(messages.len(), 2));
+    CLIENT_COMMANDS.with_borrow(|commands| assert_eq!(commands.len(), 2));
+    source2rust_host::clear_host();
+}

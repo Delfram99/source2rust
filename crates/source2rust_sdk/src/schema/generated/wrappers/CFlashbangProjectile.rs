@@ -29,34 +29,64 @@ impl CFlashbangProjectile {
     }
 
     /// `CFlashbangProjectile::m_flTimeToDetonate`.
-    pub fn time_to_detonate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn time_to_detonate(&self) -> f32 {
+        crate::schema::expect_access(self.try_time_to_detonate(), "CFlashbangProjectile::m_flTimeToDetonate")
+    }
+
+    pub fn try_time_to_detonate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_TO_DETONATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_time_to_detonate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_time_to_detonate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_time_to_detonate(value), "CFlashbangProjectile::m_flTimeToDetonate");
+    }
+
+    pub fn try_set_time_to_detonate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_TO_DETONATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFlashbangProjectile::m_numOpponentsHit`.
-    pub fn num_opponents_hit(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn num_opponents_hit(&self) -> u8 {
+        crate::schema::expect_access(self.try_num_opponents_hit(), "CFlashbangProjectile::m_numOpponentsHit")
+    }
+
+    pub fn try_num_opponents_hit(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::NUM_OPPONENTS_HIT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_num_opponents_hit(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_opponents_hit(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_num_opponents_hit(value), "CFlashbangProjectile::m_numOpponentsHit");
+    }
+
+    pub fn try_set_num_opponents_hit(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_OPPONENTS_HIT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFlashbangProjectile::m_numTeammatesHit`.
-    pub fn num_teammates_hit(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn num_teammates_hit(&self) -> u8 {
+        crate::schema::expect_access(self.try_num_teammates_hit(), "CFlashbangProjectile::m_numTeammatesHit")
+    }
+
+    pub fn try_num_teammates_hit(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::NUM_TEAMMATES_HIT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_num_teammates_hit(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_teammates_hit(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_num_teammates_hit(value), "CFlashbangProjectile::m_numTeammatesHit");
+    }
+
+    pub fn try_set_num_teammates_hit(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_TEAMMATES_HIT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

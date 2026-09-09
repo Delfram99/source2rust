@@ -29,45 +29,85 @@ impl CInfoFan {
     }
 
     /// `CInfoFan::m_fFanForceMaxRadius`.
-    pub fn fan_force_max_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fan_force_max_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_fan_force_max_radius(), "CInfoFan::m_fFanForceMaxRadius")
+    }
+
+    pub fn try_fan_force_max_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_FAN_FORCE_MAX_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fan_force_max_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fan_force_max_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fan_force_max_radius(value), "CInfoFan::m_fFanForceMaxRadius");
+    }
+
+    pub fn try_set_fan_force_max_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_FAN_FORCE_MAX_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInfoFan::m_fFanForceMinRadius`.
-    pub fn fan_force_min_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fan_force_min_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_fan_force_min_radius(), "CInfoFan::m_fFanForceMinRadius")
+    }
+
+    pub fn try_fan_force_min_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_FAN_FORCE_MIN_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fan_force_min_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fan_force_min_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fan_force_min_radius(value), "CInfoFan::m_fFanForceMinRadius");
+    }
+
+    pub fn try_set_fan_force_min_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_FAN_FORCE_MIN_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInfoFan::m_flCurveDistRange`.
-    pub fn curve_dist_range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn curve_dist_range(&self) -> f32 {
+        crate::schema::expect_access(self.try_curve_dist_range(), "CInfoFan::m_flCurveDistRange")
+    }
+
+    pub fn try_curve_dist_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CURVE_DIST_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_curve_dist_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_curve_dist_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_curve_dist_range(value), "CInfoFan::m_flCurveDistRange");
+    }
+
+    pub fn try_set_curve_dist_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CURVE_DIST_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInfoFan::m_FanForceCurveString`.
-    pub fn fan_force_curve_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn fan_force_curve_string(&self) -> String {
+        crate::schema::expect_access(self.try_fan_force_curve_string(), "CInfoFan::m_FanForceCurveString")
+    }
+
+    pub fn try_fan_force_curve_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::FAN_FORCE_CURVE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_fan_force_curve_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fan_force_curve_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_fan_force_curve_string(value), "CInfoFan::m_FanForceCurveString");
+    }
+
+    pub fn try_set_fan_force_curve_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::FAN_FORCE_CURVE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

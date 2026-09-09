@@ -155,6 +155,11 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                         return false;
                     }
 
+                    if let Err(error) = ::source2rust_sdk::__host::events::commands::register_all() {
+                        ::source2rust_sdk::error!("Cannot register commands: {error}");
+                        return false;
+                    }
+
                     #map_start
                     #tick
 

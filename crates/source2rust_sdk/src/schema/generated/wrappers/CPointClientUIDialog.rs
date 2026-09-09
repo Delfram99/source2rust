@@ -34,18 +34,33 @@ impl CPointClientUIDialog {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_activator(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activator(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_activator(value), "CPointClientUIDialog::m_hActivator");
+    }
+
+    pub fn try_set_activator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ACTIVATOR;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIDialog::m_bStartEnabled`.
-    pub fn start_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_enabled(), "CPointClientUIDialog::m_bStartEnabled")
+    }
+
+    pub fn try_start_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_enabled(value), "CPointClientUIDialog::m_bStartEnabled");
+    }
+
+    pub fn try_set_start_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

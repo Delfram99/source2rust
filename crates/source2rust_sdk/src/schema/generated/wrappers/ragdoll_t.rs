@@ -42,23 +42,43 @@ impl ragdoll_t {
     }
 
     /// `ragdoll_t::allowStretch`.
-    pub fn allow_stretch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_stretch(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_stretch(), "ragdoll_t::allowStretch")
+    }
+
+    pub fn try_allow_stretch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ALLOW_STRETCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_stretch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_stretch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_stretch(value), "ragdoll_t::allowStretch");
+    }
+
+    pub fn try_set_allow_stretch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ALLOW_STRETCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `ragdoll_t::unused`.
-    pub fn unused(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn unused(&self) -> bool {
+        crate::schema::expect_access(self.try_unused(), "ragdoll_t::unused")
+    }
+
+    pub fn try_unused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::UNUSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_unused(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_unused(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_unused(value), "ragdoll_t::unused");
+    }
+
+    pub fn try_set_unused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::UNUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }

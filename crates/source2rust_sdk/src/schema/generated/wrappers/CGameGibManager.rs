@@ -29,45 +29,85 @@ impl CGameGibManager {
     }
 
     /// `CGameGibManager::m_bAllowNewGibs`.
-    pub fn allow_new_gibs(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_new_gibs(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_new_gibs(), "CGameGibManager::m_bAllowNewGibs")
+    }
+
+    pub fn try_allow_new_gibs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_NEW_GIBS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_new_gibs(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_new_gibs(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_new_gibs(value), "CGameGibManager::m_bAllowNewGibs");
+    }
+
+    pub fn try_set_allow_new_gibs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_NEW_GIBS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGameGibManager::m_iCurrentMaxPieces`.
-    pub fn current_max_pieces(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn current_max_pieces(&self) -> i32 {
+        crate::schema::expect_access(self.try_current_max_pieces(), "CGameGibManager::m_iCurrentMaxPieces")
+    }
+
+    pub fn try_current_max_pieces(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_PIECES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_current_max_pieces(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_max_pieces(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_current_max_pieces(value), "CGameGibManager::m_iCurrentMaxPieces");
+    }
+
+    pub fn try_set_current_max_pieces(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_PIECES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CGameGibManager::m_iMaxPieces`.
-    pub fn max_pieces(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_pieces(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_pieces(), "CGameGibManager::m_iMaxPieces")
+    }
+
+    pub fn try_max_pieces(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_PIECES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_pieces(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_pieces(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_pieces(value), "CGameGibManager::m_iMaxPieces");
+    }
+
+    pub fn try_set_max_pieces(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_PIECES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CGameGibManager::m_iLastFrame`.
-    pub fn last_frame(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_frame(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_frame(), "CGameGibManager::m_iLastFrame")
+    }
+
+    pub fn try_last_frame(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LAST_FRAME;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_frame(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_frame(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_frame(value), "CGameGibManager::m_iLastFrame");
+    }
+
+    pub fn try_set_last_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LAST_FRAME;
         self.object().set_int(field.class, field.field, value, true)
     }

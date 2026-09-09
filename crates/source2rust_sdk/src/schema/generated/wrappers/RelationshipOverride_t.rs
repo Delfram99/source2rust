@@ -29,18 +29,33 @@ impl RelationshipOverride_t {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity(value), "RelationshipOverride_t::entity");
+    }
+
+    pub fn try_set_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `RelationshipOverride_t::classType`.
-    pub fn class_type(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
+    #[track_caller]
+    pub fn class_type(&self) -> crate::schema::enums::Class_T {
+        crate::schema::expect_access(self.try_class_type(), "RelationshipOverride_t::classType")
+    }
+
+    pub fn try_class_type(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
         let field = &fields::CLASS_TYPE;
         <crate::schema::enums::Class_T as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_class_type(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_class_type(&self, value: crate::schema::enums::Class_T) {
+        crate::schema::expect_access(self.try_set_class_type(value), "RelationshipOverride_t::classType");
+    }
+
+    pub fn try_set_class_type(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
         let field = &fields::CLASS_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

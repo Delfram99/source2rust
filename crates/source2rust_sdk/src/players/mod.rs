@@ -1,3 +1,5 @@
+use crate::ApiError;
+
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerController {
     slot: i32,
@@ -24,7 +26,16 @@ impl CCSPlayerController {
     }
 
     pub fn is_valid(&self) -> bool {
-        source2rust_host::players::get_player_controller_handle(self.slot).is_ok_and(|handle| handle == Some(self.handle))
+        self.checked_slot().is_ok()
+    }
+
+    pub(crate) fn checked_slot(&self) -> Result<i32, ApiError> {
+        let handle = source2rust_host::players::get_player_controller_handle(self.slot)?;
+        if handle == Some(self.handle) {
+            Ok(self.slot)
+        } else {
+            Err(ApiError::InvalidPlayer)
+        }
     }
 }
 

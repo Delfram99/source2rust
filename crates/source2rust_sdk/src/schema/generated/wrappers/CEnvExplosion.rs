@@ -29,56 +29,106 @@ impl CEnvExplosion {
     }
 
     /// `CEnvExplosion::m_iMagnitude`.
-    pub fn magnitude(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn magnitude(&self) -> i32 {
+        crate::schema::expect_access(self.try_magnitude(), "CEnvExplosion::m_iMagnitude")
+    }
+
+    pub fn try_magnitude(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAGNITUDE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_magnitude(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_magnitude(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_magnitude(value), "CEnvExplosion::m_iMagnitude");
+    }
+
+    pub fn try_set_magnitude(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAGNITUDE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvExplosion::m_flPlayerDamage`.
-    pub fn player_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn player_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_player_damage(), "CEnvExplosion::m_flPlayerDamage")
+    }
+
+    pub fn try_player_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAYER_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_player_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_player_damage(value), "CEnvExplosion::m_flPlayerDamage");
+    }
+
+    pub fn try_set_player_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAYER_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvExplosion::m_iRadiusOverride`.
-    pub fn radius_override(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius_override(&self) -> i32 {
+        crate::schema::expect_access(self.try_radius_override(), "CEnvExplosion::m_iRadiusOverride")
+    }
+
+    pub fn try_radius_override(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_RADIUS_OVERRIDE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_radius_override(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius_override(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_radius_override(value), "CEnvExplosion::m_iRadiusOverride");
+    }
+
+    pub fn try_set_radius_override(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_RADIUS_OVERRIDE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvExplosion::m_flInnerRadius`.
-    pub fn inner_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_inner_radius(), "CEnvExplosion::m_flInnerRadius")
+    }
+
+    pub fn try_inner_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_inner_radius(value), "CEnvExplosion::m_flInnerRadius");
+    }
+
+    pub fn try_set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvExplosion::m_flDamageForce`.
-    pub fn damage_force(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_force(&self) -> f32 {
+        crate::schema::expect_access(self.try_damage_force(), "CEnvExplosion::m_flDamageForce")
+    }
+
+    pub fn try_damage_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damage_force(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_force(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damage_force(value), "CEnvExplosion::m_flDamageForce");
+    }
+
+    pub fn try_set_damage_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -89,95 +139,180 @@ impl CEnvExplosion {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_inflictor(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inflictor(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_inflictor(value), "CEnvExplosion::m_hInflictor");
+    }
+
+    pub fn try_set_inflictor(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INFLICTOR;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEnvExplosion::m_iCustomDamageType`.
-    pub fn custom_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_damage_type(&self) -> crate::schema::enums::DamageTypes_t {
+        crate::schema::expect_access(self.try_custom_damage_type(), "CEnvExplosion::m_iCustomDamageType")
+    }
+
+    pub fn try_custom_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_custom_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_damage_type(&self, value: crate::schema::enums::DamageTypes_t) {
+        crate::schema::expect_access(self.try_set_custom_damage_type(value), "CEnvExplosion::m_iCustomDamageType");
+    }
+
+    pub fn try_set_custom_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvExplosion::m_bCreateDebris`.
-    pub fn create_debris(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn create_debris(&self) -> bool {
+        crate::schema::expect_access(self.try_create_debris(), "CEnvExplosion::m_bCreateDebris")
+    }
+
+    pub fn try_create_debris(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_DEBRIS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_create_debris(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_create_debris(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_create_debris(value), "CEnvExplosion::m_bCreateDebris");
+    }
+
+    pub fn try_set_create_debris(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_DEBRIS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvExplosion::m_iszCustomEffectName`.
-    pub fn custom_effect_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_effect_name(&self) -> String {
+        crate::schema::expect_access(self.try_custom_effect_name(), "CEnvExplosion::m_iszCustomEffectName")
+    }
+
+    pub fn try_custom_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_custom_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_effect_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_custom_effect_name(value), "CEnvExplosion::m_iszCustomEffectName");
+    }
+
+    pub fn try_set_custom_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvExplosion::m_iszCustomSoundName`.
-    pub fn custom_sound_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_sound_name(&self) -> String {
+        crate::schema::expect_access(self.try_custom_sound_name(), "CEnvExplosion::m_iszCustomSoundName")
+    }
+
+    pub fn try_custom_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_custom_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_sound_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_custom_sound_name(value), "CEnvExplosion::m_iszCustomSoundName");
+    }
+
+    pub fn try_set_custom_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvExplosion::m_bSuppressParticleImpulse`.
-    pub fn suppress_particle_impulse(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn suppress_particle_impulse(&self) -> bool {
+        crate::schema::expect_access(self.try_suppress_particle_impulse(), "CEnvExplosion::m_bSuppressParticleImpulse")
+    }
+
+    pub fn try_suppress_particle_impulse(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SUPPRESS_PARTICLE_IMPULSE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_suppress_particle_impulse(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_suppress_particle_impulse(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_suppress_particle_impulse(value), "CEnvExplosion::m_bSuppressParticleImpulse");
+    }
+
+    pub fn try_set_suppress_particle_impulse(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SUPPRESS_PARTICLE_IMPULSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvExplosion::m_iClassIgnore`.
-    pub fn class_ignore(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
+    #[track_caller]
+    pub fn class_ignore(&self) -> crate::schema::enums::Class_T {
+        crate::schema::expect_access(self.try_class_ignore(), "CEnvExplosion::m_iClassIgnore")
+    }
+
+    pub fn try_class_ignore(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE;
         <crate::schema::enums::Class_T as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_class_ignore(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_class_ignore(&self, value: crate::schema::enums::Class_T) {
+        crate::schema::expect_access(self.try_set_class_ignore(value), "CEnvExplosion::m_iClassIgnore");
+    }
+
+    pub fn try_set_class_ignore(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvExplosion::m_iClassIgnore2`.
-    pub fn class_ignore2(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
+    #[track_caller]
+    pub fn class_ignore2(&self) -> crate::schema::enums::Class_T {
+        crate::schema::expect_access(self.try_class_ignore2(), "CEnvExplosion::m_iClassIgnore2")
+    }
+
+    pub fn try_class_ignore2(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE2;
         <crate::schema::enums::Class_T as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_class_ignore2(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_class_ignore2(&self, value: crate::schema::enums::Class_T) {
+        crate::schema::expect_access(self.try_set_class_ignore2(value), "CEnvExplosion::m_iClassIgnore2");
+    }
+
+    pub fn try_set_class_ignore2(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvExplosion::m_iszEntityIgnoreName`.
-    pub fn entity_ignore_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_ignore_name(&self) -> String {
+        crate::schema::expect_access(self.try_entity_ignore_name(), "CEnvExplosion::m_iszEntityIgnoreName")
+    }
+
+    pub fn try_entity_ignore_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_IGNORE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_entity_ignore_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_ignore_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_entity_ignore_name(value), "CEnvExplosion::m_iszEntityIgnoreName");
+    }
+
+    pub fn try_set_entity_ignore_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_IGNORE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -188,9 +323,14 @@ impl CEnvExplosion {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_entity_ignore(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_ignore(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_ignore(value), "CEnvExplosion::m_hEntityIgnore");
+    }
+
+    pub fn try_set_entity_ignore(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY_IGNORE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CModelPointEntity {

@@ -30,78 +30,148 @@ impl CSkeletonInstance {
     }
 
     /// `CSkeletonInstance::m_bUseParentRenderBounds`.
-    pub fn use_parent_render_bounds(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_parent_render_bounds(&self) -> bool {
+        crate::schema::expect_access(self.try_use_parent_render_bounds(), "CSkeletonInstance::m_bUseParentRenderBounds")
+    }
+
+    pub fn try_use_parent_render_bounds(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PARENT_RENDER_BOUNDS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_parent_render_bounds(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_parent_render_bounds(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_parent_render_bounds(value), "CSkeletonInstance::m_bUseParentRenderBounds");
+    }
+
+    pub fn try_set_use_parent_render_bounds(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PARENT_RENDER_BOUNDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSkeletonInstance::m_bDisableSolidCollisionsForHierarchy`.
-    pub fn disable_solid_collisions_for_hierarchy(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disable_solid_collisions_for_hierarchy(&self) -> bool {
+        crate::schema::expect_access(self.try_disable_solid_collisions_for_hierarchy(), "CSkeletonInstance::m_bDisableSolidCollisionsForHierarchy")
+    }
+
+    pub fn try_disable_solid_collisions_for_hierarchy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_SOLID_COLLISIONS_FOR_HIERARCHY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disable_solid_collisions_for_hierarchy(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disable_solid_collisions_for_hierarchy(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disable_solid_collisions_for_hierarchy(value), "CSkeletonInstance::m_bDisableSolidCollisionsForHierarchy");
+    }
+
+    pub fn try_set_disable_solid_collisions_for_hierarchy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_SOLID_COLLISIONS_FOR_HIERARCHY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSkeletonInstance::m_bDirtyMotionType`.
-    pub fn dirty_motion_type(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn dirty_motion_type(&self) -> bool {
+        crate::schema::expect_access(self.try_dirty_motion_type(), "CSkeletonInstance::m_bDirtyMotionType")
+    }
+
+    pub fn try_dirty_motion_type(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DIRTY_MOTION_TYPE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_dirty_motion_type(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dirty_motion_type(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_dirty_motion_type(value), "CSkeletonInstance::m_bDirtyMotionType");
+    }
+
+    pub fn try_set_dirty_motion_type(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DIRTY_MOTION_TYPE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSkeletonInstance::m_bIsGeneratingLatchedParentSpaceState`.
-    pub fn is_generating_latched_parent_space_state(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_generating_latched_parent_space_state(&self) -> bool {
+        crate::schema::expect_access(self.try_is_generating_latched_parent_space_state(), "CSkeletonInstance::m_bIsGeneratingLatchedParentSpaceState")
+    }
+
+    pub fn try_is_generating_latched_parent_space_state(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_GENERATING_LATCHED_PARENT_SPACE_STATE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_generating_latched_parent_space_state(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_generating_latched_parent_space_state(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_generating_latched_parent_space_state(value), "CSkeletonInstance::m_bIsGeneratingLatchedParentSpaceState");
+    }
+
+    pub fn try_set_is_generating_latched_parent_space_state(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_GENERATING_LATCHED_PARENT_SPACE_STATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSkeletonInstance::m_materialGroup`.
-    pub fn material_group(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn material_group(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_material_group(), "CSkeletonInstance::m_materialGroup")
+    }
+
+    pub fn try_material_group(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::MATERIAL_GROUP;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_material_group(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_material_group(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_material_group(value), "CSkeletonInstance::m_materialGroup");
+    }
+
+    pub fn try_set_material_group(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::MATERIAL_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSkeletonInstance::m_nHitboxSet`.
-    pub fn hitbox_set(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn hitbox_set(&self) -> u8 {
+        crate::schema::expect_access(self.try_hitbox_set(), "CSkeletonInstance::m_nHitboxSet")
+    }
+
+    pub fn try_hitbox_set(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_HITBOX_SET;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hitbox_set(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hitbox_set(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_hitbox_set(value), "CSkeletonInstance::m_nHitboxSet");
+    }
+
+    pub fn try_set_hitbox_set(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_HITBOX_SET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSkeletonInstance::m_bForceServerConstraintsEnabled`.
-    pub fn force_server_constraints_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_server_constraints_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_force_server_constraints_enabled(), "CSkeletonInstance::m_bForceServerConstraintsEnabled")
+    }
+
+    pub fn try_force_server_constraints_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_SERVER_CONSTRAINTS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_server_constraints_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_server_constraints_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_server_constraints_enabled(value), "CSkeletonInstance::m_bForceServerConstraintsEnabled");
+    }
+
+    pub fn try_set_force_server_constraints_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_SERVER_CONSTRAINTS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

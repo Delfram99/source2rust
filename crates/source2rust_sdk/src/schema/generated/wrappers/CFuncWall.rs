@@ -29,12 +29,22 @@ impl CFuncWall {
     }
 
     /// `CFuncWall::m_nState`.
-    pub fn state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn state(&self) -> i32 {
+        crate::schema::expect_access(self.try_state(), "CFuncWall::m_nState")
+    }
+
+    pub fn try_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_state(value), "CFuncWall::m_nState");
+    }
+
+    pub fn try_set_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }

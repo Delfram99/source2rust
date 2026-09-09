@@ -35,23 +35,43 @@ impl CSkyCamera {
     }
 
     /// `CSkyCamera::m_skyboxSlotToken`.
-    pub fn skybox_slot_token(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn skybox_slot_token(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_skybox_slot_token(), "CSkyCamera::m_skyboxSlotToken")
+    }
+
+    pub fn try_skybox_slot_token(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::SKYBOX_SLOT_TOKEN;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_skybox_slot_token(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skybox_slot_token(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_skybox_slot_token(value), "CSkyCamera::m_skyboxSlotToken");
+    }
+
+    pub fn try_set_skybox_slot_token(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::SKYBOX_SLOT_TOKEN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSkyCamera::m_bUseAngles`.
-    pub fn use_angles(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_angles(&self) -> bool {
+        crate::schema::expect_access(self.try_use_angles(), "CSkyCamera::m_bUseAngles")
+    }
+
+    pub fn try_use_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_angles(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_angles(value), "CSkyCamera::m_bUseAngles");
+    }
+
+    pub fn try_set_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }

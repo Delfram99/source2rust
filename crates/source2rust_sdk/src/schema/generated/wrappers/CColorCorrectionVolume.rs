@@ -29,89 +29,169 @@ impl CColorCorrectionVolume {
     }
 
     /// `CColorCorrectionVolume::m_MaxWeight`.
-    pub fn max_weight(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_weight(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_weight(), "CColorCorrectionVolume::m_MaxWeight")
+    }
+
+    pub fn try_max_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_weight(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_weight(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_weight(value), "CColorCorrectionVolume::m_MaxWeight");
+    }
+
+    pub fn try_set_max_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CColorCorrectionVolume::m_FadeDuration`.
-    pub fn fade_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_duration(), "CColorCorrectionVolume::m_FadeDuration")
+    }
+
+    pub fn try_fade_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FADE_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_duration(value), "CColorCorrectionVolume::m_FadeDuration");
+    }
+
+    pub fn try_set_fade_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CColorCorrectionVolume::m_Weight`.
-    pub fn weight(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn weight(&self) -> f32 {
+        crate::schema::expect_access(self.try_weight(), "CColorCorrectionVolume::m_Weight")
+    }
+
+    pub fn try_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_weight(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_weight(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_weight(value), "CColorCorrectionVolume::m_Weight");
+    }
+
+    pub fn try_set_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CColorCorrectionVolume::m_lookupFilename`.
-    pub fn lookup_filename(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn lookup_filename(&self) -> String {
+        crate::schema::expect_access(self.try_lookup_filename(), "CColorCorrectionVolume::m_lookupFilename")
+    }
+
+    pub fn try_lookup_filename(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LOOKUP_FILENAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_lookup_filename(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lookup_filename(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_lookup_filename(value), "CColorCorrectionVolume::m_lookupFilename");
+    }
+
+    pub fn try_set_lookup_filename(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LOOKUP_FILENAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CColorCorrectionVolume::m_LastEnterWeight`.
-    pub fn last_enter_weight(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_enter_weight(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_enter_weight(), "CColorCorrectionVolume::m_LastEnterWeight")
+    }
+
+    pub fn try_last_enter_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_ENTER_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_enter_weight(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_enter_weight(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_enter_weight(value), "CColorCorrectionVolume::m_LastEnterWeight");
+    }
+
+    pub fn try_set_last_enter_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ENTER_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CColorCorrectionVolume::m_LastEnterTime`.
-    pub fn last_enter_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_enter_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_enter_time(), "CColorCorrectionVolume::m_LastEnterTime")
+    }
+
+    pub fn try_last_enter_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_ENTER_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_enter_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_enter_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_enter_time(value), "CColorCorrectionVolume::m_LastEnterTime");
+    }
+
+    pub fn try_set_last_enter_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ENTER_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CColorCorrectionVolume::m_LastExitWeight`.
-    pub fn last_exit_weight(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_exit_weight(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_exit_weight(), "CColorCorrectionVolume::m_LastExitWeight")
+    }
+
+    pub fn try_last_exit_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_EXIT_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_exit_weight(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_exit_weight(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_exit_weight(value), "CColorCorrectionVolume::m_LastExitWeight");
+    }
+
+    pub fn try_set_last_exit_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_EXIT_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CColorCorrectionVolume::m_LastExitTime`.
-    pub fn last_exit_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_exit_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_exit_time(), "CColorCorrectionVolume::m_LastExitTime")
+    }
+
+    pub fn try_last_exit_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_EXIT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_exit_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_exit_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_exit_time(value), "CColorCorrectionVolume::m_LastExitTime");
+    }
+
+    pub fn try_set_last_exit_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_EXIT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

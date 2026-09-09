@@ -29,51 +29,96 @@ impl CEnvParticleGlow {
     }
 
     /// `CEnvParticleGlow::m_flAlphaScale`.
-    pub fn alpha_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn alpha_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_alpha_scale(), "CEnvParticleGlow::m_flAlphaScale")
+    }
+
+    pub fn try_alpha_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ALPHA_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_alpha_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_alpha_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_alpha_scale(value), "CEnvParticleGlow::m_flAlphaScale");
+    }
+
+    pub fn try_set_alpha_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ALPHA_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvParticleGlow::m_flRadiusScale`.
-    pub fn radius_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius_scale(), "CEnvParticleGlow::m_flRadiusScale")
+    }
+
+    pub fn try_radius_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius_scale(value), "CEnvParticleGlow::m_flRadiusScale");
+    }
+
+    pub fn try_set_radius_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvParticleGlow::m_flSelfIllumScale`.
-    pub fn self_illum_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn self_illum_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_self_illum_scale(), "CEnvParticleGlow::m_flSelfIllumScale")
+    }
+
+    pub fn try_self_illum_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SELF_ILLUM_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_self_illum_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_self_illum_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_self_illum_scale(value), "CEnvParticleGlow::m_flSelfIllumScale");
+    }
+
+    pub fn try_set_self_illum_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SELF_ILLUM_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvParticleGlow::m_ColorTint`.
-    pub fn color_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color_tint(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color_tint(), "CEnvParticleGlow::m_ColorTint")
+    }
+
+    pub fn try_color_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_TINT;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_tint(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color_tint(value), "CEnvParticleGlow::m_ColorTint");
+    }
+
+    pub fn try_set_color_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_TINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvParticleGlow::m_hTextureOverride`.
-    pub fn texture_override(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn texture_override(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_texture_override(), "CEnvParticleGlow::m_hTextureOverride")
+    }
+
+    pub fn try_texture_override(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_TEXTURE_OVERRIDE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }

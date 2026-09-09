@@ -35,34 +35,64 @@ impl CPhysForce {
     }
 
     /// `CPhysForce::m_nameAttach`.
-    pub fn name_attach(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach(), "CPhysForce::m_nameAttach")
+    }
+
+    pub fn try_name_attach(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach(value), "CPhysForce::m_nameAttach");
+    }
+
+    pub fn try_set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysForce::m_force`.
-    pub fn force(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force(&self) -> f32 {
+        crate::schema::expect_access(self.try_force(), "CPhysForce::m_force")
+    }
+
+    pub fn try_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force(value), "CPhysForce::m_force");
+    }
+
+    pub fn try_set_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysForce::m_forceTime`.
-    pub fn force_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_force_time(), "CPhysForce::m_forceTime")
+    }
+
+    pub fn try_force_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force_time(value), "CPhysForce::m_forceTime");
+    }
+
+    pub fn try_set_force_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -73,18 +103,33 @@ impl CPhysForce {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attached_object(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attached_object(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attached_object(value), "CPhysForce::m_attachedObject");
+    }
+
+    pub fn try_set_attached_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHED_OBJECT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPhysForce::m_wasRestored`.
-    pub fn was_restored(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn was_restored(&self) -> bool {
+        crate::schema::expect_access(self.try_was_restored(), "CPhysForce::m_wasRestored")
+    }
+
+    pub fn try_was_restored(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::WAS_RESTORED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_was_restored(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_was_restored(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_was_restored(value), "CPhysForce::m_wasRestored");
+    }
+
+    pub fn try_set_was_restored(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::WAS_RESTORED;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -24,68 +24,128 @@ impl shard_model_desc_t {
     }
 
     /// `shard_model_desc_t::m_nModelID`.
-    pub fn model_id(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn model_id(&self) -> i32 {
+        crate::schema::expect_access(self.try_model_id(), "shard_model_desc_t::m_nModelID")
+    }
+
+    pub fn try_model_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MODEL_ID;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_model_id(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_model_id(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_model_id(value), "shard_model_desc_t::m_nModelID");
+    }
+
+    pub fn try_set_model_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MODEL_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `shard_model_desc_t::m_hMaterialBase`.
-    pub fn material_base(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn material_base(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_material_base(), "shard_model_desc_t::m_hMaterialBase")
+    }
+
+    pub fn try_material_base(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MATERIAL_BASE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `shard_model_desc_t::m_hMaterialDamageOverlay`.
-    pub fn material_damage_overlay(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn material_damage_overlay(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_material_damage_overlay(), "shard_model_desc_t::m_hMaterialDamageOverlay")
+    }
+
+    pub fn try_material_damage_overlay(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MATERIAL_DAMAGE_OVERLAY;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `shard_model_desc_t::m_solid`.
-    pub fn solid(&self) -> Result<crate::schema::enums::ShardSolid_t, crate::ApiError> {
+    #[track_caller]
+    pub fn solid(&self) -> crate::schema::enums::ShardSolid_t {
+        crate::schema::expect_access(self.try_solid(), "shard_model_desc_t::m_solid")
+    }
+
+    pub fn try_solid(&self) -> Result<crate::schema::enums::ShardSolid_t, crate::ApiError> {
         let field = &fields::SOLID;
         <crate::schema::enums::ShardSolid_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_solid(&self, value: crate::schema::enums::ShardSolid_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_solid(&self, value: crate::schema::enums::ShardSolid_t) {
+        crate::schema::expect_access(self.try_set_solid(value), "shard_model_desc_t::m_solid");
+    }
+
+    pub fn try_set_solid(&self, value: crate::schema::enums::ShardSolid_t) -> Result<(), crate::ApiError> {
         let field = &fields::SOLID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `shard_model_desc_t::m_vecPanelSize`.
-    pub fn panel_size(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
+    #[track_caller]
+    pub fn panel_size(&self) -> crate::schema::Vector2D {
+        crate::schema::expect_access(self.try_panel_size(), "shard_model_desc_t::m_vecPanelSize")
+    }
+
+    pub fn try_panel_size(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_PANEL_SIZE;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_panel_size(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panel_size(&self, value: crate::schema::Vector2D) {
+        crate::schema::expect_access(self.try_set_panel_size(value), "shard_model_desc_t::m_vecPanelSize");
+    }
+
+    pub fn try_set_panel_size(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PANEL_SIZE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `shard_model_desc_t::m_vecStressPositionA`.
-    pub fn stress_position_a(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
+    #[track_caller]
+    pub fn stress_position_a(&self) -> crate::schema::Vector2D {
+        crate::schema::expect_access(self.try_stress_position_a(), "shard_model_desc_t::m_vecStressPositionA")
+    }
+
+    pub fn try_stress_position_a(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_A;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_stress_position_a(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stress_position_a(&self, value: crate::schema::Vector2D) {
+        crate::schema::expect_access(self.try_set_stress_position_a(value), "shard_model_desc_t::m_vecStressPositionA");
+    }
+
+    pub fn try_set_stress_position_a(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_A;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `shard_model_desc_t::m_vecStressPositionB`.
-    pub fn stress_position_b(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
+    #[track_caller]
+    pub fn stress_position_b(&self) -> crate::schema::Vector2D {
+        crate::schema::expect_access(self.try_stress_position_b(), "shard_model_desc_t::m_vecStressPositionB")
+    }
+
+    pub fn try_stress_position_b(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_B;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_stress_position_b(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stress_position_b(&self, value: crate::schema::Vector2D) {
+        crate::schema::expect_access(self.try_set_stress_position_b(value), "shard_model_desc_t::m_vecStressPositionB");
+    }
+
+    pub fn try_set_stress_position_b(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_B;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -103,45 +163,85 @@ impl shard_model_desc_t {
     }
 
     /// `shard_model_desc_t::m_flGlassHalfThickness`.
-    pub fn glass_half_thickness(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn glass_half_thickness(&self) -> f32 {
+        crate::schema::expect_access(self.try_glass_half_thickness(), "shard_model_desc_t::m_flGlassHalfThickness")
+    }
+
+    pub fn try_glass_half_thickness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLASS_HALF_THICKNESS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_glass_half_thickness(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glass_half_thickness(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_glass_half_thickness(value), "shard_model_desc_t::m_flGlassHalfThickness");
+    }
+
+    pub fn try_set_glass_half_thickness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLASS_HALF_THICKNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `shard_model_desc_t::m_bHasParent`.
-    pub fn has_parent(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_parent(&self) -> bool {
+        crate::schema::expect_access(self.try_has_parent(), "shard_model_desc_t::m_bHasParent")
+    }
+
+    pub fn try_has_parent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_PARENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_parent(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_parent(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_parent(value), "shard_model_desc_t::m_bHasParent");
+    }
+
+    pub fn try_set_has_parent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_PARENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `shard_model_desc_t::m_bParentFrozen`.
-    pub fn parent_frozen(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn parent_frozen(&self) -> bool {
+        crate::schema::expect_access(self.try_parent_frozen(), "shard_model_desc_t::m_bParentFrozen")
+    }
+
+    pub fn try_parent_frozen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PARENT_FROZEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_parent_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_frozen(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_parent_frozen(value), "shard_model_desc_t::m_bParentFrozen");
+    }
+
+    pub fn try_set_parent_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PARENT_FROZEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `shard_model_desc_t::m_SurfacePropStringToken`.
-    pub fn surface_prop_string_token(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn surface_prop_string_token(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_surface_prop_string_token(), "shard_model_desc_t::m_SurfacePropStringToken")
+    }
+
+    pub fn try_surface_prop_string_token(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::SURFACE_PROP_STRING_TOKEN;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_surface_prop_string_token(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_surface_prop_string_token(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_surface_prop_string_token(value), "shard_model_desc_t::m_SurfacePropStringToken");
+    }
+
+    pub fn try_set_surface_prop_string_token(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::SURFACE_PROP_STRING_TOKEN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

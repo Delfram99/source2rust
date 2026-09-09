@@ -24,12 +24,22 @@ impl CPhysicsShake {
     }
 
     /// `CPhysicsShake::m_force`.
-    pub fn force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn force(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_force(), "CPhysicsShake::m_force")
+    }
+
+    pub fn try_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_force(value), "CPhysicsShake::m_force");
+    }
+
+    pub fn try_set_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

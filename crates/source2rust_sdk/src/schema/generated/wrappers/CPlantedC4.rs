@@ -29,56 +29,106 @@ impl CPlantedC4 {
     }
 
     /// `CPlantedC4::m_bBombTicking`.
-    pub fn bomb_ticking(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_ticking(&self) -> bool {
+        crate::schema::expect_access(self.try_bomb_ticking(), "CPlantedC4::m_bBombTicking")
+    }
+
+    pub fn try_bomb_ticking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_TICKING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_bomb_ticking(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_ticking(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_bomb_ticking(value), "CPlantedC4::m_bBombTicking");
+    }
+
+    pub fn try_set_bomb_ticking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_TICKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_flC4Blow`.
-    pub fn c4_blow(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn c4_blow(&self) -> f32 {
+        crate::schema::expect_access(self.try_c4_blow(), "CPlantedC4::m_flC4Blow")
+    }
+
+    pub fn try_c4_blow(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_C4_BLOW;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_c4_blow(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_c4_blow(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_c4_blow(value), "CPlantedC4::m_flC4Blow");
+    }
+
+    pub fn try_set_c4_blow(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_C4_BLOW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_nBombSite`.
-    pub fn bomb_site(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_site(&self) -> i32 {
+        crate::schema::expect_access(self.try_bomb_site(), "CPlantedC4::m_nBombSite")
+    }
+
+    pub fn try_bomb_site(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOMB_SITE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_bomb_site(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_site(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_bomb_site(value), "CPlantedC4::m_nBombSite");
+    }
+
+    pub fn try_set_bomb_site(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOMB_SITE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_nSourceSoundscapeHash`.
-    pub fn source_soundscape_hash(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn source_soundscape_hash(&self) -> i32 {
+        crate::schema::expect_access(self.try_source_soundscape_hash(), "CPlantedC4::m_nSourceSoundscapeHash")
+    }
+
+    pub fn try_source_soundscape_hash(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SOURCE_SOUNDSCAPE_HASH;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_source_soundscape_hash(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_soundscape_hash(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_source_soundscape_hash(value), "CPlantedC4::m_nSourceSoundscapeHash");
+    }
+
+    pub fn try_set_source_soundscape_hash(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SOURCE_SOUNDSCAPE_HASH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_bAbortDetonationBecauseWorldIsFrozen`.
-    pub fn abort_detonation_because_world_is_frozen(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn abort_detonation_because_world_is_frozen(&self) -> bool {
+        crate::schema::expect_access(self.try_abort_detonation_because_world_is_frozen(), "CPlantedC4::m_bAbortDetonationBecauseWorldIsFrozen")
+    }
+
+    pub fn try_abort_detonation_because_world_is_frozen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ABORT_DETONATION_BECAUSE_WORLD_IS_FROZEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_abort_detonation_because_world_is_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_abort_detonation_because_world_is_frozen(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_abort_detonation_because_world_is_frozen(value), "CPlantedC4::m_bAbortDetonationBecauseWorldIsFrozen");
+    }
+
+    pub fn try_set_abort_detonation_because_world_is_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ABORT_DETONATION_BECAUSE_WORLD_IS_FROZEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -108,12 +158,22 @@ impl CPlantedC4 {
     }
 
     /// `CPlantedC4::m_bCannotBeDefused`.
-    pub fn cannot_be_defused(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn cannot_be_defused(&self) -> bool {
+        crate::schema::expect_access(self.try_cannot_be_defused(), "CPlantedC4::m_bCannotBeDefused")
+    }
+
+    pub fn try_cannot_be_defused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CANNOT_BE_DEFUSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_cannot_be_defused(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cannot_be_defused(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_cannot_be_defused(value), "CPlantedC4::m_bCannotBeDefused");
+    }
+
+    pub fn try_set_cannot_be_defused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CANNOT_BE_DEFUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -125,100 +185,190 @@ impl CPlantedC4 {
     }
 
     /// `CPlantedC4::m_nSpotRules`.
-    pub fn spot_rules(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn spot_rules(&self) -> i32 {
+        crate::schema::expect_access(self.try_spot_rules(), "CPlantedC4::m_nSpotRules")
+    }
+
+    pub fn try_spot_rules(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spot_rules(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spot_rules(value), "CPlantedC4::m_nSpotRules");
+    }
+
+    pub fn try_set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_bHasExploded`.
-    pub fn has_exploded(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_exploded(&self) -> bool {
+        crate::schema::expect_access(self.try_has_exploded(), "CPlantedC4::m_bHasExploded")
+    }
+
+    pub fn try_has_exploded(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_EXPLODED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_exploded(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_exploded(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_exploded(value), "CPlantedC4::m_bHasExploded");
+    }
+
+    pub fn try_set_has_exploded(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_EXPLODED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_bBombDefused`.
-    pub fn bomb_defused(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_defused(&self) -> bool {
+        crate::schema::expect_access(self.try_bomb_defused(), "CPlantedC4::m_bBombDefused")
+    }
+
+    pub fn try_bomb_defused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_DEFUSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_bomb_defused(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_defused(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_bomb_defused(value), "CPlantedC4::m_bBombDefused");
+    }
+
+    pub fn try_set_bomb_defused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_DEFUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_bTrainingPlacedByPlayer`.
-    pub fn training_placed_by_player(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn training_placed_by_player(&self) -> bool {
+        crate::schema::expect_access(self.try_training_placed_by_player(), "CPlantedC4::m_bTrainingPlacedByPlayer")
+    }
+
+    pub fn try_training_placed_by_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRAINING_PLACED_BY_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_training_placed_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_training_placed_by_player(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_training_placed_by_player(value), "CPlantedC4::m_bTrainingPlacedByPlayer");
+    }
+
+    pub fn try_set_training_placed_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRAINING_PLACED_BY_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_flTimerLength`.
-    pub fn timer_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn timer_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_timer_length(), "CPlantedC4::m_flTimerLength")
+    }
+
+    pub fn try_timer_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMER_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_timer_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timer_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_timer_length(value), "CPlantedC4::m_flTimerLength");
+    }
+
+    pub fn try_set_timer_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMER_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_bBeingDefused`.
-    pub fn being_defused(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn being_defused(&self) -> bool {
+        crate::schema::expect_access(self.try_being_defused(), "CPlantedC4::m_bBeingDefused")
+    }
+
+    pub fn try_being_defused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BEING_DEFUSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_being_defused(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_being_defused(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_being_defused(value), "CPlantedC4::m_bBeingDefused");
+    }
+
+    pub fn try_set_being_defused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BEING_DEFUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_fLastDefuseTime`.
-    pub fn last_defuse_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_defuse_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_defuse_time(), "CPlantedC4::m_fLastDefuseTime")
+    }
+
+    pub fn try_last_defuse_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_LAST_DEFUSE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_defuse_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_defuse_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_defuse_time(value), "CPlantedC4::m_fLastDefuseTime");
+    }
+
+    pub fn try_set_last_defuse_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_LAST_DEFUSE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_flDefuseLength`.
-    pub fn defuse_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn defuse_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_defuse_length(), "CPlantedC4::m_flDefuseLength")
+    }
+
+    pub fn try_defuse_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFUSE_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_defuse_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_defuse_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_defuse_length(value), "CPlantedC4::m_flDefuseLength");
+    }
+
+    pub fn try_set_defuse_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFUSE_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_flDefuseCountDown`.
-    pub fn defuse_count_down(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn defuse_count_down(&self) -> f32 {
+        crate::schema::expect_access(self.try_defuse_count_down(), "CPlantedC4::m_flDefuseCountDown")
+    }
+
+    pub fn try_defuse_count_down(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFUSE_COUNT_DOWN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_defuse_count_down(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_defuse_count_down(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_defuse_count_down(value), "CPlantedC4::m_flDefuseCountDown");
+    }
+
+    pub fn try_set_defuse_count_down(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFUSE_COUNT_DOWN;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -229,29 +379,54 @@ impl CPlantedC4 {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_bomb_defuser(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_defuser(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_bomb_defuser(value), "CPlantedC4::m_hBombDefuser");
+    }
+
+    pub fn try_set_bomb_defuser(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_BOMB_DEFUSER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_iProgressBarTime`.
-    pub fn progress_bar_time(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn progress_bar_time(&self) -> i32 {
+        crate::schema::expect_access(self.try_progress_bar_time(), "CPlantedC4::m_iProgressBarTime")
+    }
+
+    pub fn try_progress_bar_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_TIME;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_progress_bar_time(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_progress_bar_time(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_progress_bar_time(value), "CPlantedC4::m_iProgressBarTime");
+    }
+
+    pub fn try_set_progress_bar_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_bVoiceAlertFired`.
-    pub fn voice_alert_fired(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn voice_alert_fired(&self) -> bool {
+        crate::schema::expect_access(self.try_voice_alert_fired(), "CPlantedC4::m_bVoiceAlertFired")
+    }
+
+    pub fn try_voice_alert_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_VOICE_ALERT_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_voice_alert_fired(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_voice_alert_fired(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_voice_alert_fired(value), "CPlantedC4::m_bVoiceAlertFired");
+    }
+
+    pub fn try_set_voice_alert_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_VOICE_ALERT_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -263,34 +438,64 @@ impl CPlantedC4 {
     }
 
     /// `CPlantedC4::m_flNextBotBeepTime`.
-    pub fn next_bot_beep_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_bot_beep_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_bot_beep_time(), "CPlantedC4::m_flNextBotBeepTime")
+    }
+
+    pub fn try_next_bot_beep_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_BOT_BEEP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_bot_beep_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_bot_beep_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_bot_beep_time(value), "CPlantedC4::m_flNextBotBeepTime");
+    }
+
+    pub fn try_set_next_bot_beep_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_BOT_BEEP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlantedC4::m_angCatchUpToPlayerEye`.
-    pub fn catch_up_to_player_eye(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn catch_up_to_player_eye(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_catch_up_to_player_eye(), "CPlantedC4::m_angCatchUpToPlayerEye")
+    }
+
+    pub fn try_catch_up_to_player_eye(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_CATCH_UP_TO_PLAYER_EYE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_catch_up_to_player_eye(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_catch_up_to_player_eye(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_catch_up_to_player_eye(value), "CPlantedC4::m_angCatchUpToPlayerEye");
+    }
+
+    pub fn try_set_catch_up_to_player_eye(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_CATCH_UP_TO_PLAYER_EYE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPlantedC4::m_flLastSpinDetectionTime`.
-    pub fn last_spin_detection_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_spin_detection_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_spin_detection_time(), "CPlantedC4::m_flLastSpinDetectionTime")
+    }
+
+    pub fn try_last_spin_detection_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_SPIN_DETECTION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_spin_detection_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_spin_detection_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_spin_detection_time(value), "CPlantedC4::m_flLastSpinDetectionTime");
+    }
+
+    pub fn try_set_last_spin_detection_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_SPIN_DETECTION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

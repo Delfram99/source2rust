@@ -47,23 +47,43 @@ impl CPhysHinge {
     }
 
     /// `CPhysHinge::m_bAtMinLimit`.
-    pub fn at_min_limit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn at_min_limit(&self) -> bool {
+        crate::schema::expect_access(self.try_at_min_limit(), "CPhysHinge::m_bAtMinLimit")
+    }
+
+    pub fn try_at_min_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AT_MIN_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_at_min_limit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_at_min_limit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_at_min_limit(value), "CPhysHinge::m_bAtMinLimit");
+    }
+
+    pub fn try_set_at_min_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AT_MIN_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_bAtMaxLimit`.
-    pub fn at_max_limit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn at_max_limit(&self) -> bool {
+        crate::schema::expect_access(self.try_at_max_limit(), "CPhysHinge::m_bAtMaxLimit")
+    }
+
+    pub fn try_at_max_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AT_MAX_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_at_max_limit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_at_max_limit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_at_max_limit(value), "CPhysHinge::m_bAtMaxLimit");
+    }
+
+    pub fn try_set_at_max_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AT_MAX_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -75,122 +95,232 @@ impl CPhysHinge {
     }
 
     /// `CPhysHinge::m_hingeFriction`.
-    pub fn hinge_friction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hinge_friction(&self) -> f32 {
+        crate::schema::expect_access(self.try_hinge_friction(), "CPhysHinge::m_hingeFriction")
+    }
+
+    pub fn try_hinge_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HINGE_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hinge_friction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hinge_friction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hinge_friction(value), "CPhysHinge::m_hingeFriction");
+    }
+
+    pub fn try_set_hinge_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HINGE_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_systemLoadScale`.
-    pub fn system_load_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn system_load_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_system_load_scale(), "CPhysHinge::m_systemLoadScale")
+    }
+
+    pub fn try_system_load_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SYSTEM_LOAD_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_system_load_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_system_load_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_system_load_scale(value), "CPhysHinge::m_systemLoadScale");
+    }
+
+    pub fn try_set_system_load_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SYSTEM_LOAD_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_bIsAxisLocal`.
-    pub fn is_axis_local(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_axis_local(&self) -> bool {
+        crate::schema::expect_access(self.try_is_axis_local(), "CPhysHinge::m_bIsAxisLocal")
+    }
+
+    pub fn try_is_axis_local(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_AXIS_LOCAL;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_axis_local(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_axis_local(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_axis_local(value), "CPhysHinge::m_bIsAxisLocal");
+    }
+
+    pub fn try_set_is_axis_local(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_AXIS_LOCAL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flMinRotation`.
-    pub fn min_rotation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_rotation(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_rotation(), "CPhysHinge::m_flMinRotation")
+    }
+
+    pub fn try_min_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_rotation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_rotation(value), "CPhysHinge::m_flMinRotation");
+    }
+
+    pub fn try_set_min_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flMaxRotation`.
-    pub fn max_rotation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_rotation(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_rotation(), "CPhysHinge::m_flMaxRotation")
+    }
+
+    pub fn try_max_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_rotation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_rotation(value), "CPhysHinge::m_flMaxRotation");
+    }
+
+    pub fn try_set_max_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flInitialRotation`.
-    pub fn initial_rotation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_rotation(&self) -> f32 {
+        crate::schema::expect_access(self.try_initial_rotation(), "CPhysHinge::m_flInitialRotation")
+    }
+
+    pub fn try_initial_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_initial_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_rotation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_initial_rotation(value), "CPhysHinge::m_flInitialRotation");
+    }
+
+    pub fn try_set_initial_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flMotorFrequency`.
-    pub fn motor_frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn motor_frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_motor_frequency(), "CPhysHinge::m_flMotorFrequency")
+    }
+
+    pub fn try_motor_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_motor_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_motor_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_motor_frequency(value), "CPhysHinge::m_flMotorFrequency");
+    }
+
+    pub fn try_set_motor_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flMotorDampingRatio`.
-    pub fn motor_damping_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn motor_damping_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_motor_damping_ratio(), "CPhysHinge::m_flMotorDampingRatio")
+    }
+
+    pub fn try_motor_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_motor_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_motor_damping_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_motor_damping_ratio(value), "CPhysHinge::m_flMotorDampingRatio");
+    }
+
+    pub fn try_set_motor_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flAngleSpeed`.
-    pub fn angle_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angle_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_angle_speed(), "CPhysHinge::m_flAngleSpeed")
+    }
+
+    pub fn try_angle_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angle_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angle_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angle_speed(value), "CPhysHinge::m_flAngleSpeed");
+    }
+
+    pub fn try_set_angle_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flAngleSpeedThreshold`.
-    pub fn angle_speed_threshold(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angle_speed_threshold(&self) -> f32 {
+        crate::schema::expect_access(self.try_angle_speed_threshold(), "CPhysHinge::m_flAngleSpeedThreshold")
+    }
+
+    pub fn try_angle_speed_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angle_speed_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angle_speed_threshold(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angle_speed_threshold(value), "CPhysHinge::m_flAngleSpeedThreshold");
+    }
+
+    pub fn try_set_angle_speed_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysHinge::m_flLimitsDebugVisRotation`.
-    pub fn limits_debug_vis_rotation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn limits_debug_vis_rotation(&self) -> f32 {
+        crate::schema::expect_access(self.try_limits_debug_vis_rotation(), "CPhysHinge::m_flLimitsDebugVisRotation")
+    }
+
+    pub fn try_limits_debug_vis_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIMITS_DEBUG_VIS_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_limits_debug_vis_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_limits_debug_vis_rotation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_limits_debug_vis_rotation(value), "CPhysHinge::m_flLimitsDebugVisRotation");
+    }
+
+    pub fn try_set_limits_debug_vis_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIMITS_DEBUG_VIS_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }

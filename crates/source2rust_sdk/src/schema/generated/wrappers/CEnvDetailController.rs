@@ -29,23 +29,43 @@ impl CEnvDetailController {
     }
 
     /// `CEnvDetailController::m_flFadeStartDist`.
-    pub fn fade_start_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_start_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_start_dist(), "CEnvDetailController::m_flFadeStartDist")
+    }
+
+    pub fn try_fade_start_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_START_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_start_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_start_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_start_dist(value), "CEnvDetailController::m_flFadeStartDist");
+    }
+
+    pub fn try_set_fade_start_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_START_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvDetailController::m_flFadeEndDist`.
-    pub fn fade_end_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_end_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_end_dist(), "CEnvDetailController::m_flFadeEndDist")
+    }
+
+    pub fn try_fade_end_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_END_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_end_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_end_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_end_dist(value), "CEnvDetailController::m_flFadeEndDist");
+    }
+
+    pub fn try_set_fade_end_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_END_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }

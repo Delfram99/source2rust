@@ -24,45 +24,85 @@ impl ragdollelement_t {
     }
 
     /// `ragdollelement_t::originParentSpace`.
-    pub fn origin_parent_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn origin_parent_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_origin_parent_space(), "ragdollelement_t::originParentSpace")
+    }
+
+    pub fn try_origin_parent_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ORIGIN_PARENT_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_origin_parent_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_origin_parent_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_origin_parent_space(value), "ragdollelement_t::originParentSpace");
+    }
+
+    pub fn try_set_origin_parent_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGIN_PARENT_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `ragdollelement_t::parentIndex`.
-    pub fn parent_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn parent_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_parent_index(), "ragdollelement_t::parentIndex")
+    }
+
+    pub fn try_parent_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_parent_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_parent_index(value), "ragdollelement_t::parentIndex");
+    }
+
+    pub fn try_set_parent_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `ragdollelement_t::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "ragdollelement_t::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "ragdollelement_t::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `ragdollelement_t::m_nHeight`.
-    pub fn height(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn height(&self) -> i32 {
+        crate::schema::expect_access(self.try_height(), "ragdollelement_t::m_nHeight")
+    }
+
+    pub fn try_height(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_height(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_height(value), "ragdollelement_t::m_nHeight");
+    }
+
+    pub fn try_set_height(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HEIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -29,23 +29,43 @@ impl CInfoDynamicShadowHintBox {
     }
 
     /// `CInfoDynamicShadowHintBox::m_vBoxMins`.
-    pub fn box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn box_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_box_mins(), "CInfoDynamicShadowHintBox::m_vBoxMins")
+    }
+
+    pub fn try_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_box_mins(value), "CInfoDynamicShadowHintBox::m_vBoxMins");
+    }
+
+    pub fn try_set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInfoDynamicShadowHintBox::m_vBoxMaxs`.
-    pub fn box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn box_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_box_maxs(), "CInfoDynamicShadowHintBox::m_vBoxMaxs")
+    }
+
+    pub fn try_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_box_maxs(value), "CInfoDynamicShadowHintBox::m_vBoxMaxs");
+    }
+
+    pub fn try_set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

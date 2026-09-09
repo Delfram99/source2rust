@@ -24,12 +24,22 @@ impl ResourceId_t {
     }
 
     /// `ResourceId_t::m_Value`.
-    pub fn value(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn value(&self) -> u64 {
+        crate::schema::expect_access(self.try_value(), "ResourceId_t::m_Value")
+    }
+
+    pub fn try_value(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::VALUE;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_value(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_value(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_value(value), "ResourceId_t::m_Value");
+    }
+
+    pub fn try_set_value(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::VALUE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

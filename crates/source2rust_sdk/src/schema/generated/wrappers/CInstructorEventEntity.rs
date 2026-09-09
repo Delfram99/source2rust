@@ -29,23 +29,43 @@ impl CInstructorEventEntity {
     }
 
     /// `CInstructorEventEntity::m_iszName`.
-    pub fn name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name(&self) -> String {
+        crate::schema::expect_access(self.try_name(), "CInstructorEventEntity::m_iszName")
+    }
+
+    pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name(value), "CInstructorEventEntity::m_iszName");
+    }
+
+    pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInstructorEventEntity::m_iszHintTargetEntity`.
-    pub fn hint_target_entity(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn hint_target_entity(&self) -> String {
+        crate::schema::expect_access(self.try_hint_target_entity(), "CInstructorEventEntity::m_iszHintTargetEntity")
+    }
+
+    pub fn try_hint_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hint_target_entity(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_hint_target_entity(value), "CInstructorEventEntity::m_iszHintTargetEntity");
+    }
+
+    pub fn try_set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -56,9 +76,14 @@ impl CInstructorEventEntity {
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_player(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_player(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_player(value), "CInstructorEventEntity::m_hTargetPlayer");
+    }
+
+    pub fn try_set_target_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_PLAYER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPointEntity {

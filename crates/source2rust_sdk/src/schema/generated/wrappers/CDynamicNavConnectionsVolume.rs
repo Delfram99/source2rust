@@ -29,12 +29,22 @@ impl CDynamicNavConnectionsVolume {
     }
 
     /// `CDynamicNavConnectionsVolume::m_iszConnectionTarget`.
-    pub fn connection_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn connection_target(&self) -> String {
+        crate::schema::expect_access(self.try_connection_target(), "CDynamicNavConnectionsVolume::m_iszConnectionTarget")
+    }
+
+    pub fn try_connection_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CONNECTION_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_connection_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_connection_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_connection_target(value), "CDynamicNavConnectionsVolume::m_iszConnectionTarget");
+    }
+
+    pub fn try_set_connection_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CONNECTION_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -46,56 +56,106 @@ impl CDynamicNavConnectionsVolume {
     }
 
     /// `CDynamicNavConnectionsVolume::m_sTransitionType`.
-    pub fn s_transition_type(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_transition_type(&self) -> String {
+        crate::schema::expect_access(self.try_s_transition_type(), "CDynamicNavConnectionsVolume::m_sTransitionType")
+    }
+
+    pub fn try_s_transition_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_TRANSITION_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_transition_type(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_transition_type(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_transition_type(value), "CDynamicNavConnectionsVolume::m_sTransitionType");
+    }
+
+    pub fn try_set_s_transition_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_TRANSITION_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CDynamicNavConnectionsVolume::m_bConnectionsEnabled`.
-    pub fn connections_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn connections_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_connections_enabled(), "CDynamicNavConnectionsVolume::m_bConnectionsEnabled")
+    }
+
+    pub fn try_connections_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONNECTIONS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_connections_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_connections_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_connections_enabled(value), "CDynamicNavConnectionsVolume::m_bConnectionsEnabled");
+    }
+
+    pub fn try_set_connections_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONNECTIONS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicNavConnectionsVolume::m_flTargetAreaSearchRadius`.
-    pub fn target_area_search_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn target_area_search_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_target_area_search_radius(), "CDynamicNavConnectionsVolume::m_flTargetAreaSearchRadius")
+    }
+
+    pub fn try_target_area_search_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_AREA_SEARCH_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_target_area_search_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_area_search_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_target_area_search_radius(value), "CDynamicNavConnectionsVolume::m_flTargetAreaSearchRadius");
+    }
+
+    pub fn try_set_target_area_search_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_AREA_SEARCH_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CDynamicNavConnectionsVolume::m_flUpdateDistance`.
-    pub fn update_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn update_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_update_distance(), "CDynamicNavConnectionsVolume::m_flUpdateDistance")
+    }
+
+    pub fn try_update_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_UPDATE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_update_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_update_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_update_distance(value), "CDynamicNavConnectionsVolume::m_flUpdateDistance");
+    }
+
+    pub fn try_set_update_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_UPDATE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CDynamicNavConnectionsVolume::m_flMaxConnectionDistance`.
-    pub fn max_connection_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_connection_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_connection_distance(), "CDynamicNavConnectionsVolume::m_flMaxConnectionDistance")
+    }
+
+    pub fn try_max_connection_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_CONNECTION_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_connection_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_connection_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_connection_distance(value), "CDynamicNavConnectionsVolume::m_flMaxConnectionDistance");
+    }
+
+    pub fn try_set_max_connection_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_CONNECTION_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }

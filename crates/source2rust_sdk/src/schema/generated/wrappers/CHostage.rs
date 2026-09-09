@@ -59,89 +59,169 @@ impl CHostage {
     }
 
     /// `CHostage::m_nSpotRules`.
-    pub fn spot_rules(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn spot_rules(&self) -> i32 {
+        crate::schema::expect_access(self.try_spot_rules(), "CHostage::m_nSpotRules")
+    }
+
+    pub fn try_spot_rules(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spot_rules(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spot_rules(value), "CHostage::m_nSpotRules");
+    }
+
+    pub fn try_set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_uiHostageSpawnExclusionGroupMask`.
-    pub fn hostage_spawn_exclusion_group_mask(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn hostage_spawn_exclusion_group_mask(&self) -> u32 {
+        crate::schema::expect_access(self.try_hostage_spawn_exclusion_group_mask(), "CHostage::m_uiHostageSpawnExclusionGroupMask")
+    }
+
+    pub fn try_hostage_spawn_exclusion_group_mask(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UI_HOSTAGE_SPAWN_EXCLUSION_GROUP_MASK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hostage_spawn_exclusion_group_mask(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hostage_spawn_exclusion_group_mask(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_hostage_spawn_exclusion_group_mask(value), "CHostage::m_uiHostageSpawnExclusionGroupMask");
+    }
+
+    pub fn try_set_hostage_spawn_exclusion_group_mask(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UI_HOSTAGE_SPAWN_EXCLUSION_GROUP_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CHostage::m_nHostageSpawnRandomFactor`.
-    pub fn hostage_spawn_random_factor(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn hostage_spawn_random_factor(&self) -> u32 {
+        crate::schema::expect_access(self.try_hostage_spawn_random_factor(), "CHostage::m_nHostageSpawnRandomFactor")
+    }
+
+    pub fn try_hostage_spawn_random_factor(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_HOSTAGE_SPAWN_RANDOM_FACTOR;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hostage_spawn_random_factor(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hostage_spawn_random_factor(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_hostage_spawn_random_factor(value), "CHostage::m_nHostageSpawnRandomFactor");
+    }
+
+    pub fn try_set_hostage_spawn_random_factor(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HOSTAGE_SPAWN_RANDOM_FACTOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CHostage::m_bRemove`.
-    pub fn remove(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn remove(&self) -> bool {
+        crate::schema::expect_access(self.try_remove(), "CHostage::m_bRemove")
+    }
+
+    pub fn try_remove(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REMOVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_remove(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remove(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_remove(value), "CHostage::m_bRemove");
+    }
+
+    pub fn try_set_remove(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REMOVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_vel`.
-    pub fn vel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn vel(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_vel(), "CHostage::m_vel")
+    }
+
+    pub fn try_vel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_vel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_vel(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_vel(value), "CHostage::m_vel");
+    }
+
+    pub fn try_set_vel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CHostage::m_isRescued`.
-    pub fn is_rescued(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_rescued(&self) -> bool {
+        crate::schema::expect_access(self.try_is_rescued(), "CHostage::m_isRescued")
+    }
+
+    pub fn try_is_rescued(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_RESCUED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_rescued(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_rescued(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_rescued(value), "CHostage::m_isRescued");
+    }
+
+    pub fn try_set_is_rescued(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_RESCUED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_jumpedThisFrame`.
-    pub fn jumped_this_frame(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn jumped_this_frame(&self) -> bool {
+        crate::schema::expect_access(self.try_jumped_this_frame(), "CHostage::m_jumpedThisFrame")
+    }
+
+    pub fn try_jumped_this_frame(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::JUMPED_THIS_FRAME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_jumped_this_frame(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_jumped_this_frame(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_jumped_this_frame(value), "CHostage::m_jumpedThisFrame");
+    }
+
+    pub fn try_set_jumped_this_frame(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::JUMPED_THIS_FRAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_nHostageState`.
-    pub fn hostage_state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn hostage_state(&self) -> i32 {
+        crate::schema::expect_access(self.try_hostage_state(), "CHostage::m_nHostageState")
+    }
+
+    pub fn try_hostage_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HOSTAGE_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_hostage_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hostage_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_hostage_state(value), "CHostage::m_nHostageState");
+    }
+
+    pub fn try_set_hostage_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HOSTAGE_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -152,9 +232,14 @@ impl CHostage {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_leader(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_leader(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_leader(value), "CHostage::m_leader");
+    }
+
+    pub fn try_set_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LEADER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_lastLeader`.
@@ -163,9 +248,14 @@ impl CHostage {
         super::CCSPlayerPawnBase::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_last_leader(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_leader(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_leader(value), "CHostage::m_lastLeader");
+    }
+
+    pub fn try_set_last_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_LEADER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_reuseTimer`.
@@ -175,45 +265,85 @@ impl CHostage {
     }
 
     /// `CHostage::m_hasBeenUsed`.
-    pub fn has_been_used(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_been_used(&self) -> bool {
+        crate::schema::expect_access(self.try_has_been_used(), "CHostage::m_hasBeenUsed")
+    }
+
+    pub fn try_has_been_used(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::HAS_BEEN_USED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_been_used(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_been_used(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_been_used(value), "CHostage::m_hasBeenUsed");
+    }
+
+    pub fn try_set_has_been_used(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::HAS_BEEN_USED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_accel`.
-    pub fn accel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn accel(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_accel(), "CHostage::m_accel")
+    }
+
+    pub fn try_accel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ACCEL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_accel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_accel(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_accel(value), "CHostage::m_accel");
+    }
+
+    pub fn try_set_accel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ACCEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CHostage::m_isRunning`.
-    pub fn is_running(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_running(&self) -> bool {
+        crate::schema::expect_access(self.try_is_running(), "CHostage::m_isRunning")
+    }
+
+    pub fn try_is_running(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_running(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_running(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_running(value), "CHostage::m_isRunning");
+    }
+
+    pub fn try_set_is_running(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_isCrouching`.
-    pub fn is_crouching(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_crouching(&self) -> bool {
+        crate::schema::expect_access(self.try_is_crouching(), "CHostage::m_isCrouching")
+    }
+
+    pub fn try_is_crouching(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_crouching(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_crouching(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_crouching(value), "CHostage::m_isCrouching");
+    }
+
+    pub fn try_set_is_crouching(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -225,12 +355,22 @@ impl CHostage {
     }
 
     /// `CHostage::m_isWaitingForLeader`.
-    pub fn is_waiting_for_leader(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_waiting_for_leader(&self) -> bool {
+        crate::schema::expect_access(self.try_is_waiting_for_leader(), "CHostage::m_isWaitingForLeader")
+    }
+
+    pub fn try_is_waiting_for_leader(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_WAITING_FOR_LEADER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_waiting_for_leader(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_waiting_for_leader(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_waiting_for_leader(value), "CHostage::m_isWaitingForLeader");
+    }
+
+    pub fn try_set_is_waiting_for_leader(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_WAITING_FOR_LEADER;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -260,23 +400,43 @@ impl CHostage {
     }
 
     /// `CHostage::m_isAdjusted`.
-    pub fn is_adjusted(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_adjusted(&self) -> bool {
+        crate::schema::expect_access(self.try_is_adjusted(), "CHostage::m_isAdjusted")
+    }
+
+    pub fn try_is_adjusted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ADJUSTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_adjusted(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_adjusted(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_adjusted(value), "CHostage::m_isAdjusted");
+    }
+
+    pub fn try_set_is_adjusted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ADJUSTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_bHandsHaveBeenCut`.
-    pub fn hands_have_been_cut(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn hands_have_been_cut(&self) -> bool {
+        crate::schema::expect_access(self.try_hands_have_been_cut(), "CHostage::m_bHandsHaveBeenCut")
+    }
+
+    pub fn try_hands_have_been_cut(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HANDS_HAVE_BEEN_CUT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_hands_have_been_cut(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hands_have_been_cut(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_hands_have_been_cut(value), "CHostage::m_bHandsHaveBeenCut");
+    }
+
+    pub fn try_set_hands_have_been_cut(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HANDS_HAVE_BEEN_CUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -287,117 +447,222 @@ impl CHostage {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_hostage_grabber(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hostage_grabber(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_hostage_grabber(value), "CHostage::m_hHostageGrabber");
+    }
+
+    pub fn try_set_hostage_grabber(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_HOSTAGE_GRABBER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_fLastGrabTime`.
-    pub fn last_grab_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_grab_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_grab_time(), "CHostage::m_fLastGrabTime")
+    }
+
+    pub fn try_last_grab_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_LAST_GRAB_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_grab_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_grab_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_grab_time(value), "CHostage::m_fLastGrabTime");
+    }
+
+    pub fn try_set_last_grab_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_LAST_GRAB_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_vecPositionWhenStartedDroppingToGround`.
-    pub fn position_when_started_dropping_to_ground(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn position_when_started_dropping_to_ground(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_position_when_started_dropping_to_ground(), "CHostage::m_vecPositionWhenStartedDroppingToGround")
+    }
+
+    pub fn try_position_when_started_dropping_to_ground(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_POSITION_WHEN_STARTED_DROPPING_TO_GROUND;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_position_when_started_dropping_to_ground(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_position_when_started_dropping_to_ground(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_position_when_started_dropping_to_ground(value), "CHostage::m_vecPositionWhenStartedDroppingToGround");
+    }
+
+    pub fn try_set_position_when_started_dropping_to_ground(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_POSITION_WHEN_STARTED_DROPPING_TO_GROUND;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CHostage::m_vecGrabbedPos`.
-    pub fn grabbed_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn grabbed_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_grabbed_pos(), "CHostage::m_vecGrabbedPos")
+    }
+
+    pub fn try_grabbed_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_GRABBED_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_grabbed_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_grabbed_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_grabbed_pos(value), "CHostage::m_vecGrabbedPos");
+    }
+
+    pub fn try_set_grabbed_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_GRABBED_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CHostage::m_flRescueStartTime`.
-    pub fn rescue_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn rescue_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_rescue_start_time(), "CHostage::m_flRescueStartTime")
+    }
+
+    pub fn try_rescue_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RESCUE_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_rescue_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rescue_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_rescue_start_time(value), "CHostage::m_flRescueStartTime");
+    }
+
+    pub fn try_set_rescue_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RESCUE_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_flGrabSuccessTime`.
-    pub fn grab_success_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn grab_success_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_grab_success_time(), "CHostage::m_flGrabSuccessTime")
+    }
+
+    pub fn try_grab_success_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GRAB_SUCCESS_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_grab_success_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_grab_success_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_grab_success_time(value), "CHostage::m_flGrabSuccessTime");
+    }
+
+    pub fn try_set_grab_success_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GRAB_SUCCESS_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_flDropStartTime`.
-    pub fn drop_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn drop_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_drop_start_time(), "CHostage::m_flDropStartTime")
+    }
+
+    pub fn try_drop_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DROP_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_drop_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_drop_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_drop_start_time(value), "CHostage::m_flDropStartTime");
+    }
+
+    pub fn try_set_drop_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DROP_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_nApproachRewardPayouts`.
-    pub fn approach_reward_payouts(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn approach_reward_payouts(&self) -> i32 {
+        crate::schema::expect_access(self.try_approach_reward_payouts(), "CHostage::m_nApproachRewardPayouts")
+    }
+
+    pub fn try_approach_reward_payouts(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_APPROACH_REWARD_PAYOUTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_approach_reward_payouts(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_approach_reward_payouts(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_approach_reward_payouts(value), "CHostage::m_nApproachRewardPayouts");
+    }
+
+    pub fn try_set_approach_reward_payouts(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_APPROACH_REWARD_PAYOUTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_nPickupEventCount`.
-    pub fn pickup_event_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn pickup_event_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_pickup_event_count(), "CHostage::m_nPickupEventCount")
+    }
+
+    pub fn try_pickup_event_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PICKUP_EVENT_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_pickup_event_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pickup_event_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pickup_event_count(value), "CHostage::m_nPickupEventCount");
+    }
+
+    pub fn try_set_pickup_event_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PICKUP_EVENT_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CHostage::m_vecSpawnGroundPos`.
-    pub fn spawn_ground_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_ground_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_spawn_ground_pos(), "CHostage::m_vecSpawnGroundPos")
+    }
+
+    pub fn try_spawn_ground_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SPAWN_GROUND_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_spawn_ground_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_ground_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_spawn_ground_pos(value), "CHostage::m_vecSpawnGroundPos");
+    }
+
+    pub fn try_set_spawn_ground_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPAWN_GROUND_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CHostage::m_vecHostageResetPosition`.
-    pub fn hostage_reset_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn hostage_reset_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_hostage_reset_position(), "CHostage::m_vecHostageResetPosition")
+    }
+
+    pub fn try_hostage_reset_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_HOSTAGE_RESET_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hostage_reset_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hostage_reset_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_hostage_reset_position(value), "CHostage::m_vecHostageResetPosition");
+    }
+
+    pub fn try_set_hostage_reset_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_HOSTAGE_RESET_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

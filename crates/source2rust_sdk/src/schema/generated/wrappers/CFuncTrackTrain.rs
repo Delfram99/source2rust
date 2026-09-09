@@ -34,304 +34,579 @@ impl CFuncTrackTrain {
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_ppath(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ppath(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ppath(value), "CFuncTrackTrain::m_ppath");
+    }
+
+    pub fn try_set_ppath(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PPATH;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_length`.
-    pub fn length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn length(&self) -> f32 {
+        crate::schema::expect_access(self.try_length(), "CFuncTrackTrain::m_length")
+    }
+
+    pub fn try_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_length(value), "CFuncTrackTrain::m_length");
+    }
+
+    pub fn try_set_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_vPosPrev`.
-    pub fn pos_prev(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pos_prev(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pos_prev(), "CFuncTrackTrain::m_vPosPrev")
+    }
+
+    pub fn try_pos_prev(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS_PREV;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pos_prev(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pos_prev(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pos_prev(value), "CFuncTrackTrain::m_vPosPrev");
+    }
+
+    pub fn try_set_pos_prev(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS_PREV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncTrackTrain::m_angPrev`.
-    pub fn prev(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn prev(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_prev(), "CFuncTrackTrain::m_angPrev")
+    }
+
+    pub fn try_prev(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_PREV;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_prev(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_prev(value), "CFuncTrackTrain::m_angPrev");
+    }
+
+    pub fn try_set_prev(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_PREV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncTrackTrain::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CFuncTrackTrain::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CFuncTrackTrain::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_controlMins`.
-    pub fn control_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn control_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_control_mins(), "CFuncTrackTrain::m_controlMins")
+    }
+
+    pub fn try_control_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::CONTROL_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_control_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_control_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_control_mins(value), "CFuncTrackTrain::m_controlMins");
+    }
+
+    pub fn try_set_control_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::CONTROL_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncTrackTrain::m_controlMaxs`.
-    pub fn control_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn control_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_control_maxs(), "CFuncTrackTrain::m_controlMaxs")
+    }
+
+    pub fn try_control_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::CONTROL_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_control_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_control_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_control_maxs(value), "CFuncTrackTrain::m_controlMaxs");
+    }
+
+    pub fn try_set_control_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::CONTROL_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncTrackTrain::m_lastBlockPos`.
-    pub fn last_block_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn last_block_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_last_block_pos(), "CFuncTrackTrain::m_lastBlockPos")
+    }
+
+    pub fn try_last_block_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LAST_BLOCK_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_block_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_block_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_last_block_pos(value), "CFuncTrackTrain::m_lastBlockPos");
+    }
+
+    pub fn try_set_last_block_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_BLOCK_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncTrackTrain::m_lastBlockTick`.
-    pub fn last_block_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_block_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_block_tick(), "CFuncTrackTrain::m_lastBlockTick")
+    }
+
+    pub fn try_last_block_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LAST_BLOCK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_block_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_block_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_block_tick(value), "CFuncTrackTrain::m_lastBlockTick");
+    }
+
+    pub fn try_set_last_block_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_BLOCK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flVolume`.
-    pub fn volume(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn volume(&self) -> f32 {
+        crate::schema::expect_access(self.try_volume(), "CFuncTrackTrain::m_flVolume")
+    }
+
+    pub fn try_volume(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VOLUME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_volume(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_volume(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_volume(value), "CFuncTrackTrain::m_flVolume");
+    }
+
+    pub fn try_set_volume(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VOLUME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flBank`.
-    pub fn bank(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn bank(&self) -> f32 {
+        crate::schema::expect_access(self.try_bank(), "CFuncTrackTrain::m_flBank")
+    }
+
+    pub fn try_bank(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BANK;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_bank(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bank(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_bank(value), "CFuncTrackTrain::m_flBank");
+    }
+
+    pub fn try_set_bank(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BANK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_oldSpeed`.
-    pub fn old_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_speed(), "CFuncTrackTrain::m_oldSpeed")
+    }
+
+    pub fn try_old_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::OLD_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_speed(value), "CFuncTrackTrain::m_oldSpeed");
+    }
+
+    pub fn try_set_old_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::OLD_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flBlockDamage`.
-    pub fn block_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn block_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_block_damage(), "CFuncTrackTrain::m_flBlockDamage")
+    }
+
+    pub fn try_block_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_block_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_block_damage(value), "CFuncTrackTrain::m_flBlockDamage");
+    }
+
+    pub fn try_set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_height`.
-    pub fn height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height(&self) -> f32 {
+        crate::schema::expect_access(self.try_height(), "CFuncTrackTrain::m_height")
+    }
+
+    pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height(value), "CFuncTrackTrain::m_height");
+    }
+
+    pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_maxSpeed`.
-    pub fn max_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_speed(), "CFuncTrackTrain::m_maxSpeed")
+    }
+
+    pub fn try_max_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_speed(value), "CFuncTrackTrain::m_maxSpeed");
+    }
+
+    pub fn try_set_max_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_dir`.
-    pub fn dir(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dir(&self) -> f32 {
+        crate::schema::expect_access(self.try_dir(), "CFuncTrackTrain::m_dir")
+    }
+
+    pub fn try_dir(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DIR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dir(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dir(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dir(value), "CFuncTrackTrain::m_dir");
+    }
+
+    pub fn try_set_dir(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DIR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_iszSoundMove`.
-    pub fn sound_move(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_move(&self) -> String {
+        crate::schema::expect_access(self.try_sound_move(), "CFuncTrackTrain::m_iszSoundMove")
+    }
+
+    pub fn try_sound_move(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_move(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_move(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_move(value), "CFuncTrackTrain::m_iszSoundMove");
+    }
+
+    pub fn try_set_sound_move(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackTrain::m_iszSoundMovePing`.
-    pub fn sound_move_ping(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_move_ping(&self) -> String {
+        crate::schema::expect_access(self.try_sound_move_ping(), "CFuncTrackTrain::m_iszSoundMovePing")
+    }
+
+    pub fn try_sound_move_ping(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE_PING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_move_ping(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_move_ping(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_move_ping(value), "CFuncTrackTrain::m_iszSoundMovePing");
+    }
+
+    pub fn try_set_sound_move_ping(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE_PING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackTrain::m_iszSoundStart`.
-    pub fn sound_start(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_start(&self) -> String {
+        crate::schema::expect_access(self.try_sound_start(), "CFuncTrackTrain::m_iszSoundStart")
+    }
+
+    pub fn try_sound_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_start(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_start(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_start(value), "CFuncTrackTrain::m_iszSoundStart");
+    }
+
+    pub fn try_set_sound_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackTrain::m_iszSoundStop`.
-    pub fn sound_stop(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_stop(&self) -> String {
+        crate::schema::expect_access(self.try_sound_stop(), "CFuncTrackTrain::m_iszSoundStop")
+    }
+
+    pub fn try_sound_stop(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_STOP;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_stop(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_stop(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_stop(value), "CFuncTrackTrain::m_iszSoundStop");
+    }
+
+    pub fn try_set_sound_stop(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_STOP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackTrain::m_strPathTarget`.
-    pub fn path_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn path_target(&self) -> String {
+        crate::schema::expect_access(self.try_path_target(), "CFuncTrackTrain::m_strPathTarget")
+    }
+
+    pub fn try_path_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_PATH_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_path_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_path_target(value), "CFuncTrackTrain::m_strPathTarget");
+    }
+
+    pub fn try_set_path_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_PATH_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackTrain::m_flMoveSoundMinDuration`.
-    pub fn move_sound_min_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn move_sound_min_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_move_sound_min_duration(), "CFuncTrackTrain::m_flMoveSoundMinDuration")
+    }
+
+    pub fn try_move_sound_min_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_move_sound_min_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_sound_min_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_move_sound_min_duration(value), "CFuncTrackTrain::m_flMoveSoundMinDuration");
+    }
+
+    pub fn try_set_move_sound_min_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flMoveSoundMaxDuration`.
-    pub fn move_sound_max_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn move_sound_max_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_move_sound_max_duration(), "CFuncTrackTrain::m_flMoveSoundMaxDuration")
+    }
+
+    pub fn try_move_sound_max_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_move_sound_max_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_sound_max_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_move_sound_max_duration(value), "CFuncTrackTrain::m_flMoveSoundMaxDuration");
+    }
+
+    pub fn try_set_move_sound_max_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flNextMoveSoundTime`.
-    pub fn next_move_sound_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_move_sound_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_move_sound_time(), "CFuncTrackTrain::m_flNextMoveSoundTime")
+    }
+
+    pub fn try_next_move_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_MOVE_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_move_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_move_sound_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_move_sound_time(value), "CFuncTrackTrain::m_flNextMoveSoundTime");
+    }
+
+    pub fn try_set_next_move_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_MOVE_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flMoveSoundMinPitch`.
-    pub fn move_sound_min_pitch(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn move_sound_min_pitch(&self) -> f32 {
+        crate::schema::expect_access(self.try_move_sound_min_pitch(), "CFuncTrackTrain::m_flMoveSoundMinPitch")
+    }
+
+    pub fn try_move_sound_min_pitch(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_PITCH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_move_sound_min_pitch(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_sound_min_pitch(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_move_sound_min_pitch(value), "CFuncTrackTrain::m_flMoveSoundMinPitch");
+    }
+
+    pub fn try_set_move_sound_min_pitch(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_PITCH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flMoveSoundMaxPitch`.
-    pub fn move_sound_max_pitch(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn move_sound_max_pitch(&self) -> f32 {
+        crate::schema::expect_access(self.try_move_sound_max_pitch(), "CFuncTrackTrain::m_flMoveSoundMaxPitch")
+    }
+
+    pub fn try_move_sound_max_pitch(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_PITCH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_move_sound_max_pitch(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_sound_max_pitch(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_move_sound_max_pitch(value), "CFuncTrackTrain::m_flMoveSoundMaxPitch");
+    }
+
+    pub fn try_set_move_sound_max_pitch(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_PITCH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_eOrientationType`.
-    pub fn orientation_type(&self) -> Result<crate::schema::enums::TrainOrientationType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn orientation_type(&self) -> crate::schema::enums::TrainOrientationType_t {
+        crate::schema::expect_access(self.try_orientation_type(), "CFuncTrackTrain::m_eOrientationType")
+    }
+
+    pub fn try_orientation_type(&self) -> Result<crate::schema::enums::TrainOrientationType_t, crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         <crate::schema::enums::TrainOrientationType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_orientation_type(&self, value: crate::schema::enums::TrainOrientationType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_orientation_type(&self, value: crate::schema::enums::TrainOrientationType_t) {
+        crate::schema::expect_access(self.try_set_orientation_type(value), "CFuncTrackTrain::m_eOrientationType");
+    }
+
+    pub fn try_set_orientation_type(&self, value: crate::schema::enums::TrainOrientationType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncTrackTrain::m_eVelocityType`.
-    pub fn velocity_type(&self) -> Result<crate::schema::enums::TrainVelocityType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn velocity_type(&self) -> crate::schema::enums::TrainVelocityType_t {
+        crate::schema::expect_access(self.try_velocity_type(), "CFuncTrackTrain::m_eVelocityType")
+    }
+
+    pub fn try_velocity_type(&self) -> Result<crate::schema::enums::TrainVelocityType_t, crate::ApiError> {
         let field = &fields::E_VELOCITY_TYPE;
         <crate::schema::enums::TrainVelocityType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_velocity_type(&self, value: crate::schema::enums::TrainVelocityType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_velocity_type(&self, value: crate::schema::enums::TrainVelocityType_t) {
+        crate::schema::expect_access(self.try_set_velocity_type(value), "CFuncTrackTrain::m_eVelocityType");
+    }
+
+    pub fn try_set_velocity_type(&self, value: crate::schema::enums::TrainVelocityType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_VELOCITY_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -355,78 +630,148 @@ impl CFuncTrackTrain {
     }
 
     /// `CFuncTrackTrain::m_bManualSpeedChanges`.
-    pub fn manual_speed_changes(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn manual_speed_changes(&self) -> bool {
+        crate::schema::expect_access(self.try_manual_speed_changes(), "CFuncTrackTrain::m_bManualSpeedChanges")
+    }
+
+    pub fn try_manual_speed_changes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MANUAL_SPEED_CHANGES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_manual_speed_changes(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_manual_speed_changes(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_manual_speed_changes(value), "CFuncTrackTrain::m_bManualSpeedChanges");
+    }
+
+    pub fn try_set_manual_speed_changes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MANUAL_SPEED_CHANGES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flDesiredSpeed`.
-    pub fn desired_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_desired_speed(), "CFuncTrackTrain::m_flDesiredSpeed")
+    }
+
+    pub fn try_desired_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DESIRED_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_desired_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_desired_speed(value), "CFuncTrackTrain::m_flDesiredSpeed");
+    }
+
+    pub fn try_set_desired_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DESIRED_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flSpeedChangeTime`.
-    pub fn speed_change_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed_change_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed_change_time(), "CFuncTrackTrain::m_flSpeedChangeTime")
+    }
+
+    pub fn try_speed_change_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED_CHANGE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed_change_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed_change_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed_change_time(value), "CFuncTrackTrain::m_flSpeedChangeTime");
+    }
+
+    pub fn try_set_speed_change_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED_CHANGE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flAccelSpeed`.
-    pub fn accel_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn accel_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_accel_speed(), "CFuncTrackTrain::m_flAccelSpeed")
+    }
+
+    pub fn try_accel_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACCEL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_accel_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_accel_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_accel_speed(value), "CFuncTrackTrain::m_flAccelSpeed");
+    }
+
+    pub fn try_set_accel_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACCEL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flDecelSpeed`.
-    pub fn decel_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn decel_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_decel_speed(), "CFuncTrackTrain::m_flDecelSpeed")
+    }
+
+    pub fn try_decel_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DECEL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_decel_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_decel_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_decel_speed(value), "CFuncTrackTrain::m_flDecelSpeed");
+    }
+
+    pub fn try_set_decel_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DECEL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_bAccelToSpeed`.
-    pub fn accel_to_speed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn accel_to_speed(&self) -> bool {
+        crate::schema::expect_access(self.try_accel_to_speed(), "CFuncTrackTrain::m_bAccelToSpeed")
+    }
+
+    pub fn try_accel_to_speed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACCEL_TO_SPEED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_accel_to_speed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_accel_to_speed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_accel_to_speed(value), "CFuncTrackTrain::m_bAccelToSpeed");
+    }
+
+    pub fn try_set_accel_to_speed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACCEL_TO_SPEED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackTrain::m_flNextMPSoundTime`.
-    pub fn next_mp_sound_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_mp_sound_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_mp_sound_time(), "CFuncTrackTrain::m_flNextMPSoundTime")
+    }
+
+    pub fn try_next_mp_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_MP_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_mp_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_mp_sound_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_mp_sound_time(value), "CFuncTrackTrain::m_flNextMPSoundTime");
+    }
+
+    pub fn try_set_next_mp_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_MP_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

@@ -24,12 +24,22 @@ impl CNetworkTransmitComponent {
     }
 
     /// `CNetworkTransmitComponent::m_nTransmitStateOwnedCounter`.
-    pub fn transmit_state_owned_counter(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn transmit_state_owned_counter(&self) -> u8 {
+        crate::schema::expect_access(self.try_transmit_state_owned_counter(), "CNetworkTransmitComponent::m_nTransmitStateOwnedCounter")
+    }
+
+    pub fn try_transmit_state_owned_counter(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_TRANSMIT_STATE_OWNED_COUNTER;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_transmit_state_owned_counter(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transmit_state_owned_counter(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_transmit_state_owned_counter(value), "CNetworkTransmitComponent::m_nTransmitStateOwnedCounter");
+    }
+
+    pub fn try_set_transmit_state_owned_counter(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRANSMIT_STATE_OWNED_COUNTER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

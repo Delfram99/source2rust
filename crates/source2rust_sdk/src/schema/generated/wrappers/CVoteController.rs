@@ -29,23 +29,43 @@ impl CVoteController {
     }
 
     /// `CVoteController::m_iActiveIssueIndex`.
-    pub fn active_issue_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn active_issue_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_active_issue_index(), "CVoteController::m_iActiveIssueIndex")
+    }
+
+    pub fn try_active_issue_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ACTIVE_ISSUE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_active_issue_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active_issue_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_active_issue_index(value), "CVoteController::m_iActiveIssueIndex");
+    }
+
+    pub fn try_set_active_issue_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACTIVE_ISSUE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CVoteController::m_iOnlyTeamToVote`.
-    pub fn only_team_to_vote(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn only_team_to_vote(&self) -> i32 {
+        crate::schema::expect_access(self.try_only_team_to_vote(), "CVoteController::m_iOnlyTeamToVote")
+    }
+
+    pub fn try_only_team_to_vote(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ONLY_TEAM_TO_VOTE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_only_team_to_vote(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_only_team_to_vote(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_only_team_to_vote(value), "CVoteController::m_iOnlyTeamToVote");
+    }
+
+    pub fn try_set_only_team_to_vote(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ONLY_TEAM_TO_VOTE;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -57,23 +77,43 @@ impl CVoteController {
     }
 
     /// `CVoteController::m_nPotentialVotes`.
-    pub fn potential_votes(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn potential_votes(&self) -> i32 {
+        crate::schema::expect_access(self.try_potential_votes(), "CVoteController::m_nPotentialVotes")
+    }
+
+    pub fn try_potential_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_POTENTIAL_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_potential_votes(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_potential_votes(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_potential_votes(value), "CVoteController::m_nPotentialVotes");
+    }
+
+    pub fn try_set_potential_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_POTENTIAL_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CVoteController::m_bIsYesNoVote`.
-    pub fn is_yes_no_vote(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_yes_no_vote(&self) -> bool {
+        crate::schema::expect_access(self.try_is_yes_no_vote(), "CVoteController::m_bIsYesNoVote")
+    }
+
+    pub fn try_is_yes_no_vote(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_YES_NO_VOTE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_yes_no_vote(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_yes_no_vote(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_yes_no_vote(value), "CVoteController::m_bIsYesNoVote");
+    }
+
+    pub fn try_set_is_yes_no_vote(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_YES_NO_VOTE;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -103,34 +143,64 @@ impl CVoteController {
     }
 
     /// `CVoteController::m_playerHoldingVote`.
-    pub fn player_holding_vote(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn player_holding_vote(&self) -> i32 {
+        crate::schema::expect_access(self.try_player_holding_vote(), "CVoteController::m_playerHoldingVote")
+    }
+
+    pub fn try_player_holding_vote(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PLAYER_HOLDING_VOTE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_player_holding_vote(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_holding_vote(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_player_holding_vote(value), "CVoteController::m_playerHoldingVote");
+    }
+
+    pub fn try_set_player_holding_vote(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_HOLDING_VOTE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CVoteController::m_playerOverrideForVote`.
-    pub fn player_override_for_vote(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn player_override_for_vote(&self) -> i32 {
+        crate::schema::expect_access(self.try_player_override_for_vote(), "CVoteController::m_playerOverrideForVote")
+    }
+
+    pub fn try_player_override_for_vote(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PLAYER_OVERRIDE_FOR_VOTE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_player_override_for_vote(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_override_for_vote(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_player_override_for_vote(value), "CVoteController::m_playerOverrideForVote");
+    }
+
+    pub fn try_set_player_override_for_vote(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_OVERRIDE_FOR_VOTE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CVoteController::m_nHighestCountIndex`.
-    pub fn highest_count_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn highest_count_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_highest_count_index(), "CVoteController::m_nHighestCountIndex")
+    }
+
+    pub fn try_highest_count_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HIGHEST_COUNT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_highest_count_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_highest_count_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_highest_count_index(value), "CVoteController::m_nHighestCountIndex");
+    }
+
+    pub fn try_set_highest_count_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIGHEST_COUNT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }

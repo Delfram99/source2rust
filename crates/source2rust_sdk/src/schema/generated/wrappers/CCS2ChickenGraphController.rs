@@ -24,23 +24,43 @@ impl CCS2ChickenGraphController {
     }
 
     /// `CCS2ChickenGraphController::m_bHasActionCompletedEvent`.
-    pub fn has_action_completed_event(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_action_completed_event(&self) -> bool {
+        crate::schema::expect_access(self.try_has_action_completed_event(), "CCS2ChickenGraphController::m_bHasActionCompletedEvent")
+    }
+
+    pub fn try_has_action_completed_event(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_ACTION_COMPLETED_EVENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_action_completed_event(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_action_completed_event(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_action_completed_event(value), "CCS2ChickenGraphController::m_bHasActionCompletedEvent");
+    }
+
+    pub fn try_set_has_action_completed_event(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_ACTION_COMPLETED_EVENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCS2ChickenGraphController::m_bWaitingForCompletedEvent`.
-    pub fn waiting_for_completed_event(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn waiting_for_completed_event(&self) -> bool {
+        crate::schema::expect_access(self.try_waiting_for_completed_event(), "CCS2ChickenGraphController::m_bWaitingForCompletedEvent")
+    }
+
+    pub fn try_waiting_for_completed_event(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAITING_FOR_COMPLETED_EVENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_waiting_for_completed_event(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_waiting_for_completed_event(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_waiting_for_completed_event(value), "CCS2ChickenGraphController::m_bWaitingForCompletedEvent");
+    }
+
+    pub fn try_set_waiting_for_completed_event(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAITING_FOR_COMPLETED_EVENT;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -29,12 +29,22 @@ impl CPointProximitySensor {
     }
 
     /// `CPointProximitySensor::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CPointProximitySensor::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CPointProximitySensor::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -45,9 +55,14 @@ impl CPointProximitySensor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_entity(value), "CPointProximitySensor::m_hTargetEntity");
+    }
+
+    pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPointEntity {

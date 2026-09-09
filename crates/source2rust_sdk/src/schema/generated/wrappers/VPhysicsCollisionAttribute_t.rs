@@ -24,122 +24,232 @@ impl VPhysicsCollisionAttribute_t {
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nInteractsAs`.
-    pub fn interacts_as(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_as(&self) -> u64 {
+        crate::schema::expect_access(self.try_interacts_as(), "VPhysicsCollisionAttribute_t::m_nInteractsAs")
+    }
+
+    pub fn try_interacts_as(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_INTERACTS_AS;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_interacts_as(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_as(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_interacts_as(value), "VPhysicsCollisionAttribute_t::m_nInteractsAs");
+    }
+
+    pub fn try_set_interacts_as(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTS_AS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nInteractsWith`.
-    pub fn interacts_with(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_with(&self) -> u64 {
+        crate::schema::expect_access(self.try_interacts_with(), "VPhysicsCollisionAttribute_t::m_nInteractsWith")
+    }
+
+    pub fn try_interacts_with(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_INTERACTS_WITH;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_interacts_with(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_with(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_interacts_with(value), "VPhysicsCollisionAttribute_t::m_nInteractsWith");
+    }
+
+    pub fn try_set_interacts_with(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTS_WITH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nInteractsExclude`.
-    pub fn interacts_exclude(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_exclude(&self) -> u64 {
+        crate::schema::expect_access(self.try_interacts_exclude(), "VPhysicsCollisionAttribute_t::m_nInteractsExclude")
+    }
+
+    pub fn try_interacts_exclude(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_INTERACTS_EXCLUDE;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_interacts_exclude(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_exclude(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_interacts_exclude(value), "VPhysicsCollisionAttribute_t::m_nInteractsExclude");
+    }
+
+    pub fn try_set_interacts_exclude(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTS_EXCLUDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nEntityId`.
-    pub fn entity_id(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_id(&self) -> u32 {
+        crate::schema::expect_access(self.try_entity_id(), "VPhysicsCollisionAttribute_t::m_nEntityId")
+    }
+
+    pub fn try_entity_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_ENTITY_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_id(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_id(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_entity_id(value), "VPhysicsCollisionAttribute_t::m_nEntityId");
+    }
+
+    pub fn try_set_entity_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ENTITY_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nOwnerId`.
-    pub fn owner_id(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn owner_id(&self) -> u32 {
+        crate::schema::expect_access(self.try_owner_id(), "VPhysicsCollisionAttribute_t::m_nOwnerId")
+    }
+
+    pub fn try_owner_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_OWNER_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_owner_id(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner_id(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_owner_id(value), "VPhysicsCollisionAttribute_t::m_nOwnerId");
+    }
+
+    pub fn try_set_owner_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OWNER_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nHierarchyId`.
-    pub fn hierarchy_id(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn hierarchy_id(&self) -> u16 {
+        crate::schema::expect_access(self.try_hierarchy_id(), "VPhysicsCollisionAttribute_t::m_nHierarchyId")
+    }
+
+    pub fn try_hierarchy_id(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_HIERARCHY_ID;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hierarchy_id(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hierarchy_id(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_hierarchy_id(value), "VPhysicsCollisionAttribute_t::m_nHierarchyId");
+    }
+
+    pub fn try_set_hierarchy_id(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIERARCHY_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nDetailLayerMask`.
-    pub fn detail_layer_mask(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn detail_layer_mask(&self) -> u16 {
+        crate::schema::expect_access(self.try_detail_layer_mask(), "VPhysicsCollisionAttribute_t::m_nDetailLayerMask")
+    }
+
+    pub fn try_detail_layer_mask(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_detail_layer_mask(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_detail_layer_mask(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_detail_layer_mask(value), "VPhysicsCollisionAttribute_t::m_nDetailLayerMask");
+    }
+
+    pub fn try_set_detail_layer_mask(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nDetailLayerMaskType`.
-    pub fn detail_layer_mask_type(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn detail_layer_mask_type(&self) -> u8 {
+        crate::schema::expect_access(self.try_detail_layer_mask_type(), "VPhysicsCollisionAttribute_t::m_nDetailLayerMaskType")
+    }
+
+    pub fn try_detail_layer_mask_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_detail_layer_mask_type(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_detail_layer_mask_type(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_detail_layer_mask_type(value), "VPhysicsCollisionAttribute_t::m_nDetailLayerMaskType");
+    }
+
+    pub fn try_set_detail_layer_mask_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nTargetDetailLayer`.
-    pub fn target_detail_layer(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn target_detail_layer(&self) -> u8 {
+        crate::schema::expect_access(self.try_target_detail_layer(), "VPhysicsCollisionAttribute_t::m_nTargetDetailLayer")
+    }
+
+    pub fn try_target_detail_layer(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_TARGET_DETAIL_LAYER;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_target_detail_layer(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_detail_layer(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_target_detail_layer(value), "VPhysicsCollisionAttribute_t::m_nTargetDetailLayer");
+    }
+
+    pub fn try_set_target_detail_layer(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_TARGET_DETAIL_LAYER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nCollisionGroup`.
-    pub fn collision_group(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn collision_group(&self) -> u8 {
+        crate::schema::expect_access(self.try_collision_group(), "VPhysicsCollisionAttribute_t::m_nCollisionGroup")
+    }
+
+    pub fn try_collision_group(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_COLLISION_GROUP;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_collision_group(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_collision_group(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_collision_group(value), "VPhysicsCollisionAttribute_t::m_nCollisionGroup");
+    }
+
+    pub fn try_set_collision_group(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_COLLISION_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VPhysicsCollisionAttribute_t::m_nCollisionFunctionMask`.
-    pub fn collision_function_mask(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn collision_function_mask(&self) -> u8 {
+        crate::schema::expect_access(self.try_collision_function_mask(), "VPhysicsCollisionAttribute_t::m_nCollisionFunctionMask")
+    }
+
+    pub fn try_collision_function_mask(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_COLLISION_FUNCTION_MASK;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_collision_function_mask(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_collision_function_mask(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_collision_function_mask(value), "VPhysicsCollisionAttribute_t::m_nCollisionFunctionMask");
+    }
+
+    pub fn try_set_collision_function_mask(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_COLLISION_FUNCTION_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

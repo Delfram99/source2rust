@@ -29,56 +29,106 @@ impl CSoundEventConeEntity {
     }
 
     /// `CSoundEventConeEntity::m_flEmitterAngle`.
-    pub fn emitter_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn emitter_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_emitter_angle(), "CSoundEventConeEntity::m_flEmitterAngle")
+    }
+
+    pub fn try_emitter_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EMITTER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_emitter_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_emitter_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_emitter_angle(value), "CSoundEventConeEntity::m_flEmitterAngle");
+    }
+
+    pub fn try_set_emitter_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EMITTER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundEventConeEntity::m_flSweetSpotAngle`.
-    pub fn sweet_spot_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn sweet_spot_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_sweet_spot_angle(), "CSoundEventConeEntity::m_flSweetSpotAngle")
+    }
+
+    pub fn try_sweet_spot_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SWEET_SPOT_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_sweet_spot_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sweet_spot_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_sweet_spot_angle(value), "CSoundEventConeEntity::m_flSweetSpotAngle");
+    }
+
+    pub fn try_set_sweet_spot_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SWEET_SPOT_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundEventConeEntity::m_flAttenMin`.
-    pub fn atten_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn atten_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_atten_min(), "CSoundEventConeEntity::m_flAttenMin")
+    }
+
+    pub fn try_atten_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTEN_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_atten_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_atten_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_atten_min(value), "CSoundEventConeEntity::m_flAttenMin");
+    }
+
+    pub fn try_set_atten_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTEN_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundEventConeEntity::m_flAttenMax`.
-    pub fn atten_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn atten_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_atten_max(), "CSoundEventConeEntity::m_flAttenMax")
+    }
+
+    pub fn try_atten_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTEN_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_atten_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_atten_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_atten_max(value), "CSoundEventConeEntity::m_flAttenMax");
+    }
+
+    pub fn try_set_atten_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTEN_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundEventConeEntity::m_iszParameterName`.
-    pub fn parameter_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn parameter_name(&self) -> String {
+        crate::schema::expect_access(self.try_parameter_name(), "CSoundEventConeEntity::m_iszParameterName")
+    }
+
+    pub fn try_parameter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PARAMETER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_parameter_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parameter_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_parameter_name(value), "CSoundEventConeEntity::m_iszParameterName");
+    }
+
+    pub fn try_set_parameter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PARAMETER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

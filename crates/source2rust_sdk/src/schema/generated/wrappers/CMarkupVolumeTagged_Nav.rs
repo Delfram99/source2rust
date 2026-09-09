@@ -29,12 +29,22 @@ impl CMarkupVolumeTagged_Nav {
     }
 
     /// `CMarkupVolumeTagged_Nav::m_nScopes`.
-    pub fn scopes(&self) -> Result<crate::schema::enums::NavScopeFlags_t, crate::ApiError> {
+    #[track_caller]
+    pub fn scopes(&self) -> crate::schema::enums::NavScopeFlags_t {
+        crate::schema::expect_access(self.try_scopes(), "CMarkupVolumeTagged_Nav::m_nScopes")
+    }
+
+    pub fn try_scopes(&self) -> Result<crate::schema::enums::NavScopeFlags_t, crate::ApiError> {
         let field = &fields::N_SCOPES;
         <crate::schema::enums::NavScopeFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) {
+        crate::schema::expect_access(self.try_set_scopes(value), "CMarkupVolumeTagged_Nav::m_nScopes");
+    }
+
+    pub fn try_set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_SCOPES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

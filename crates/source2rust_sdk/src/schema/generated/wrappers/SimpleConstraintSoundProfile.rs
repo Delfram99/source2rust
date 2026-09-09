@@ -24,56 +24,106 @@ impl SimpleConstraintSoundProfile {
     }
 
     /// `SimpleConstraintSoundProfile::m_flKeyPointMinSoundThreshold`.
-    pub fn key_point_min_sound_threshold(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn key_point_min_sound_threshold(&self) -> f32 {
+        crate::schema::expect_access(self.try_key_point_min_sound_threshold(), "SimpleConstraintSoundProfile::m_flKeyPointMinSoundThreshold")
+    }
+
+    pub fn try_key_point_min_sound_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MIN_SOUND_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_key_point_min_sound_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_key_point_min_sound_threshold(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_key_point_min_sound_threshold(value), "SimpleConstraintSoundProfile::m_flKeyPointMinSoundThreshold");
+    }
+
+    pub fn try_set_key_point_min_sound_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MIN_SOUND_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `SimpleConstraintSoundProfile::m_flKeyPointMaxSoundThreshold`.
-    pub fn key_point_max_sound_threshold(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn key_point_max_sound_threshold(&self) -> f32 {
+        crate::schema::expect_access(self.try_key_point_max_sound_threshold(), "SimpleConstraintSoundProfile::m_flKeyPointMaxSoundThreshold")
+    }
+
+    pub fn try_key_point_max_sound_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MAX_SOUND_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_key_point_max_sound_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_key_point_max_sound_threshold(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_key_point_max_sound_threshold(value), "SimpleConstraintSoundProfile::m_flKeyPointMaxSoundThreshold");
+    }
+
+    pub fn try_set_key_point_max_sound_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MAX_SOUND_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `SimpleConstraintSoundProfile::m_reversalSoundThresholdSmall`.
-    pub fn reversal_sound_threshold_small(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn reversal_sound_threshold_small(&self) -> f32 {
+        crate::schema::expect_access(self.try_reversal_sound_threshold_small(), "SimpleConstraintSoundProfile::m_reversalSoundThresholdSmall")
+    }
+
+    pub fn try_reversal_sound_threshold_small(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_SMALL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_reversal_sound_threshold_small(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reversal_sound_threshold_small(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_reversal_sound_threshold_small(value), "SimpleConstraintSoundProfile::m_reversalSoundThresholdSmall");
+    }
+
+    pub fn try_set_reversal_sound_threshold_small(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_SMALL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `SimpleConstraintSoundProfile::m_reversalSoundThresholdMedium`.
-    pub fn reversal_sound_threshold_medium(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn reversal_sound_threshold_medium(&self) -> f32 {
+        crate::schema::expect_access(self.try_reversal_sound_threshold_medium(), "SimpleConstraintSoundProfile::m_reversalSoundThresholdMedium")
+    }
+
+    pub fn try_reversal_sound_threshold_medium(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_MEDIUM;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_reversal_sound_threshold_medium(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reversal_sound_threshold_medium(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_reversal_sound_threshold_medium(value), "SimpleConstraintSoundProfile::m_reversalSoundThresholdMedium");
+    }
+
+    pub fn try_set_reversal_sound_threshold_medium(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_MEDIUM;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `SimpleConstraintSoundProfile::m_reversalSoundThresholdLarge`.
-    pub fn reversal_sound_threshold_large(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn reversal_sound_threshold_large(&self) -> f32 {
+        crate::schema::expect_access(self.try_reversal_sound_threshold_large(), "SimpleConstraintSoundProfile::m_reversalSoundThresholdLarge")
+    }
+
+    pub fn try_reversal_sound_threshold_large(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_LARGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_reversal_sound_threshold_large(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reversal_sound_threshold_large(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_reversal_sound_threshold_large(value), "SimpleConstraintSoundProfile::m_reversalSoundThresholdLarge");
+    }
+
+    pub fn try_set_reversal_sound_threshold_large(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_LARGE;
         self.object().set_float(field.class, field.field, value, true)
     }

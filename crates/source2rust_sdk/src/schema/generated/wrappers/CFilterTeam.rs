@@ -29,12 +29,22 @@ impl CFilterTeam {
     }
 
     /// `CFilterTeam::m_iFilterTeam`.
-    pub fn filter_team(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_team(&self) -> i32 {
+        crate::schema::expect_access(self.try_filter_team(), "CFilterTeam::m_iFilterTeam")
+    }
+
+    pub fn try_filter_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_FILTER_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_filter_team(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_team(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_filter_team(value), "CFilterTeam::m_iFilterTeam");
+    }
+
+    pub fn try_set_filter_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }

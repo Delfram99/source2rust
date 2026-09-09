@@ -29,12 +29,22 @@ impl CShower {
     }
 
     /// `CShower::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CShower::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CShower::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }

@@ -24,12 +24,22 @@ impl ExternalAnimGraphHandle_t {
     }
 
     /// `ExternalAnimGraphHandle_t::m_Value`.
-    pub fn value(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn value(&self) -> u32 {
+        crate::schema::expect_access(self.try_value(), "ExternalAnimGraphHandle_t::m_Value")
+    }
+
+    pub fn try_value(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::VALUE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_value(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_value(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_value(value), "ExternalAnimGraphHandle_t::m_Value");
+    }
+
+    pub fn try_set_value(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::VALUE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

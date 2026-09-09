@@ -29,67 +29,127 @@ impl CFuncBrush {
     }
 
     /// `CFuncBrush::m_iSolidity`.
-    pub fn solidity(&self) -> Result<crate::schema::enums::BrushSolidities_e, crate::ApiError> {
+    #[track_caller]
+    pub fn solidity(&self) -> crate::schema::enums::BrushSolidities_e {
+        crate::schema::expect_access(self.try_solidity(), "CFuncBrush::m_iSolidity")
+    }
+
+    pub fn try_solidity(&self) -> Result<crate::schema::enums::BrushSolidities_e, crate::ApiError> {
         let field = &fields::I_SOLIDITY;
         <crate::schema::enums::BrushSolidities_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_solidity(&self, value: crate::schema::enums::BrushSolidities_e) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_solidity(&self, value: crate::schema::enums::BrushSolidities_e) {
+        crate::schema::expect_access(self.try_set_solidity(value), "CFuncBrush::m_iSolidity");
+    }
+
+    pub fn try_set_solidity(&self, value: crate::schema::enums::BrushSolidities_e) -> Result<(), crate::ApiError> {
         let field = &fields::I_SOLIDITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncBrush::m_iDisabled`.
-    pub fn disabled(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> i32 {
+        crate::schema::expect_access(self.try_disabled(), "CFuncBrush::m_iDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CFuncBrush::m_iDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFuncBrush::m_bSolidBsp`.
-    pub fn solid_bsp(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn solid_bsp(&self) -> bool {
+        crate::schema::expect_access(self.try_solid_bsp(), "CFuncBrush::m_bSolidBsp")
+    }
+
+    pub fn try_solid_bsp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_solid_bsp(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_solid_bsp(value), "CFuncBrush::m_bSolidBsp");
+    }
+
+    pub fn try_set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncBrush::m_iszExcludedClass`.
-    pub fn excluded_class(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn excluded_class(&self) -> String {
+        crate::schema::expect_access(self.try_excluded_class(), "CFuncBrush::m_iszExcludedClass")
+    }
+
+    pub fn try_excluded_class(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EXCLUDED_CLASS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_excluded_class(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_excluded_class(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_excluded_class(value), "CFuncBrush::m_iszExcludedClass");
+    }
+
+    pub fn try_set_excluded_class(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EXCLUDED_CLASS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncBrush::m_bInvertExclusion`.
-    pub fn invert_exclusion(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn invert_exclusion(&self) -> bool {
+        crate::schema::expect_access(self.try_invert_exclusion(), "CFuncBrush::m_bInvertExclusion")
+    }
+
+    pub fn try_invert_exclusion(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_EXCLUSION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_invert_exclusion(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_invert_exclusion(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_invert_exclusion(value), "CFuncBrush::m_bInvertExclusion");
+    }
+
+    pub fn try_set_invert_exclusion(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_EXCLUSION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncBrush::m_bScriptedMovement`.
-    pub fn scripted_movement(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn scripted_movement(&self) -> bool {
+        crate::schema::expect_access(self.try_scripted_movement(), "CFuncBrush::m_bScriptedMovement")
+    }
+
+    pub fn try_scripted_movement(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SCRIPTED_MOVEMENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_scripted_movement(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scripted_movement(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_scripted_movement(value), "CFuncBrush::m_bScriptedMovement");
+    }
+
+    pub fn try_set_scripted_movement(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SCRIPTED_MOVEMENT;
         self.object().set_bool(field.class, field.field, value, true)
     }

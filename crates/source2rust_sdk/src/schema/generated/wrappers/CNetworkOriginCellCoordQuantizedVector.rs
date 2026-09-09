@@ -24,78 +24,148 @@ impl CNetworkOriginCellCoordQuantizedVector {
     }
 
     /// `CNetworkOriginCellCoordQuantizedVector::m_cellX`.
-    pub fn cell_x(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn cell_x(&self) -> u16 {
+        crate::schema::expect_access(self.try_cell_x(), "CNetworkOriginCellCoordQuantizedVector::m_cellX")
+    }
+
+    pub fn try_cell_x(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::CELL_X;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_cell_x(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cell_x(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_cell_x(value), "CNetworkOriginCellCoordQuantizedVector::m_cellX");
+    }
+
+    pub fn try_set_cell_x(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::CELL_X;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CNetworkOriginCellCoordQuantizedVector::m_cellY`.
-    pub fn cell_y(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn cell_y(&self) -> u16 {
+        crate::schema::expect_access(self.try_cell_y(), "CNetworkOriginCellCoordQuantizedVector::m_cellY")
+    }
+
+    pub fn try_cell_y(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::CELL_Y;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_cell_y(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cell_y(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_cell_y(value), "CNetworkOriginCellCoordQuantizedVector::m_cellY");
+    }
+
+    pub fn try_set_cell_y(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::CELL_Y;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CNetworkOriginCellCoordQuantizedVector::m_cellZ`.
-    pub fn cell_z(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn cell_z(&self) -> u16 {
+        crate::schema::expect_access(self.try_cell_z(), "CNetworkOriginCellCoordQuantizedVector::m_cellZ")
+    }
+
+    pub fn try_cell_z(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::CELL_Z;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_cell_z(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cell_z(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_cell_z(value), "CNetworkOriginCellCoordQuantizedVector::m_cellZ");
+    }
+
+    pub fn try_set_cell_z(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::CELL_Z;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CNetworkOriginCellCoordQuantizedVector::m_nOutsideWorld`.
-    pub fn outside_world(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn outside_world(&self) -> u16 {
+        crate::schema::expect_access(self.try_outside_world(), "CNetworkOriginCellCoordQuantizedVector::m_nOutsideWorld")
+    }
+
+    pub fn try_outside_world(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_OUTSIDE_WORLD;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_outside_world(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outside_world(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_outside_world(value), "CNetworkOriginCellCoordQuantizedVector::m_nOutsideWorld");
+    }
+
+    pub fn try_set_outside_world(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_OUTSIDE_WORLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CNetworkOriginCellCoordQuantizedVector::m_vecX`.
-    pub fn x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn x(&self) -> f32 {
+        crate::schema::expect_access(self.try_x(), "CNetworkOriginCellCoordQuantizedVector::m_vecX")
+    }
+
+    pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_x(value), "CNetworkOriginCellCoordQuantizedVector::m_vecX");
+    }
+
+    pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CNetworkOriginCellCoordQuantizedVector::m_vecY`.
-    pub fn y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn y(&self) -> f32 {
+        crate::schema::expect_access(self.try_y(), "CNetworkOriginCellCoordQuantizedVector::m_vecY")
+    }
+
+    pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_y(value), "CNetworkOriginCellCoordQuantizedVector::m_vecY");
+    }
+
+    pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CNetworkOriginCellCoordQuantizedVector::m_vecZ`.
-    pub fn z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn z(&self) -> f32 {
+        crate::schema::expect_access(self.try_z(), "CNetworkOriginCellCoordQuantizedVector::m_vecZ")
+    }
+
+    pub fn try_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_z(value), "CNetworkOriginCellCoordQuantizedVector::m_vecZ");
+    }
+
+    pub fn try_set_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().set_float(field.class, field.field, value, true)
     }

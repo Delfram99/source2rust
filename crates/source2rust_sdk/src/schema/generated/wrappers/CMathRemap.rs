@@ -29,67 +29,127 @@ impl CMathRemap {
     }
 
     /// `CMathRemap::m_flInMin`.
-    pub fn in_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn in_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_in_min(), "CMathRemap::m_flInMin")
+    }
+
+    pub fn try_in_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_in_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_in_min(value), "CMathRemap::m_flInMin");
+    }
+
+    pub fn try_set_in_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathRemap::m_flInMax`.
-    pub fn in_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn in_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_in_max(), "CMathRemap::m_flInMax")
+    }
+
+    pub fn try_in_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_in_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_in_max(value), "CMathRemap::m_flInMax");
+    }
+
+    pub fn try_set_in_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathRemap::m_flOut1`.
-    pub fn out1(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn out1(&self) -> f32 {
+        crate::schema::expect_access(self.try_out1(), "CMathRemap::m_flOut1")
+    }
+
+    pub fn try_out1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUT1;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_out1(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_out1(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_out1(value), "CMathRemap::m_flOut1");
+    }
+
+    pub fn try_set_out1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUT1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathRemap::m_flOut2`.
-    pub fn out2(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn out2(&self) -> f32 {
+        crate::schema::expect_access(self.try_out2(), "CMathRemap::m_flOut2")
+    }
+
+    pub fn try_out2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUT2;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_out2(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_out2(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_out2(value), "CMathRemap::m_flOut2");
+    }
+
+    pub fn try_set_out2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUT2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathRemap::m_flOldInValue`.
-    pub fn old_in_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_in_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_in_value(), "CMathRemap::m_flOldInValue")
+    }
+
+    pub fn try_old_in_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_IN_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_in_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_in_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_in_value(value), "CMathRemap::m_flOldInValue");
+    }
+
+    pub fn try_set_old_in_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_IN_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathRemap::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CMathRemap::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CMathRemap::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

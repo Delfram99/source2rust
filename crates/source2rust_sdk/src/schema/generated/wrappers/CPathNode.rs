@@ -29,56 +29,106 @@ impl CPathNode {
     }
 
     /// `CPathNode::m_vInTangentLocal`.
-    pub fn in_tangent_local(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn in_tangent_local(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_in_tangent_local(), "CPathNode::m_vInTangentLocal")
+    }
+
+    pub fn try_in_tangent_local(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_IN_TANGENT_LOCAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_in_tangent_local(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_tangent_local(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_in_tangent_local(value), "CPathNode::m_vInTangentLocal");
+    }
+
+    pub fn try_set_in_tangent_local(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_IN_TANGENT_LOCAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPathNode::m_vOutTangentLocal`.
-    pub fn out_tangent_local(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn out_tangent_local(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_out_tangent_local(), "CPathNode::m_vOutTangentLocal")
+    }
+
+    pub fn try_out_tangent_local(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUT_TANGENT_LOCAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_out_tangent_local(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_out_tangent_local(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_out_tangent_local(value), "CPathNode::m_vOutTangentLocal");
+    }
+
+    pub fn try_set_out_tangent_local(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUT_TANGENT_LOCAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPathNode::m_strParentPathUniqueID`.
-    pub fn parent_path_unique_id(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn parent_path_unique_id(&self) -> String {
+        crate::schema::expect_access(self.try_parent_path_unique_id(), "CPathNode::m_strParentPathUniqueID")
+    }
+
+    pub fn try_parent_path_unique_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_PARENT_PATH_UNIQUE_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_parent_path_unique_id(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_path_unique_id(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_parent_path_unique_id(value), "CPathNode::m_strParentPathUniqueID");
+    }
+
+    pub fn try_set_parent_path_unique_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_PARENT_PATH_UNIQUE_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPathNode::m_strPathNodeParameter`.
-    pub fn path_node_parameter(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn path_node_parameter(&self) -> String {
+        crate::schema::expect_access(self.try_path_node_parameter(), "CPathNode::m_strPathNodeParameter")
+    }
+
+    pub fn try_path_node_parameter(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_PATH_NODE_PARAMETER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_path_node_parameter(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_node_parameter(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_path_node_parameter(value), "CPathNode::m_strPathNodeParameter");
+    }
+
+    pub fn try_set_path_node_parameter(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_PATH_NODE_PARAMETER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPathNode::m_xWSPrevParent`.
-    pub fn x_ws_prev_parent(&self) -> Result<crate::schema::Transform, crate::ApiError> {
+    #[track_caller]
+    pub fn x_ws_prev_parent(&self) -> crate::schema::Transform {
+        crate::schema::expect_access(self.try_x_ws_prev_parent(), "CPathNode::m_xWSPrevParent")
+    }
+
+    pub fn try_x_ws_prev_parent(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::X_WS_PREV_PARENT;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_x_ws_prev_parent(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_x_ws_prev_parent(&self, value: crate::schema::Transform) {
+        crate::schema::expect_access(self.try_set_x_ws_prev_parent(value), "CPathNode::m_xWSPrevParent");
+    }
+
+    pub fn try_set_x_ws_prev_parent(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::X_WS_PREV_PARENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -89,9 +139,14 @@ impl CPathNode {
         super::CPathWithDynamicNodes::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_path(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_path(value), "CPathNode::m_hPath");
+    }
+
+    pub fn try_set_path(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PATH;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPointEntity {

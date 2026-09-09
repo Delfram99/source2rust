@@ -29,194 +29,369 @@ impl CEnvCubemap {
     }
 
     /// `CEnvCubemap::m_Entity_hCubemapTexture`.
-    pub fn entity_h_cubemap_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_cubemap_texture(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_cubemap_texture(), "CEnvCubemap::m_Entity_hCubemapTexture")
+    }
+
+    pub fn try_entity_h_cubemap_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_CUBEMAP_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvCubemap::m_Entity_bCustomCubemapTexture`.
-    pub fn entity_b_custom_cubemap_texture(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_custom_cubemap_texture(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_custom_cubemap_texture(), "CEnvCubemap::m_Entity_bCustomCubemapTexture")
+    }
+
+    pub fn try_entity_b_custom_cubemap_texture(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_CUSTOM_CUBEMAP_TEXTURE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_custom_cubemap_texture(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_custom_cubemap_texture(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_custom_cubemap_texture(value), "CEnvCubemap::m_Entity_bCustomCubemapTexture");
+    }
+
+    pub fn try_set_entity_b_custom_cubemap_texture(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_CUSTOM_CUBEMAP_TEXTURE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_flInfluenceRadius`.
-    pub fn entity_fl_influence_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_fl_influence_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_entity_fl_influence_radius(), "CEnvCubemap::m_Entity_flInfluenceRadius")
+    }
+
+    pub fn try_entity_fl_influence_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ENTITY_FL_INFLUENCE_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_entity_fl_influence_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_fl_influence_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_entity_fl_influence_radius(value), "CEnvCubemap::m_Entity_flInfluenceRadius");
+    }
+
+    pub fn try_set_entity_fl_influence_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_FL_INFLUENCE_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_vBoxProjectMins`.
-    pub fn entity_v_box_project_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_v_box_project_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_entity_v_box_project_mins(), "CEnvCubemap::m_Entity_vBoxProjectMins")
+    }
+
+    pub fn try_entity_v_box_project_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_v_box_project_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_v_box_project_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_entity_v_box_project_mins(value), "CEnvCubemap::m_Entity_vBoxProjectMins");
+    }
+
+    pub fn try_set_entity_v_box_project_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvCubemap::m_Entity_vBoxProjectMaxs`.
-    pub fn entity_v_box_project_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_v_box_project_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_entity_v_box_project_maxs(), "CEnvCubemap::m_Entity_vBoxProjectMaxs")
+    }
+
+    pub fn try_entity_v_box_project_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_v_box_project_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_v_box_project_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_entity_v_box_project_maxs(value), "CEnvCubemap::m_Entity_vBoxProjectMaxs");
+    }
+
+    pub fn try_set_entity_v_box_project_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvCubemap::m_Entity_bMoveable`.
-    pub fn entity_b_moveable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_moveable(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_moveable(), "CEnvCubemap::m_Entity_bMoveable")
+    }
+
+    pub fn try_entity_b_moveable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_moveable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_moveable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_moveable(value), "CEnvCubemap::m_Entity_bMoveable");
+    }
+
+    pub fn try_set_entity_b_moveable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_nHandshake`.
-    pub fn entity_n_handshake(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_handshake(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_handshake(), "CEnvCubemap::m_Entity_nHandshake")
+    }
+
+    pub fn try_entity_n_handshake(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_handshake(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_handshake(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_handshake(value), "CEnvCubemap::m_Entity_nHandshake");
+    }
+
+    pub fn try_set_entity_n_handshake(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_nEnvCubeMapArrayIndex`.
-    pub fn entity_n_env_cube_map_array_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_env_cube_map_array_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_env_cube_map_array_index(), "CEnvCubemap::m_Entity_nEnvCubeMapArrayIndex")
+    }
+
+    pub fn try_entity_n_env_cube_map_array_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_ENV_CUBE_MAP_ARRAY_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_env_cube_map_array_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_env_cube_map_array_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_env_cube_map_array_index(value), "CEnvCubemap::m_Entity_nEnvCubeMapArrayIndex");
+    }
+
+    pub fn try_set_entity_n_env_cube_map_array_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_ENV_CUBE_MAP_ARRAY_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_nPriority`.
-    pub fn entity_n_priority(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_priority(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_priority(), "CEnvCubemap::m_Entity_nPriority")
+    }
+
+    pub fn try_entity_n_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_priority(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_priority(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_priority(value), "CEnvCubemap::m_Entity_nPriority");
+    }
+
+    pub fn try_set_entity_n_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_flEdgeFadeDist`.
-    pub fn entity_fl_edge_fade_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_fl_edge_fade_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_entity_fl_edge_fade_dist(), "CEnvCubemap::m_Entity_flEdgeFadeDist")
+    }
+
+    pub fn try_entity_fl_edge_fade_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ENTITY_FL_EDGE_FADE_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_entity_fl_edge_fade_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_fl_edge_fade_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_entity_fl_edge_fade_dist(value), "CEnvCubemap::m_Entity_flEdgeFadeDist");
+    }
+
+    pub fn try_set_entity_fl_edge_fade_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_FL_EDGE_FADE_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_vEdgeFadeDists`.
-    pub fn entity_v_edge_fade_dists(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_v_edge_fade_dists(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_entity_v_edge_fade_dists(), "CEnvCubemap::m_Entity_vEdgeFadeDists")
+    }
+
+    pub fn try_entity_v_edge_fade_dists(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_EDGE_FADE_DISTS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_v_edge_fade_dists(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_v_edge_fade_dists(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_entity_v_edge_fade_dists(value), "CEnvCubemap::m_Entity_vEdgeFadeDists");
+    }
+
+    pub fn try_set_entity_v_edge_fade_dists(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_EDGE_FADE_DISTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvCubemap::m_Entity_flDiffuseScale`.
-    pub fn entity_fl_diffuse_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_fl_diffuse_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_entity_fl_diffuse_scale(), "CEnvCubemap::m_Entity_flDiffuseScale")
+    }
+
+    pub fn try_entity_fl_diffuse_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ENTITY_FL_DIFFUSE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_entity_fl_diffuse_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_fl_diffuse_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_entity_fl_diffuse_scale(value), "CEnvCubemap::m_Entity_flDiffuseScale");
+    }
+
+    pub fn try_set_entity_fl_diffuse_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_FL_DIFFUSE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_bStartDisabled`.
-    pub fn entity_b_start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_start_disabled(), "CEnvCubemap::m_Entity_bStartDisabled")
+    }
+
+    pub fn try_entity_b_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_start_disabled(value), "CEnvCubemap::m_Entity_bStartDisabled");
+    }
+
+    pub fn try_set_entity_b_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_bDefaultEnvMap`.
-    pub fn entity_b_default_env_map(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_default_env_map(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_default_env_map(), "CEnvCubemap::m_Entity_bDefaultEnvMap")
+    }
+
+    pub fn try_entity_b_default_env_map(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_ENV_MAP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_default_env_map(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_default_env_map(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_default_env_map(value), "CEnvCubemap::m_Entity_bDefaultEnvMap");
+    }
+
+    pub fn try_set_entity_b_default_env_map(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_ENV_MAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_bDefaultSpecEnvMap`.
-    pub fn entity_b_default_spec_env_map(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_default_spec_env_map(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_default_spec_env_map(), "CEnvCubemap::m_Entity_bDefaultSpecEnvMap")
+    }
+
+    pub fn try_entity_b_default_spec_env_map(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_SPEC_ENV_MAP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_default_spec_env_map(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_default_spec_env_map(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_default_spec_env_map(value), "CEnvCubemap::m_Entity_bDefaultSpecEnvMap");
+    }
+
+    pub fn try_set_entity_b_default_spec_env_map(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_SPEC_ENV_MAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_bIndoorCubeMap`.
-    pub fn entity_b_indoor_cube_map(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_indoor_cube_map(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_indoor_cube_map(), "CEnvCubemap::m_Entity_bIndoorCubeMap")
+    }
+
+    pub fn try_entity_b_indoor_cube_map(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_INDOOR_CUBE_MAP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_indoor_cube_map(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_indoor_cube_map(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_indoor_cube_map(value), "CEnvCubemap::m_Entity_bIndoorCubeMap");
+    }
+
+    pub fn try_set_entity_b_indoor_cube_map(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_INDOOR_CUBE_MAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_bCopyDiffuseFromDefaultCubemap`.
-    pub fn entity_b_copy_diffuse_from_default_cubemap(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_copy_diffuse_from_default_cubemap(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_copy_diffuse_from_default_cubemap(), "CEnvCubemap::m_Entity_bCopyDiffuseFromDefaultCubemap")
+    }
+
+    pub fn try_entity_b_copy_diffuse_from_default_cubemap(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_COPY_DIFFUSE_FROM_DEFAULT_CUBEMAP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_copy_diffuse_from_default_cubemap(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_copy_diffuse_from_default_cubemap(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_copy_diffuse_from_default_cubemap(value), "CEnvCubemap::m_Entity_bCopyDiffuseFromDefaultCubemap");
+    }
+
+    pub fn try_set_entity_b_copy_diffuse_from_default_cubemap(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_COPY_DIFFUSE_FROM_DEFAULT_CUBEMAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvCubemap::m_Entity_bEnabled`.
-    pub fn entity_b_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_enabled(), "CEnvCubemap::m_Entity_bEnabled")
+    }
+
+    pub fn try_entity_b_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_enabled(value), "CEnvCubemap::m_Entity_bEnabled");
+    }
+
+    pub fn try_set_entity_b_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

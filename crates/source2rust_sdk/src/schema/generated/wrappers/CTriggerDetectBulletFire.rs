@@ -29,12 +29,22 @@ impl CTriggerDetectBulletFire {
     }
 
     /// `CTriggerDetectBulletFire::m_bPlayerFireOnly`.
-    pub fn player_fire_only(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn player_fire_only(&self) -> bool {
+        crate::schema::expect_access(self.try_player_fire_only(), "CTriggerDetectBulletFire::m_bPlayerFireOnly")
+    }
+
+    pub fn try_player_fire_only(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYER_FIRE_ONLY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_player_fire_only(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_fire_only(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_player_fire_only(value), "CTriggerDetectBulletFire::m_bPlayerFireOnly");
+    }
+
+    pub fn try_set_player_fire_only(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYER_FIRE_ONLY;
         self.object().set_bool(field.class, field.field, value, true)
     }

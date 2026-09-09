@@ -29,56 +29,106 @@ impl CFilterEnemy {
     }
 
     /// `CFilterEnemy::m_iszEnemyName`.
-    pub fn enemy_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn enemy_name(&self) -> String {
+        crate::schema::expect_access(self.try_enemy_name(), "CFilterEnemy::m_iszEnemyName")
+    }
+
+    pub fn try_enemy_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENEMY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_enemy_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enemy_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_enemy_name(value), "CFilterEnemy::m_iszEnemyName");
+    }
+
+    pub fn try_set_enemy_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENEMY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFilterEnemy::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CFilterEnemy::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CFilterEnemy::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFilterEnemy::m_flOuterRadius`.
-    pub fn outer_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn outer_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_outer_radius(), "CFilterEnemy::m_flOuterRadius")
+    }
+
+    pub fn try_outer_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUTER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_outer_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_outer_radius(value), "CFilterEnemy::m_flOuterRadius");
+    }
+
+    pub fn try_set_outer_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUTER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFilterEnemy::m_nMaxSquadmatesPerEnemy`.
-    pub fn max_squadmates_per_enemy(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_squadmates_per_enemy(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_squadmates_per_enemy(), "CFilterEnemy::m_nMaxSquadmatesPerEnemy")
+    }
+
+    pub fn try_max_squadmates_per_enemy(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_SQUADMATES_PER_ENEMY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_squadmates_per_enemy(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_squadmates_per_enemy(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_squadmates_per_enemy(value), "CFilterEnemy::m_nMaxSquadmatesPerEnemy");
+    }
+
+    pub fn try_set_max_squadmates_per_enemy(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_SQUADMATES_PER_ENEMY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFilterEnemy::m_iszPlayerName`.
-    pub fn player_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn player_name(&self) -> String {
+        crate::schema::expect_access(self.try_player_name(), "CFilterEnemy::m_iszPlayerName")
+    }
+
+    pub fn try_player_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PLAYER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_player_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_player_name(value), "CFilterEnemy::m_iszPlayerName");
+    }
+
+    pub fn try_set_player_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PLAYER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

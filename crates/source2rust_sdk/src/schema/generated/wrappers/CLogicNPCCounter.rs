@@ -77,353 +77,673 @@ impl CLogicNPCCounter {
     }
 
     /// `CLogicNPCCounter::m_hSource`.
-    pub fn source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn source(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_source(), "CLogicNPCCounter::m_hSource")
+    }
+
+    pub fn try_source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_SOURCE;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_source(value), "CLogicNPCCounter::m_hSource");
+    }
+
+    pub fn try_set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOURCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLogicNPCCounter::m_iszSourceEntityName`.
-    pub fn source_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn source_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_source_entity_name(), "CLogicNPCCounter::m_iszSourceEntityName")
+    }
+
+    pub fn try_source_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_source_entity_name(value), "CLogicNPCCounter::m_iszSourceEntityName");
+    }
+
+    pub fn try_set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicNPCCounter::m_flDistanceMax`.
-    pub fn distance_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance_max(), "CLogicNPCCounter::m_flDistanceMax")
+    }
+
+    pub fn try_distance_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance_max(value), "CLogicNPCCounter::m_flDistanceMax");
+    }
+
+    pub fn try_set_distance_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CLogicNPCCounter::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CLogicNPCCounter::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinCountAll`.
-    pub fn min_count_all(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_count_all(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_count_all(), "CLogicNPCCounter::m_nMinCountAll")
+    }
+
+    pub fn try_min_count_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_ALL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_count_all(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_count_all(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_count_all(value), "CLogicNPCCounter::m_nMinCountAll");
+    }
+
+    pub fn try_set_min_count_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxCountAll`.
-    pub fn max_count_all(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_count_all(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_count_all(), "CLogicNPCCounter::m_nMaxCountAll")
+    }
+
+    pub fn try_max_count_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_ALL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_count_all(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_count_all(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_count_all(value), "CLogicNPCCounter::m_nMaxCountAll");
+    }
+
+    pub fn try_set_max_count_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinFactorAll`.
-    pub fn min_factor_all(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_factor_all(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_factor_all(), "CLogicNPCCounter::m_nMinFactorAll")
+    }
+
+    pub fn try_min_factor_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_ALL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_factor_all(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_factor_all(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_factor_all(value), "CLogicNPCCounter::m_nMinFactorAll");
+    }
+
+    pub fn try_set_min_factor_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxFactorAll`.
-    pub fn max_factor_all(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_factor_all(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_factor_all(), "CLogicNPCCounter::m_nMaxFactorAll")
+    }
+
+    pub fn try_max_factor_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_ALL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_factor_all(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_factor_all(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_factor_all(value), "CLogicNPCCounter::m_nMaxFactorAll");
+    }
+
+    pub fn try_set_max_factor_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_iszNPCClassname_1`.
-    pub fn npc_classname_1(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_classname_1(&self) -> String {
+        crate::schema::expect_access(self.try_npc_classname_1(), "CLogicNPCCounter::m_iszNPCClassname_1")
+    }
+
+    pub fn try_npc_classname_1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_1;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_npc_classname_1(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_classname_1(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_npc_classname_1(value), "CLogicNPCCounter::m_iszNPCClassname_1");
+    }
+
+    pub fn try_set_npc_classname_1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicNPCCounter::m_nNPCState_1`.
-    pub fn npc_state_1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_state_1(&self) -> i32 {
+        crate::schema::expect_access(self.try_npc_state_1(), "CLogicNPCCounter::m_nNPCState_1")
+    }
+
+    pub fn try_npc_state_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NPC_STATE_1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_npc_state_1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_state_1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_npc_state_1(value), "CLogicNPCCounter::m_nNPCState_1");
+    }
+
+    pub fn try_set_npc_state_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NPC_STATE_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_bInvertState_1`.
-    pub fn invert_state_1(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn invert_state_1(&self) -> bool {
+        crate::schema::expect_access(self.try_invert_state_1(), "CLogicNPCCounter::m_bInvertState_1")
+    }
+
+    pub fn try_invert_state_1(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_STATE_1;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_invert_state_1(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_invert_state_1(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_invert_state_1(value), "CLogicNPCCounter::m_bInvertState_1");
+    }
+
+    pub fn try_set_invert_state_1(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_STATE_1;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinCount_1`.
-    pub fn min_count_1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_count_1(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_count_1(), "CLogicNPCCounter::m_nMinCount_1")
+    }
+
+    pub fn try_min_count_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_count_1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_count_1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_count_1(value), "CLogicNPCCounter::m_nMinCount_1");
+    }
+
+    pub fn try_set_min_count_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxCount_1`.
-    pub fn max_count_1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_count_1(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_count_1(), "CLogicNPCCounter::m_nMaxCount_1")
+    }
+
+    pub fn try_max_count_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_count_1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_count_1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_count_1(value), "CLogicNPCCounter::m_nMaxCount_1");
+    }
+
+    pub fn try_set_max_count_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinFactor_1`.
-    pub fn min_factor_1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_factor_1(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_factor_1(), "CLogicNPCCounter::m_nMinFactor_1")
+    }
+
+    pub fn try_min_factor_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_factor_1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_factor_1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_factor_1(value), "CLogicNPCCounter::m_nMinFactor_1");
+    }
+
+    pub fn try_set_min_factor_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxFactor_1`.
-    pub fn max_factor_1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_factor_1(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_factor_1(), "CLogicNPCCounter::m_nMaxFactor_1")
+    }
+
+    pub fn try_max_factor_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_factor_1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_factor_1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_factor_1(value), "CLogicNPCCounter::m_nMaxFactor_1");
+    }
+
+    pub fn try_set_max_factor_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_flDefaultDist_1`.
-    pub fn default_dist_1(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn default_dist_1(&self) -> f32 {
+        crate::schema::expect_access(self.try_default_dist_1(), "CLogicNPCCounter::m_flDefaultDist_1")
+    }
+
+    pub fn try_default_dist_1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_1;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_default_dist_1(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_dist_1(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_default_dist_1(value), "CLogicNPCCounter::m_flDefaultDist_1");
+    }
+
+    pub fn try_set_default_dist_1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_iszNPCClassname_2`.
-    pub fn npc_classname_2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_classname_2(&self) -> String {
+        crate::schema::expect_access(self.try_npc_classname_2(), "CLogicNPCCounter::m_iszNPCClassname_2")
+    }
+
+    pub fn try_npc_classname_2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_2;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_npc_classname_2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_classname_2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_npc_classname_2(value), "CLogicNPCCounter::m_iszNPCClassname_2");
+    }
+
+    pub fn try_set_npc_classname_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicNPCCounter::m_nNPCState_2`.
-    pub fn npc_state_2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_state_2(&self) -> i32 {
+        crate::schema::expect_access(self.try_npc_state_2(), "CLogicNPCCounter::m_nNPCState_2")
+    }
+
+    pub fn try_npc_state_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NPC_STATE_2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_npc_state_2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_state_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_npc_state_2(value), "CLogicNPCCounter::m_nNPCState_2");
+    }
+
+    pub fn try_set_npc_state_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NPC_STATE_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_bInvertState_2`.
-    pub fn invert_state_2(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn invert_state_2(&self) -> bool {
+        crate::schema::expect_access(self.try_invert_state_2(), "CLogicNPCCounter::m_bInvertState_2")
+    }
+
+    pub fn try_invert_state_2(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_STATE_2;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_invert_state_2(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_invert_state_2(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_invert_state_2(value), "CLogicNPCCounter::m_bInvertState_2");
+    }
+
+    pub fn try_set_invert_state_2(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_STATE_2;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinCount_2`.
-    pub fn min_count_2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_count_2(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_count_2(), "CLogicNPCCounter::m_nMinCount_2")
+    }
+
+    pub fn try_min_count_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_count_2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_count_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_count_2(value), "CLogicNPCCounter::m_nMinCount_2");
+    }
+
+    pub fn try_set_min_count_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxCount_2`.
-    pub fn max_count_2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_count_2(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_count_2(), "CLogicNPCCounter::m_nMaxCount_2")
+    }
+
+    pub fn try_max_count_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_count_2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_count_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_count_2(value), "CLogicNPCCounter::m_nMaxCount_2");
+    }
+
+    pub fn try_set_max_count_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinFactor_2`.
-    pub fn min_factor_2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_factor_2(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_factor_2(), "CLogicNPCCounter::m_nMinFactor_2")
+    }
+
+    pub fn try_min_factor_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_factor_2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_factor_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_factor_2(value), "CLogicNPCCounter::m_nMinFactor_2");
+    }
+
+    pub fn try_set_min_factor_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxFactor_2`.
-    pub fn max_factor_2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_factor_2(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_factor_2(), "CLogicNPCCounter::m_nMaxFactor_2")
+    }
+
+    pub fn try_max_factor_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_factor_2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_factor_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_factor_2(value), "CLogicNPCCounter::m_nMaxFactor_2");
+    }
+
+    pub fn try_set_max_factor_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_flDefaultDist_2`.
-    pub fn default_dist_2(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn default_dist_2(&self) -> f32 {
+        crate::schema::expect_access(self.try_default_dist_2(), "CLogicNPCCounter::m_flDefaultDist_2")
+    }
+
+    pub fn try_default_dist_2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_2;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_default_dist_2(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_dist_2(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_default_dist_2(value), "CLogicNPCCounter::m_flDefaultDist_2");
+    }
+
+    pub fn try_set_default_dist_2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_iszNPCClassname_3`.
-    pub fn npc_classname_3(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_classname_3(&self) -> String {
+        crate::schema::expect_access(self.try_npc_classname_3(), "CLogicNPCCounter::m_iszNPCClassname_3")
+    }
+
+    pub fn try_npc_classname_3(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_3;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_npc_classname_3(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_classname_3(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_npc_classname_3(value), "CLogicNPCCounter::m_iszNPCClassname_3");
+    }
+
+    pub fn try_set_npc_classname_3(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_3;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicNPCCounter::m_nNPCState_3`.
-    pub fn npc_state_3(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_state_3(&self) -> i32 {
+        crate::schema::expect_access(self.try_npc_state_3(), "CLogicNPCCounter::m_nNPCState_3")
+    }
+
+    pub fn try_npc_state_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NPC_STATE_3;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_npc_state_3(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_state_3(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_npc_state_3(value), "CLogicNPCCounter::m_nNPCState_3");
+    }
+
+    pub fn try_set_npc_state_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NPC_STATE_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_bInvertState_3`.
-    pub fn invert_state_3(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn invert_state_3(&self) -> bool {
+        crate::schema::expect_access(self.try_invert_state_3(), "CLogicNPCCounter::m_bInvertState_3")
+    }
+
+    pub fn try_invert_state_3(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_STATE_3;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_invert_state_3(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_invert_state_3(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_invert_state_3(value), "CLogicNPCCounter::m_bInvertState_3");
+    }
+
+    pub fn try_set_invert_state_3(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_STATE_3;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinCount_3`.
-    pub fn min_count_3(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_count_3(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_count_3(), "CLogicNPCCounter::m_nMinCount_3")
+    }
+
+    pub fn try_min_count_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_3;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_count_3(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_count_3(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_count_3(value), "CLogicNPCCounter::m_nMinCount_3");
+    }
+
+    pub fn try_set_min_count_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxCount_3`.
-    pub fn max_count_3(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_count_3(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_count_3(), "CLogicNPCCounter::m_nMaxCount_3")
+    }
+
+    pub fn try_max_count_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_3;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_count_3(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_count_3(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_count_3(value), "CLogicNPCCounter::m_nMaxCount_3");
+    }
+
+    pub fn try_set_max_count_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMinFactor_3`.
-    pub fn min_factor_3(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_factor_3(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_factor_3(), "CLogicNPCCounter::m_nMinFactor_3")
+    }
+
+    pub fn try_min_factor_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_3;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_factor_3(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_factor_3(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_factor_3(value), "CLogicNPCCounter::m_nMinFactor_3");
+    }
+
+    pub fn try_set_min_factor_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_nMaxFactor_3`.
-    pub fn max_factor_3(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_factor_3(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_factor_3(), "CLogicNPCCounter::m_nMaxFactor_3")
+    }
+
+    pub fn try_max_factor_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_3;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_factor_3(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_factor_3(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_factor_3(value), "CLogicNPCCounter::m_nMaxFactor_3");
+    }
+
+    pub fn try_set_max_factor_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicNPCCounter::m_flDefaultDist_3`.
-    pub fn default_dist_3(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn default_dist_3(&self) -> f32 {
+        crate::schema::expect_access(self.try_default_dist_3(), "CLogicNPCCounter::m_flDefaultDist_3")
+    }
+
+    pub fn try_default_dist_3(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_3;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_default_dist_3(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_dist_3(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_default_dist_3(value), "CLogicNPCCounter::m_flDefaultDist_3");
+    }
+
+    pub fn try_set_default_dist_3(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_3;
         self.object().set_float(field.class, field.field, value, true)
     }

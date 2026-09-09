@@ -29,56 +29,106 @@ impl CFishPool {
     }
 
     /// `CFishPool::m_fishCount`.
-    pub fn fish_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fish_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_fish_count(), "CFishPool::m_fishCount")
+    }
+
+    pub fn try_fish_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FISH_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fish_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fish_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fish_count(value), "CFishPool::m_fishCount");
+    }
+
+    pub fn try_set_fish_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FISH_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFishPool::m_maxRange`.
-    pub fn max_range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_range(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_range(), "CFishPool::m_maxRange")
+    }
+
+    pub fn try_max_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_range(value), "CFishPool::m_maxRange");
+    }
+
+    pub fn try_set_max_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFishPool::m_swimDepth`.
-    pub fn swim_depth(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn swim_depth(&self) -> f32 {
+        crate::schema::expect_access(self.try_swim_depth(), "CFishPool::m_swimDepth")
+    }
+
+    pub fn try_swim_depth(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SWIM_DEPTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_swim_depth(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_swim_depth(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_swim_depth(value), "CFishPool::m_swimDepth");
+    }
+
+    pub fn try_set_swim_depth(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SWIM_DEPTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFishPool::m_waterLevel`.
-    pub fn water_level(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn water_level(&self) -> f32 {
+        crate::schema::expect_access(self.try_water_level(), "CFishPool::m_waterLevel")
+    }
+
+    pub fn try_water_level(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_water_level(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_water_level(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_water_level(value), "CFishPool::m_waterLevel");
+    }
+
+    pub fn try_set_water_level(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFishPool::m_isDormant`.
-    pub fn is_dormant(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_dormant(&self) -> bool {
+        crate::schema::expect_access(self.try_is_dormant(), "CFishPool::m_isDormant")
+    }
+
+    pub fn try_is_dormant(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_DORMANT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_dormant(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_dormant(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_dormant(value), "CFishPool::m_isDormant");
+    }
+
+    pub fn try_set_is_dormant(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_DORMANT;
         self.object().set_bool(field.class, field.field, value, true)
     }

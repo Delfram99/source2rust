@@ -24,67 +24,127 @@ impl hudtextparms_t {
     }
 
     /// `hudtextparms_t::color1`.
-    pub fn color1(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color1(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color1(), "hudtextparms_t::color1")
+    }
+
+    pub fn try_color1(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR1;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color1(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color1(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color1(value), "hudtextparms_t::color1");
+    }
+
+    pub fn try_set_color1(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `hudtextparms_t::color2`.
-    pub fn color2(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color2(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color2(), "hudtextparms_t::color2")
+    }
+
+    pub fn try_color2(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR2;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color2(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color2(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color2(value), "hudtextparms_t::color2");
+    }
+
+    pub fn try_set_color2(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `hudtextparms_t::effect`.
-    pub fn effect(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn effect(&self) -> u8 {
+        crate::schema::expect_access(self.try_effect(), "hudtextparms_t::effect")
+    }
+
+    pub fn try_effect(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::EFFECT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_effect(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_effect(value), "hudtextparms_t::effect");
+    }
+
+    pub fn try_set_effect(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `hudtextparms_t::channel`.
-    pub fn channel(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn channel(&self) -> u8 {
+        crate::schema::expect_access(self.try_channel(), "hudtextparms_t::channel")
+    }
+
+    pub fn try_channel(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::CHANNEL;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_channel(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_channel(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_channel(value), "hudtextparms_t::channel");
+    }
+
+    pub fn try_set_channel(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::CHANNEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `hudtextparms_t::x`.
-    pub fn x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn x(&self) -> f32 {
+        crate::schema::expect_access(self.try_x(), "hudtextparms_t::x")
+    }
+
+    pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_x(value), "hudtextparms_t::x");
+    }
+
+    pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `hudtextparms_t::y`.
-    pub fn y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn y(&self) -> f32 {
+        crate::schema::expect_access(self.try_y(), "hudtextparms_t::y")
+    }
+
+    pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_y(value), "hudtextparms_t::y");
+    }
+
+    pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::Y;
         self.object().set_float(field.class, field.field, value, true)
     }

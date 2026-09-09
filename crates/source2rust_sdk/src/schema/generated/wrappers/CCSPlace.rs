@@ -29,12 +29,22 @@ impl CCSPlace {
     }
 
     /// `CCSPlace::m_name`.
-    pub fn name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name(&self) -> String {
+        crate::schema::expect_access(self.try_name(), "CCSPlace::m_name")
+    }
+
+    pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name(value), "CCSPlace::m_name");
+    }
+
+    pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

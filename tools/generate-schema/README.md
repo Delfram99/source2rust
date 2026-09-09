@@ -11,6 +11,7 @@ Output: `crates/source2rust_sdk/src/schema/generated`.
 
 `classes` contains field descriptions, `wrappers` contains inherited accessors, and `enums` contains typed enum values and descriptions.
 Supports numbers, booleans, strings, math types, handles, objects, arrays and collections. Field offsets are resolved by the game.
+Accessors have `try_*` variants that return `Result`; ordinary accessors panic on errors, which plugin callbacks catch and log.
 
 - `--offline` uses the cached dump without updating it.
 - `--input <path/to/DumpSource2/schemas>` reads a local dump from the full schemas directory.

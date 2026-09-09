@@ -35,67 +35,127 @@ impl CInfoWorldLayer {
     }
 
     /// `CInfoWorldLayer::m_worldName`.
-    pub fn world_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn world_name(&self) -> String {
+        crate::schema::expect_access(self.try_world_name(), "CInfoWorldLayer::m_worldName")
+    }
+
+    pub fn try_world_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::WORLD_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_world_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_world_name(value), "CInfoWorldLayer::m_worldName");
+    }
+
+    pub fn try_set_world_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoWorldLayer::m_layerName`.
-    pub fn layer_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn layer_name(&self) -> String {
+        crate::schema::expect_access(self.try_layer_name(), "CInfoWorldLayer::m_layerName")
+    }
+
+    pub fn try_layer_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LAYER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_layer_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_layer_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_layer_name(value), "CInfoWorldLayer::m_layerName");
+    }
+
+    pub fn try_set_layer_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LAYER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoWorldLayer::m_bWorldLayerVisible`.
-    pub fn world_layer_visible(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn world_layer_visible(&self) -> bool {
+        crate::schema::expect_access(self.try_world_layer_visible(), "CInfoWorldLayer::m_bWorldLayerVisible")
+    }
+
+    pub fn try_world_layer_visible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WORLD_LAYER_VISIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_world_layer_visible(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_layer_visible(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_world_layer_visible(value), "CInfoWorldLayer::m_bWorldLayerVisible");
+    }
+
+    pub fn try_set_world_layer_visible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WORLD_LAYER_VISIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoWorldLayer::m_bEntitiesSpawned`.
-    pub fn entities_spawned(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entities_spawned(&self) -> bool {
+        crate::schema::expect_access(self.try_entities_spawned(), "CInfoWorldLayer::m_bEntitiesSpawned")
+    }
+
+    pub fn try_entities_spawned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENTITIES_SPAWNED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entities_spawned(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entities_spawned(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entities_spawned(value), "CInfoWorldLayer::m_bEntitiesSpawned");
+    }
+
+    pub fn try_set_entities_spawned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENTITIES_SPAWNED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoWorldLayer::m_bCreateAsChildSpawnGroup`.
-    pub fn create_as_child_spawn_group(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn create_as_child_spawn_group(&self) -> bool {
+        crate::schema::expect_access(self.try_create_as_child_spawn_group(), "CInfoWorldLayer::m_bCreateAsChildSpawnGroup")
+    }
+
+    pub fn try_create_as_child_spawn_group(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_AS_CHILD_SPAWN_GROUP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_create_as_child_spawn_group(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_create_as_child_spawn_group(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_create_as_child_spawn_group(value), "CInfoWorldLayer::m_bCreateAsChildSpawnGroup");
+    }
+
+    pub fn try_set_create_as_child_spawn_group(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_AS_CHILD_SPAWN_GROUP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoWorldLayer::m_hLayerSpawnGroup`.
-    pub fn layer_spawn_group(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn layer_spawn_group(&self) -> u32 {
+        crate::schema::expect_access(self.try_layer_spawn_group(), "CInfoWorldLayer::m_hLayerSpawnGroup")
+    }
+
+    pub fn try_layer_spawn_group(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::H_LAYER_SPAWN_GROUP;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_layer_spawn_group(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_layer_spawn_group(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_layer_spawn_group(value), "CInfoWorldLayer::m_hLayerSpawnGroup");
+    }
+
+    pub fn try_set_layer_spawn_group(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAYER_SPAWN_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

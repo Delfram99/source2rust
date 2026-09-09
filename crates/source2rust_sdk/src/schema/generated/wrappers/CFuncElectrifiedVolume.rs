@@ -29,45 +29,85 @@ impl CFuncElectrifiedVolume {
     }
 
     /// `CFuncElectrifiedVolume::m_EffectName`.
-    pub fn effect_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_name(&self) -> String {
+        crate::schema::expect_access(self.try_effect_name(), "CFuncElectrifiedVolume::m_EffectName")
+    }
+
+    pub fn try_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_effect_name(value), "CFuncElectrifiedVolume::m_EffectName");
+    }
+
+    pub fn try_set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncElectrifiedVolume::m_EffectInterpenetrateName`.
-    pub fn effect_interpenetrate_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_interpenetrate_name(&self) -> String {
+        crate::schema::expect_access(self.try_effect_interpenetrate_name(), "CFuncElectrifiedVolume::m_EffectInterpenetrateName")
+    }
+
+    pub fn try_effect_interpenetrate_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EFFECT_INTERPENETRATE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_effect_interpenetrate_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect_interpenetrate_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_effect_interpenetrate_name(value), "CFuncElectrifiedVolume::m_EffectInterpenetrateName");
+    }
+
+    pub fn try_set_effect_interpenetrate_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT_INTERPENETRATE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncElectrifiedVolume::m_EffectZapName`.
-    pub fn effect_zap_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_zap_name(&self) -> String {
+        crate::schema::expect_access(self.try_effect_zap_name(), "CFuncElectrifiedVolume::m_EffectZapName")
+    }
+
+    pub fn try_effect_zap_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EFFECT_ZAP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_effect_zap_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect_zap_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_effect_zap_name(value), "CFuncElectrifiedVolume::m_EffectZapName");
+    }
+
+    pub fn try_set_effect_zap_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT_ZAP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncElectrifiedVolume::m_iszEffectSource`.
-    pub fn effect_source(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_source(&self) -> String {
+        crate::schema::expect_access(self.try_effect_source(), "CFuncElectrifiedVolume::m_iszEffectSource")
+    }
+
+    pub fn try_effect_source(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EFFECT_SOURCE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_effect_source(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect_source(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_effect_source(value), "CFuncElectrifiedVolume::m_iszEffectSource");
+    }
+
+    pub fn try_set_effect_source(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EFFECT_SOURCE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -29,177 +29,337 @@ impl CPointWorldText {
     }
 
     /// `CPointWorldText::m_messageText`.
-    pub fn message_text(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn message_text(&self) -> String {
+        crate::schema::expect_access(self.try_message_text(), "CPointWorldText::m_messageText")
+    }
+
+    pub fn try_message_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_message_text(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_message_text(value), "CPointWorldText::m_messageText");
+    }
+
+    pub fn try_set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointWorldText::m_FontName`.
-    pub fn font_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn font_name(&self) -> String {
+        crate::schema::expect_access(self.try_font_name(), "CPointWorldText::m_FontName")
+    }
+
+    pub fn try_font_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::FONT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_font_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_font_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_font_name(value), "CPointWorldText::m_FontName");
+    }
+
+    pub fn try_set_font_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::FONT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointWorldText::m_BackgroundMaterialName`.
-    pub fn background_material_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn background_material_name(&self) -> String {
+        crate::schema::expect_access(self.try_background_material_name(), "CPointWorldText::m_BackgroundMaterialName")
+    }
+
+    pub fn try_background_material_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BACKGROUND_MATERIAL_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_background_material_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_background_material_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_background_material_name(value), "CPointWorldText::m_BackgroundMaterialName");
+    }
+
+    pub fn try_set_background_material_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BACKGROUND_MATERIAL_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointWorldText::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CPointWorldText::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CPointWorldText::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_bFullbright`.
-    pub fn fullbright(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fullbright(&self) -> bool {
+        crate::schema::expect_access(self.try_fullbright(), "CPointWorldText::m_bFullbright")
+    }
+
+    pub fn try_fullbright(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FULLBRIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fullbright(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fullbright(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fullbright(value), "CPointWorldText::m_bFullbright");
+    }
+
+    pub fn try_set_fullbright(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FULLBRIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_flWorldUnitsPerPx`.
-    pub fn world_units_per_px(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn world_units_per_px(&self) -> f32 {
+        crate::schema::expect_access(self.try_world_units_per_px(), "CPointWorldText::m_flWorldUnitsPerPx")
+    }
+
+    pub fn try_world_units_per_px(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WORLD_UNITS_PER_PX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_world_units_per_px(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_units_per_px(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_world_units_per_px(value), "CPointWorldText::m_flWorldUnitsPerPx");
+    }
+
+    pub fn try_set_world_units_per_px(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WORLD_UNITS_PER_PX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_flFontSize`.
-    pub fn font_size(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn font_size(&self) -> f32 {
+        crate::schema::expect_access(self.try_font_size(), "CPointWorldText::m_flFontSize")
+    }
+
+    pub fn try_font_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FONT_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_font_size(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_font_size(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_font_size(value), "CPointWorldText::m_flFontSize");
+    }
+
+    pub fn try_set_font_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FONT_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_flDepthOffset`.
-    pub fn depth_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn depth_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_depth_offset(), "CPointWorldText::m_flDepthOffset")
+    }
+
+    pub fn try_depth_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_depth_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_depth_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_depth_offset(value), "CPointWorldText::m_flDepthOffset");
+    }
+
+    pub fn try_set_depth_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_bDrawBackground`.
-    pub fn draw_background(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn draw_background(&self) -> bool {
+        crate::schema::expect_access(self.try_draw_background(), "CPointWorldText::m_bDrawBackground")
+    }
+
+    pub fn try_draw_background(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DRAW_BACKGROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_draw_background(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_draw_background(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_draw_background(value), "CPointWorldText::m_bDrawBackground");
+    }
+
+    pub fn try_set_draw_background(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DRAW_BACKGROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_flBackgroundBorderWidth`.
-    pub fn background_border_width(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn background_border_width(&self) -> f32 {
+        crate::schema::expect_access(self.try_background_border_width(), "CPointWorldText::m_flBackgroundBorderWidth")
+    }
+
+    pub fn try_background_border_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_background_border_width(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_background_border_width(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_background_border_width(value), "CPointWorldText::m_flBackgroundBorderWidth");
+    }
+
+    pub fn try_set_background_border_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_flBackgroundBorderHeight`.
-    pub fn background_border_height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn background_border_height(&self) -> f32 {
+        crate::schema::expect_access(self.try_background_border_height(), "CPointWorldText::m_flBackgroundBorderHeight")
+    }
+
+    pub fn try_background_border_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_background_border_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_background_border_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_background_border_height(value), "CPointWorldText::m_flBackgroundBorderHeight");
+    }
+
+    pub fn try_set_background_border_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_flBackgroundWorldToUV`.
-    pub fn background_world_to_uv(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn background_world_to_uv(&self) -> f32 {
+        crate::schema::expect_access(self.try_background_world_to_uv(), "CPointWorldText::m_flBackgroundWorldToUV")
+    }
+
+    pub fn try_background_world_to_uv(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BACKGROUND_WORLD_TO_UV;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_background_world_to_uv(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_background_world_to_uv(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_background_world_to_uv(value), "CPointWorldText::m_flBackgroundWorldToUV");
+    }
+
+    pub fn try_set_background_world_to_uv(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BACKGROUND_WORLD_TO_UV;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointWorldText::m_Color`.
-    pub fn color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color(), "CPointWorldText::m_Color")
+    }
+
+    pub fn try_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color(value), "CPointWorldText::m_Color");
+    }
+
+    pub fn try_set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointWorldText::m_nJustifyHorizontal`.
-    pub fn justify_horizontal(&self) -> Result<crate::schema::enums::PointWorldTextJustifyHorizontal_t, crate::ApiError> {
+    #[track_caller]
+    pub fn justify_horizontal(&self) -> crate::schema::enums::PointWorldTextJustifyHorizontal_t {
+        crate::schema::expect_access(self.try_justify_horizontal(), "CPointWorldText::m_nJustifyHorizontal")
+    }
+
+    pub fn try_justify_horizontal(&self) -> Result<crate::schema::enums::PointWorldTextJustifyHorizontal_t, crate::ApiError> {
         let field = &fields::N_JUSTIFY_HORIZONTAL;
         <crate::schema::enums::PointWorldTextJustifyHorizontal_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_justify_horizontal(&self, value: crate::schema::enums::PointWorldTextJustifyHorizontal_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_justify_horizontal(&self, value: crate::schema::enums::PointWorldTextJustifyHorizontal_t) {
+        crate::schema::expect_access(self.try_set_justify_horizontal(value), "CPointWorldText::m_nJustifyHorizontal");
+    }
+
+    pub fn try_set_justify_horizontal(&self, value: crate::schema::enums::PointWorldTextJustifyHorizontal_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_JUSTIFY_HORIZONTAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointWorldText::m_nJustifyVertical`.
-    pub fn justify_vertical(&self) -> Result<crate::schema::enums::PointWorldTextJustifyVertical_t, crate::ApiError> {
+    #[track_caller]
+    pub fn justify_vertical(&self) -> crate::schema::enums::PointWorldTextJustifyVertical_t {
+        crate::schema::expect_access(self.try_justify_vertical(), "CPointWorldText::m_nJustifyVertical")
+    }
+
+    pub fn try_justify_vertical(&self) -> Result<crate::schema::enums::PointWorldTextJustifyVertical_t, crate::ApiError> {
         let field = &fields::N_JUSTIFY_VERTICAL;
         <crate::schema::enums::PointWorldTextJustifyVertical_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_justify_vertical(&self, value: crate::schema::enums::PointWorldTextJustifyVertical_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_justify_vertical(&self, value: crate::schema::enums::PointWorldTextJustifyVertical_t) {
+        crate::schema::expect_access(self.try_set_justify_vertical(value), "CPointWorldText::m_nJustifyVertical");
+    }
+
+    pub fn try_set_justify_vertical(&self, value: crate::schema::enums::PointWorldTextJustifyVertical_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_JUSTIFY_VERTICAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointWorldText::m_nReorientMode`.
-    pub fn reorient_mode(&self) -> Result<crate::schema::enums::PointWorldTextReorientMode_t, crate::ApiError> {
+    #[track_caller]
+    pub fn reorient_mode(&self) -> crate::schema::enums::PointWorldTextReorientMode_t {
+        crate::schema::expect_access(self.try_reorient_mode(), "CPointWorldText::m_nReorientMode")
+    }
+
+    pub fn try_reorient_mode(&self) -> Result<crate::schema::enums::PointWorldTextReorientMode_t, crate::ApiError> {
         let field = &fields::N_REORIENT_MODE;
         <crate::schema::enums::PointWorldTextReorientMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_reorient_mode(&self, value: crate::schema::enums::PointWorldTextReorientMode_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reorient_mode(&self, value: crate::schema::enums::PointWorldTextReorientMode_t) {
+        crate::schema::expect_access(self.try_set_reorient_mode(value), "CPointWorldText::m_nReorientMode");
+    }
+
+    pub fn try_set_reorient_mode(&self, value: crate::schema::enums::PointWorldTextReorientMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_REORIENT_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

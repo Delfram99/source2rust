@@ -34,128 +34,243 @@ impl CTriggerLook {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_look_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_look_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_look_target(value), "CTriggerLook::m_hLookTarget");
+    }
+
+    pub fn try_set_look_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LOOK_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_flFieldOfView`.
-    pub fn field_of_view(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn field_of_view(&self) -> f32 {
+        crate::schema::expect_access(self.try_field_of_view(), "CTriggerLook::m_flFieldOfView")
+    }
+
+    pub fn try_field_of_view(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FIELD_OF_VIEW;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_field_of_view(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_field_of_view(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_field_of_view(value), "CTriggerLook::m_flFieldOfView");
+    }
+
+    pub fn try_set_field_of_view(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FIELD_OF_VIEW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_flLookTime`.
-    pub fn look_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn look_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_look_time(), "CTriggerLook::m_flLookTime")
+    }
+
+    pub fn try_look_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOOK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_look_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_look_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_look_time(value), "CTriggerLook::m_flLookTime");
+    }
+
+    pub fn try_set_look_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOOK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_flLookTimeTotal`.
-    pub fn look_time_total(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn look_time_total(&self) -> f32 {
+        crate::schema::expect_access(self.try_look_time_total(), "CTriggerLook::m_flLookTimeTotal")
+    }
+
+    pub fn try_look_time_total(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_TOTAL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_look_time_total(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_look_time_total(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_look_time_total(value), "CTriggerLook::m_flLookTimeTotal");
+    }
+
+    pub fn try_set_look_time_total(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_TOTAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_flLookTimeLast`.
-    pub fn look_time_last(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn look_time_last(&self) -> f32 {
+        crate::schema::expect_access(self.try_look_time_last(), "CTriggerLook::m_flLookTimeLast")
+    }
+
+    pub fn try_look_time_last(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_LAST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_look_time_last(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_look_time_last(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_look_time_last(value), "CTriggerLook::m_flLookTimeLast");
+    }
+
+    pub fn try_set_look_time_last(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_LAST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_flTimeoutDuration`.
-    pub fn timeout_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn timeout_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_timeout_duration(), "CTriggerLook::m_flTimeoutDuration")
+    }
+
+    pub fn try_timeout_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMEOUT_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_timeout_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timeout_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_timeout_duration(value), "CTriggerLook::m_flTimeoutDuration");
+    }
+
+    pub fn try_set_timeout_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMEOUT_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_bTimeoutFired`.
-    pub fn timeout_fired(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn timeout_fired(&self) -> bool {
+        crate::schema::expect_access(self.try_timeout_fired(), "CTriggerLook::m_bTimeoutFired")
+    }
+
+    pub fn try_timeout_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TIMEOUT_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_timeout_fired(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timeout_fired(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_timeout_fired(value), "CTriggerLook::m_bTimeoutFired");
+    }
+
+    pub fn try_set_timeout_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TIMEOUT_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_bIsLooking`.
-    pub fn is_looking(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_looking(&self) -> bool {
+        crate::schema::expect_access(self.try_is_looking(), "CTriggerLook::m_bIsLooking")
+    }
+
+    pub fn try_is_looking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_LOOKING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_looking(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_looking(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_looking(value), "CTriggerLook::m_bIsLooking");
+    }
+
+    pub fn try_set_is_looking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_LOOKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_b2DFOV`.
-    pub fn b2_dfov(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn b2_dfov(&self) -> bool {
+        crate::schema::expect_access(self.try_b2_dfov(), "CTriggerLook::m_b2DFOV")
+    }
+
+    pub fn try_b2_dfov(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B2_DFOV;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_b2_dfov(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_b2_dfov(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_b2_dfov(value), "CTriggerLook::m_b2DFOV");
+    }
+
+    pub fn try_set_b2_dfov(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B2_DFOV;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_bUseVelocity`.
-    pub fn use_velocity(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_velocity(&self) -> bool {
+        crate::schema::expect_access(self.try_use_velocity(), "CTriggerLook::m_bUseVelocity")
+    }
+
+    pub fn try_use_velocity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_VELOCITY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_velocity(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_velocity(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_velocity(value), "CTriggerLook::m_bUseVelocity");
+    }
+
+    pub fn try_set_use_velocity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_VELOCITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_bTestOcclusion`.
-    pub fn test_occlusion(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn test_occlusion(&self) -> bool {
+        crate::schema::expect_access(self.try_test_occlusion(), "CTriggerLook::m_bTestOcclusion")
+    }
+
+    pub fn try_test_occlusion(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TEST_OCCLUSION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_test_occlusion(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_test_occlusion(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_test_occlusion(value), "CTriggerLook::m_bTestOcclusion");
+    }
+
+    pub fn try_set_test_occlusion(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TEST_OCCLUSION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerLook::m_bTestAllVisibleOcclusion`.
-    pub fn test_all_visible_occlusion(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn test_all_visible_occlusion(&self) -> bool {
+        crate::schema::expect_access(self.try_test_all_visible_occlusion(), "CTriggerLook::m_bTestAllVisibleOcclusion")
+    }
+
+    pub fn try_test_all_visible_occlusion(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TEST_ALL_VISIBLE_OCCLUSION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_test_all_visible_occlusion(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_test_all_visible_occlusion(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_test_all_visible_occlusion(value), "CTriggerLook::m_bTestAllVisibleOcclusion");
+    }
+
+    pub fn try_set_test_all_visible_occlusion(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TEST_ALL_VISIBLE_OCCLUSION;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -35,23 +35,43 @@ impl CPhysConstraint {
     }
 
     /// `CPhysConstraint::m_nameAttach1`.
-    pub fn name_attach1(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach1(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach1(), "CPhysConstraint::m_nameAttach1")
+    }
+
+    pub fn try_name_attach1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach1(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach1(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach1(value), "CPhysConstraint::m_nameAttach1");
+    }
+
+    pub fn try_set_name_attach1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysConstraint::m_nameAttach2`.
-    pub fn name_attach2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach2(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach2(), "CPhysConstraint::m_nameAttach2")
+    }
+
+    pub fn try_name_attach2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach2(value), "CPhysConstraint::m_nameAttach2");
+    }
+
+    pub fn try_set_name_attach2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -62,9 +82,14 @@ impl CPhysConstraint {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attach1(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attach1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attach1(value), "CPhysConstraint::m_hAttach1");
+    }
+
+    pub fn try_set_attach1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACH1;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPhysConstraint::m_hAttach2`.
@@ -73,95 +98,180 @@ impl CPhysConstraint {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attach2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attach2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attach2(value), "CPhysConstraint::m_hAttach2");
+    }
+
+    pub fn try_set_attach2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACH2;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPhysConstraint::m_nameAttachment1`.
-    pub fn name_attachment1(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attachment1(&self) -> String {
+        crate::schema::expect_access(self.try_name_attachment1(), "CPhysConstraint::m_nameAttachment1")
+    }
+
+    pub fn try_name_attachment1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT1;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attachment1(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attachment1(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attachment1(value), "CPhysConstraint::m_nameAttachment1");
+    }
+
+    pub fn try_set_name_attachment1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysConstraint::m_nameAttachment2`.
-    pub fn name_attachment2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attachment2(&self) -> String {
+        crate::schema::expect_access(self.try_name_attachment2(), "CPhysConstraint::m_nameAttachment2")
+    }
+
+    pub fn try_name_attachment2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT2;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attachment2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attachment2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attachment2(value), "CPhysConstraint::m_nameAttachment2");
+    }
+
+    pub fn try_set_name_attachment2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysConstraint::m_breakSound`.
-    pub fn break_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn break_sound(&self) -> String {
+        crate::schema::expect_access(self.try_break_sound(), "CPhysConstraint::m_breakSound")
+    }
+
+    pub fn try_break_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BREAK_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_break_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_break_sound(value), "CPhysConstraint::m_breakSound");
+    }
+
+    pub fn try_set_break_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BREAK_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysConstraint::m_forceLimit`.
-    pub fn force_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_force_limit(), "CPhysConstraint::m_forceLimit")
+    }
+
+    pub fn try_force_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force_limit(value), "CPhysConstraint::m_forceLimit");
+    }
+
+    pub fn try_set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysConstraint::m_torqueLimit`.
-    pub fn torque_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn torque_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_torque_limit(), "CPhysConstraint::m_torqueLimit")
+    }
+
+    pub fn try_torque_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_torque_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_torque_limit(value), "CPhysConstraint::m_torqueLimit");
+    }
+
+    pub fn try_set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysConstraint::m_minTeleportDistance`.
-    pub fn min_teleport_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_teleport_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_teleport_distance(), "CPhysConstraint::m_minTeleportDistance")
+    }
+
+    pub fn try_min_teleport_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MIN_TELEPORT_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_teleport_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_teleport_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_teleport_distance(value), "CPhysConstraint::m_minTeleportDistance");
+    }
+
+    pub fn try_set_min_teleport_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_TELEPORT_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysConstraint::m_bSnapObjectPositions`.
-    pub fn snap_object_positions(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn snap_object_positions(&self) -> bool {
+        crate::schema::expect_access(self.try_snap_object_positions(), "CPhysConstraint::m_bSnapObjectPositions")
+    }
+
+    pub fn try_snap_object_positions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SNAP_OBJECT_POSITIONS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_snap_object_positions(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_snap_object_positions(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_snap_object_positions(value), "CPhysConstraint::m_bSnapObjectPositions");
+    }
+
+    pub fn try_set_snap_object_positions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SNAP_OBJECT_POSITIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysConstraint::m_bTreatEntity1AsInfiniteMass`.
-    pub fn treat_entity1_as_infinite_mass(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn treat_entity1_as_infinite_mass(&self) -> bool {
+        crate::schema::expect_access(self.try_treat_entity1_as_infinite_mass(), "CPhysConstraint::m_bTreatEntity1AsInfiniteMass")
+    }
+
+    pub fn try_treat_entity1_as_infinite_mass(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TREAT_ENTITY1_AS_INFINITE_MASS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_treat_entity1_as_infinite_mass(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_treat_entity1_as_infinite_mass(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_treat_entity1_as_infinite_mass(value), "CPhysConstraint::m_bTreatEntity1AsInfiniteMass");
+    }
+
+    pub fn try_set_treat_entity1_as_infinite_mass(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TREAT_ENTITY1_AS_INFINITE_MASS;
         self.object().set_bool(field.class, field.field, value, true)
     }

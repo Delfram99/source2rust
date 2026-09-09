@@ -35,23 +35,43 @@ impl CLogicCase {
     }
 
     /// `CLogicCase::m_nShuffleCases`.
-    pub fn shuffle_cases(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shuffle_cases(&self) -> i32 {
+        crate::schema::expect_access(self.try_shuffle_cases(), "CLogicCase::m_nShuffleCases")
+    }
+
+    pub fn try_shuffle_cases(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHUFFLE_CASES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shuffle_cases(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shuffle_cases(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shuffle_cases(value), "CLogicCase::m_nShuffleCases");
+    }
+
+    pub fn try_set_shuffle_cases(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHUFFLE_CASES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicCase::m_nLastShuffleCase`.
-    pub fn last_shuffle_case(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_shuffle_case(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_shuffle_case(), "CLogicCase::m_nLastShuffleCase")
+    }
+
+    pub fn try_last_shuffle_case(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_SHUFFLE_CASE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_shuffle_case(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_shuffle_case(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_shuffle_case(value), "CLogicCase::m_nLastShuffleCase");
+    }
+
+    pub fn try_set_last_shuffle_case(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_SHUFFLE_CASE;
         self.object().set_int(field.class, field.field, value, true)
     }

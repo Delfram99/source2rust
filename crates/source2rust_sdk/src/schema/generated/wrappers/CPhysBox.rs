@@ -29,144 +29,274 @@ impl CPhysBox {
     }
 
     /// `CPhysBox::m_damageType`.
-    pub fn damage_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_type(), "CPhysBox::m_damageType")
+    }
+
+    pub fn try_damage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_type(value), "CPhysBox::m_damageType");
+    }
+
+    pub fn try_set_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPhysBox::m_damageToEnableMotion`.
-    pub fn damage_to_enable_motion(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_to_enable_motion(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_to_enable_motion(), "CPhysBox::m_damageToEnableMotion")
+    }
+
+    pub fn try_damage_to_enable_motion(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_TO_ENABLE_MOTION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_to_enable_motion(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_to_enable_motion(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_to_enable_motion(value), "CPhysBox::m_damageToEnableMotion");
+    }
+
+    pub fn try_set_damage_to_enable_motion(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_TO_ENABLE_MOTION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPhysBox::m_flForceToEnableMotion`.
-    pub fn force_to_enable_motion(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_to_enable_motion(&self) -> f32 {
+        crate::schema::expect_access(self.try_force_to_enable_motion(), "CPhysBox::m_flForceToEnableMotion")
+    }
+
+    pub fn try_force_to_enable_motion(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORCE_TO_ENABLE_MOTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force_to_enable_motion(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_to_enable_motion(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force_to_enable_motion(value), "CPhysBox::m_flForceToEnableMotion");
+    }
+
+    pub fn try_set_force_to_enable_motion(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORCE_TO_ENABLE_MOTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysBox::m_vHoverPosePosition`.
-    pub fn hover_pose_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn hover_pose_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_hover_pose_position(), "CPhysBox::m_vHoverPosePosition")
+    }
+
+    pub fn try_hover_pose_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_HOVER_POSE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hover_pose_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hover_pose_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_hover_pose_position(value), "CPhysBox::m_vHoverPosePosition");
+    }
+
+    pub fn try_set_hover_pose_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_HOVER_POSE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysBox::m_angHoverPoseAngles`.
-    pub fn hover_pose_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn hover_pose_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_hover_pose_angles(), "CPhysBox::m_angHoverPoseAngles")
+    }
+
+    pub fn try_hover_pose_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_HOVER_POSE_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hover_pose_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hover_pose_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_hover_pose_angles(value), "CPhysBox::m_angHoverPoseAngles");
+    }
+
+    pub fn try_set_hover_pose_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_HOVER_POSE_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysBox::m_bNotSolidToWorld`.
-    pub fn not_solid_to_world(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn not_solid_to_world(&self) -> bool {
+        crate::schema::expect_access(self.try_not_solid_to_world(), "CPhysBox::m_bNotSolidToWorld")
+    }
+
+    pub fn try_not_solid_to_world(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NOT_SOLID_TO_WORLD;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_not_solid_to_world(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_not_solid_to_world(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_not_solid_to_world(value), "CPhysBox::m_bNotSolidToWorld");
+    }
+
+    pub fn try_set_not_solid_to_world(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NOT_SOLID_TO_WORLD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysBox::m_bEnableUseOutput`.
-    pub fn enable_use_output(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_use_output(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_use_output(), "CPhysBox::m_bEnableUseOutput")
+    }
+
+    pub fn try_enable_use_output(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_USE_OUTPUT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_use_output(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_use_output(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_use_output(value), "CPhysBox::m_bEnableUseOutput");
+    }
+
+    pub fn try_set_enable_use_output(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_USE_OUTPUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysBox::m_nHoverPoseFlags`.
-    pub fn hover_pose_flags(&self) -> Result<crate::schema::enums::HoverPoseFlags_t, crate::ApiError> {
+    #[track_caller]
+    pub fn hover_pose_flags(&self) -> crate::schema::enums::HoverPoseFlags_t {
+        crate::schema::expect_access(self.try_hover_pose_flags(), "CPhysBox::m_nHoverPoseFlags")
+    }
+
+    pub fn try_hover_pose_flags(&self) -> Result<crate::schema::enums::HoverPoseFlags_t, crate::ApiError> {
         let field = &fields::N_HOVER_POSE_FLAGS;
         <crate::schema::enums::HoverPoseFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hover_pose_flags(&self, value: crate::schema::enums::HoverPoseFlags_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hover_pose_flags(&self, value: crate::schema::enums::HoverPoseFlags_t) {
+        crate::schema::expect_access(self.try_set_hover_pose_flags(value), "CPhysBox::m_nHoverPoseFlags");
+    }
+
+    pub fn try_set_hover_pose_flags(&self, value: crate::schema::enums::HoverPoseFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HOVER_POSE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysBox::m_flTouchOutputPerEntityDelay`.
-    pub fn touch_output_per_entity_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn touch_output_per_entity_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_touch_output_per_entity_delay(), "CPhysBox::m_flTouchOutputPerEntityDelay")
+    }
+
+    pub fn try_touch_output_per_entity_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOUCH_OUTPUT_PER_ENTITY_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_touch_output_per_entity_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_touch_output_per_entity_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_touch_output_per_entity_delay(value), "CPhysBox::m_flTouchOutputPerEntityDelay");
+    }
+
+    pub fn try_set_touch_output_per_entity_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOUCH_OUTPUT_PER_ENTITY_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysBox::m_iszCollisionGroup`.
-    pub fn collision_group(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn collision_group(&self) -> String {
+        crate::schema::expect_access(self.try_collision_group(), "CPhysBox::m_iszCollisionGroup")
+    }
+
+    pub fn try_collision_group(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_COLLISION_GROUP;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_collision_group(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_collision_group(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_collision_group(value), "CPhysBox::m_iszCollisionGroup");
+    }
+
+    pub fn try_set_collision_group(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_COLLISION_GROUP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysBox::m_iszInteractsAs`.
-    pub fn interacts_as(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_as(&self) -> String {
+        crate::schema::expect_access(self.try_interacts_as(), "CPhysBox::m_iszInteractsAs")
+    }
+
+    pub fn try_interacts_as(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_interacts_as(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_as(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_interacts_as(value), "CPhysBox::m_iszInteractsAs");
+    }
+
+    pub fn try_set_interacts_as(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysBox::m_iszInteractsWith`.
-    pub fn interacts_with(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_with(&self) -> String {
+        crate::schema::expect_access(self.try_interacts_with(), "CPhysBox::m_iszInteractsWith")
+    }
+
+    pub fn try_interacts_with(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_interacts_with(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_with(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_interacts_with(value), "CPhysBox::m_iszInteractsWith");
+    }
+
+    pub fn try_set_interacts_with(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysBox::m_iszInteractsExclude`.
-    pub fn interacts_exclude(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_exclude(&self) -> String {
+        crate::schema::expect_access(self.try_interacts_exclude(), "CPhysBox::m_iszInteractsExclude")
+    }
+
+    pub fn try_interacts_exclude(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_EXCLUDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_interacts_exclude(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_exclude(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_interacts_exclude(value), "CPhysBox::m_iszInteractsExclude");
+    }
+
+    pub fn try_set_interacts_exclude(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_EXCLUDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

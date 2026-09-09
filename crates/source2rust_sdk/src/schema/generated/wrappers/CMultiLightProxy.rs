@@ -29,78 +29,148 @@ impl CMultiLightProxy {
     }
 
     /// `CMultiLightProxy::m_iszLightNameFilter`.
-    pub fn light_name_filter(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn light_name_filter(&self) -> String {
+        crate::schema::expect_access(self.try_light_name_filter(), "CMultiLightProxy::m_iszLightNameFilter")
+    }
+
+    pub fn try_light_name_filter(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LIGHT_NAME_FILTER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_light_name_filter(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_name_filter(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_light_name_filter(value), "CMultiLightProxy::m_iszLightNameFilter");
+    }
+
+    pub fn try_set_light_name_filter(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LIGHT_NAME_FILTER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CMultiLightProxy::m_iszLightClassFilter`.
-    pub fn light_class_filter(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn light_class_filter(&self) -> String {
+        crate::schema::expect_access(self.try_light_class_filter(), "CMultiLightProxy::m_iszLightClassFilter")
+    }
+
+    pub fn try_light_class_filter(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LIGHT_CLASS_FILTER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_light_class_filter(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_class_filter(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_light_class_filter(value), "CMultiLightProxy::m_iszLightClassFilter");
+    }
+
+    pub fn try_set_light_class_filter(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LIGHT_CLASS_FILTER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CMultiLightProxy::m_flLightRadiusFilter`.
-    pub fn light_radius_filter(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn light_radius_filter(&self) -> f32 {
+        crate::schema::expect_access(self.try_light_radius_filter(), "CMultiLightProxy::m_flLightRadiusFilter")
+    }
+
+    pub fn try_light_radius_filter(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIGHT_RADIUS_FILTER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_light_radius_filter(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_radius_filter(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_light_radius_filter(value), "CMultiLightProxy::m_flLightRadiusFilter");
+    }
+
+    pub fn try_set_light_radius_filter(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIGHT_RADIUS_FILTER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMultiLightProxy::m_flBrightnessDelta`.
-    pub fn brightness_delta(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness_delta(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness_delta(), "CMultiLightProxy::m_flBrightnessDelta")
+    }
+
+    pub fn try_brightness_delta(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DELTA;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness_delta(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness_delta(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness_delta(value), "CMultiLightProxy::m_flBrightnessDelta");
+    }
+
+    pub fn try_set_brightness_delta(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DELTA;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMultiLightProxy::m_bPerformScreenFade`.
-    pub fn perform_screen_fade(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn perform_screen_fade(&self) -> bool {
+        crate::schema::expect_access(self.try_perform_screen_fade(), "CMultiLightProxy::m_bPerformScreenFade")
+    }
+
+    pub fn try_perform_screen_fade(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PERFORM_SCREEN_FADE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_perform_screen_fade(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_perform_screen_fade(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_perform_screen_fade(value), "CMultiLightProxy::m_bPerformScreenFade");
+    }
+
+    pub fn try_set_perform_screen_fade(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PERFORM_SCREEN_FADE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMultiLightProxy::m_flTargetBrightnessMultiplier`.
-    pub fn target_brightness_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn target_brightness_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_target_brightness_multiplier(), "CMultiLightProxy::m_flTargetBrightnessMultiplier")
+    }
+
+    pub fn try_target_brightness_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_BRIGHTNESS_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_target_brightness_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_brightness_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_target_brightness_multiplier(value), "CMultiLightProxy::m_flTargetBrightnessMultiplier");
+    }
+
+    pub fn try_set_target_brightness_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_BRIGHTNESS_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMultiLightProxy::m_flCurrentBrightnessMultiplier`.
-    pub fn current_brightness_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn current_brightness_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_current_brightness_multiplier(), "CMultiLightProxy::m_flCurrentBrightnessMultiplier")
+    }
+
+    pub fn try_current_brightness_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CURRENT_BRIGHTNESS_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_current_brightness_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_brightness_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_current_brightness_multiplier(value), "CMultiLightProxy::m_flCurrentBrightnessMultiplier");
+    }
+
+    pub fn try_set_current_brightness_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CURRENT_BRIGHTNESS_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }

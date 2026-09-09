@@ -29,34 +29,64 @@ impl CPathParticleRope {
     }
 
     /// `CPathParticleRope::m_bStartActive`.
-    pub fn start_active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_active(&self) -> bool {
+        crate::schema::expect_access(self.try_start_active(), "CPathParticleRope::m_bStartActive")
+    }
+
+    pub fn try_start_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_active(value), "CPathParticleRope::m_bStartActive");
+    }
+
+    pub fn try_set_start_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPathParticleRope::m_flMaxSimulationTime`.
-    pub fn max_simulation_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_simulation_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_simulation_time(), "CPathParticleRope::m_flMaxSimulationTime")
+    }
+
+    pub fn try_max_simulation_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_SIMULATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_simulation_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_simulation_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_simulation_time(value), "CPathParticleRope::m_flMaxSimulationTime");
+    }
+
+    pub fn try_set_max_simulation_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_SIMULATION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathParticleRope::m_iszEffectName`.
-    pub fn effect_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_name(&self) -> String {
+        crate::schema::expect_access(self.try_effect_name(), "CPathParticleRope::m_iszEffectName")
+    }
+
+    pub fn try_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_effect_name(value), "CPathParticleRope::m_iszEffectName");
+    }
+
+    pub fn try_set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -68,62 +98,117 @@ impl CPathParticleRope {
     }
 
     /// `CPathParticleRope::m_flParticleSpacing`.
-    pub fn particle_spacing(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn particle_spacing(&self) -> f32 {
+        crate::schema::expect_access(self.try_particle_spacing(), "CPathParticleRope::m_flParticleSpacing")
+    }
+
+    pub fn try_particle_spacing(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PARTICLE_SPACING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_particle_spacing(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_particle_spacing(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_particle_spacing(value), "CPathParticleRope::m_flParticleSpacing");
+    }
+
+    pub fn try_set_particle_spacing(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PARTICLE_SPACING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathParticleRope::m_flSlack`.
-    pub fn slack(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn slack(&self) -> f32 {
+        crate::schema::expect_access(self.try_slack(), "CPathParticleRope::m_flSlack")
+    }
+
+    pub fn try_slack(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SLACK;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_slack(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_slack(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_slack(value), "CPathParticleRope::m_flSlack");
+    }
+
+    pub fn try_set_slack(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SLACK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathParticleRope::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CPathParticleRope::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CPathParticleRope::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathParticleRope::m_ColorTint`.
-    pub fn color_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color_tint(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color_tint(), "CPathParticleRope::m_ColorTint")
+    }
+
+    pub fn try_color_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_TINT;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_tint(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color_tint(value), "CPathParticleRope::m_ColorTint");
+    }
+
+    pub fn try_set_color_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_TINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPathParticleRope::m_nEffectState`.
-    pub fn effect_state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_state(&self) -> i32 {
+        crate::schema::expect_access(self.try_effect_state(), "CPathParticleRope::m_nEffectState")
+    }
+
+    pub fn try_effect_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EFFECT_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_effect_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_effect_state(value), "CPathParticleRope::m_nEffectState");
+    }
+
+    pub fn try_set_effect_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EFFECT_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPathParticleRope::m_iEffectIndex`.
-    pub fn effect_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_index(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_effect_index(), "CPathParticleRope::m_iEffectIndex")
+    }
+
+    pub fn try_effect_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::I_EFFECT_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }

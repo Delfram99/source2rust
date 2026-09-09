@@ -30,12 +30,22 @@ impl CAnimGraphControllerManager {
     }
 
     /// `CAnimGraphControllerManager::m_bGraphBindingsCreated`.
-    pub fn graph_bindings_created(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn graph_bindings_created(&self) -> bool {
+        crate::schema::expect_access(self.try_graph_bindings_created(), "CAnimGraphControllerManager::m_bGraphBindingsCreated")
+    }
+
+    pub fn try_graph_bindings_created(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRAPH_BINDINGS_CREATED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_graph_bindings_created(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_graph_bindings_created(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_graph_bindings_created(value), "CAnimGraphControllerManager::m_bGraphBindingsCreated");
+    }
+
+    pub fn try_set_graph_bindings_created(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRAPH_BINDINGS_CREATED;
         self.object().set_bool(field.class, field.field, value, true)
     }

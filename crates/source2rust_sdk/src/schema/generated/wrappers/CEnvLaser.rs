@@ -29,12 +29,22 @@ impl CEnvLaser {
     }
 
     /// `CEnvLaser::m_iszLaserTarget`.
-    pub fn laser_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn laser_target(&self) -> String {
+        crate::schema::expect_access(self.try_laser_target(), "CEnvLaser::m_iszLaserTarget")
+    }
+
+    pub fn try_laser_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LASER_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_laser_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_laser_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_laser_target(value), "CEnvLaser::m_iszLaserTarget");
+    }
+
+    pub fn try_set_laser_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LASER_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -45,40 +55,75 @@ impl CEnvLaser {
         super::CSprite::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_sprite(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sprite(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_sprite(value), "CEnvLaser::m_pSprite");
+    }
+
+    pub fn try_set_sprite(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_SPRITE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEnvLaser::m_iszSpriteName`.
-    pub fn sprite_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sprite_name(&self) -> String {
+        crate::schema::expect_access(self.try_sprite_name(), "CEnvLaser::m_iszSpriteName")
+    }
+
+    pub fn try_sprite_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPRITE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sprite_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sprite_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sprite_name(value), "CEnvLaser::m_iszSpriteName");
+    }
+
+    pub fn try_set_sprite_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPRITE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvLaser::m_firePosition`.
-    pub fn fire_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_fire_position(), "CEnvLaser::m_firePosition")
+    }
+
+    pub fn try_fire_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FIRE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fire_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_fire_position(value), "CEnvLaser::m_firePosition");
+    }
+
+    pub fn try_set_fire_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FIRE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLaser::m_flStartFrame`.
-    pub fn start_frame(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_frame(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_frame(), "CEnvLaser::m_flStartFrame")
+    }
+
+    pub fn try_start_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_frame(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_frame(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_frame(value), "CEnvLaser::m_flStartFrame");
+    }
+
+    pub fn try_set_start_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }

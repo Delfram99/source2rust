@@ -24,12 +24,22 @@ impl CCSPlayerController_InventoryServices {
     }
 
     /// `CCSPlayerController_InventoryServices::m_unMusicID`.
-    pub fn music_id(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn music_id(&self) -> u16 {
+        crate::schema::expect_access(self.try_music_id(), "CCSPlayerController_InventoryServices::m_unMusicID")
+    }
+
+    pub fn try_music_id(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_MUSIC_ID;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_music_id(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_music_id(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_music_id(value), "CCSPlayerController_InventoryServices::m_unMusicID");
+    }
+
+    pub fn try_set_music_id(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_MUSIC_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -41,56 +51,106 @@ impl CCSPlayerController_InventoryServices {
     }
 
     /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicLevel`.
-    pub fn persona_data_public_level(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn persona_data_public_level(&self) -> i32 {
+        crate::schema::expect_access(self.try_persona_data_public_level(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicLevel")
+    }
+
+    pub fn try_persona_data_public_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_persona_data_public_level(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_persona_data_public_level(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_persona_data_public_level(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicLevel");
+    }
+
+    pub fn try_set_persona_data_public_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsLeader`.
-    pub fn persona_data_public_commends_leader(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn persona_data_public_commends_leader(&self) -> i32 {
+        crate::schema::expect_access(self.try_persona_data_public_commends_leader(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsLeader")
+    }
+
+    pub fn try_persona_data_public_commends_leader(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_LEADER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_persona_data_public_commends_leader(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_persona_data_public_commends_leader(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_persona_data_public_commends_leader(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsLeader");
+    }
+
+    pub fn try_set_persona_data_public_commends_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_LEADER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsTeacher`.
-    pub fn persona_data_public_commends_teacher(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn persona_data_public_commends_teacher(&self) -> i32 {
+        crate::schema::expect_access(self.try_persona_data_public_commends_teacher(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsTeacher")
+    }
+
+    pub fn try_persona_data_public_commends_teacher(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_TEACHER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_persona_data_public_commends_teacher(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_persona_data_public_commends_teacher(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_persona_data_public_commends_teacher(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsTeacher");
+    }
+
+    pub fn try_set_persona_data_public_commends_teacher(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_TEACHER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsFriendly`.
-    pub fn persona_data_public_commends_friendly(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn persona_data_public_commends_friendly(&self) -> i32 {
+        crate::schema::expect_access(self.try_persona_data_public_commends_friendly(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsFriendly")
+    }
+
+    pub fn try_persona_data_public_commends_friendly(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_FRIENDLY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_persona_data_public_commends_friendly(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_persona_data_public_commends_friendly(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_persona_data_public_commends_friendly(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsFriendly");
+    }
+
+    pub fn try_set_persona_data_public_commends_friendly(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_FRIENDLY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InventoryServices::m_nPersonaDataXpTrailLevel`.
-    pub fn persona_data_xp_trail_level(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn persona_data_xp_trail_level(&self) -> i32 {
+        crate::schema::expect_access(self.try_persona_data_xp_trail_level(), "CCSPlayerController_InventoryServices::m_nPersonaDataXpTrailLevel")
+    }
+
+    pub fn try_persona_data_xp_trail_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_XP_TRAIL_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_persona_data_xp_trail_level(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_persona_data_xp_trail_level(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_persona_data_xp_trail_level(value), "CCSPlayerController_InventoryServices::m_nPersonaDataXpTrailLevel");
+    }
+
+    pub fn try_set_persona_data_xp_trail_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_XP_TRAIL_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -102,12 +162,22 @@ impl CCSPlayerController_InventoryServices {
     }
 
     /// `CCSPlayerController_InventoryServices::m_unCurrentLoadoutHash`.
-    pub fn current_loadout_hash(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn current_loadout_hash(&self) -> u64 {
+        crate::schema::expect_access(self.try_current_loadout_hash(), "CCSPlayerController_InventoryServices::m_unCurrentLoadoutHash")
+    }
+
+    pub fn try_current_loadout_hash(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::UN_CURRENT_LOADOUT_HASH;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_current_loadout_hash(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_loadout_hash(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_current_loadout_hash(value), "CCSPlayerController_InventoryServices::m_unCurrentLoadoutHash");
+    }
+
+    pub fn try_set_current_loadout_hash(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::UN_CURRENT_LOADOUT_HASH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

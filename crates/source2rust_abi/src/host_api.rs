@@ -12,6 +12,8 @@ pub const IFACE_PLAYER: &[u8] = b"S2RPlayerApi\0";
 pub const IFACE_LISTENER: &[u8] = b"S2RListenerApi\0";
 pub const IFACE_SCHEMA: &[u8] = b"S2RSchemaApi\0";
 pub const IFACE_EVENT: &[u8] = b"S2REventApi\0";
+pub const IFACE_COMMAND: &[u8] = b"S2RCommandApi\0";
+pub const IFACE_CONSOLE: &[u8] = b"S2RConsoleApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -235,4 +237,42 @@ pub struct S2REventApi {
     pub event_set_player_controller_handle_by_key: Option<unsafe extern "C" fn(event: *mut c_void, key: u32, value: i32) -> bool>,
     pub clear_plugin_events: Option<unsafe extern "C" fn(plugin_id: usize)>,
     pub event_get_name: Option<unsafe extern "C" fn(event: *mut c_void) -> *const c_char>,
+}
+
+/// Strings and argument pointers are borrowed for the duration of the callback.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RCommandArgs {
+    pub count: i32,
+    pub values: *const *const c_char,
+    pub command_line: *const c_char,
+    pub args_string: *const c_char,
+}
+
+pub type S2RCommandCallback = Option<unsafe extern "C" fn(slot: i32, context: i32, args: *const S2RCommandArgs)>;
+pub type S2RCommandListenerCallback = Option<unsafe extern "C" fn(slot: i32, context: i32, args: *const S2RCommandArgs) -> i32>;
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RCommandApi {
+    pub register_command:
+        Option<unsafe extern "C" fn(name: *const c_char, description: *const c_char, callback: S2RCommandCallback) -> bool>,
+    pub add_command_listener:
+        Option<unsafe extern "C" fn(name: *const c_char, hook_mode: i32, callback: S2RCommandListenerCallback) -> bool>,
+    pub remove_command_listener:
+        Option<unsafe extern "C" fn(name: *const c_char, hook_mode: i32, callback: S2RCommandListenerCallback) -> bool>,
+    pub client_command: Option<unsafe extern "C" fn(slot: i32, command: *const c_char)>,
+    pub fake_client_command: Option<unsafe extern "C" fn(slot: i32, command: *const c_char)>,
+    pub clear_plugin_commands: Option<unsafe extern "C" fn(plugin_id: usize)>,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RConsoleApi {
+    pub print_to_server: Option<unsafe extern "C" fn(message: *const c_char)>,
+    pub print_to_client: Option<unsafe extern "C" fn(slot: i32, destination: i32, message: *const c_char)>,
+    pub print_to_all_clients: Option<unsafe extern "C" fn(destination: i32, message: *const c_char)>,
+    pub print_center_html: Option<unsafe extern "C" fn(slot: i32, message: *const c_char, duration: i32)>,
+    pub print_center_html_all: Option<unsafe extern "C" fn(message: *const c_char, duration: i32)>,
+    pub enable_html_hud_fix: Option<unsafe extern "C" fn()>,
 }

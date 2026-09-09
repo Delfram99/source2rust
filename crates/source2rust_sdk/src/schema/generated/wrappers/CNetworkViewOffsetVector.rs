@@ -24,34 +24,64 @@ impl CNetworkViewOffsetVector {
     }
 
     /// `CNetworkViewOffsetVector::m_vecX`.
-    pub fn x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn x(&self) -> f32 {
+        crate::schema::expect_access(self.try_x(), "CNetworkViewOffsetVector::m_vecX")
+    }
+
+    pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_x(value), "CNetworkViewOffsetVector::m_vecX");
+    }
+
+    pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CNetworkViewOffsetVector::m_vecY`.
-    pub fn y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn y(&self) -> f32 {
+        crate::schema::expect_access(self.try_y(), "CNetworkViewOffsetVector::m_vecY")
+    }
+
+    pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_y(value), "CNetworkViewOffsetVector::m_vecY");
+    }
+
+    pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CNetworkViewOffsetVector::m_vecZ`.
-    pub fn z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn z(&self) -> f32 {
+        crate::schema::expect_access(self.try_z(), "CNetworkViewOffsetVector::m_vecZ")
+    }
+
+    pub fn try_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_z(value), "CNetworkViewOffsetVector::m_vecZ");
+    }
+
+    pub fn try_set_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().set_float(field.class, field.field, value, true)
     }

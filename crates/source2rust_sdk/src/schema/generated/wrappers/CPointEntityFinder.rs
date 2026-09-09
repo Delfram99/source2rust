@@ -34,18 +34,33 @@ impl CPointEntityFinder {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity(value), "CPointEntityFinder::m_hEntity");
+    }
+
+    pub fn try_set_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointEntityFinder::m_iFilterName`.
-    pub fn filter_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_name(&self) -> String {
+        crate::schema::expect_access(self.try_filter_name(), "CPointEntityFinder::m_iFilterName")
+    }
+
+    pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_filter_name(value), "CPointEntityFinder::m_iFilterName");
+    }
+
+    pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -56,18 +71,33 @@ impl CPointEntityFinder {
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_filter(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_filter(value), "CPointEntityFinder::m_hFilter");
+    }
+
+    pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointEntityFinder::m_iRefName`.
-    pub fn ref_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn ref_name(&self) -> String {
+        crate::schema::expect_access(self.try_ref_name(), "CPointEntityFinder::m_iRefName")
+    }
+
+    pub fn try_ref_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_REF_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_ref_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ref_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_ref_name(value), "CPointEntityFinder::m_iRefName");
+    }
+
+    pub fn try_set_ref_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_REF_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -78,18 +108,33 @@ impl CPointEntityFinder {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_reference(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reference(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_reference(value), "CPointEntityFinder::m_hReference");
+    }
+
+    pub fn try_set_reference(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_REFERENCE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointEntityFinder::m_FindMethod`.
-    pub fn find_method(&self) -> Result<crate::schema::enums::EntFinderMethod_t, crate::ApiError> {
+    #[track_caller]
+    pub fn find_method(&self) -> crate::schema::enums::EntFinderMethod_t {
+        crate::schema::expect_access(self.try_find_method(), "CPointEntityFinder::m_FindMethod")
+    }
+
+    pub fn try_find_method(&self) -> Result<crate::schema::enums::EntFinderMethod_t, crate::ApiError> {
         let field = &fields::FIND_METHOD;
         <crate::schema::enums::EntFinderMethod_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_find_method(&self, value: crate::schema::enums::EntFinderMethod_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_find_method(&self, value: crate::schema::enums::EntFinderMethod_t) {
+        crate::schema::expect_access(self.try_set_find_method(value), "CPointEntityFinder::m_FindMethod");
+    }
+
+    pub fn try_set_find_method(&self, value: crate::schema::enums::EntFinderMethod_t) -> Result<(), crate::ApiError> {
         let field = &fields::FIND_METHOD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

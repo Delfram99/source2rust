@@ -29,56 +29,106 @@ impl CPhysicsPropRespawnable {
     }
 
     /// `CPhysicsPropRespawnable::m_vOriginalSpawnOrigin`.
-    pub fn original_spawn_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn original_spawn_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_original_spawn_origin(), "CPhysicsPropRespawnable::m_vOriginalSpawnOrigin")
+    }
+
+    pub fn try_original_spawn_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_spawn_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_spawn_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_original_spawn_origin(value), "CPhysicsPropRespawnable::m_vOriginalSpawnOrigin");
+    }
+
+    pub fn try_set_original_spawn_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysicsPropRespawnable::m_vOriginalSpawnAngles`.
-    pub fn original_spawn_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn original_spawn_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_original_spawn_angles(), "CPhysicsPropRespawnable::m_vOriginalSpawnAngles")
+    }
+
+    pub fn try_original_spawn_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_spawn_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_spawn_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_original_spawn_angles(value), "CPhysicsPropRespawnable::m_vOriginalSpawnAngles");
+    }
+
+    pub fn try_set_original_spawn_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysicsPropRespawnable::m_vOriginalMins`.
-    pub fn original_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn original_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_original_mins(), "CPhysicsPropRespawnable::m_vOriginalMins")
+    }
+
+    pub fn try_original_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_original_mins(value), "CPhysicsPropRespawnable::m_vOriginalMins");
+    }
+
+    pub fn try_set_original_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysicsPropRespawnable::m_vOriginalMaxs`.
-    pub fn original_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn original_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_original_maxs(), "CPhysicsPropRespawnable::m_vOriginalMaxs")
+    }
+
+    pub fn try_original_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_original_maxs(value), "CPhysicsPropRespawnable::m_vOriginalMaxs");
+    }
+
+    pub fn try_set_original_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysicsPropRespawnable::m_flRespawnDuration`.
-    pub fn respawn_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn respawn_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_respawn_duration(), "CPhysicsPropRespawnable::m_flRespawnDuration")
+    }
+
+    pub fn try_respawn_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RESPAWN_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_respawn_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_respawn_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_respawn_duration(value), "CPhysicsPropRespawnable::m_flRespawnDuration");
+    }
+
+    pub fn try_set_respawn_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RESPAWN_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }

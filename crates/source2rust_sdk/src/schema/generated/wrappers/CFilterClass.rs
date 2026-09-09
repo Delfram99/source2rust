@@ -29,12 +29,22 @@ impl CFilterClass {
     }
 
     /// `CFilterClass::m_iFilterClass`.
-    pub fn filter_class(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_class(&self) -> String {
+        crate::schema::expect_access(self.try_filter_class(), "CFilterClass::m_iFilterClass")
+    }
+
+    pub fn try_filter_class(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_CLASS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_filter_class(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_class(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_filter_class(value), "CFilterClass::m_iFilterClass");
+    }
+
+    pub fn try_set_filter_class(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_CLASS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -29,111 +29,211 @@ impl CEntityDissolve {
     }
 
     /// `CEntityDissolve::m_flFadeInStart`.
-    pub fn fade_in_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_in_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_in_start(), "CEntityDissolve::m_flFadeInStart")
+    }
+
+    pub fn try_fade_in_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_IN_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_in_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_in_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_in_start(value), "CEntityDissolve::m_flFadeInStart");
+    }
+
+    pub fn try_set_fade_in_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_IN_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityDissolve::m_flFadeInLength`.
-    pub fn fade_in_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_in_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_in_length(), "CEntityDissolve::m_flFadeInLength")
+    }
+
+    pub fn try_fade_in_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_IN_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_in_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_in_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_in_length(value), "CEntityDissolve::m_flFadeInLength");
+    }
+
+    pub fn try_set_fade_in_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_IN_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityDissolve::m_flFadeOutModelStart`.
-    pub fn fade_out_model_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_out_model_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_out_model_start(), "CEntityDissolve::m_flFadeOutModelStart")
+    }
+
+    pub fn try_fade_out_model_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_out_model_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_out_model_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_out_model_start(value), "CEntityDissolve::m_flFadeOutModelStart");
+    }
+
+    pub fn try_set_fade_out_model_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityDissolve::m_flFadeOutModelLength`.
-    pub fn fade_out_model_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_out_model_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_out_model_length(), "CEntityDissolve::m_flFadeOutModelLength")
+    }
+
+    pub fn try_fade_out_model_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_out_model_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_out_model_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_out_model_length(value), "CEntityDissolve::m_flFadeOutModelLength");
+    }
+
+    pub fn try_set_fade_out_model_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityDissolve::m_flFadeOutStart`.
-    pub fn fade_out_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_out_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_out_start(), "CEntityDissolve::m_flFadeOutStart")
+    }
+
+    pub fn try_fade_out_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_out_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_out_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_out_start(value), "CEntityDissolve::m_flFadeOutStart");
+    }
+
+    pub fn try_set_fade_out_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityDissolve::m_flFadeOutLength`.
-    pub fn fade_out_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_out_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_out_length(), "CEntityDissolve::m_flFadeOutLength")
+    }
+
+    pub fn try_fade_out_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_out_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_out_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_out_length(value), "CEntityDissolve::m_flFadeOutLength");
+    }
+
+    pub fn try_set_fade_out_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityDissolve::m_flStartTime`.
-    pub fn start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time(), "CEntityDissolve::m_flStartTime")
+    }
+
+    pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time(value), "CEntityDissolve::m_flStartTime");
+    }
+
+    pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityDissolve::m_nDissolveType`.
-    pub fn dissolve_type(&self) -> Result<crate::schema::enums::EntityDissolveType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn dissolve_type(&self) -> crate::schema::enums::EntityDissolveType_t {
+        crate::schema::expect_access(self.try_dissolve_type(), "CEntityDissolve::m_nDissolveType")
+    }
+
+    pub fn try_dissolve_type(&self) -> Result<crate::schema::enums::EntityDissolveType_t, crate::ApiError> {
         let field = &fields::N_DISSOLVE_TYPE;
         <crate::schema::enums::EntityDissolveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dissolve_type(&self, value: crate::schema::enums::EntityDissolveType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dissolve_type(&self, value: crate::schema::enums::EntityDissolveType_t) {
+        crate::schema::expect_access(self.try_set_dissolve_type(value), "CEntityDissolve::m_nDissolveType");
+    }
+
+    pub fn try_set_dissolve_type(&self, value: crate::schema::enums::EntityDissolveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DISSOLVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEntityDissolve::m_vDissolverOrigin`.
-    pub fn dissolver_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn dissolver_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_dissolver_origin(), "CEntityDissolve::m_vDissolverOrigin")
+    }
+
+    pub fn try_dissolver_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISSOLVER_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dissolver_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dissolver_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_dissolver_origin(value), "CEntityDissolve::m_vDissolverOrigin");
+    }
+
+    pub fn try_set_dissolver_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISSOLVER_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEntityDissolve::m_nMagnitude`.
-    pub fn magnitude(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn magnitude(&self) -> u32 {
+        crate::schema::expect_access(self.try_magnitude(), "CEntityDissolve::m_nMagnitude")
+    }
+
+    pub fn try_magnitude(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_magnitude(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_magnitude(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_magnitude(value), "CEntityDissolve::m_nMagnitude");
+    }
+
+    pub fn try_set_magnitude(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

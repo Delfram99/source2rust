@@ -29,79 +29,149 @@ impl CTextureBasedAnimatable {
     }
 
     /// `CTextureBasedAnimatable::m_bLoop`.
-    pub fn loop_(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn loop_(&self) -> bool {
+        crate::schema::expect_access(self.try_loop_(), "CTextureBasedAnimatable::m_bLoop")
+    }
+
+    pub fn try_loop_(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_loop_(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_loop_(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_loop_(value), "CTextureBasedAnimatable::m_bLoop");
+    }
+
+    pub fn try_set_loop_(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTextureBasedAnimatable::m_flFPS`.
-    pub fn fps(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fps(&self) -> f32 {
+        crate::schema::expect_access(self.try_fps(), "CTextureBasedAnimatable::m_flFPS")
+    }
+
+    pub fn try_fps(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FPS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fps(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fps(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fps(value), "CTextureBasedAnimatable::m_flFPS");
+    }
+
+    pub fn try_set_fps(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FPS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTextureBasedAnimatable::m_hPositionKeys`.
-    pub fn position_keys(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn position_keys(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_position_keys(), "CTextureBasedAnimatable::m_hPositionKeys")
+    }
+
+    pub fn try_position_keys(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_POSITION_KEYS;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CTextureBasedAnimatable::m_hRotationKeys`.
-    pub fn rotation_keys(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn rotation_keys(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_rotation_keys(), "CTextureBasedAnimatable::m_hRotationKeys")
+    }
+
+    pub fn try_rotation_keys(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_ROTATION_KEYS;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CTextureBasedAnimatable::m_vAnimationBoundsMin`.
-    pub fn animation_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn animation_bounds_min(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_animation_bounds_min(), "CTextureBasedAnimatable::m_vAnimationBoundsMin")
+    }
+
+    pub fn try_animation_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_animation_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_animation_bounds_min(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_animation_bounds_min(value), "CTextureBasedAnimatable::m_vAnimationBoundsMin");
+    }
+
+    pub fn try_set_animation_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTextureBasedAnimatable::m_vAnimationBoundsMax`.
-    pub fn animation_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn animation_bounds_max(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_animation_bounds_max(), "CTextureBasedAnimatable::m_vAnimationBoundsMax")
+    }
+
+    pub fn try_animation_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MAX;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_animation_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_animation_bounds_max(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_animation_bounds_max(value), "CTextureBasedAnimatable::m_vAnimationBoundsMax");
+    }
+
+    pub fn try_set_animation_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTextureBasedAnimatable::m_flStartTime`.
-    pub fn start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time(), "CTextureBasedAnimatable::m_flStartTime")
+    }
+
+    pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time(value), "CTextureBasedAnimatable::m_flStartTime");
+    }
+
+    pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTextureBasedAnimatable::m_flStartFrame`.
-    pub fn start_frame(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_frame(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_frame(), "CTextureBasedAnimatable::m_flStartFrame")
+    }
+
+    pub fn try_start_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_frame(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_frame(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_frame(value), "CTextureBasedAnimatable::m_flStartFrame");
+    }
+
+    pub fn try_set_start_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }

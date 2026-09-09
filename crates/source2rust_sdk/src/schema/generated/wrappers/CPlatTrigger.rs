@@ -34,9 +34,14 @@ impl CPlatTrigger {
         super::CFuncPlat::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_platform(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_platform(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_platform(value), "CPlatTrigger::m_pPlatform");
+    }
+
+    pub fn try_set_platform(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_PLATFORM;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBaseModelEntity {

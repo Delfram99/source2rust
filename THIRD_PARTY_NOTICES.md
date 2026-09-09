@@ -13,19 +13,50 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 
 ## Native dependencies
 
-### CounterStrikeSharp / SourceMod
+### SourceMod
+
+- Source: <https://github.com/alliedmodders/sourcemod>
+- Components: event and command handling, used directly and through CounterStrikeSharp
+- Copyright: 2004-2016, AlliedModders LLC
+- License: GPL-3.0 with the original linking exception
+- Original notices: `crates/source2rust_mm/cpp/core/events.cpp` and `crates/source2rust_mm/cpp/core/commands.cpp`
+
+### CounterStrikeSharp
 
 - Source: <https://github.com/roflmuffin/CounterStrikeSharp>
-- Components: native event handling and event signatures
-- Event handling originates from SourceMod, Copyright (C) 2004-2016 AlliedModders LLC.
-- License: GPL-3.0 with the original linking exception preserved in `crates/source2rust_mm/cpp/core/events.cpp`
+- Components: native event and command handling, client text messages
+- License: GPL-3.0 with the original SourceMod linking exception for event and command handling
+- Client text messages: GPL-3.0-or-later; adapted from `src/scripting/natives/natives_engine.cpp`
+
+<details>
+<summary>Original notice for client text messages</summary>
+
+```text
+/*
+ *  This file is part of CounterStrikeSharp.
+ *  CounterStrikeSharp is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  CounterStrikeSharp is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with CounterStrikeSharp.  If not, see <https://www.gnu.org/licenses/>. *
+ */
+```
+
+</details>
 
 ### CS2Fixes
 
 - Source: <https://github.com/Source2ZE/CS2Fixes>
 - License: GPL-3.0-only (see `LICENSE`)
 - Copyright: 2023-2026, Source2ZE
-- Components: schema, virtual calls, gamedata, module lookup and signature scanning
+- Components: schema, virtual calls, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
 ### nlohmann/json

@@ -47,23 +47,43 @@ impl CMultiSource {
     }
 
     /// `CMultiSource::m_iTotal`.
-    pub fn total(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn total(&self) -> i32 {
+        crate::schema::expect_access(self.try_total(), "CMultiSource::m_iTotal")
+    }
+
+    pub fn try_total(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TOTAL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_total(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_total(value), "CMultiSource::m_iTotal");
+    }
+
+    pub fn try_set_total(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TOTAL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CMultiSource::m_globalstate`.
-    pub fn globalstate(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn globalstate(&self) -> String {
+        crate::schema::expect_access(self.try_globalstate(), "CMultiSource::m_globalstate")
+    }
+
+    pub fn try_globalstate(&self) -> Result<String, crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_globalstate(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_globalstate(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_globalstate(value), "CMultiSource::m_globalstate");
+    }
+
+    pub fn try_set_globalstate(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -24,12 +24,22 @@ impl CTestPulseIOComponent {
     }
 
     /// `CTestPulseIOComponent::m_ComponentData`.
-    pub fn component_data(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn component_data(&self) -> String {
+        crate::schema::expect_access(self.try_component_data(), "CTestPulseIOComponent::m_ComponentData")
+    }
+
+    pub fn try_component_data(&self) -> Result<String, crate::ApiError> {
         let field = &fields::COMPONENT_DATA;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_component_data(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_component_data(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_component_data(value), "CTestPulseIOComponent::m_ComponentData");
+    }
+
+    pub fn try_set_component_data(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::COMPONENT_DATA;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

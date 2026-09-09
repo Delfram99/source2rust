@@ -29,12 +29,22 @@ impl CPointCameraVFOV {
     }
 
     /// `CPointCameraVFOV::m_flVerticalFOV`.
-    pub fn vertical_fov(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn vertical_fov(&self) -> f32 {
+        crate::schema::expect_access(self.try_vertical_fov(), "CPointCameraVFOV::m_flVerticalFOV")
+    }
+
+    pub fn try_vertical_fov(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VERTICAL_FOV;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_vertical_fov(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_vertical_fov(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_vertical_fov(value), "CPointCameraVFOV::m_flVerticalFOV");
+    }
+
+    pub fn try_set_vertical_fov(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VERTICAL_FOV;
         self.object().set_float(field.class, field.field, value, true)
     }

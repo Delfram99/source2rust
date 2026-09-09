@@ -24,12 +24,22 @@ impl INavObstacle {
     }
 
     /// `INavObstacle::m_nId`.
-    pub fn id(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn id(&self) -> u64 {
+        crate::schema::expect_access(self.try_id(), "INavObstacle::m_nId")
+    }
+
+    pub fn try_id(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_ID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_id(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_id(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_id(value), "INavObstacle::m_nId");
+    }
+
+    pub fn try_set_id(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

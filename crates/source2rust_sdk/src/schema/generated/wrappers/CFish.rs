@@ -34,172 +34,327 @@ impl CFish {
         super::CFishPool::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_pool(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pool(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pool(value), "CFish::m_pool");
+    }
+
+    pub fn try_set_pool(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::POOL;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFish::m_id`.
-    pub fn id(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn id(&self) -> u32 {
+        crate::schema::expect_access(self.try_id(), "CFish::m_id")
+    }
+
+    pub fn try_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_id(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_id(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_id(value), "CFish::m_id");
+    }
+
+    pub fn try_set_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFish::m_x`.
-    pub fn x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn x(&self) -> f32 {
+        crate::schema::expect_access(self.try_x(), "CFish::m_x")
+    }
+
+    pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_x(value), "CFish::m_x");
+    }
+
+    pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_y`.
-    pub fn y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn y(&self) -> f32 {
+        crate::schema::expect_access(self.try_y(), "CFish::m_y")
+    }
+
+    pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_y(value), "CFish::m_y");
+    }
+
+    pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_z`.
-    pub fn z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn z(&self) -> f32 {
+        crate::schema::expect_access(self.try_z(), "CFish::m_z")
+    }
+
+    pub fn try_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_z(value), "CFish::m_z");
+    }
+
+    pub fn try_set_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_angle`.
-    pub fn angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_angle(), "CFish::m_angle")
+    }
+
+    pub fn try_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angle(value), "CFish::m_angle");
+    }
+
+    pub fn try_set_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_angleChange`.
-    pub fn angle_change(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angle_change(&self) -> f32 {
+        crate::schema::expect_access(self.try_angle_change(), "CFish::m_angleChange")
+    }
+
+    pub fn try_angle_change(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGLE_CHANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angle_change(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angle_change(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angle_change(value), "CFish::m_angleChange");
+    }
+
+    pub fn try_set_angle_change(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGLE_CHANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_forward`.
-    pub fn forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn forward(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_forward(), "CFish::m_forward")
+    }
+
+    pub fn try_forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FORWARD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forward(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_forward(value), "CFish::m_forward");
+    }
+
+    pub fn try_set_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FORWARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFish::m_perp`.
-    pub fn perp(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn perp(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_perp(), "CFish::m_perp")
+    }
+
+    pub fn try_perp(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::PERP;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_perp(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_perp(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_perp(value), "CFish::m_perp");
+    }
+
+    pub fn try_set_perp(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::PERP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFish::m_poolOrigin`.
-    pub fn pool_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pool_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pool_origin(), "CFish::m_poolOrigin")
+    }
+
+    pub fn try_pool_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::POOL_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pool_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pool_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pool_origin(value), "CFish::m_poolOrigin");
+    }
+
+    pub fn try_set_pool_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::POOL_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFish::m_waterLevel`.
-    pub fn water_level(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn water_level(&self) -> f32 {
+        crate::schema::expect_access(self.try_water_level(), "CFish::m_waterLevel")
+    }
+
+    pub fn try_water_level(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_water_level(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_water_level(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_water_level(value), "CFish::m_waterLevel");
+    }
+
+    pub fn try_set_water_level(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_speed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CFish::m_speed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CFish::m_speed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_desiredSpeed`.
-    pub fn desired_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_desired_speed(), "CFish::m_desiredSpeed")
+    }
+
+    pub fn try_desired_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DESIRED_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_desired_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_desired_speed(value), "CFish::m_desiredSpeed");
+    }
+
+    pub fn try_set_desired_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DESIRED_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_calmSpeed`.
-    pub fn calm_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn calm_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_calm_speed(), "CFish::m_calmSpeed")
+    }
+
+    pub fn try_calm_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::CALM_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_calm_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_calm_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_calm_speed(value), "CFish::m_calmSpeed");
+    }
+
+    pub fn try_set_calm_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::CALM_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_panicSpeed`.
-    pub fn panic_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn panic_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_panic_speed(), "CFish::m_panicSpeed")
+    }
+
+    pub fn try_panic_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::PANIC_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_panic_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panic_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_panic_speed(value), "CFish::m_panicSpeed");
+    }
+
+    pub fn try_set_panic_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::PANIC_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFish::m_avoidRange`.
-    pub fn avoid_range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn avoid_range(&self) -> f32 {
+        crate::schema::expect_access(self.try_avoid_range(), "CFish::m_avoidRange")
+    }
+
+    pub fn try_avoid_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AVOID_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_avoid_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_avoid_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_avoid_range(value), "CFish::m_avoidRange");
+    }
+
+    pub fn try_set_avoid_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AVOID_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -211,12 +366,22 @@ impl CFish {
     }
 
     /// `CFish::m_turnClockwise`.
-    pub fn turn_clockwise(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn turn_clockwise(&self) -> bool {
+        crate::schema::expect_access(self.try_turn_clockwise(), "CFish::m_turnClockwise")
+    }
+
+    pub fn try_turn_clockwise(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::TURN_CLOCKWISE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_turn_clockwise(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_turn_clockwise(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_turn_clockwise(value), "CFish::m_turnClockwise");
+    }
+
+    pub fn try_set_turn_clockwise(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::TURN_CLOCKWISE;
         self.object().set_bool(field.class, field.field, value, true)
     }

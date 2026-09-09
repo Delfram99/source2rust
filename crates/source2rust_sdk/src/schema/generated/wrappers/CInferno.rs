@@ -53,67 +53,127 @@ impl CInferno {
     }
 
     /// `CInferno::m_fireCount`.
-    pub fn fire_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_fire_count(), "CInferno::m_fireCount")
+    }
+
+    pub fn try_fire_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FIRE_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fire_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fire_count(value), "CInferno::m_fireCount");
+    }
+
+    pub fn try_set_fire_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRE_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInferno::m_nInfernoType`.
-    pub fn inferno_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn inferno_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_inferno_type(), "CInferno::m_nInfernoType")
+    }
+
+    pub fn try_inferno_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_INFERNO_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_inferno_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inferno_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_inferno_type(value), "CInferno::m_nInfernoType");
+    }
+
+    pub fn try_set_inferno_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_INFERNO_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInferno::m_nFireEffectTickBegin`.
-    pub fn fire_effect_tick_begin(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_effect_tick_begin(&self) -> i32 {
+        crate::schema::expect_access(self.try_fire_effect_tick_begin(), "CInferno::m_nFireEffectTickBegin")
+    }
+
+    pub fn try_fire_effect_tick_begin(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FIRE_EFFECT_TICK_BEGIN;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fire_effect_tick_begin(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_effect_tick_begin(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fire_effect_tick_begin(value), "CInferno::m_nFireEffectTickBegin");
+    }
+
+    pub fn try_set_fire_effect_tick_begin(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FIRE_EFFECT_TICK_BEGIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInferno::m_nFireLifetime`.
-    pub fn fire_lifetime(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_lifetime(&self) -> f32 {
+        crate::schema::expect_access(self.try_fire_lifetime(), "CInferno::m_nFireLifetime")
+    }
+
+    pub fn try_fire_lifetime(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::N_FIRE_LIFETIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fire_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_lifetime(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fire_lifetime(value), "CInferno::m_nFireLifetime");
+    }
+
+    pub fn try_set_fire_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FIRE_LIFETIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInferno::m_bInPostEffectTime`.
-    pub fn in_post_effect_time(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn in_post_effect_time(&self) -> bool {
+        crate::schema::expect_access(self.try_in_post_effect_time(), "CInferno::m_bInPostEffectTime")
+    }
+
+    pub fn try_in_post_effect_time(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_POST_EFFECT_TIME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_in_post_effect_time(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_post_effect_time(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_post_effect_time(value), "CInferno::m_bInPostEffectTime");
+    }
+
+    pub fn try_set_in_post_effect_time(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_POST_EFFECT_TIME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInferno::m_bWasCreatedInSmoke`.
-    pub fn was_created_in_smoke(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn was_created_in_smoke(&self) -> bool {
+        crate::schema::expect_access(self.try_was_created_in_smoke(), "CInferno::m_bWasCreatedInSmoke")
+    }
+
+    pub fn try_was_created_in_smoke(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAS_CREATED_IN_SMOKE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_was_created_in_smoke(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_was_created_in_smoke(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_was_created_in_smoke(value), "CInferno::m_bWasCreatedInSmoke");
+    }
+
+    pub fn try_set_was_created_in_smoke(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAS_CREATED_IN_SMOKE;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -137,45 +197,85 @@ impl CInferno {
     }
 
     /// `CInferno::m_splashVelocity`.
-    pub fn splash_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn splash_velocity(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_splash_velocity(), "CInferno::m_splashVelocity")
+    }
+
+    pub fn try_splash_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::SPLASH_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_splash_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_splash_velocity(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_splash_velocity(value), "CInferno::m_splashVelocity");
+    }
+
+    pub fn try_set_splash_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::SPLASH_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInferno::m_InitialSplashVelocity`.
-    pub fn initial_splash_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_splash_velocity(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_initial_splash_velocity(), "CInferno::m_InitialSplashVelocity")
+    }
+
+    pub fn try_initial_splash_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::INITIAL_SPLASH_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_initial_splash_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_splash_velocity(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_initial_splash_velocity(value), "CInferno::m_InitialSplashVelocity");
+    }
+
+    pub fn try_set_initial_splash_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::INITIAL_SPLASH_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInferno::m_startPos`.
-    pub fn start_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn start_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_start_pos(), "CInferno::m_startPos")
+    }
+
+    pub fn try_start_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::START_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_start_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_start_pos(value), "CInferno::m_startPos");
+    }
+
+    pub fn try_set_start_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::START_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInferno::m_vecOriginalSpawnLocation`.
-    pub fn original_spawn_location(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn original_spawn_location(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_original_spawn_location(), "CInferno::m_vecOriginalSpawnLocation")
+    }
+
+    pub fn try_original_spawn_location(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_SPAWN_LOCATION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_spawn_location(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_spawn_location(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_original_spawn_location(value), "CInferno::m_vecOriginalSpawnLocation");
+    }
+
+    pub fn try_set_original_spawn_location(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_SPAWN_LOCATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -187,34 +287,64 @@ impl CInferno {
     }
 
     /// `CInferno::m_fireSpawnOffset`.
-    pub fn fire_spawn_offset(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_spawn_offset(&self) -> i32 {
+        crate::schema::expect_access(self.try_fire_spawn_offset(), "CInferno::m_fireSpawnOffset")
+    }
+
+    pub fn try_fire_spawn_offset(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FIRE_SPAWN_OFFSET;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fire_spawn_offset(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_spawn_offset(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fire_spawn_offset(value), "CInferno::m_fireSpawnOffset");
+    }
+
+    pub fn try_set_fire_spawn_offset(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRE_SPAWN_OFFSET;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInferno::m_nMaxFlames`.
-    pub fn max_flames(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_flames(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_flames(), "CInferno::m_nMaxFlames")
+    }
+
+    pub fn try_max_flames(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FLAMES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_flames(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_flames(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_flames(value), "CInferno::m_nMaxFlames");
+    }
+
+    pub fn try_set_max_flames(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FLAMES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInferno::m_nSpreadCount`.
-    pub fn spread_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn spread_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_spread_count(), "CInferno::m_nSpreadCount")
+    }
+
+    pub fn try_spread_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPREAD_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_spread_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spread_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spread_count(value), "CInferno::m_nSpreadCount");
+    }
+
+    pub fn try_set_spread_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPREAD_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -232,12 +362,22 @@ impl CInferno {
     }
 
     /// `CInferno::m_nSourceItemDefIndex`.
-    pub fn source_item_def_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn source_item_def_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_source_item_def_index(), "CInferno::m_nSourceItemDefIndex")
+    }
+
+    pub fn try_source_item_def_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_SOURCE_ITEM_DEF_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_source_item_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_item_def_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_source_item_def_index(value), "CInferno::m_nSourceItemDefIndex");
+    }
+
+    pub fn try_set_source_item_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_SOURCE_ITEM_DEF_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -29,12 +29,22 @@ impl CBaseGrenade {
     }
 
     /// `CBaseGrenade::m_bDamageDetonating`.
-    pub fn damage_detonating(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_detonating(&self) -> bool {
+        crate::schema::expect_access(self.try_damage_detonating(), "CBaseGrenade::m_bDamageDetonating")
+    }
+
+    pub fn try_damage_detonating(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DAMAGE_DETONATING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_damage_detonating(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_detonating(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_damage_detonating(value), "CBaseGrenade::m_bDamageDetonating");
+    }
+
+    pub fn try_set_damage_detonating(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DAMAGE_DETONATING;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -52,100 +62,190 @@ impl CBaseGrenade {
     }
 
     /// `CBaseGrenade::m_bHasWarnedAI`.
-    pub fn has_warned_ai(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_warned_ai(&self) -> bool {
+        crate::schema::expect_access(self.try_has_warned_ai(), "CBaseGrenade::m_bHasWarnedAI")
+    }
+
+    pub fn try_has_warned_ai(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_WARNED_AI;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_warned_ai(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_warned_ai(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_warned_ai(value), "CBaseGrenade::m_bHasWarnedAI");
+    }
+
+    pub fn try_set_has_warned_ai(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_WARNED_AI;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_bIsSmokeGrenade`.
-    pub fn is_smoke_grenade(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_smoke_grenade(&self) -> bool {
+        crate::schema::expect_access(self.try_is_smoke_grenade(), "CBaseGrenade::m_bIsSmokeGrenade")
+    }
+
+    pub fn try_is_smoke_grenade(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_SMOKE_GRENADE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_smoke_grenade(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_smoke_grenade(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_smoke_grenade(value), "CBaseGrenade::m_bIsSmokeGrenade");
+    }
+
+    pub fn try_set_is_smoke_grenade(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_SMOKE_GRENADE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_bIsLive`.
-    pub fn is_live(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_live(&self) -> bool {
+        crate::schema::expect_access(self.try_is_live(), "CBaseGrenade::m_bIsLive")
+    }
+
+    pub fn try_is_live(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_LIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_live(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_live(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_live(value), "CBaseGrenade::m_bIsLive");
+    }
+
+    pub fn try_set_is_live(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_LIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_DmgRadius`.
-    pub fn dmg_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dmg_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_dmg_radius(), "CBaseGrenade::m_DmgRadius")
+    }
+
+    pub fn try_dmg_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DMG_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dmg_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dmg_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dmg_radius(value), "CBaseGrenade::m_DmgRadius");
+    }
+
+    pub fn try_set_dmg_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DMG_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_flDetonateTime`.
-    pub fn detonate_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn detonate_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_detonate_time(), "CBaseGrenade::m_flDetonateTime")
+    }
+
+    pub fn try_detonate_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DETONATE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_detonate_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_detonate_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_detonate_time(value), "CBaseGrenade::m_flDetonateTime");
+    }
+
+    pub fn try_set_detonate_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DETONATE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_flWarnAITime`.
-    pub fn warn_ai_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn warn_ai_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_warn_ai_time(), "CBaseGrenade::m_flWarnAITime")
+    }
+
+    pub fn try_warn_ai_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WARN_AI_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_warn_ai_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_warn_ai_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_warn_ai_time(value), "CBaseGrenade::m_flWarnAITime");
+    }
+
+    pub fn try_set_warn_ai_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WARN_AI_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_flDamage`.
-    pub fn damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_damage(), "CBaseGrenade::m_flDamage")
+    }
+
+    pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damage(value), "CBaseGrenade::m_flDamage");
+    }
+
+    pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_iszBounceSound`.
-    pub fn bounce_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn bounce_sound(&self) -> String {
+        crate::schema::expect_access(self.try_bounce_sound(), "CBaseGrenade::m_iszBounceSound")
+    }
+
+    pub fn try_bounce_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_BOUNCE_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_bounce_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bounce_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_bounce_sound(value), "CBaseGrenade::m_iszBounceSound");
+    }
+
+    pub fn try_set_bounce_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_BOUNCE_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseGrenade::m_ExplosionSound`.
-    pub fn explosion_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn explosion_sound(&self) -> String {
+        crate::schema::expect_access(self.try_explosion_sound(), "CBaseGrenade::m_ExplosionSound")
+    }
+
+    pub fn try_explosion_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_explosion_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explosion_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_explosion_sound(value), "CBaseGrenade::m_ExplosionSound");
+    }
+
+    pub fn try_set_explosion_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -156,18 +256,33 @@ impl CBaseGrenade {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_thrower(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_thrower(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_thrower(value), "CBaseGrenade::m_hThrower");
+    }
+
+    pub fn try_set_thrower(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_THROWER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseGrenade::m_flNextAttack`.
-    pub fn next_attack(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_attack(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_attack(), "CBaseGrenade::m_flNextAttack")
+    }
+
+    pub fn try_next_attack(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_ATTACK;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_attack(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_attack(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_attack(value), "CBaseGrenade::m_flNextAttack");
+    }
+
+    pub fn try_set_next_attack(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_ATTACK;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -178,9 +293,14 @@ impl CBaseGrenade {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_original_thrower(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_thrower(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_original_thrower(value), "CBaseGrenade::m_hOriginalThrower");
+    }
+
+    pub fn try_set_original_thrower(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ORIGINAL_THROWER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBaseAnimGraph {

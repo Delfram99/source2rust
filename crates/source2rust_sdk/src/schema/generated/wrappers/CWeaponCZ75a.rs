@@ -29,12 +29,22 @@ impl CWeaponCZ75a {
     }
 
     /// `CWeaponCZ75a::m_bMagazineRemoved`.
-    pub fn magazine_removed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn magazine_removed(&self) -> bool {
+        crate::schema::expect_access(self.try_magazine_removed(), "CWeaponCZ75a::m_bMagazineRemoved")
+    }
+
+    pub fn try_magazine_removed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MAGAZINE_REMOVED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_magazine_removed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_magazine_removed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_magazine_removed(value), "CWeaponCZ75a::m_bMagazineRemoved");
+    }
+
+    pub fn try_set_magazine_removed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MAGAZINE_REMOVED;
         self.object().set_bool(field.class, field.field, value, true)
     }

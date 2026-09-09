@@ -24,23 +24,43 @@ impl CExampleSchemaVData_Monomorphic {
     }
 
     /// `CExampleSchemaVData_Monomorphic::m_nExample1`.
-    pub fn example1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn example1(&self) -> i32 {
+        crate::schema::expect_access(self.try_example1(), "CExampleSchemaVData_Monomorphic::m_nExample1")
+    }
+
+    pub fn try_example1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXAMPLE1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_example1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_example1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_example1(value), "CExampleSchemaVData_Monomorphic::m_nExample1");
+    }
+
+    pub fn try_set_example1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXAMPLE1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CExampleSchemaVData_Monomorphic::m_nExample2`.
-    pub fn example2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn example2(&self) -> i32 {
+        crate::schema::expect_access(self.try_example2(), "CExampleSchemaVData_Monomorphic::m_nExample2")
+    }
+
+    pub fn try_example2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXAMPLE2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_example2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_example2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_example2(value), "CExampleSchemaVData_Monomorphic::m_nExample2");
+    }
+
+    pub fn try_set_example2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXAMPLE2;
         self.object().set_int(field.class, field.field, value, true)
     }

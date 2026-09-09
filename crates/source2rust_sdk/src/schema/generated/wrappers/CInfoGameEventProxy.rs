@@ -29,23 +29,43 @@ impl CInfoGameEventProxy {
     }
 
     /// `CInfoGameEventProxy::m_iszEventName`.
-    pub fn event_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn event_name(&self) -> String {
+        crate::schema::expect_access(self.try_event_name(), "CInfoGameEventProxy::m_iszEventName")
+    }
+
+    pub fn try_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_event_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_event_name(value), "CInfoGameEventProxy::m_iszEventName");
+    }
+
+    pub fn try_set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoGameEventProxy::m_flRange`.
-    pub fn range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn range(&self) -> f32 {
+        crate::schema::expect_access(self.try_range(), "CInfoGameEventProxy::m_flRange")
+    }
+
+    pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_range(value), "CInfoGameEventProxy::m_flRange");
+    }
+
+    pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }

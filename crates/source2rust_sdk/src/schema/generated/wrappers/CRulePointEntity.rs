@@ -29,12 +29,22 @@ impl CRulePointEntity {
     }
 
     /// `CRulePointEntity::m_Score`.
-    pub fn score(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn score(&self) -> i32 {
+        crate::schema::expect_access(self.try_score(), "CRulePointEntity::m_Score")
+    }
+
+    pub fn try_score(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SCORE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_score(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_score(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_score(value), "CRulePointEntity::m_Score");
+    }
+
+    pub fn try_set_score(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SCORE;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -29,12 +29,22 @@ impl CKnife {
     }
 
     /// `CKnife::m_bFirstAttack`.
-    pub fn first_attack(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn first_attack(&self) -> bool {
+        crate::schema::expect_access(self.try_first_attack(), "CKnife::m_bFirstAttack")
+    }
+
+    pub fn try_first_attack(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_ATTACK;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_first_attack(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_first_attack(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_first_attack(value), "CKnife::m_bFirstAttack");
+    }
+
+    pub fn try_set_first_attack(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_ATTACK;
         self.object().set_bool(field.class, field.field, value, true)
     }

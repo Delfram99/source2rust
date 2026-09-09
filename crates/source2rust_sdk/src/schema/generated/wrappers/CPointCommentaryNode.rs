@@ -29,45 +29,85 @@ impl CPointCommentaryNode {
     }
 
     /// `CPointCommentaryNode::m_iszPreCommands`.
-    pub fn pre_commands(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn pre_commands(&self) -> String {
+        crate::schema::expect_access(self.try_pre_commands(), "CPointCommentaryNode::m_iszPreCommands")
+    }
+
+    pub fn try_pre_commands(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PRE_COMMANDS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_pre_commands(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pre_commands(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_pre_commands(value), "CPointCommentaryNode::m_iszPreCommands");
+    }
+
+    pub fn try_set_pre_commands(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PRE_COMMANDS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointCommentaryNode::m_iszPostCommands`.
-    pub fn post_commands(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn post_commands(&self) -> String {
+        crate::schema::expect_access(self.try_post_commands(), "CPointCommentaryNode::m_iszPostCommands")
+    }
+
+    pub fn try_post_commands(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_POST_COMMANDS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_post_commands(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_commands(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_post_commands(value), "CPointCommentaryNode::m_iszPostCommands");
+    }
+
+    pub fn try_set_post_commands(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_POST_COMMANDS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointCommentaryNode::m_iszCommentaryFile`.
-    pub fn commentary_file(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn commentary_file(&self) -> String {
+        crate::schema::expect_access(self.try_commentary_file(), "CPointCommentaryNode::m_iszCommentaryFile")
+    }
+
+    pub fn try_commentary_file(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_COMMENTARY_FILE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_commentary_file(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_commentary_file(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_commentary_file(value), "CPointCommentaryNode::m_iszCommentaryFile");
+    }
+
+    pub fn try_set_commentary_file(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_COMMENTARY_FILE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointCommentaryNode::m_iszViewTarget`.
-    pub fn view_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn view_target(&self) -> String {
+        crate::schema::expect_access(self.try_view_target(), "CPointCommentaryNode::m_iszViewTarget")
+    }
+
+    pub fn try_view_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_VIEW_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_view_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_view_target(value), "CPointCommentaryNode::m_iszViewTarget");
+    }
+
+    pub fn try_set_view_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_VIEW_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -78,9 +118,14 @@ impl CPointCommentaryNode {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_view_target_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_target_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_view_target_2(value), "CPointCommentaryNode::m_hViewTarget");
+    }
+
+    pub fn try_set_view_target_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_hViewTargetAngles`.
@@ -89,18 +134,33 @@ impl CPointCommentaryNode {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_view_target_angles(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_target_angles(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_view_target_angles(value), "CPointCommentaryNode::m_hViewTargetAngles");
+    }
+
+    pub fn try_set_view_target_angles(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_TARGET_ANGLES;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_iszViewPosition`.
-    pub fn view_position(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn view_position(&self) -> String {
+        crate::schema::expect_access(self.try_view_position(), "CPointCommentaryNode::m_iszViewPosition")
+    }
+
+    pub fn try_view_position(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_VIEW_POSITION;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_view_position(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_position(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_view_position(value), "CPointCommentaryNode::m_iszViewPosition");
+    }
+
+    pub fn try_set_view_position(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_VIEW_POSITION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -111,9 +171,14 @@ impl CPointCommentaryNode {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_view_position_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_position_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_view_position_2(value), "CPointCommentaryNode::m_hViewPosition");
+    }
+
+    pub fn try_set_view_position_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_POSITION;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_hViewPositionMover`.
@@ -122,128 +187,243 @@ impl CPointCommentaryNode {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_view_position_mover(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_position_mover(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_view_position_mover(value), "CPointCommentaryNode::m_hViewPositionMover");
+    }
+
+    pub fn try_set_view_position_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_POSITION_MOVER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_bPreventMovement`.
-    pub fn prevent_movement(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn prevent_movement(&self) -> bool {
+        crate::schema::expect_access(self.try_prevent_movement(), "CPointCommentaryNode::m_bPreventMovement")
+    }
+
+    pub fn try_prevent_movement(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_MOVEMENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_prevent_movement(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prevent_movement(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_prevent_movement(value), "CPointCommentaryNode::m_bPreventMovement");
+    }
+
+    pub fn try_set_prevent_movement(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_MOVEMENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_bUnderCrosshair`.
-    pub fn under_crosshair(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn under_crosshair(&self) -> bool {
+        crate::schema::expect_access(self.try_under_crosshair(), "CPointCommentaryNode::m_bUnderCrosshair")
+    }
+
+    pub fn try_under_crosshair(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UNDER_CROSSHAIR;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_under_crosshair(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_under_crosshair(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_under_crosshair(value), "CPointCommentaryNode::m_bUnderCrosshair");
+    }
+
+    pub fn try_set_under_crosshair(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UNDER_CROSSHAIR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_bUnstoppable`.
-    pub fn unstoppable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn unstoppable(&self) -> bool {
+        crate::schema::expect_access(self.try_unstoppable(), "CPointCommentaryNode::m_bUnstoppable")
+    }
+
+    pub fn try_unstoppable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UNSTOPPABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_unstoppable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_unstoppable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_unstoppable(value), "CPointCommentaryNode::m_bUnstoppable");
+    }
+
+    pub fn try_set_unstoppable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UNSTOPPABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_flFinishedTime`.
-    pub fn finished_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn finished_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_finished_time(), "CPointCommentaryNode::m_flFinishedTime")
+    }
+
+    pub fn try_finished_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FINISHED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_finished_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_finished_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_finished_time(value), "CPointCommentaryNode::m_flFinishedTime");
+    }
+
+    pub fn try_set_finished_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FINISHED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_vecFinishOrigin`.
-    pub fn finish_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn finish_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_finish_origin(), "CPointCommentaryNode::m_vecFinishOrigin")
+    }
+
+    pub fn try_finish_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FINISH_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_finish_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_finish_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_finish_origin(value), "CPointCommentaryNode::m_vecFinishOrigin");
+    }
+
+    pub fn try_set_finish_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINISH_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointCommentaryNode::m_vecOriginalAngles`.
-    pub fn original_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn original_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_original_angles(), "CPointCommentaryNode::m_vecOriginalAngles")
+    }
+
+    pub fn try_original_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_original_angles(value), "CPointCommentaryNode::m_vecOriginalAngles");
+    }
+
+    pub fn try_set_original_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointCommentaryNode::m_vecFinishAngles`.
-    pub fn finish_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn finish_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_finish_angles(), "CPointCommentaryNode::m_vecFinishAngles")
+    }
+
+    pub fn try_finish_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_FINISH_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_finish_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_finish_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_finish_angles(value), "CPointCommentaryNode::m_vecFinishAngles");
+    }
+
+    pub fn try_set_finish_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINISH_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointCommentaryNode::m_bPreventChangesWhileMoving`.
-    pub fn prevent_changes_while_moving(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn prevent_changes_while_moving(&self) -> bool {
+        crate::schema::expect_access(self.try_prevent_changes_while_moving(), "CPointCommentaryNode::m_bPreventChangesWhileMoving")
+    }
+
+    pub fn try_prevent_changes_while_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_CHANGES_WHILE_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_prevent_changes_while_moving(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prevent_changes_while_moving(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_prevent_changes_while_moving(value), "CPointCommentaryNode::m_bPreventChangesWhileMoving");
+    }
+
+    pub fn try_set_prevent_changes_while_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_CHANGES_WHILE_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CPointCommentaryNode::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CPointCommentaryNode::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_vecTeleportOrigin`.
-    pub fn teleport_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn teleport_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_teleport_origin(), "CPointCommentaryNode::m_vecTeleportOrigin")
+    }
+
+    pub fn try_teleport_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_TELEPORT_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_teleport_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_teleport_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_teleport_origin(value), "CPointCommentaryNode::m_vecTeleportOrigin");
+    }
+
+    pub fn try_set_teleport_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_TELEPORT_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointCommentaryNode::m_flAbortedPlaybackAt`.
-    pub fn aborted_playback_at(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn aborted_playback_at(&self) -> f32 {
+        crate::schema::expect_access(self.try_aborted_playback_at(), "CPointCommentaryNode::m_flAbortedPlaybackAt")
+    }
+
+    pub fn try_aborted_playback_at(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ABORTED_PLAYBACK_AT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_aborted_playback_at(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_aborted_playback_at(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_aborted_playback_at(value), "CPointCommentaryNode::m_flAbortedPlaybackAt");
+    }
+
+    pub fn try_set_aborted_playback_at(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ABORTED_PLAYBACK_AT;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -261,89 +441,169 @@ impl CPointCommentaryNode {
     }
 
     /// `CPointCommentaryNode::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CPointCommentaryNode::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CPointCommentaryNode::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_flStartTime`.
-    pub fn start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time(), "CPointCommentaryNode::m_flStartTime")
+    }
+
+    pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time(value), "CPointCommentaryNode::m_flStartTime");
+    }
+
+    pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_flStartTimeInCommentary`.
-    pub fn start_time_in_commentary(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time_in_commentary(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time_in_commentary(), "CPointCommentaryNode::m_flStartTimeInCommentary")
+    }
+
+    pub fn try_start_time_in_commentary(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME_IN_COMMENTARY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time_in_commentary(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time_in_commentary(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time_in_commentary(value), "CPointCommentaryNode::m_flStartTimeInCommentary");
+    }
+
+    pub fn try_set_start_time_in_commentary(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME_IN_COMMENTARY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_iszTitle`.
-    pub fn title(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn title(&self) -> String {
+        crate::schema::expect_access(self.try_title(), "CPointCommentaryNode::m_iszTitle")
+    }
+
+    pub fn try_title(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TITLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_title(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_title(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_title(value), "CPointCommentaryNode::m_iszTitle");
+    }
+
+    pub fn try_set_title(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TITLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointCommentaryNode::m_iszSpeakers`.
-    pub fn speakers(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn speakers(&self) -> String {
+        crate::schema::expect_access(self.try_speakers(), "CPointCommentaryNode::m_iszSpeakers")
+    }
+
+    pub fn try_speakers(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPEAKERS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_speakers(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speakers(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_speakers(value), "CPointCommentaryNode::m_iszSpeakers");
+    }
+
+    pub fn try_set_speakers(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPEAKERS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointCommentaryNode::m_iNodeNumber`.
-    pub fn node_number(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn node_number(&self) -> i32 {
+        crate::schema::expect_access(self.try_node_number(), "CPointCommentaryNode::m_iNodeNumber")
+    }
+
+    pub fn try_node_number(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NODE_NUMBER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_node_number(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_node_number(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_node_number(value), "CPointCommentaryNode::m_iNodeNumber");
+    }
+
+    pub fn try_set_node_number(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NODE_NUMBER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_iNodeNumberMax`.
-    pub fn node_number_max(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn node_number_max(&self) -> i32 {
+        crate::schema::expect_access(self.try_node_number_max(), "CPointCommentaryNode::m_iNodeNumberMax")
+    }
+
+    pub fn try_node_number_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NODE_NUMBER_MAX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_node_number_max(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_node_number_max(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_node_number_max(value), "CPointCommentaryNode::m_iNodeNumberMax");
+    }
+
+    pub fn try_set_node_number_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NODE_NUMBER_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPointCommentaryNode::m_bListenedTo`.
-    pub fn listened_to(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn listened_to(&self) -> bool {
+        crate::schema::expect_access(self.try_listened_to(), "CPointCommentaryNode::m_bListenedTo")
+    }
+
+    pub fn try_listened_to(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LISTENED_TO;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_listened_to(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_listened_to(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_listened_to(value), "CPointCommentaryNode::m_bListenedTo");
+    }
+
+    pub fn try_set_listened_to(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LISTENED_TO;
         self.object().set_bool(field.class, field.field, value, true)
     }

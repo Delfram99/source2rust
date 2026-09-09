@@ -35,23 +35,43 @@ impl CFogController {
     }
 
     /// `CFogController::m_bUseAngles`.
-    pub fn use_angles(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_angles(&self) -> bool {
+        crate::schema::expect_access(self.try_use_angles(), "CFogController::m_bUseAngles")
+    }
+
+    pub fn try_use_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_angles(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_angles(value), "CFogController::m_bUseAngles");
+    }
+
+    pub fn try_set_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFogController::m_iChangedVariables`.
-    pub fn changed_variables(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn changed_variables(&self) -> i32 {
+        crate::schema::expect_access(self.try_changed_variables(), "CFogController::m_iChangedVariables")
+    }
+
+    pub fn try_changed_variables(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CHANGED_VARIABLES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_changed_variables(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_changed_variables(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_changed_variables(value), "CFogController::m_iChangedVariables");
+    }
+
+    pub fn try_set_changed_variables(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CHANGED_VARIABLES;
         self.object().set_int(field.class, field.field, value, true)
     }

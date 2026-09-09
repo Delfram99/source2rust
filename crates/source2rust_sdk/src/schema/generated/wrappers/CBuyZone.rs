@@ -29,12 +29,22 @@ impl CBuyZone {
     }
 
     /// `CBuyZone::m_LegacyTeamNum`.
-    pub fn legacy_team_num(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn legacy_team_num(&self) -> i32 {
+        crate::schema::expect_access(self.try_legacy_team_num(), "CBuyZone::m_LegacyTeamNum")
+    }
+
+    pub fn try_legacy_team_num(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LEGACY_TEAM_NUM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_legacy_team_num(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_legacy_team_num(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_legacy_team_num(value), "CBuyZone::m_LegacyTeamNum");
+    }
+
+    pub fn try_set_legacy_team_num(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LEGACY_TEAM_NUM;
         self.object().set_int(field.class, field.field, value, true)
     }

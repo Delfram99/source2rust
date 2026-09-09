@@ -35,144 +35,274 @@ impl CTriggerPhysics {
     }
 
     /// `CTriggerPhysics::m_gravityScale`.
-    pub fn gravity_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn gravity_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_gravity_scale(), "CTriggerPhysics::m_gravityScale")
+    }
+
+    pub fn try_gravity_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::GRAVITY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_gravity_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_gravity_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_gravity_scale(value), "CTriggerPhysics::m_gravityScale");
+    }
+
+    pub fn try_set_gravity_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::GRAVITY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_linearLimit`.
-    pub fn linear_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_limit(), "CTriggerPhysics::m_linearLimit")
+    }
+
+    pub fn try_linear_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LINEAR_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_limit(value), "CTriggerPhysics::m_linearLimit");
+    }
+
+    pub fn try_set_linear_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_linearDamping`.
-    pub fn linear_damping(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_damping(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_damping(), "CTriggerPhysics::m_linearDamping")
+    }
+
+    pub fn try_linear_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LINEAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_damping(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_damping(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_damping(value), "CTriggerPhysics::m_linearDamping");
+    }
+
+    pub fn try_set_linear_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_angularLimit`.
-    pub fn angular_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_limit(), "CTriggerPhysics::m_angularLimit")
+    }
+
+    pub fn try_angular_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_limit(value), "CTriggerPhysics::m_angularLimit");
+    }
+
+    pub fn try_set_angular_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_angularDamping`.
-    pub fn angular_damping(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_damping(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_damping(), "CTriggerPhysics::m_angularDamping")
+    }
+
+    pub fn try_angular_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_damping(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_damping(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_damping(value), "CTriggerPhysics::m_angularDamping");
+    }
+
+    pub fn try_set_angular_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_linearForce`.
-    pub fn linear_force(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_force(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_force(), "CTriggerPhysics::m_linearForce")
+    }
+
+    pub fn try_linear_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LINEAR_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_force(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_force(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_force(value), "CTriggerPhysics::m_linearForce");
+    }
+
+    pub fn try_set_linear_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_flFrequency`.
-    pub fn frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_frequency(), "CTriggerPhysics::m_flFrequency")
+    }
+
+    pub fn try_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_frequency(value), "CTriggerPhysics::m_flFrequency");
+    }
+
+    pub fn try_set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_flDampingRatio`.
-    pub fn damping_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damping_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_damping_ratio(), "CTriggerPhysics::m_flDampingRatio")
+    }
+
+    pub fn try_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damping_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damping_ratio(value), "CTriggerPhysics::m_flDampingRatio");
+    }
+
+    pub fn try_set_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_vecLinearForcePointAt`.
-    pub fn linear_force_point_at(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_force_point_at(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_linear_force_point_at(), "CTriggerPhysics::m_vecLinearForcePointAt")
+    }
+
+    pub fn try_linear_force_point_at(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear_force_point_at(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_force_point_at(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_linear_force_point_at(value), "CTriggerPhysics::m_vecLinearForcePointAt");
+    }
+
+    pub fn try_set_linear_force_point_at(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerPhysics::m_bCollapseToForcePoint`.
-    pub fn collapse_to_force_point(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn collapse_to_force_point(&self) -> bool {
+        crate::schema::expect_access(self.try_collapse_to_force_point(), "CTriggerPhysics::m_bCollapseToForcePoint")
+    }
+
+    pub fn try_collapse_to_force_point(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_COLLAPSE_TO_FORCE_POINT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_collapse_to_force_point(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_collapse_to_force_point(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_collapse_to_force_point(value), "CTriggerPhysics::m_bCollapseToForcePoint");
+    }
+
+    pub fn try_set_collapse_to_force_point(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_COLLAPSE_TO_FORCE_POINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerPhysics::m_vecLinearForcePointAtWorld`.
-    pub fn linear_force_point_at_world(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_force_point_at_world(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_linear_force_point_at_world(), "CTriggerPhysics::m_vecLinearForcePointAtWorld")
+    }
+
+    pub fn try_linear_force_point_at_world(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT_WORLD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear_force_point_at_world(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_force_point_at_world(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_linear_force_point_at_world(value), "CTriggerPhysics::m_vecLinearForcePointAtWorld");
+    }
+
+    pub fn try_set_linear_force_point_at_world(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT_WORLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerPhysics::m_vecLinearForceDirection`.
-    pub fn linear_force_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_force_direction(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_linear_force_direction(), "CTriggerPhysics::m_vecLinearForceDirection")
+    }
+
+    pub fn try_linear_force_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear_force_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_force_direction(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_linear_force_direction(value), "CTriggerPhysics::m_vecLinearForceDirection");
+    }
+
+    pub fn try_set_linear_force_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerPhysics::m_bConvertToDebrisWhenPossible`.
-    pub fn convert_to_debris_when_possible(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn convert_to_debris_when_possible(&self) -> bool {
+        crate::schema::expect_access(self.try_convert_to_debris_when_possible(), "CTriggerPhysics::m_bConvertToDebrisWhenPossible")
+    }
+
+    pub fn try_convert_to_debris_when_possible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_convert_to_debris_when_possible(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_convert_to_debris_when_possible(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_convert_to_debris_when_possible(value), "CTriggerPhysics::m_bConvertToDebrisWhenPossible");
+    }
+
+    pub fn try_set_convert_to_debris_when_possible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }

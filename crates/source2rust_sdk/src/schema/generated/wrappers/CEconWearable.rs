@@ -29,23 +29,43 @@ impl CEconWearable {
     }
 
     /// `CEconWearable::m_nForceSkin`.
-    pub fn force_skin(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_skin(&self) -> i32 {
+        crate::schema::expect_access(self.try_force_skin(), "CEconWearable::m_nForceSkin")
+    }
+
+    pub fn try_force_skin(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FORCE_SKIN;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_force_skin(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_skin(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_force_skin(value), "CEconWearable::m_nForceSkin");
+    }
+
+    pub fn try_set_force_skin(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCE_SKIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEconWearable::m_bAlwaysAllow`.
-    pub fn always_allow(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn always_allow(&self) -> bool {
+        crate::schema::expect_access(self.try_always_allow(), "CEconWearable::m_bAlwaysAllow")
+    }
+
+    pub fn try_always_allow(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALWAYS_ALLOW;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_always_allow(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_always_allow(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_always_allow(value), "CEconWearable::m_bAlwaysAllow");
+    }
+
+    pub fn try_set_always_allow(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALWAYS_ALLOW;
         self.object().set_bool(field.class, field.field, value, true)
     }

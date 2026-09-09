@@ -35,56 +35,106 @@ impl CEnvSoundscape {
     }
 
     /// `CEnvSoundscape::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CEnvSoundscape::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CEnvSoundscape::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvSoundscape::m_soundEventName`.
-    pub fn sound_event_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_event_name(&self) -> String {
+        crate::schema::expect_access(self.try_sound_event_name(), "CEnvSoundscape::m_soundEventName")
+    }
+
+    pub fn try_sound_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_event_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_event_name(value), "CEnvSoundscape::m_soundEventName");
+    }
+
+    pub fn try_set_sound_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvSoundscape::m_bOverrideWithEvent`.
-    pub fn override_with_event(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn override_with_event(&self) -> bool {
+        crate::schema::expect_access(self.try_override_with_event(), "CEnvSoundscape::m_bOverrideWithEvent")
+    }
+
+    pub fn try_override_with_event(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_WITH_EVENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_override_with_event(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_override_with_event(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_override_with_event(value), "CEnvSoundscape::m_bOverrideWithEvent");
+    }
+
+    pub fn try_set_override_with_event(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_WITH_EVENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvSoundscape::m_soundscapeIndex`.
-    pub fn soundscape_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn soundscape_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_soundscape_index(), "CEnvSoundscape::m_soundscapeIndex")
+    }
+
+    pub fn try_soundscape_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_soundscape_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_soundscape_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_soundscape_index(value), "CEnvSoundscape::m_soundscapeIndex");
+    }
+
+    pub fn try_set_soundscape_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvSoundscape::m_soundscapeEntityListId`.
-    pub fn soundscape_entity_list_id(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn soundscape_entity_list_id(&self) -> i32 {
+        crate::schema::expect_access(self.try_soundscape_entity_list_id(), "CEnvSoundscape::m_soundscapeEntityListId")
+    }
+
+    pub fn try_soundscape_entity_list_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_ID;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_soundscape_entity_list_id(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_soundscape_entity_list_id(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_soundscape_entity_list_id(value), "CEnvSoundscape::m_soundscapeEntityListId");
+    }
+
+    pub fn try_set_soundscape_entity_list_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -101,40 +151,75 @@ impl CEnvSoundscape {
         super::CEnvSoundscape::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_proxy_soundscape(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_proxy_soundscape(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_proxy_soundscape(value), "CEnvSoundscape::m_hProxySoundscape");
+    }
+
+    pub fn try_set_proxy_soundscape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PROXY_SOUNDSCAPE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEnvSoundscape::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CEnvSoundscape::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CEnvSoundscape::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvSoundscape::m_soundscapeName`.
-    pub fn soundscape_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn soundscape_name(&self) -> String {
+        crate::schema::expect_access(self.try_soundscape_name(), "CEnvSoundscape::m_soundscapeName")
+    }
+
+    pub fn try_soundscape_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_soundscape_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_soundscape_name(value), "CEnvSoundscape::m_soundscapeName");
+    }
+
+    pub fn try_set_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvSoundscape::m_soundEventHash`.
-    pub fn sound_event_hash(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_event_hash(&self) -> u32 {
+        crate::schema::expect_access(self.try_sound_event_hash(), "CEnvSoundscape::m_soundEventHash")
+    }
+
+    pub fn try_sound_event_hash(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_sound_event_hash(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_event_hash(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_sound_event_hash(value), "CEnvSoundscape::m_soundEventHash");
+    }
+
+    pub fn try_set_sound_event_hash(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -29,100 +29,190 @@ impl CFuncConveyor {
     }
 
     /// `CFuncConveyor::m_szConveyorModels`.
-    pub fn conveyor_models(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn conveyor_models(&self) -> String {
+        crate::schema::expect_access(self.try_conveyor_models(), "CFuncConveyor::m_szConveyorModels")
+    }
+
+    pub fn try_conveyor_models(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CONVEYOR_MODELS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_conveyor_models(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_conveyor_models(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_conveyor_models(value), "CFuncConveyor::m_szConveyorModels");
+    }
+
+    pub fn try_set_conveyor_models(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CONVEYOR_MODELS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncConveyor::m_flTransitionDurationSeconds`.
-    pub fn transition_duration_seconds(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn transition_duration_seconds(&self) -> f32 {
+        crate::schema::expect_access(self.try_transition_duration_seconds(), "CFuncConveyor::m_flTransitionDurationSeconds")
+    }
+
+    pub fn try_transition_duration_seconds(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_DURATION_SECONDS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_transition_duration_seconds(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transition_duration_seconds(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_transition_duration_seconds(value), "CFuncConveyor::m_flTransitionDurationSeconds");
+    }
+
+    pub fn try_set_transition_duration_seconds(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_DURATION_SECONDS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncConveyor::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CFuncConveyor::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CFuncConveyor::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncConveyor::m_angMoveEntitySpace`.
-    pub fn move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn move_entity_space(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_move_entity_space(), "CFuncConveyor::m_angMoveEntitySpace")
+    }
+
+    pub fn try_move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_entity_space(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_move_entity_space(value), "CFuncConveyor::m_angMoveEntitySpace");
+    }
+
+    pub fn try_set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncConveyor::m_vecMoveDirEntitySpace`.
-    pub fn move_dir_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn move_dir_entity_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_move_dir_entity_space(), "CFuncConveyor::m_vecMoveDirEntitySpace")
+    }
+
+    pub fn try_move_dir_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_ENTITY_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_dir_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_dir_entity_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_move_dir_entity_space(value), "CFuncConveyor::m_vecMoveDirEntitySpace");
+    }
+
+    pub fn try_set_move_dir_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncConveyor::m_flTargetSpeed`.
-    pub fn target_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn target_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_target_speed(), "CFuncConveyor::m_flTargetSpeed")
+    }
+
+    pub fn try_target_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_target_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_target_speed(value), "CFuncConveyor::m_flTargetSpeed");
+    }
+
+    pub fn try_set_target_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncConveyor::m_nTransitionStartTick`.
-    pub fn transition_start_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn transition_start_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_transition_start_tick(), "CFuncConveyor::m_nTransitionStartTick")
+    }
+
+    pub fn try_transition_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRANSITION_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_transition_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transition_start_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_transition_start_tick(value), "CFuncConveyor::m_nTransitionStartTick");
+    }
+
+    pub fn try_set_transition_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRANSITION_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFuncConveyor::m_nTransitionDurationTicks`.
-    pub fn transition_duration_ticks(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn transition_duration_ticks(&self) -> i32 {
+        crate::schema::expect_access(self.try_transition_duration_ticks(), "CFuncConveyor::m_nTransitionDurationTicks")
+    }
+
+    pub fn try_transition_duration_ticks(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRANSITION_DURATION_TICKS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_transition_duration_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transition_duration_ticks(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_transition_duration_ticks(value), "CFuncConveyor::m_nTransitionDurationTicks");
+    }
+
+    pub fn try_set_transition_duration_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRANSITION_DURATION_TICKS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFuncConveyor::m_flTransitionStartSpeed`.
-    pub fn transition_start_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn transition_start_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_transition_start_speed(), "CFuncConveyor::m_flTransitionStartSpeed")
+    }
+
+    pub fn try_transition_start_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_START_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_transition_start_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transition_start_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_transition_start_speed(value), "CFuncConveyor::m_flTransitionStartSpeed");
+    }
+
+    pub fn try_set_transition_start_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_START_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }

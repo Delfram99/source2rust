@@ -29,12 +29,22 @@ impl CTriggerVolume {
     }
 
     /// `CTriggerVolume::m_iFilterName`.
-    pub fn filter_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_name(&self) -> String {
+        crate::schema::expect_access(self.try_filter_name(), "CTriggerVolume::m_iFilterName")
+    }
+
+    pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_filter_name(value), "CTriggerVolume::m_iFilterName");
+    }
+
+    pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -45,9 +55,14 @@ impl CTriggerVolume {
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_filter(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_filter(value), "CTriggerVolume::m_hFilter");
+    }
+
+    pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBaseModelEntity {

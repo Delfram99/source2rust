@@ -34,6 +34,7 @@
 
 #include "dispatch.hpp"
 #include "gamedata.hpp"
+#include "../natives/console.hpp"
 
 #include <algorithm>
 
@@ -155,6 +156,8 @@ KHook::Return<bool> EventManager::Hook_FireEvent(IGameEventManager2* manager, IG
         m_Pending.push_back({nullptr, {dontBroadcast}});
         return {KHook::Action::Ignore, false};
     }
+
+    OnHtmlHudGameEvent(event->GetName());
 
     S2REventContext context{dontBroadcast};
     const auto result = Dispatch(event, context, EVENT_HOOK_PRE);

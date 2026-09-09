@@ -30,441 +30,841 @@ impl CCSPlayer_MovementServices {
     }
 
     /// `CCSPlayer_MovementServices::m_bUsingGroundTopologyOffset`.
-    pub fn using_ground_topology_offset(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn using_ground_topology_offset(&self) -> bool {
+        crate::schema::expect_access(self.try_using_ground_topology_offset(), "CCSPlayer_MovementServices::m_bUsingGroundTopologyOffset")
+    }
+
+    pub fn try_using_ground_topology_offset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USING_GROUND_TOPOLOGY_OFFSET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_using_ground_topology_offset(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_using_ground_topology_offset(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_using_ground_topology_offset(value), "CCSPlayer_MovementServices::m_bUsingGroundTopologyOffset");
+    }
+
+    pub fn try_set_using_ground_topology_offset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USING_GROUND_TOPOLOGY_OFFSET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flUsingGroundTopologyOffsetTransitionSmoothing`.
-    pub fn using_ground_topology_offset_transition_smoothing(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn using_ground_topology_offset_transition_smoothing(&self) -> f32 {
+        crate::schema::expect_access(self.try_using_ground_topology_offset_transition_smoothing(), "CCSPlayer_MovementServices::m_flUsingGroundTopologyOffsetTransitionSmoothing")
+    }
+
+    pub fn try_using_ground_topology_offset_transition_smoothing(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USING_GROUND_TOPOLOGY_OFFSET_TRANSITION_SMOOTHING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_using_ground_topology_offset_transition_smoothing(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_using_ground_topology_offset_transition_smoothing(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_using_ground_topology_offset_transition_smoothing(value), "CCSPlayer_MovementServices::m_flUsingGroundTopologyOffsetTransitionSmoothing");
+    }
+
+    pub fn try_set_using_ground_topology_offset_transition_smoothing(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USING_GROUND_TOPOLOGY_OFFSET_TRANSITION_SMOOTHING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_vecLadderNormal`.
-    pub fn ladder_normal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn ladder_normal(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_ladder_normal(), "CCSPlayer_MovementServices::m_vecLadderNormal")
+    }
+
+    pub fn try_ladder_normal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LADDER_NORMAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ladder_normal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ladder_normal(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_ladder_normal(value), "CCSPlayer_MovementServices::m_vecLadderNormal");
+    }
+
+    pub fn try_set_ladder_normal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LADDER_NORMAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_MovementServices::m_nLadderSurfacePropIndex`.
-    pub fn ladder_surface_prop_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn ladder_surface_prop_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_ladder_surface_prop_index(), "CCSPlayer_MovementServices::m_nLadderSurfacePropIndex")
+    }
+
+    pub fn try_ladder_surface_prop_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LADDER_SURFACE_PROP_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_ladder_surface_prop_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ladder_surface_prop_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ladder_surface_prop_index(value), "CCSPlayer_MovementServices::m_nLadderSurfacePropIndex");
+    }
+
+    pub fn try_set_ladder_surface_prop_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LADDER_SURFACE_PROP_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bDucked`.
-    pub fn ducked(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ducked(&self) -> bool {
+        crate::schema::expect_access(self.try_ducked(), "CCSPlayer_MovementServices::m_bDucked")
+    }
+
+    pub fn try_ducked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DUCKED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ducked(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ducked(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ducked(value), "CCSPlayer_MovementServices::m_bDucked");
+    }
+
+    pub fn try_set_ducked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DUCKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flDuckAmount`.
-    pub fn duck_amount(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duck_amount(&self) -> f32 {
+        crate::schema::expect_access(self.try_duck_amount(), "CCSPlayer_MovementServices::m_flDuckAmount")
+    }
+
+    pub fn try_duck_amount(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DUCK_AMOUNT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duck_amount(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duck_amount(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duck_amount(value), "CCSPlayer_MovementServices::m_flDuckAmount");
+    }
+
+    pub fn try_set_duck_amount(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DUCK_AMOUNT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flDuckSpeed`.
-    pub fn duck_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duck_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_duck_speed(), "CCSPlayer_MovementServices::m_flDuckSpeed")
+    }
+
+    pub fn try_duck_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DUCK_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duck_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duck_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duck_speed(value), "CCSPlayer_MovementServices::m_flDuckSpeed");
+    }
+
+    pub fn try_set_duck_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DUCK_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bDuckOverride`.
-    pub fn duck_override(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn duck_override(&self) -> bool {
+        crate::schema::expect_access(self.try_duck_override(), "CCSPlayer_MovementServices::m_bDuckOverride")
+    }
+
+    pub fn try_duck_override(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DUCK_OVERRIDE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_duck_override(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duck_override(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_duck_override(value), "CCSPlayer_MovementServices::m_bDuckOverride");
+    }
+
+    pub fn try_set_duck_override(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DUCK_OVERRIDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bDesiresDuck`.
-    pub fn desires_duck(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn desires_duck(&self) -> bool {
+        crate::schema::expect_access(self.try_desires_duck(), "CCSPlayer_MovementServices::m_bDesiresDuck")
+    }
+
+    pub fn try_desires_duck(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESIRES_DUCK;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_desires_duck(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desires_duck(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_desires_duck(value), "CCSPlayer_MovementServices::m_bDesiresDuck");
+    }
+
+    pub fn try_set_desires_duck(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESIRES_DUCK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bDucking`.
-    pub fn ducking(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ducking(&self) -> bool {
+        crate::schema::expect_access(self.try_ducking(), "CCSPlayer_MovementServices::m_bDucking")
+    }
+
+    pub fn try_ducking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DUCKING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ducking(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ducking(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ducking(value), "CCSPlayer_MovementServices::m_bDucking");
+    }
+
+    pub fn try_set_ducking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DUCKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flDuckRootOffset`.
-    pub fn duck_root_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duck_root_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_duck_root_offset(), "CCSPlayer_MovementServices::m_flDuckRootOffset")
+    }
+
+    pub fn try_duck_root_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DUCK_ROOT_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duck_root_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duck_root_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duck_root_offset(value), "CCSPlayer_MovementServices::m_flDuckRootOffset");
+    }
+
+    pub fn try_set_duck_root_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DUCK_ROOT_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flDuckViewOffset`.
-    pub fn duck_view_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duck_view_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_duck_view_offset(), "CCSPlayer_MovementServices::m_flDuckViewOffset")
+    }
+
+    pub fn try_duck_view_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DUCK_VIEW_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duck_view_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duck_view_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duck_view_offset(value), "CCSPlayer_MovementServices::m_flDuckViewOffset");
+    }
+
+    pub fn try_set_duck_view_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DUCK_VIEW_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flLastDuckTime`.
-    pub fn last_duck_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_duck_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_duck_time(), "CCSPlayer_MovementServices::m_flLastDuckTime")
+    }
+
+    pub fn try_last_duck_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_DUCK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_duck_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_duck_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_duck_time(value), "CCSPlayer_MovementServices::m_flLastDuckTime");
+    }
+
+    pub fn try_set_last_duck_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_DUCK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flBombPlantViewOffset`.
-    pub fn bomb_plant_view_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_plant_view_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_bomb_plant_view_offset(), "CCSPlayer_MovementServices::m_flBombPlantViewOffset")
+    }
+
+    pub fn try_bomb_plant_view_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BOMB_PLANT_VIEW_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_bomb_plant_view_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_plant_view_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_bomb_plant_view_offset(value), "CCSPlayer_MovementServices::m_flBombPlantViewOffset");
+    }
+
+    pub fn try_set_bomb_plant_view_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BOMB_PLANT_VIEW_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_vecLastPositionAtFullCrouchSpeed`.
-    pub fn last_position_at_full_crouch_speed(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
+    #[track_caller]
+    pub fn last_position_at_full_crouch_speed(&self) -> crate::schema::Vector2D {
+        crate::schema::expect_access(self.try_last_position_at_full_crouch_speed(), "CCSPlayer_MovementServices::m_vecLastPositionAtFullCrouchSpeed")
+    }
+
+    pub fn try_last_position_at_full_crouch_speed(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_LAST_POSITION_AT_FULL_CROUCH_SPEED;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_position_at_full_crouch_speed(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_position_at_full_crouch_speed(&self, value: crate::schema::Vector2D) {
+        crate::schema::expect_access(self.try_set_last_position_at_full_crouch_speed(value), "CCSPlayer_MovementServices::m_vecLastPositionAtFullCrouchSpeed");
+    }
+
+    pub fn try_set_last_position_at_full_crouch_speed(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_POSITION_AT_FULL_CROUCH_SPEED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_MovementServices::m_duckUntilOnGround`.
-    pub fn duck_until_on_ground(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn duck_until_on_ground(&self) -> bool {
+        crate::schema::expect_access(self.try_duck_until_on_ground(), "CCSPlayer_MovementServices::m_duckUntilOnGround")
+    }
+
+    pub fn try_duck_until_on_ground(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::DUCK_UNTIL_ON_GROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_duck_until_on_ground(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duck_until_on_ground(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_duck_until_on_ground(value), "CCSPlayer_MovementServices::m_duckUntilOnGround");
+    }
+
+    pub fn try_set_duck_until_on_ground(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::DUCK_UNTIL_ON_GROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bHasWalkMovedSinceLastJump`.
-    pub fn has_walk_moved_since_last_jump(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_walk_moved_since_last_jump(&self) -> bool {
+        crate::schema::expect_access(self.try_has_walk_moved_since_last_jump(), "CCSPlayer_MovementServices::m_bHasWalkMovedSinceLastJump")
+    }
+
+    pub fn try_has_walk_moved_since_last_jump(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_WALK_MOVED_SINCE_LAST_JUMP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_walk_moved_since_last_jump(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_walk_moved_since_last_jump(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_walk_moved_since_last_jump(value), "CCSPlayer_MovementServices::m_bHasWalkMovedSinceLastJump");
+    }
+
+    pub fn try_set_has_walk_moved_since_last_jump(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_WALK_MOVED_SINCE_LAST_JUMP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bInStuckTest`.
-    pub fn in_stuck_test(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn in_stuck_test(&self) -> bool {
+        crate::schema::expect_access(self.try_in_stuck_test(), "CCSPlayer_MovementServices::m_bInStuckTest")
+    }
+
+    pub fn try_in_stuck_test(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_STUCK_TEST;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_in_stuck_test(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_stuck_test(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_stuck_test(value), "CCSPlayer_MovementServices::m_bInStuckTest");
+    }
+
+    pub fn try_set_in_stuck_test(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_STUCK_TEST;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_nTraceCount`.
-    pub fn trace_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn trace_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_trace_count(), "CCSPlayer_MovementServices::m_nTraceCount")
+    }
+
+    pub fn try_trace_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRACE_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_trace_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_trace_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_trace_count(value), "CCSPlayer_MovementServices::m_nTraceCount");
+    }
+
+    pub fn try_set_trace_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRACE_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_StuckLast`.
-    pub fn stuck_last(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn stuck_last(&self) -> i32 {
+        crate::schema::expect_access(self.try_stuck_last(), "CCSPlayer_MovementServices::m_StuckLast")
+    }
+
+    pub fn try_stuck_last(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::STUCK_LAST;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_stuck_last(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stuck_last(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_stuck_last(value), "CCSPlayer_MovementServices::m_StuckLast");
+    }
+
+    pub fn try_set_stuck_last(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::STUCK_LAST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bSpeedCropped`.
-    pub fn speed_cropped(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn speed_cropped(&self) -> bool {
+        crate::schema::expect_access(self.try_speed_cropped(), "CCSPlayer_MovementServices::m_bSpeedCropped")
+    }
+
+    pub fn try_speed_cropped(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPEED_CROPPED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_speed_cropped(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed_cropped(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_speed_cropped(value), "CCSPlayer_MovementServices::m_bSpeedCropped");
+    }
+
+    pub fn try_set_speed_cropped(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPEED_CROPPED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_nOldWaterLevel`.
-    pub fn old_water_level(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_water_level(&self) -> i32 {
+        crate::schema::expect_access(self.try_old_water_level(), "CCSPlayer_MovementServices::m_nOldWaterLevel")
+    }
+
+    pub fn try_old_water_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_OLD_WATER_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_old_water_level(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_water_level(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_old_water_level(value), "CCSPlayer_MovementServices::m_nOldWaterLevel");
+    }
+
+    pub fn try_set_old_water_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OLD_WATER_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flWaterEntryTime`.
-    pub fn water_entry_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn water_entry_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_water_entry_time(), "CCSPlayer_MovementServices::m_flWaterEntryTime")
+    }
+
+    pub fn try_water_entry_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WATER_ENTRY_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_water_entry_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_water_entry_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_water_entry_time(value), "CCSPlayer_MovementServices::m_flWaterEntryTime");
+    }
+
+    pub fn try_set_water_entry_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WATER_ENTRY_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_vecForward`.
-    pub fn forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn forward(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_forward(), "CCSPlayer_MovementServices::m_vecForward")
+    }
+
+    pub fn try_forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FORWARD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forward(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_forward(value), "CCSPlayer_MovementServices::m_vecForward");
+    }
+
+    pub fn try_set_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FORWARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_MovementServices::m_vecLeft`.
-    pub fn left(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn left(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_left(), "CCSPlayer_MovementServices::m_vecLeft")
+    }
+
+    pub fn try_left(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LEFT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_left(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_left(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_left(value), "CCSPlayer_MovementServices::m_vecLeft");
+    }
+
+    pub fn try_set_left(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LEFT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_MovementServices::m_vecUp`.
-    pub fn up(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn up(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_up(), "CCSPlayer_MovementServices::m_vecUp")
+    }
+
+    pub fn try_up(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_UP;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_up(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_up(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_up(value), "CCSPlayer_MovementServices::m_vecUp");
+    }
+
+    pub fn try_set_up(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_UP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_MovementServices::m_nGameCodeHasMovedPlayerAfterCommand`.
-    pub fn game_code_has_moved_player_after_command(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn game_code_has_moved_player_after_command(&self) -> i32 {
+        crate::schema::expect_access(self.try_game_code_has_moved_player_after_command(), "CCSPlayer_MovementServices::m_nGameCodeHasMovedPlayerAfterCommand")
+    }
+
+    pub fn try_game_code_has_moved_player_after_command(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GAME_CODE_HAS_MOVED_PLAYER_AFTER_COMMAND;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_game_code_has_moved_player_after_command(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_game_code_has_moved_player_after_command(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_game_code_has_moved_player_after_command(value), "CCSPlayer_MovementServices::m_nGameCodeHasMovedPlayerAfterCommand");
+    }
+
+    pub fn try_set_game_code_has_moved_player_after_command(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GAME_CODE_HAS_MOVED_PLAYER_AFTER_COMMAND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bMadeFootstepNoise`.
-    pub fn made_footstep_noise(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn made_footstep_noise(&self) -> bool {
+        crate::schema::expect_access(self.try_made_footstep_noise(), "CCSPlayer_MovementServices::m_bMadeFootstepNoise")
+    }
+
+    pub fn try_made_footstep_noise(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MADE_FOOTSTEP_NOISE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_made_footstep_noise(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_made_footstep_noise(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_made_footstep_noise(value), "CCSPlayer_MovementServices::m_bMadeFootstepNoise");
+    }
+
+    pub fn try_set_made_footstep_noise(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MADE_FOOTSTEP_NOISE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_iFootsteps`.
-    pub fn footsteps(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn footsteps(&self) -> i32 {
+        crate::schema::expect_access(self.try_footsteps(), "CCSPlayer_MovementServices::m_iFootsteps")
+    }
+
+    pub fn try_footsteps(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_FOOTSTEPS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_footsteps(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_footsteps(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_footsteps(value), "CCSPlayer_MovementServices::m_iFootsteps");
+    }
+
+    pub fn try_set_footsteps(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FOOTSTEPS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_fStashGrenadeParameterWhen`.
-    pub fn stash_grenade_parameter_when(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn stash_grenade_parameter_when(&self) -> f32 {
+        crate::schema::expect_access(self.try_stash_grenade_parameter_when(), "CCSPlayer_MovementServices::m_fStashGrenadeParameterWhen")
+    }
+
+    pub fn try_stash_grenade_parameter_when(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_STASH_GRENADE_PARAMETER_WHEN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_stash_grenade_parameter_when(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stash_grenade_parameter_when(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stash_grenade_parameter_when(value), "CCSPlayer_MovementServices::m_fStashGrenadeParameterWhen");
+    }
+
+    pub fn try_set_stash_grenade_parameter_when(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_STASH_GRENADE_PARAMETER_WHEN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bUseFrictionStashedSpeed`.
-    pub fn use_friction_stashed_speed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_friction_stashed_speed(&self) -> bool {
+        crate::schema::expect_access(self.try_use_friction_stashed_speed(), "CCSPlayer_MovementServices::m_bUseFrictionStashedSpeed")
+    }
+
+    pub fn try_use_friction_stashed_speed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_FRICTION_STASHED_SPEED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_friction_stashed_speed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_friction_stashed_speed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_friction_stashed_speed(value), "CCSPlayer_MovementServices::m_bUseFrictionStashedSpeed");
+    }
+
+    pub fn try_set_use_friction_stashed_speed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_FRICTION_STASHED_SPEED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flUseFrictionStashedSpeedUntilFrac`.
-    pub fn use_friction_stashed_speed_until_frac(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_friction_stashed_speed_until_frac(&self) -> f32 {
+        crate::schema::expect_access(self.try_use_friction_stashed_speed_until_frac(), "CCSPlayer_MovementServices::m_flUseFrictionStashedSpeedUntilFrac")
+    }
+
+    pub fn try_use_friction_stashed_speed_until_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USE_FRICTION_STASHED_SPEED_UNTIL_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_use_friction_stashed_speed_until_frac(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_friction_stashed_speed_until_frac(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_use_friction_stashed_speed_until_frac(value), "CCSPlayer_MovementServices::m_flUseFrictionStashedSpeedUntilFrac");
+    }
+
+    pub fn try_set_use_friction_stashed_speed_until_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USE_FRICTION_STASHED_SPEED_UNTIL_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flFrictionStashedSpeed`.
-    pub fn friction_stashed_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn friction_stashed_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_friction_stashed_speed(), "CCSPlayer_MovementServices::m_flFrictionStashedSpeed")
+    }
+
+    pub fn try_friction_stashed_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRICTION_STASHED_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_friction_stashed_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_friction_stashed_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_friction_stashed_speed(value), "CCSPlayer_MovementServices::m_flFrictionStashedSpeed");
+    }
+
+    pub fn try_set_friction_stashed_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRICTION_STASHED_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flStamina`.
-    pub fn stamina(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn stamina(&self) -> f32 {
+        crate::schema::expect_access(self.try_stamina(), "CCSPlayer_MovementServices::m_flStamina")
+    }
+
+    pub fn try_stamina(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STAMINA;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_stamina(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stamina(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stamina(value), "CCSPlayer_MovementServices::m_flStamina");
+    }
+
+    pub fn try_set_stamina(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STAMINA;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flHeightAtJumpStart`.
-    pub fn height_at_jump_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height_at_jump_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_height_at_jump_start(), "CCSPlayer_MovementServices::m_flHeightAtJumpStart")
+    }
+
+    pub fn try_height_at_jump_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT_AT_JUMP_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height_at_jump_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height_at_jump_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height_at_jump_start(value), "CCSPlayer_MovementServices::m_flHeightAtJumpStart");
+    }
+
+    pub fn try_set_height_at_jump_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT_AT_JUMP_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flMaxJumpHeightThisJump`.
-    pub fn max_jump_height_this_jump(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_jump_height_this_jump(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_jump_height_this_jump(), "CCSPlayer_MovementServices::m_flMaxJumpHeightThisJump")
+    }
+
+    pub fn try_max_jump_height_this_jump(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_JUMP_HEIGHT_THIS_JUMP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_jump_height_this_jump(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_jump_height_this_jump(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_jump_height_this_jump(value), "CCSPlayer_MovementServices::m_flMaxJumpHeightThisJump");
+    }
+
+    pub fn try_set_max_jump_height_this_jump(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_JUMP_HEIGHT_THIS_JUMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flMaxJumpHeightLastJump`.
-    pub fn max_jump_height_last_jump(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_jump_height_last_jump(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_jump_height_last_jump(), "CCSPlayer_MovementServices::m_flMaxJumpHeightLastJump")
+    }
+
+    pub fn try_max_jump_height_last_jump(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_JUMP_HEIGHT_LAST_JUMP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_jump_height_last_jump(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_jump_height_last_jump(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_jump_height_last_jump(value), "CCSPlayer_MovementServices::m_flMaxJumpHeightLastJump");
+    }
+
+    pub fn try_set_max_jump_height_last_jump(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_JUMP_HEIGHT_LAST_JUMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flStaminaAtJumpStart`.
-    pub fn stamina_at_jump_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn stamina_at_jump_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_stamina_at_jump_start(), "CCSPlayer_MovementServices::m_flStaminaAtJumpStart")
+    }
+
+    pub fn try_stamina_at_jump_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STAMINA_AT_JUMP_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_stamina_at_jump_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stamina_at_jump_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stamina_at_jump_start(value), "CCSPlayer_MovementServices::m_flStaminaAtJumpStart");
+    }
+
+    pub fn try_set_stamina_at_jump_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STAMINA_AT_JUMP_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flVelMulAtJumpStart`.
-    pub fn vel_mul_at_jump_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn vel_mul_at_jump_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_vel_mul_at_jump_start(), "CCSPlayer_MovementServices::m_flVelMulAtJumpStart")
+    }
+
+    pub fn try_vel_mul_at_jump_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VEL_MUL_AT_JUMP_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_vel_mul_at_jump_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_vel_mul_at_jump_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_vel_mul_at_jump_start(value), "CCSPlayer_MovementServices::m_flVelMulAtJumpStart");
+    }
+
+    pub fn try_set_vel_mul_at_jump_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VEL_MUL_AT_JUMP_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flAccumulatedJumpError`.
-    pub fn accumulated_jump_error(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn accumulated_jump_error(&self) -> f32 {
+        crate::schema::expect_access(self.try_accumulated_jump_error(), "CCSPlayer_MovementServices::m_flAccumulatedJumpError")
+    }
+
+    pub fn try_accumulated_jump_error(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACCUMULATED_JUMP_ERROR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_accumulated_jump_error(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_accumulated_jump_error(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_accumulated_jump_error(value), "CCSPlayer_MovementServices::m_flAccumulatedJumpError");
+    }
+
+    pub fn try_set_accumulated_jump_error(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACCUMULATED_JUMP_ERROR;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -482,78 +882,148 @@ impl CCSPlayer_MovementServices {
     }
 
     /// `CCSPlayer_MovementServices::m_nLastJumpTick`.
-    pub fn last_jump_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_jump_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_jump_tick(), "CCSPlayer_MovementServices::m_nLastJumpTick")
+    }
+
+    pub fn try_last_jump_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_JUMP_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_jump_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_jump_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_jump_tick(value), "CCSPlayer_MovementServices::m_nLastJumpTick");
+    }
+
+    pub fn try_set_last_jump_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_JUMP_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flLastJumpFrac`.
-    pub fn last_jump_frac(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_jump_frac(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_jump_frac(), "CCSPlayer_MovementServices::m_flLastJumpFrac")
+    }
+
+    pub fn try_last_jump_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_jump_frac(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_jump_frac(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_jump_frac(value), "CCSPlayer_MovementServices::m_flLastJumpFrac");
+    }
+
+    pub fn try_set_last_jump_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flLastJumpVelocityZ`.
-    pub fn last_jump_velocity_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_jump_velocity_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_jump_velocity_z(), "CCSPlayer_MovementServices::m_flLastJumpVelocityZ")
+    }
+
+    pub fn try_last_jump_velocity_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_VELOCITY_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_jump_velocity_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_jump_velocity_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_jump_velocity_z(value), "CCSPlayer_MovementServices::m_flLastJumpVelocityZ");
+    }
+
+    pub fn try_set_last_jump_velocity_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_VELOCITY_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_bJumpApexPending`.
-    pub fn jump_apex_pending(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn jump_apex_pending(&self) -> bool {
+        crate::schema::expect_access(self.try_jump_apex_pending(), "CCSPlayer_MovementServices::m_bJumpApexPending")
+    }
+
+    pub fn try_jump_apex_pending(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_JUMP_APEX_PENDING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_jump_apex_pending(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_jump_apex_pending(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_jump_apex_pending(value), "CCSPlayer_MovementServices::m_bJumpApexPending");
+    }
+
+    pub fn try_set_jump_apex_pending(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_JUMP_APEX_PENDING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_flTicksSinceLastSurfingDetected`.
-    pub fn ticks_since_last_surfing_detected(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ticks_since_last_surfing_detected(&self) -> f32 {
+        crate::schema::expect_access(self.try_ticks_since_last_surfing_detected(), "CCSPlayer_MovementServices::m_flTicksSinceLastSurfingDetected")
+    }
+
+    pub fn try_ticks_since_last_surfing_detected(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TICKS_SINCE_LAST_SURFING_DETECTED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ticks_since_last_surfing_detected(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ticks_since_last_surfing_detected(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ticks_since_last_surfing_detected(value), "CCSPlayer_MovementServices::m_flTicksSinceLastSurfingDetected");
+    }
+
+    pub fn try_set_ticks_since_last_surfing_detected(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TICKS_SINCE_LAST_SURFING_DETECTED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_MovementServices::m_vecWalkWishVel`.
-    pub fn walk_wish_vel(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
+    #[track_caller]
+    pub fn walk_wish_vel(&self) -> crate::schema::Vector2D {
+        crate::schema::expect_access(self.try_walk_wish_vel(), "CCSPlayer_MovementServices::m_vecWalkWishVel")
+    }
+
+    pub fn try_walk_wish_vel(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_WALK_WISH_VEL;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_walk_wish_vel(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_walk_wish_vel(&self, value: crate::schema::Vector2D) {
+        crate::schema::expect_access(self.try_set_walk_wish_vel(value), "CCSPlayer_MovementServices::m_vecWalkWishVel");
+    }
+
+    pub fn try_set_walk_wish_vel(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_WALK_WISH_VEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_MovementServices::m_bHasEverProcessedCommand`.
-    pub fn has_ever_processed_command(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_ever_processed_command(&self) -> bool {
+        crate::schema::expect_access(self.try_has_ever_processed_command(), "CCSPlayer_MovementServices::m_bHasEverProcessedCommand")
+    }
+
+    pub fn try_has_ever_processed_command(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_EVER_PROCESSED_COMMAND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_ever_processed_command(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_ever_processed_command(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_ever_processed_command(value), "CCSPlayer_MovementServices::m_bHasEverProcessedCommand");
+    }
+
+    pub fn try_set_has_ever_processed_command(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_EVER_PROCESSED_COMMAND;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -24,45 +24,85 @@ impl sky3dparams_t {
     }
 
     /// `sky3dparams_t::scale`.
-    pub fn scale(&self) -> Result<i16, crate::ApiError> {
+    #[track_caller]
+    pub fn scale(&self) -> i16 {
+        crate::schema::expect_access(self.try_scale(), "sky3dparams_t::scale")
+    }
+
+    pub fn try_scale(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::SCALE;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_scale(&self, value: i16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scale(&self, value: i16) {
+        crate::schema::expect_access(self.try_set_scale(value), "sky3dparams_t::scale");
+    }
+
+    pub fn try_set_scale(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::SCALE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `sky3dparams_t::origin`.
-    pub fn origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_origin(), "sky3dparams_t::origin")
+    }
+
+    pub fn try_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_origin(value), "sky3dparams_t::origin");
+    }
+
+    pub fn try_set_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `sky3dparams_t::bClip3DSkyBoxNearToWorldFar`.
-    pub fn clip3_d_sky_box_near_to_world_far(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn clip3_d_sky_box_near_to_world_far(&self) -> bool {
+        crate::schema::expect_access(self.try_clip3_d_sky_box_near_to_world_far(), "sky3dparams_t::bClip3DSkyBoxNearToWorldFar")
+    }
+
+    pub fn try_clip3_d_sky_box_near_to_world_far(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_clip3_d_sky_box_near_to_world_far(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clip3_d_sky_box_near_to_world_far(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_clip3_d_sky_box_near_to_world_far(value), "sky3dparams_t::bClip3DSkyBoxNearToWorldFar");
+    }
+
+    pub fn try_set_clip3_d_sky_box_near_to_world_far(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `sky3dparams_t::flClip3DSkyBoxNearToWorldFarOffset`.
-    pub fn clip3_d_sky_box_near_to_world_far_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn clip3_d_sky_box_near_to_world_far_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_clip3_d_sky_box_near_to_world_far_offset(), "sky3dparams_t::flClip3DSkyBoxNearToWorldFarOffset")
+    }
+
+    pub fn try_clip3_d_sky_box_near_to_world_far_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_clip3_d_sky_box_near_to_world_far_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clip3_d_sky_box_near_to_world_far_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_clip3_d_sky_box_near_to_world_far_offset(value), "sky3dparams_t::flClip3DSkyBoxNearToWorldFarOffset");
+    }
+
+    pub fn try_set_clip3_d_sky_box_near_to_world_far_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -74,12 +114,22 @@ impl sky3dparams_t {
     }
 
     /// `sky3dparams_t::m_nWorldGroupID`.
-    pub fn world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
+    #[track_caller]
+    pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
+        crate::schema::expect_access(self.try_world_group_id(), "sky3dparams_t::m_nWorldGroupID")
+    }
+
+    pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
+        crate::schema::expect_access(self.try_set_world_group_id(value), "sky3dparams_t::m_nWorldGroupID");
+    }
+
+    pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

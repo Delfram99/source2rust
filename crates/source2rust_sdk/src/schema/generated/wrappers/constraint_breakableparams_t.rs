@@ -24,34 +24,64 @@ impl constraint_breakableparams_t {
     }
 
     /// `constraint_breakableparams_t::strength`.
-    pub fn strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_strength(), "constraint_breakableparams_t::strength")
+    }
+
+    pub fn try_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_strength(value), "constraint_breakableparams_t::strength");
+    }
+
+    pub fn try_set_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `constraint_breakableparams_t::forceLimit`.
-    pub fn force_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_force_limit(), "constraint_breakableparams_t::forceLimit")
+    }
+
+    pub fn try_force_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force_limit(value), "constraint_breakableparams_t::forceLimit");
+    }
+
+    pub fn try_set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `constraint_breakableparams_t::torqueLimit`.
-    pub fn torque_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn torque_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_torque_limit(), "constraint_breakableparams_t::torqueLimit")
+    }
+
+    pub fn try_torque_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_torque_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_torque_limit(value), "constraint_breakableparams_t::torqueLimit");
+    }
+
+    pub fn try_set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -63,12 +93,22 @@ impl constraint_breakableparams_t {
     }
 
     /// `constraint_breakableparams_t::isActive`.
-    pub fn is_active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_active(&self) -> bool {
+        crate::schema::expect_access(self.try_is_active(), "constraint_breakableparams_t::isActive")
+    }
+
+    pub fn try_is_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_active(value), "constraint_breakableparams_t::isActive");
+    }
+
+    pub fn try_set_is_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }

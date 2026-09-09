@@ -47,23 +47,43 @@ impl CTriggerBrush {
     }
 
     /// `CTriggerBrush::m_iInputFilter`.
-    pub fn input_filter(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn input_filter(&self) -> i32 {
+        crate::schema::expect_access(self.try_input_filter(), "CTriggerBrush::m_iInputFilter")
+    }
+
+    pub fn try_input_filter(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INPUT_FILTER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_input_filter(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_input_filter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_input_filter(value), "CTriggerBrush::m_iInputFilter");
+    }
+
+    pub fn try_set_input_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INPUT_FILTER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTriggerBrush::m_iDontMessageParent`.
-    pub fn dont_message_parent(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn dont_message_parent(&self) -> i32 {
+        crate::schema::expect_access(self.try_dont_message_parent(), "CTriggerBrush::m_iDontMessageParent")
+    }
+
+    pub fn try_dont_message_parent(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DONT_MESSAGE_PARENT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_dont_message_parent(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dont_message_parent(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_dont_message_parent(value), "CTriggerBrush::m_iDontMessageParent");
+    }
+
+    pub fn try_set_dont_message_parent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DONT_MESSAGE_PARENT;
         self.object().set_int(field.class, field.field, value, true)
     }

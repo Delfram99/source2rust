@@ -41,23 +41,43 @@ impl CTeam {
     }
 
     /// `CTeam::m_iScore`.
-    pub fn score(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn score(&self) -> i32 {
+        crate::schema::expect_access(self.try_score(), "CTeam::m_iScore")
+    }
+
+    pub fn try_score(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SCORE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_score(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_score(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_score(value), "CTeam::m_iScore");
+    }
+
+    pub fn try_set_score(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SCORE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTeam::m_szTeamname`.
-    pub fn teamname(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn teamname(&self) -> String {
+        crate::schema::expect_access(self.try_teamname(), "CTeam::m_szTeamname")
+    }
+
+    pub fn try_teamname(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAMNAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_teamname(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_teamname(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_teamname(value), "CTeam::m_szTeamname");
+    }
+
+    pub fn try_set_teamname(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAMNAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

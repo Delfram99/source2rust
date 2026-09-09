@@ -41,12 +41,22 @@ impl CChicken {
     }
 
     /// `CChicken::m_stuckAnchor`.
-    pub fn stuck_anchor(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn stuck_anchor(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_stuck_anchor(), "CChicken::m_stuckAnchor")
+    }
+
+    pub fn try_stuck_anchor(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::STUCK_ANCHOR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_stuck_anchor(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stuck_anchor(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_stuck_anchor(value), "CChicken::m_stuckAnchor");
+    }
+
+    pub fn try_set_stuck_anchor(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::STUCK_ANCHOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -58,45 +68,85 @@ impl CChicken {
     }
 
     /// `CChicken::m_isOnGround`.
-    pub fn is_on_ground(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_on_ground(&self) -> bool {
+        crate::schema::expect_access(self.try_is_on_ground(), "CChicken::m_isOnGround")
+    }
+
+    pub fn try_is_on_ground(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ON_GROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_on_ground(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_on_ground(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_on_ground(value), "CChicken::m_isOnGround");
+    }
+
+    pub fn try_set_is_on_ground(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ON_GROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CChicken::m_vFallVelocity`.
-    pub fn fall_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn fall_velocity(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_fall_velocity(), "CChicken::m_vFallVelocity")
+    }
+
+    pub fn try_fall_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FALL_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fall_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fall_velocity(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_fall_velocity(value), "CChicken::m_vFallVelocity");
+    }
+
+    pub fn try_set_fall_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FALL_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CChicken::m_desiredActivity`.
-    pub fn desired_activity(&self) -> Result<crate::schema::enums::EChickenActivity, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_activity(&self) -> crate::schema::enums::EChickenActivity {
+        crate::schema::expect_access(self.try_desired_activity(), "CChicken::m_desiredActivity")
+    }
+
+    pub fn try_desired_activity(&self) -> Result<crate::schema::enums::EChickenActivity, crate::ApiError> {
         let field = &fields::DESIRED_ACTIVITY;
         <crate::schema::enums::EChickenActivity as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_desired_activity(&self, value: crate::schema::enums::EChickenActivity) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_activity(&self, value: crate::schema::enums::EChickenActivity) {
+        crate::schema::expect_access(self.try_set_desired_activity(value), "CChicken::m_desiredActivity");
+    }
+
+    pub fn try_set_desired_activity(&self, value: crate::schema::enums::EChickenActivity) -> Result<(), crate::ApiError> {
         let field = &fields::DESIRED_ACTIVITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CChicken::m_currentActivity`.
-    pub fn current_activity(&self) -> Result<crate::schema::enums::EChickenActivity, crate::ApiError> {
+    #[track_caller]
+    pub fn current_activity(&self) -> crate::schema::enums::EChickenActivity {
+        crate::schema::expect_access(self.try_current_activity(), "CChicken::m_currentActivity")
+    }
+
+    pub fn try_current_activity(&self) -> Result<crate::schema::enums::EChickenActivity, crate::ApiError> {
         let field = &fields::CURRENT_ACTIVITY;
         <crate::schema::enums::EChickenActivity as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_current_activity(&self, value: crate::schema::enums::EChickenActivity) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_activity(&self, value: crate::schema::enums::EChickenActivity) {
+        crate::schema::expect_access(self.try_set_current_activity(value), "CChicken::m_currentActivity");
+    }
+
+    pub fn try_set_current_activity(&self, value: crate::schema::enums::EChickenActivity) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_ACTIVITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -108,12 +158,22 @@ impl CChicken {
     }
 
     /// `CChicken::m_turnRate`.
-    pub fn turn_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn turn_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_turn_rate(), "CChicken::m_turnRate")
+    }
+
+    pub fn try_turn_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TURN_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_turn_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_turn_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_turn_rate(value), "CChicken::m_turnRate");
+    }
+
+    pub fn try_set_turn_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TURN_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -124,9 +184,14 @@ impl CChicken {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_flee_from(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flee_from(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_flee_from(value), "CChicken::m_fleeFrom");
+    }
+
+    pub fn try_set_flee_from(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FLEE_FROM;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CChicken::m_moveRateThrottleTimer`.
@@ -153,9 +218,14 @@ impl CChicken {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_leader(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_leader(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_leader(value), "CChicken::m_leader");
+    }
+
+    pub fn try_set_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LEADER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CChicken::m_reuseTimer`.
@@ -171,12 +241,22 @@ impl CChicken {
     }
 
     /// `CChicken::m_flLastJumpTime`.
-    pub fn last_jump_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_jump_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_jump_time(), "CChicken::m_flLastJumpTime")
+    }
+
+    pub fn try_last_jump_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_jump_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_jump_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_jump_time(value), "CChicken::m_flLastJumpTime");
+    }
+
+    pub fn try_set_last_jump_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -188,23 +268,43 @@ impl CChicken {
     }
 
     /// `CChicken::m_vecPathGoal`.
-    pub fn path_goal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn path_goal(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_path_goal(), "CChicken::m_vecPathGoal")
+    }
+
+    pub fn try_path_goal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PATH_GOAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_path_goal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_goal(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_path_goal(value), "CChicken::m_vecPathGoal");
+    }
+
+    pub fn try_set_path_goal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PATH_GOAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CChicken::m_flActiveFollowStartTime`.
-    pub fn active_follow_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn active_follow_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_active_follow_start_time(), "CChicken::m_flActiveFollowStartTime")
+    }
+
+    pub fn try_active_follow_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACTIVE_FOLLOW_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_active_follow_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active_follow_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_active_follow_start_time(value), "CChicken::m_flActiveFollowStartTime");
+    }
+
+    pub fn try_set_active_follow_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACTIVE_FOLLOW_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

@@ -29,45 +29,85 @@ impl CRagdollManager {
     }
 
     /// `CRagdollManager::m_iCurrentMaxRagdollCount`.
-    pub fn current_max_ragdoll_count(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn current_max_ragdoll_count(&self) -> i8 {
+        crate::schema::expect_access(self.try_current_max_ragdoll_count(), "CRagdollManager::m_iCurrentMaxRagdollCount")
+    }
+
+    pub fn try_current_max_ragdoll_count(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_RAGDOLL_COUNT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_current_max_ragdoll_count(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_max_ragdoll_count(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_current_max_ragdoll_count(value), "CRagdollManager::m_iCurrentMaxRagdollCount");
+    }
+
+    pub fn try_set_current_max_ragdoll_count(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_RAGDOLL_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollManager::m_iMaxRagdollCount`.
-    pub fn max_ragdoll_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_ragdoll_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_ragdoll_count(), "CRagdollManager::m_iMaxRagdollCount")
+    }
+
+    pub fn try_max_ragdoll_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_RAGDOLL_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_ragdoll_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_ragdoll_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_ragdoll_count(value), "CRagdollManager::m_iMaxRagdollCount");
+    }
+
+    pub fn try_set_max_ragdoll_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_RAGDOLL_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CRagdollManager::m_bSaveImportant`.
-    pub fn save_important(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn save_important(&self) -> bool {
+        crate::schema::expect_access(self.try_save_important(), "CRagdollManager::m_bSaveImportant")
+    }
+
+    pub fn try_save_important(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SAVE_IMPORTANT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_save_important(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_save_important(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_save_important(value), "CRagdollManager::m_bSaveImportant");
+    }
+
+    pub fn try_set_save_important(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SAVE_IMPORTANT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollManager::m_bCanTakeDamage`.
-    pub fn can_take_damage(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn can_take_damage(&self) -> bool {
+        crate::schema::expect_access(self.try_can_take_damage(), "CRagdollManager::m_bCanTakeDamage")
+    }
+
+    pub fn try_can_take_damage(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_TAKE_DAMAGE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_can_take_damage(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_can_take_damage(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_can_take_damage(value), "CRagdollManager::m_bCanTakeDamage");
+    }
+
+    pub fn try_set_can_take_damage(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_TAKE_DAMAGE;
         self.object().set_bool(field.class, field.field, value, true)
     }

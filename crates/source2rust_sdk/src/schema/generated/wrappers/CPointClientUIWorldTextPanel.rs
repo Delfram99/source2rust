@@ -29,12 +29,22 @@ impl CPointClientUIWorldTextPanel {
     }
 
     /// `CPointClientUIWorldTextPanel::m_messageText`.
-    pub fn message_text(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn message_text(&self) -> String {
+        crate::schema::expect_access(self.try_message_text(), "CPointClientUIWorldTextPanel::m_messageText")
+    }
+
+    pub fn try_message_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_message_text(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_message_text(value), "CPointClientUIWorldTextPanel::m_messageText");
+    }
+
+    pub fn try_set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

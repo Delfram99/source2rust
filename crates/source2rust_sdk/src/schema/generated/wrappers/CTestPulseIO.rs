@@ -35,12 +35,22 @@ impl CTestPulseIO {
     }
 
     /// `CTestPulseIO::m_bAllowEmptyInputs`.
-    pub fn allow_empty_inputs(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_empty_inputs(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_empty_inputs(), "CTestPulseIO::m_bAllowEmptyInputs")
+    }
+
+    pub fn try_allow_empty_inputs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_EMPTY_INPUTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_empty_inputs(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_empty_inputs(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_empty_inputs(value), "CTestPulseIO::m_bAllowEmptyInputs");
+    }
+
+    pub fn try_set_allow_empty_inputs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_EMPTY_INPUTS;
         self.object().set_bool(field.class, field.field, value, true)
     }

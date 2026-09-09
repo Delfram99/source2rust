@@ -29,34 +29,64 @@ impl CLogicEventListener {
     }
 
     /// `CLogicEventListener::m_strEventName`.
-    pub fn event_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn event_name(&self) -> String {
+        crate::schema::expect_access(self.try_event_name(), "CLogicEventListener::m_strEventName")
+    }
+
+    pub fn try_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_event_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_event_name(value), "CLogicEventListener::m_strEventName");
+    }
+
+    pub fn try_set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicEventListener::m_bIsEnabled`.
-    pub fn is_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_is_enabled(), "CLogicEventListener::m_bIsEnabled")
+    }
+
+    pub fn try_is_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_enabled(value), "CLogicEventListener::m_bIsEnabled");
+    }
+
+    pub fn try_set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicEventListener::m_nTeam`.
-    pub fn team(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn team(&self) -> i32 {
+        crate::schema::expect_access(self.try_team(), "CLogicEventListener::m_nTeam")
+    }
+
+    pub fn try_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_team(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_team(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_team(value), "CLogicEventListener::m_nTeam");
+    }
+
+    pub fn try_set_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }

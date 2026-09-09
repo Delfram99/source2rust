@@ -29,56 +29,106 @@ impl CPointValueRemapper {
     }
 
     /// `CPointValueRemapper::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CPointValueRemapper::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CPointValueRemapper::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_bUpdateOnClient`.
-    pub fn update_on_client(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn update_on_client(&self) -> bool {
+        crate::schema::expect_access(self.try_update_on_client(), "CPointValueRemapper::m_bUpdateOnClient")
+    }
+
+    pub fn try_update_on_client(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UPDATE_ON_CLIENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_update_on_client(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_update_on_client(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_update_on_client(value), "CPointValueRemapper::m_bUpdateOnClient");
+    }
+
+    pub fn try_set_update_on_client(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UPDATE_ON_CLIENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_nInputType`.
-    pub fn input_type(&self) -> Result<crate::schema::enums::ValueRemapperInputType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn input_type(&self) -> crate::schema::enums::ValueRemapperInputType_t {
+        crate::schema::expect_access(self.try_input_type(), "CPointValueRemapper::m_nInputType")
+    }
+
+    pub fn try_input_type(&self) -> Result<crate::schema::enums::ValueRemapperInputType_t, crate::ApiError> {
         let field = &fields::N_INPUT_TYPE;
         <crate::schema::enums::ValueRemapperInputType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_input_type(&self, value: crate::schema::enums::ValueRemapperInputType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_input_type(&self, value: crate::schema::enums::ValueRemapperInputType_t) {
+        crate::schema::expect_access(self.try_set_input_type(value), "CPointValueRemapper::m_nInputType");
+    }
+
+    pub fn try_set_input_type(&self, value: crate::schema::enums::ValueRemapperInputType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_INPUT_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointValueRemapper::m_iszRemapLineStartName`.
-    pub fn remap_line_start_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn remap_line_start_name(&self) -> String {
+        crate::schema::expect_access(self.try_remap_line_start_name(), "CPointValueRemapper::m_iszRemapLineStartName")
+    }
+
+    pub fn try_remap_line_start_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_START_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_remap_line_start_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remap_line_start_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_remap_line_start_name(value), "CPointValueRemapper::m_iszRemapLineStartName");
+    }
+
+    pub fn try_set_remap_line_start_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_START_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszRemapLineEndName`.
-    pub fn remap_line_end_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn remap_line_end_name(&self) -> String {
+        crate::schema::expect_access(self.try_remap_line_end_name(), "CPointValueRemapper::m_iszRemapLineEndName")
+    }
+
+    pub fn try_remap_line_end_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_END_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_remap_line_end_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remap_line_end_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_remap_line_end_name(value), "CPointValueRemapper::m_iszRemapLineEndName");
+    }
+
+    pub fn try_set_remap_line_end_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_END_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -89,9 +139,14 @@ impl CPointValueRemapper {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_remap_line_start(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remap_line_start(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_remap_line_start(value), "CPointValueRemapper::m_hRemapLineStart");
+    }
+
+    pub fn try_set_remap_line_start(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_REMAP_LINE_START;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_hRemapLineEnd`.
@@ -100,106 +155,201 @@ impl CPointValueRemapper {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_remap_line_end(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remap_line_end(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_remap_line_end(value), "CPointValueRemapper::m_hRemapLineEnd");
+    }
+
+    pub fn try_set_remap_line_end(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_REMAP_LINE_END;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flMaximumChangePerSecond`.
-    pub fn maximum_change_per_second(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn maximum_change_per_second(&self) -> f32 {
+        crate::schema::expect_access(self.try_maximum_change_per_second(), "CPointValueRemapper::m_flMaximumChangePerSecond")
+    }
+
+    pub fn try_maximum_change_per_second(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAXIMUM_CHANGE_PER_SECOND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_maximum_change_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_maximum_change_per_second(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_maximum_change_per_second(value), "CPointValueRemapper::m_flMaximumChangePerSecond");
+    }
+
+    pub fn try_set_maximum_change_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAXIMUM_CHANGE_PER_SECOND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flDisengageDistance`.
-    pub fn disengage_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn disengage_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_disengage_distance(), "CPointValueRemapper::m_flDisengageDistance")
+    }
+
+    pub fn try_disengage_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISENGAGE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_disengage_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disengage_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_disengage_distance(value), "CPointValueRemapper::m_flDisengageDistance");
+    }
+
+    pub fn try_set_disengage_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISENGAGE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flEngageDistance`.
-    pub fn engage_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn engage_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_engage_distance(), "CPointValueRemapper::m_flEngageDistance")
+    }
+
+    pub fn try_engage_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ENGAGE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_engage_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_engage_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_engage_distance(value), "CPointValueRemapper::m_flEngageDistance");
+    }
+
+    pub fn try_set_engage_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ENGAGE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_bRequiresUseKey`.
-    pub fn requires_use_key(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn requires_use_key(&self) -> bool {
+        crate::schema::expect_access(self.try_requires_use_key(), "CPointValueRemapper::m_bRequiresUseKey")
+    }
+
+    pub fn try_requires_use_key(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REQUIRES_USE_KEY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_requires_use_key(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_requires_use_key(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_requires_use_key(value), "CPointValueRemapper::m_bRequiresUseKey");
+    }
+
+    pub fn try_set_requires_use_key(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REQUIRES_USE_KEY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_nOutputType`.
-    pub fn output_type(&self) -> Result<crate::schema::enums::ValueRemapperOutputType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn output_type(&self) -> crate::schema::enums::ValueRemapperOutputType_t {
+        crate::schema::expect_access(self.try_output_type(), "CPointValueRemapper::m_nOutputType")
+    }
+
+    pub fn try_output_type(&self) -> Result<crate::schema::enums::ValueRemapperOutputType_t, crate::ApiError> {
         let field = &fields::N_OUTPUT_TYPE;
         <crate::schema::enums::ValueRemapperOutputType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_output_type(&self, value: crate::schema::enums::ValueRemapperOutputType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_output_type(&self, value: crate::schema::enums::ValueRemapperOutputType_t) {
+        crate::schema::expect_access(self.try_set_output_type(value), "CPointValueRemapper::m_nOutputType");
+    }
+
+    pub fn try_set_output_type(&self, value: crate::schema::enums::ValueRemapperOutputType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_OUTPUT_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointValueRemapper::m_iszOutputEntityName`.
-    pub fn output_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn output_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_output_entity_name(), "CPointValueRemapper::m_iszOutputEntityName")
+    }
+
+    pub fn try_output_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_output_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_output_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_output_entity_name(value), "CPointValueRemapper::m_iszOutputEntityName");
+    }
+
+    pub fn try_set_output_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszOutputEntity2Name`.
-    pub fn output_entity2_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn output_entity2_name(&self) -> String {
+        crate::schema::expect_access(self.try_output_entity2_name(), "CPointValueRemapper::m_iszOutputEntity2Name")
+    }
+
+    pub fn try_output_entity2_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY2_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_output_entity2_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_output_entity2_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_output_entity2_name(value), "CPointValueRemapper::m_iszOutputEntity2Name");
+    }
+
+    pub fn try_set_output_entity2_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY2_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszOutputEntity3Name`.
-    pub fn output_entity3_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn output_entity3_name(&self) -> String {
+        crate::schema::expect_access(self.try_output_entity3_name(), "CPointValueRemapper::m_iszOutputEntity3Name")
+    }
+
+    pub fn try_output_entity3_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY3_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_output_entity3_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_output_entity3_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_output_entity3_name(value), "CPointValueRemapper::m_iszOutputEntity3Name");
+    }
+
+    pub fn try_set_output_entity3_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY3_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszOutputEntity4Name`.
-    pub fn output_entity4_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn output_entity4_name(&self) -> String {
+        crate::schema::expect_access(self.try_output_entity4_name(), "CPointValueRemapper::m_iszOutputEntity4Name")
+    }
+
+    pub fn try_output_entity4_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY4_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_output_entity4_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_output_entity4_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_output_entity4_name(value), "CPointValueRemapper::m_iszOutputEntity4Name");
+    }
+
+    pub fn try_set_output_entity4_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY4_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -211,144 +361,274 @@ impl CPointValueRemapper {
     }
 
     /// `CPointValueRemapper::m_nHapticsType`.
-    pub fn haptics_type(&self) -> Result<crate::schema::enums::ValueRemapperHapticsType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn haptics_type(&self) -> crate::schema::enums::ValueRemapperHapticsType_t {
+        crate::schema::expect_access(self.try_haptics_type(), "CPointValueRemapper::m_nHapticsType")
+    }
+
+    pub fn try_haptics_type(&self) -> Result<crate::schema::enums::ValueRemapperHapticsType_t, crate::ApiError> {
         let field = &fields::N_HAPTICS_TYPE;
         <crate::schema::enums::ValueRemapperHapticsType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_haptics_type(&self, value: crate::schema::enums::ValueRemapperHapticsType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_haptics_type(&self, value: crate::schema::enums::ValueRemapperHapticsType_t) {
+        crate::schema::expect_access(self.try_set_haptics_type(value), "CPointValueRemapper::m_nHapticsType");
+    }
+
+    pub fn try_set_haptics_type(&self, value: crate::schema::enums::ValueRemapperHapticsType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HAPTICS_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointValueRemapper::m_nMomentumType`.
-    pub fn momentum_type(&self) -> Result<crate::schema::enums::ValueRemapperMomentumType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn momentum_type(&self) -> crate::schema::enums::ValueRemapperMomentumType_t {
+        crate::schema::expect_access(self.try_momentum_type(), "CPointValueRemapper::m_nMomentumType")
+    }
+
+    pub fn try_momentum_type(&self) -> Result<crate::schema::enums::ValueRemapperMomentumType_t, crate::ApiError> {
         let field = &fields::N_MOMENTUM_TYPE;
         <crate::schema::enums::ValueRemapperMomentumType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_momentum_type(&self, value: crate::schema::enums::ValueRemapperMomentumType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_momentum_type(&self, value: crate::schema::enums::ValueRemapperMomentumType_t) {
+        crate::schema::expect_access(self.try_set_momentum_type(value), "CPointValueRemapper::m_nMomentumType");
+    }
+
+    pub fn try_set_momentum_type(&self, value: crate::schema::enums::ValueRemapperMomentumType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOMENTUM_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointValueRemapper::m_flMomentumModifier`.
-    pub fn momentum_modifier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn momentum_modifier(&self) -> f32 {
+        crate::schema::expect_access(self.try_momentum_modifier(), "CPointValueRemapper::m_flMomentumModifier")
+    }
+
+    pub fn try_momentum_modifier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOMENTUM_MODIFIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_momentum_modifier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_momentum_modifier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_momentum_modifier(value), "CPointValueRemapper::m_flMomentumModifier");
+    }
+
+    pub fn try_set_momentum_modifier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOMENTUM_MODIFIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flSnapValue`.
-    pub fn snap_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn snap_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_snap_value(), "CPointValueRemapper::m_flSnapValue")
+    }
+
+    pub fn try_snap_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SNAP_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_snap_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_snap_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_snap_value(value), "CPointValueRemapper::m_flSnapValue");
+    }
+
+    pub fn try_set_snap_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SNAP_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flCurrentMomentum`.
-    pub fn current_momentum(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn current_momentum(&self) -> f32 {
+        crate::schema::expect_access(self.try_current_momentum(), "CPointValueRemapper::m_flCurrentMomentum")
+    }
+
+    pub fn try_current_momentum(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CURRENT_MOMENTUM;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_current_momentum(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_momentum(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_current_momentum(value), "CPointValueRemapper::m_flCurrentMomentum");
+    }
+
+    pub fn try_set_current_momentum(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CURRENT_MOMENTUM;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_nRatchetType`.
-    pub fn ratchet_type(&self) -> Result<crate::schema::enums::ValueRemapperRatchetType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn ratchet_type(&self) -> crate::schema::enums::ValueRemapperRatchetType_t {
+        crate::schema::expect_access(self.try_ratchet_type(), "CPointValueRemapper::m_nRatchetType")
+    }
+
+    pub fn try_ratchet_type(&self) -> Result<crate::schema::enums::ValueRemapperRatchetType_t, crate::ApiError> {
         let field = &fields::N_RATCHET_TYPE;
         <crate::schema::enums::ValueRemapperRatchetType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ratchet_type(&self, value: crate::schema::enums::ValueRemapperRatchetType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ratchet_type(&self, value: crate::schema::enums::ValueRemapperRatchetType_t) {
+        crate::schema::expect_access(self.try_set_ratchet_type(value), "CPointValueRemapper::m_nRatchetType");
+    }
+
+    pub fn try_set_ratchet_type(&self, value: crate::schema::enums::ValueRemapperRatchetType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_RATCHET_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointValueRemapper::m_flRatchetOffset`.
-    pub fn ratchet_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ratchet_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_ratchet_offset(), "CPointValueRemapper::m_flRatchetOffset")
+    }
+
+    pub fn try_ratchet_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RATCHET_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ratchet_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ratchet_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ratchet_offset(value), "CPointValueRemapper::m_flRatchetOffset");
+    }
+
+    pub fn try_set_ratchet_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RATCHET_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flInputOffset`.
-    pub fn input_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn input_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_input_offset(), "CPointValueRemapper::m_flInputOffset")
+    }
+
+    pub fn try_input_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INPUT_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_input_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_input_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_input_offset(value), "CPointValueRemapper::m_flInputOffset");
+    }
+
+    pub fn try_set_input_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INPUT_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_bEngaged`.
-    pub fn engaged(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn engaged(&self) -> bool {
+        crate::schema::expect_access(self.try_engaged(), "CPointValueRemapper::m_bEngaged")
+    }
+
+    pub fn try_engaged(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENGAGED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_engaged(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_engaged(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_engaged(value), "CPointValueRemapper::m_bEngaged");
+    }
+
+    pub fn try_set_engaged(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENGAGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_bFirstUpdate`.
-    pub fn first_update(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn first_update(&self) -> bool {
+        crate::schema::expect_access(self.try_first_update(), "CPointValueRemapper::m_bFirstUpdate")
+    }
+
+    pub fn try_first_update(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_UPDATE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_first_update(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_first_update(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_first_update(value), "CPointValueRemapper::m_bFirstUpdate");
+    }
+
+    pub fn try_set_first_update(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_UPDATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flPreviousValue`.
-    pub fn previous_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn previous_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_previous_value(), "CPointValueRemapper::m_flPreviousValue")
+    }
+
+    pub fn try_previous_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVIOUS_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_previous_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_previous_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_previous_value(value), "CPointValueRemapper::m_flPreviousValue");
+    }
+
+    pub fn try_set_previous_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVIOUS_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flPreviousUpdateTickTime`.
-    pub fn previous_update_tick_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn previous_update_tick_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_previous_update_tick_time(), "CPointValueRemapper::m_flPreviousUpdateTickTime")
+    }
+
+    pub fn try_previous_update_tick_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVIOUS_UPDATE_TICK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_previous_update_tick_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_previous_update_tick_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_previous_update_tick_time(value), "CPointValueRemapper::m_flPreviousUpdateTickTime");
+    }
+
+    pub fn try_set_previous_update_tick_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVIOUS_UPDATE_TICK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_vecPreviousTestPoint`.
-    pub fn previous_test_point(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn previous_test_point(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_previous_test_point(), "CPointValueRemapper::m_vecPreviousTestPoint")
+    }
+
+    pub fn try_previous_test_point(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PREVIOUS_TEST_POINT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_previous_test_point(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_previous_test_point(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_previous_test_point(value), "CPointValueRemapper::m_vecPreviousTestPoint");
+    }
+
+    pub fn try_set_previous_test_point(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PREVIOUS_TEST_POINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -359,73 +639,138 @@ impl CPointValueRemapper {
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_using_player(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_using_player(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_using_player(value), "CPointValueRemapper::m_hUsingPlayer");
+    }
+
+    pub fn try_set_using_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_USING_PLAYER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_flCustomOutputValue`.
-    pub fn custom_output_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_output_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_custom_output_value(), "CPointValueRemapper::m_flCustomOutputValue")
+    }
+
+    pub fn try_custom_output_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CUSTOM_OUTPUT_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_custom_output_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_output_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_custom_output_value(value), "CPointValueRemapper::m_flCustomOutputValue");
+    }
+
+    pub fn try_set_custom_output_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CUSTOM_OUTPUT_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointValueRemapper::m_iszSoundEngage`.
-    pub fn sound_engage(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_engage(&self) -> String {
+        crate::schema::expect_access(self.try_sound_engage(), "CPointValueRemapper::m_iszSoundEngage")
+    }
+
+    pub fn try_sound_engage(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_ENGAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_engage(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_engage(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_engage(value), "CPointValueRemapper::m_iszSoundEngage");
+    }
+
+    pub fn try_set_sound_engage(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_ENGAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszSoundDisengage`.
-    pub fn sound_disengage(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_disengage(&self) -> String {
+        crate::schema::expect_access(self.try_sound_disengage(), "CPointValueRemapper::m_iszSoundDisengage")
+    }
+
+    pub fn try_sound_disengage(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_DISENGAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_disengage(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_disengage(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_disengage(value), "CPointValueRemapper::m_iszSoundDisengage");
+    }
+
+    pub fn try_set_sound_disengage(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_DISENGAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszSoundReachedValueZero`.
-    pub fn sound_reached_value_zero(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_reached_value_zero(&self) -> String {
+        crate::schema::expect_access(self.try_sound_reached_value_zero(), "CPointValueRemapper::m_iszSoundReachedValueZero")
+    }
+
+    pub fn try_sound_reached_value_zero(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ZERO;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_reached_value_zero(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_reached_value_zero(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_reached_value_zero(value), "CPointValueRemapper::m_iszSoundReachedValueZero");
+    }
+
+    pub fn try_set_sound_reached_value_zero(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ZERO;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszSoundReachedValueOne`.
-    pub fn sound_reached_value_one(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_reached_value_one(&self) -> String {
+        crate::schema::expect_access(self.try_sound_reached_value_one(), "CPointValueRemapper::m_iszSoundReachedValueOne")
+    }
+
+    pub fn try_sound_reached_value_one(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ONE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_reached_value_one(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_reached_value_one(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_reached_value_one(value), "CPointValueRemapper::m_iszSoundReachedValueOne");
+    }
+
+    pub fn try_set_sound_reached_value_one(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ONE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointValueRemapper::m_iszSoundMovingLoop`.
-    pub fn sound_moving_loop(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_moving_loop(&self) -> String {
+        crate::schema::expect_access(self.try_sound_moving_loop(), "CPointValueRemapper::m_iszSoundMovingLoop")
+    }
+
+    pub fn try_sound_moving_loop(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVING_LOOP;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_moving_loop(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_moving_loop(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_moving_loop(value), "CPointValueRemapper::m_iszSoundMovingLoop");
+    }
+
+    pub fn try_set_sound_moving_loop(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVING_LOOP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

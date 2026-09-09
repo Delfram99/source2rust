@@ -24,78 +24,148 @@ impl CPrecipitationVData {
     }
 
     /// `CPrecipitationVData::m_flInnerDistance`.
-    pub fn inner_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_inner_distance(), "CPrecipitationVData::m_flInnerDistance")
+    }
+
+    pub fn try_inner_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_inner_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_inner_distance(value), "CPrecipitationVData::m_flInnerDistance");
+    }
+
+    pub fn try_set_inner_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPrecipitationVData::m_nAttachType`.
-    pub fn attach_type(&self) -> Result<crate::schema::enums::ParticleAttachment_t, crate::ApiError> {
+    #[track_caller]
+    pub fn attach_type(&self) -> crate::schema::enums::ParticleAttachment_t {
+        crate::schema::expect_access(self.try_attach_type(), "CPrecipitationVData::m_nAttachType")
+    }
+
+    pub fn try_attach_type(&self) -> Result<crate::schema::enums::ParticleAttachment_t, crate::ApiError> {
         let field = &fields::N_ATTACH_TYPE;
         <crate::schema::enums::ParticleAttachment_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_attach_type(&self, value: crate::schema::enums::ParticleAttachment_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attach_type(&self, value: crate::schema::enums::ParticleAttachment_t) {
+        crate::schema::expect_access(self.try_set_attach_type(value), "CPrecipitationVData::m_nAttachType");
+    }
+
+    pub fn try_set_attach_type(&self, value: crate::schema::enums::ParticleAttachment_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ATTACH_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPrecipitationVData::m_bBatchSameVolumeType`.
-    pub fn batch_same_volume_type(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn batch_same_volume_type(&self) -> bool {
+        crate::schema::expect_access(self.try_batch_same_volume_type(), "CPrecipitationVData::m_bBatchSameVolumeType")
+    }
+
+    pub fn try_batch_same_volume_type(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BATCH_SAME_VOLUME_TYPE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_batch_same_volume_type(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_batch_same_volume_type(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_batch_same_volume_type(value), "CPrecipitationVData::m_bBatchSameVolumeType");
+    }
+
+    pub fn try_set_batch_same_volume_type(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BATCH_SAME_VOLUME_TYPE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPrecipitationVData::m_nRTEnvCP`.
-    pub fn rt_env_cp(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn rt_env_cp(&self) -> i32 {
+        crate::schema::expect_access(self.try_rt_env_cp(), "CPrecipitationVData::m_nRTEnvCP")
+    }
+
+    pub fn try_rt_env_cp(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RT_ENV_CP;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_rt_env_cp(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rt_env_cp(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_rt_env_cp(value), "CPrecipitationVData::m_nRTEnvCP");
+    }
+
+    pub fn try_set_rt_env_cp(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RT_ENV_CP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPrecipitationVData::m_nRTEnvCPComponent`.
-    pub fn rt_env_cp_component(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn rt_env_cp_component(&self) -> i32 {
+        crate::schema::expect_access(self.try_rt_env_cp_component(), "CPrecipitationVData::m_nRTEnvCPComponent")
+    }
+
+    pub fn try_rt_env_cp_component(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RT_ENV_CP_COMPONENT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_rt_env_cp_component(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rt_env_cp_component(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_rt_env_cp_component(value), "CPrecipitationVData::m_nRTEnvCPComponent");
+    }
+
+    pub fn try_set_rt_env_cp_component(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RT_ENV_CP_COMPONENT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPrecipitationVData::m_szModifier`.
-    pub fn modifier(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn modifier(&self) -> String {
+        crate::schema::expect_access(self.try_modifier(), "CPrecipitationVData::m_szModifier")
+    }
+
+    pub fn try_modifier(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_MODIFIER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_modifier(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_modifier(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_modifier(value), "CPrecipitationVData::m_szModifier");
+    }
+
+    pub fn try_set_modifier(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_MODIFIER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPrecipitationVData::m_nUseSnapshotFromSurfaceGraph`.
-    pub fn use_snapshot_from_surface_graph(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_snapshot_from_surface_graph(&self) -> i32 {
+        crate::schema::expect_access(self.try_use_snapshot_from_surface_graph(), "CPrecipitationVData::m_nUseSnapshotFromSurfaceGraph")
+    }
+
+    pub fn try_use_snapshot_from_surface_graph(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_USE_SNAPSHOT_FROM_SURFACE_GRAPH;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_use_snapshot_from_surface_graph(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_snapshot_from_surface_graph(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_use_snapshot_from_surface_graph(value), "CPrecipitationVData::m_nUseSnapshotFromSurfaceGraph");
+    }
+
+    pub fn try_set_use_snapshot_from_surface_graph(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_USE_SNAPSHOT_FROM_SURFACE_GRAPH;
         self.object().set_int(field.class, field.field, value, true)
     }

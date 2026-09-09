@@ -24,45 +24,85 @@ impl CMotorController {
     }
 
     /// `CMotorController::m_speed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CMotorController::m_speed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CMotorController::m_speed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMotorController::m_maxTorque`.
-    pub fn max_torque(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_torque(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_torque(), "CMotorController::m_maxTorque")
+    }
+
+    pub fn try_max_torque(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_TORQUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_torque(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_torque(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_torque(value), "CMotorController::m_maxTorque");
+    }
+
+    pub fn try_set_max_torque(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_TORQUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMotorController::m_axis`.
-    pub fn axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_axis(), "CMotorController::m_axis")
+    }
+
+    pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_axis(value), "CMotorController::m_axis");
+    }
+
+    pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CMotorController::m_inertiaFactor`.
-    pub fn inertia_factor(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn inertia_factor(&self) -> f32 {
+        crate::schema::expect_access(self.try_inertia_factor(), "CMotorController::m_inertiaFactor")
+    }
+
+    pub fn try_inertia_factor(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::INERTIA_FACTOR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_inertia_factor(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inertia_factor(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_inertia_factor(value), "CMotorController::m_inertiaFactor");
+    }
+
+    pub fn try_set_inertia_factor(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::INERTIA_FACTOR;
         self.object().set_float(field.class, field.field, value, true)
     }

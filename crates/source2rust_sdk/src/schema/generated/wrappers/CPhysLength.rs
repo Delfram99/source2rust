@@ -35,45 +35,85 @@ impl CPhysLength {
     }
 
     /// `CPhysLength::m_vecAttach`.
-    pub fn attach(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn attach(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_attach(), "CPhysLength::m_vecAttach")
+    }
+
+    pub fn try_attach(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ATTACH;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_attach(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attach(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_attach(value), "CPhysLength::m_vecAttach");
+    }
+
+    pub fn try_set_attach(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ATTACH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysLength::m_addLength`.
-    pub fn add_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn add_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_add_length(), "CPhysLength::m_addLength")
+    }
+
+    pub fn try_add_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ADD_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_add_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_add_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_add_length(value), "CPhysLength::m_addLength");
+    }
+
+    pub fn try_set_add_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ADD_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysLength::m_minLength`.
-    pub fn min_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_length(), "CPhysLength::m_minLength")
+    }
+
+    pub fn try_min_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MIN_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_length(value), "CPhysLength::m_minLength");
+    }
+
+    pub fn try_set_min_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysLength::m_totalLength`.
-    pub fn total_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn total_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_total_length(), "CPhysLength::m_totalLength")
+    }
+
+    pub fn try_total_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TOTAL_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_total_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_total_length(value), "CPhysLength::m_totalLength");
+    }
+
+    pub fn try_set_total_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TOTAL_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }

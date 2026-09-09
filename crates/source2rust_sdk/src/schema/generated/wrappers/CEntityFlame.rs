@@ -34,73 +34,138 @@ impl CEntityFlame {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_ent_attached(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ent_attached(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ent_attached(value), "CEntityFlame::m_hEntAttached");
+    }
+
+    pub fn try_set_ent_attached(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENT_ATTACHED;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_bCheapEffect`.
-    pub fn cheap_effect(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn cheap_effect(&self) -> bool {
+        crate::schema::expect_access(self.try_cheap_effect(), "CEntityFlame::m_bCheapEffect")
+    }
+
+    pub fn try_cheap_effect(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CHEAP_EFFECT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_cheap_effect(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cheap_effect(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_cheap_effect(value), "CEntityFlame::m_bCheapEffect");
+    }
+
+    pub fn try_set_cheap_effect(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CHEAP_EFFECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_flSize`.
-    pub fn size(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn size(&self) -> f32 {
+        crate::schema::expect_access(self.try_size(), "CEntityFlame::m_flSize")
+    }
+
+    pub fn try_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_size(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_size(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_size(value), "CEntityFlame::m_flSize");
+    }
+
+    pub fn try_set_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_bUseHitboxes`.
-    pub fn use_hitboxes(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_hitboxes(&self) -> bool {
+        crate::schema::expect_access(self.try_use_hitboxes(), "CEntityFlame::m_bUseHitboxes")
+    }
+
+    pub fn try_use_hitboxes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_HITBOXES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_hitboxes(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_hitboxes(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_hitboxes(value), "CEntityFlame::m_bUseHitboxes");
+    }
+
+    pub fn try_set_use_hitboxes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_HITBOXES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_iNumHitboxFires`.
-    pub fn num_hitbox_fires(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_hitbox_fires(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_hitbox_fires(), "CEntityFlame::m_iNumHitboxFires")
+    }
+
+    pub fn try_num_hitbox_fires(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_HITBOX_FIRES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_hitbox_fires(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_hitbox_fires(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_hitbox_fires(value), "CEntityFlame::m_iNumHitboxFires");
+    }
+
+    pub fn try_set_num_hitbox_fires(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_HITBOX_FIRES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_flHitboxFireScale`.
-    pub fn hitbox_fire_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hitbox_fire_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_hitbox_fire_scale(), "CEntityFlame::m_flHitboxFireScale")
+    }
+
+    pub fn try_hitbox_fire_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HITBOX_FIRE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hitbox_fire_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hitbox_fire_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hitbox_fire_scale(value), "CEntityFlame::m_flHitboxFireScale");
+    }
+
+    pub fn try_set_hitbox_fire_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HITBOX_FIRE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_flLifetime`.
-    pub fn lifetime(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn lifetime(&self) -> f32 {
+        crate::schema::expect_access(self.try_lifetime(), "CEntityFlame::m_flLifetime")
+    }
+
+    pub fn try_lifetime(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIFETIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lifetime(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lifetime(value), "CEntityFlame::m_flLifetime");
+    }
+
+    pub fn try_set_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIFETIME;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -111,29 +176,54 @@ impl CEntityFlame {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attacker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attacker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attacker(value), "CEntityFlame::m_hAttacker");
+    }
+
+    pub fn try_set_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_flDirectDamagePerSecond`.
-    pub fn direct_damage_per_second(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn direct_damage_per_second(&self) -> f32 {
+        crate::schema::expect_access(self.try_direct_damage_per_second(), "CEntityFlame::m_flDirectDamagePerSecond")
+    }
+
+    pub fn try_direct_damage_per_second(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIRECT_DAMAGE_PER_SECOND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_direct_damage_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_direct_damage_per_second(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_direct_damage_per_second(value), "CEntityFlame::m_flDirectDamagePerSecond");
+    }
+
+    pub fn try_set_direct_damage_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIRECT_DAMAGE_PER_SECOND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEntityFlame::m_iCustomDamageType`.
-    pub fn custom_damage_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_damage_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_custom_damage_type(), "CEntityFlame::m_iCustomDamageType")
+    }
+
+    pub fn try_custom_damage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_custom_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_damage_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_custom_damage_type(value), "CEntityFlame::m_iCustomDamageType");
+    }
+
+    pub fn try_set_custom_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }

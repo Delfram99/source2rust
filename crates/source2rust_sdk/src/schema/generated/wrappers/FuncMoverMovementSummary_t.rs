@@ -24,78 +24,148 @@ impl FuncMoverMovementSummary_t {
     }
 
     /// `FuncMoverMovementSummary_t::flStartT`.
-    pub fn start_t(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_t(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_t(), "FuncMoverMovementSummary_t::flStartT")
+    }
+
+    pub fn try_start_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_T;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_t(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_t(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_t(value), "FuncMoverMovementSummary_t::flStartT");
+    }
+
+    pub fn try_set_start_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `FuncMoverMovementSummary_t::flEndT`.
-    pub fn end_t(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn end_t(&self) -> f32 {
+        crate::schema::expect_access(self.try_end_t(), "FuncMoverMovementSummary_t::flEndT")
+    }
+
+    pub fn try_end_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_END_T;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_end_t(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_t(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_end_t(value), "FuncMoverMovementSummary_t::flEndT");
+    }
+
+    pub fn try_set_end_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_END_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `FuncMoverMovementSummary_t::nStartNodeIndex`.
-    pub fn start_node_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_node_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_start_node_index(), "FuncMoverMovementSummary_t::nStartNodeIndex")
+    }
+
+    pub fn try_start_node_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_START_NODE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_start_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_node_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_start_node_index(value), "FuncMoverMovementSummary_t::nStartNodeIndex");
+    }
+
+    pub fn try_set_start_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_START_NODE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `FuncMoverMovementSummary_t::nStopNodeIndex`.
-    pub fn stop_node_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn stop_node_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_stop_node_index(), "FuncMoverMovementSummary_t::nStopNodeIndex")
+    }
+
+    pub fn try_stop_node_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STOP_NODE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_stop_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stop_node_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_stop_node_index(value), "FuncMoverMovementSummary_t::nStopNodeIndex");
+    }
+
+    pub fn try_set_stop_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STOP_NODE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `FuncMoverMovementSummary_t::nMovementMode`.
-    pub fn movement_mode(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn movement_mode(&self) -> i32 {
+        crate::schema::expect_access(self.try_movement_mode(), "FuncMoverMovementSummary_t::nMovementMode")
+    }
+
+    pub fn try_movement_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MOVEMENT_MODE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_movement_mode(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_movement_mode(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_movement_mode(value), "FuncMoverMovementSummary_t::nMovementMode");
+    }
+
+    pub fn try_set_movement_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOVEMENT_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `FuncMoverMovementSummary_t::nFlags`.
-    pub fn flags(&self) -> Result<crate::schema::enums::FuncMoverMovementSummaryFlags_t, crate::ApiError> {
+    #[track_caller]
+    pub fn flags(&self) -> crate::schema::enums::FuncMoverMovementSummaryFlags_t {
+        crate::schema::expect_access(self.try_flags(), "FuncMoverMovementSummary_t::nFlags")
+    }
+
+    pub fn try_flags(&self) -> Result<crate::schema::enums::FuncMoverMovementSummaryFlags_t, crate::ApiError> {
         let field = &fields::N_FLAGS;
         <crate::schema::enums::FuncMoverMovementSummaryFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_flags(&self, value: crate::schema::enums::FuncMoverMovementSummaryFlags_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flags(&self, value: crate::schema::enums::FuncMoverMovementSummaryFlags_t) {
+        crate::schema::expect_access(self.try_set_flags(value), "FuncMoverMovementSummary_t::nFlags");
+    }
+
+    pub fn try_set_flags(&self, value: crate::schema::enums::FuncMoverMovementSummaryFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `FuncMoverMovementSummary_t::nTick`.
-    pub fn tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_tick(), "FuncMoverMovementSummary_t::nTick")
+    }
+
+    pub fn try_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_tick(value), "FuncMoverMovementSummary_t::nTick");
+    }
+
+    pub fn try_set_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -106,9 +176,14 @@ impl FuncMoverMovementSummary_t {
         super::CPathMover::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_path_mover(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_mover(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_path_mover(value), "FuncMoverMovementSummary_t::hPathMover");
+    }
+
+    pub fn try_set_path_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PATH_MOVER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 }
 

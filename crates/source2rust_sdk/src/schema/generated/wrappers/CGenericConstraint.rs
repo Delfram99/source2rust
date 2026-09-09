@@ -29,507 +29,967 @@ impl CGenericConstraint {
     }
 
     /// `CGenericConstraint::m_bPlaceAnchorsAtConstraintTransform`.
-    pub fn place_anchors_at_constraint_transform(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn place_anchors_at_constraint_transform(&self) -> bool {
+        crate::schema::expect_access(self.try_place_anchors_at_constraint_transform(), "CGenericConstraint::m_bPlaceAnchorsAtConstraintTransform")
+    }
+
+    pub fn try_place_anchors_at_constraint_transform(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLACE_ANCHORS_AT_CONSTRAINT_TRANSFORM;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_place_anchors_at_constraint_transform(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_place_anchors_at_constraint_transform(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_place_anchors_at_constraint_transform(value), "CGenericConstraint::m_bPlaceAnchorsAtConstraintTransform");
+    }
+
+    pub fn try_set_place_anchors_at_constraint_transform(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLACE_ANCHORS_AT_CONSTRAINT_TRANSFORM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_nLinearMotionX`.
-    pub fn linear_motion_x(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_motion_x(&self) -> crate::schema::enums::JointMotion_t {
+        crate::schema::expect_access(self.try_linear_motion_x(), "CGenericConstraint::m_nLinearMotionX")
+    }
+
+    pub fn try_linear_motion_x(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_X;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear_motion_x(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_motion_x(&self, value: crate::schema::enums::JointMotion_t) {
+        crate::schema::expect_access(self.try_set_linear_motion_x(value), "CGenericConstraint::m_nLinearMotionX");
+    }
+
+    pub fn try_set_linear_motion_x(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_X;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGenericConstraint::m_nLinearMotionY`.
-    pub fn linear_motion_y(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_motion_y(&self) -> crate::schema::enums::JointMotion_t {
+        crate::schema::expect_access(self.try_linear_motion_y(), "CGenericConstraint::m_nLinearMotionY")
+    }
+
+    pub fn try_linear_motion_y(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Y;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear_motion_y(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_motion_y(&self, value: crate::schema::enums::JointMotion_t) {
+        crate::schema::expect_access(self.try_set_linear_motion_y(value), "CGenericConstraint::m_nLinearMotionY");
+    }
+
+    pub fn try_set_linear_motion_y(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Y;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGenericConstraint::m_nLinearMotionZ`.
-    pub fn linear_motion_z(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_motion_z(&self) -> crate::schema::enums::JointMotion_t {
+        crate::schema::expect_access(self.try_linear_motion_z(), "CGenericConstraint::m_nLinearMotionZ")
+    }
+
+    pub fn try_linear_motion_z(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Z;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_linear_motion_z(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_motion_z(&self, value: crate::schema::enums::JointMotion_t) {
+        crate::schema::expect_access(self.try_set_linear_motion_z(value), "CGenericConstraint::m_nLinearMotionZ");
+    }
+
+    pub fn try_set_linear_motion_z(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Z;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGenericConstraint::m_flLinearFrequencyX`.
-    pub fn linear_frequency_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_frequency_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_frequency_x(), "CGenericConstraint::m_flLinearFrequencyX")
+    }
+
+    pub fn try_linear_frequency_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_frequency_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_frequency_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_frequency_x(value), "CGenericConstraint::m_flLinearFrequencyX");
+    }
+
+    pub fn try_set_linear_frequency_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flLinearFrequencyY`.
-    pub fn linear_frequency_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_frequency_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_frequency_y(), "CGenericConstraint::m_flLinearFrequencyY")
+    }
+
+    pub fn try_linear_frequency_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_frequency_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_frequency_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_frequency_y(value), "CGenericConstraint::m_flLinearFrequencyY");
+    }
+
+    pub fn try_set_linear_frequency_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flLinearFrequencyZ`.
-    pub fn linear_frequency_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_frequency_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_frequency_z(), "CGenericConstraint::m_flLinearFrequencyZ")
+    }
+
+    pub fn try_linear_frequency_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_frequency_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_frequency_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_frequency_z(value), "CGenericConstraint::m_flLinearFrequencyZ");
+    }
+
+    pub fn try_set_linear_frequency_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flLinearDampingRatioX`.
-    pub fn linear_damping_ratio_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_damping_ratio_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_damping_ratio_x(), "CGenericConstraint::m_flLinearDampingRatioX")
+    }
+
+    pub fn try_linear_damping_ratio_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_damping_ratio_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_damping_ratio_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_damping_ratio_x(value), "CGenericConstraint::m_flLinearDampingRatioX");
+    }
+
+    pub fn try_set_linear_damping_ratio_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flLinearDampingRatioY`.
-    pub fn linear_damping_ratio_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_damping_ratio_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_damping_ratio_y(), "CGenericConstraint::m_flLinearDampingRatioY")
+    }
+
+    pub fn try_linear_damping_ratio_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_damping_ratio_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_damping_ratio_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_damping_ratio_y(value), "CGenericConstraint::m_flLinearDampingRatioY");
+    }
+
+    pub fn try_set_linear_damping_ratio_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flLinearDampingRatioZ`.
-    pub fn linear_damping_ratio_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_damping_ratio_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_damping_ratio_z(), "CGenericConstraint::m_flLinearDampingRatioZ")
+    }
+
+    pub fn try_linear_damping_ratio_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_damping_ratio_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_damping_ratio_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_damping_ratio_z(value), "CGenericConstraint::m_flLinearDampingRatioZ");
+    }
+
+    pub fn try_set_linear_damping_ratio_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flMaxLinearImpulseX`.
-    pub fn max_linear_impulse_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_linear_impulse_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_linear_impulse_x(), "CGenericConstraint::m_flMaxLinearImpulseX")
+    }
+
+    pub fn try_max_linear_impulse_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_linear_impulse_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_linear_impulse_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_linear_impulse_x(value), "CGenericConstraint::m_flMaxLinearImpulseX");
+    }
+
+    pub fn try_set_max_linear_impulse_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flMaxLinearImpulseY`.
-    pub fn max_linear_impulse_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_linear_impulse_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_linear_impulse_y(), "CGenericConstraint::m_flMaxLinearImpulseY")
+    }
+
+    pub fn try_max_linear_impulse_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_linear_impulse_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_linear_impulse_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_linear_impulse_y(value), "CGenericConstraint::m_flMaxLinearImpulseY");
+    }
+
+    pub fn try_set_max_linear_impulse_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flMaxLinearImpulseZ`.
-    pub fn max_linear_impulse_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_linear_impulse_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_linear_impulse_z(), "CGenericConstraint::m_flMaxLinearImpulseZ")
+    }
+
+    pub fn try_max_linear_impulse_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_linear_impulse_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_linear_impulse_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_linear_impulse_z(value), "CGenericConstraint::m_flMaxLinearImpulseZ");
+    }
+
+    pub fn try_set_max_linear_impulse_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeX`.
-    pub fn break_after_time_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_x(), "CGenericConstraint::m_flBreakAfterTimeX")
+    }
+
+    pub fn try_break_after_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_x(value), "CGenericConstraint::m_flBreakAfterTimeX");
+    }
+
+    pub fn try_set_break_after_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeY`.
-    pub fn break_after_time_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_y(), "CGenericConstraint::m_flBreakAfterTimeY")
+    }
+
+    pub fn try_break_after_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_y(value), "CGenericConstraint::m_flBreakAfterTimeY");
+    }
+
+    pub fn try_set_break_after_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeZ`.
-    pub fn break_after_time_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_z(), "CGenericConstraint::m_flBreakAfterTimeZ")
+    }
+
+    pub fn try_break_after_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_z(value), "CGenericConstraint::m_flBreakAfterTimeZ");
+    }
+
+    pub fn try_set_break_after_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeStartTimeX`.
-    pub fn break_after_time_start_time_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_start_time_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_start_time_x(), "CGenericConstraint::m_flBreakAfterTimeStartTimeX")
+    }
+
+    pub fn try_break_after_time_start_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_start_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_start_time_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_start_time_x(value), "CGenericConstraint::m_flBreakAfterTimeStartTimeX");
+    }
+
+    pub fn try_set_break_after_time_start_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeStartTimeY`.
-    pub fn break_after_time_start_time_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_start_time_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_start_time_y(), "CGenericConstraint::m_flBreakAfterTimeStartTimeY")
+    }
+
+    pub fn try_break_after_time_start_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_start_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_start_time_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_start_time_y(value), "CGenericConstraint::m_flBreakAfterTimeStartTimeY");
+    }
+
+    pub fn try_set_break_after_time_start_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeStartTimeZ`.
-    pub fn break_after_time_start_time_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_start_time_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_start_time_z(), "CGenericConstraint::m_flBreakAfterTimeStartTimeZ")
+    }
+
+    pub fn try_break_after_time_start_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_start_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_start_time_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_start_time_z(value), "CGenericConstraint::m_flBreakAfterTimeStartTimeZ");
+    }
+
+    pub fn try_set_break_after_time_start_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeThresholdX`.
-    pub fn break_after_time_threshold_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_threshold_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_threshold_x(), "CGenericConstraint::m_flBreakAfterTimeThresholdX")
+    }
+
+    pub fn try_break_after_time_threshold_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_threshold_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_threshold_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_threshold_x(value), "CGenericConstraint::m_flBreakAfterTimeThresholdX");
+    }
+
+    pub fn try_set_break_after_time_threshold_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeThresholdY`.
-    pub fn break_after_time_threshold_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_threshold_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_threshold_y(), "CGenericConstraint::m_flBreakAfterTimeThresholdY")
+    }
+
+    pub fn try_break_after_time_threshold_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_threshold_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_threshold_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_threshold_y(value), "CGenericConstraint::m_flBreakAfterTimeThresholdY");
+    }
+
+    pub fn try_set_break_after_time_threshold_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flBreakAfterTimeThresholdZ`.
-    pub fn break_after_time_threshold_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_after_time_threshold_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_after_time_threshold_z(), "CGenericConstraint::m_flBreakAfterTimeThresholdZ")
+    }
+
+    pub fn try_break_after_time_threshold_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_after_time_threshold_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_after_time_threshold_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_after_time_threshold_z(value), "CGenericConstraint::m_flBreakAfterTimeThresholdZ");
+    }
+
+    pub fn try_set_break_after_time_threshold_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceX`.
-    pub fn notify_force_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_x(), "CGenericConstraint::m_flNotifyForceX")
+    }
+
+    pub fn try_notify_force_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_x(value), "CGenericConstraint::m_flNotifyForceX");
+    }
+
+    pub fn try_set_notify_force_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceY`.
-    pub fn notify_force_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_y(), "CGenericConstraint::m_flNotifyForceY")
+    }
+
+    pub fn try_notify_force_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_y(value), "CGenericConstraint::m_flNotifyForceY");
+    }
+
+    pub fn try_set_notify_force_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceZ`.
-    pub fn notify_force_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_z(), "CGenericConstraint::m_flNotifyForceZ")
+    }
+
+    pub fn try_notify_force_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_z(value), "CGenericConstraint::m_flNotifyForceZ");
+    }
+
+    pub fn try_set_notify_force_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceMinTimeX`.
-    pub fn notify_force_min_time_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_min_time_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_min_time_x(), "CGenericConstraint::m_flNotifyForceMinTimeX")
+    }
+
+    pub fn try_notify_force_min_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_min_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_min_time_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_min_time_x(value), "CGenericConstraint::m_flNotifyForceMinTimeX");
+    }
+
+    pub fn try_set_notify_force_min_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceMinTimeY`.
-    pub fn notify_force_min_time_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_min_time_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_min_time_y(), "CGenericConstraint::m_flNotifyForceMinTimeY")
+    }
+
+    pub fn try_notify_force_min_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_min_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_min_time_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_min_time_y(value), "CGenericConstraint::m_flNotifyForceMinTimeY");
+    }
+
+    pub fn try_set_notify_force_min_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceMinTimeZ`.
-    pub fn notify_force_min_time_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_min_time_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_min_time_z(), "CGenericConstraint::m_flNotifyForceMinTimeZ")
+    }
+
+    pub fn try_notify_force_min_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_min_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_min_time_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_min_time_z(value), "CGenericConstraint::m_flNotifyForceMinTimeZ");
+    }
+
+    pub fn try_set_notify_force_min_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceLastTimeX`.
-    pub fn notify_force_last_time_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_last_time_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_last_time_x(), "CGenericConstraint::m_flNotifyForceLastTimeX")
+    }
+
+    pub fn try_notify_force_last_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_last_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_last_time_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_last_time_x(value), "CGenericConstraint::m_flNotifyForceLastTimeX");
+    }
+
+    pub fn try_set_notify_force_last_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceLastTimeY`.
-    pub fn notify_force_last_time_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_last_time_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_last_time_y(), "CGenericConstraint::m_flNotifyForceLastTimeY")
+    }
+
+    pub fn try_notify_force_last_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_last_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_last_time_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_last_time_y(value), "CGenericConstraint::m_flNotifyForceLastTimeY");
+    }
+
+    pub fn try_set_notify_force_last_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flNotifyForceLastTimeZ`.
-    pub fn notify_force_last_time_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_force_last_time_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_notify_force_last_time_z(), "CGenericConstraint::m_flNotifyForceLastTimeZ")
+    }
+
+    pub fn try_notify_force_last_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_notify_force_last_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_force_last_time_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_notify_force_last_time_z(value), "CGenericConstraint::m_flNotifyForceLastTimeZ");
+    }
+
+    pub fn try_set_notify_force_last_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_bAxisNotifiedX`.
-    pub fn axis_notified_x(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn axis_notified_x(&self) -> bool {
+        crate::schema::expect_access(self.try_axis_notified_x(), "CGenericConstraint::m_bAxisNotifiedX")
+    }
+
+    pub fn try_axis_notified_x(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_X;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_axis_notified_x(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis_notified_x(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_axis_notified_x(value), "CGenericConstraint::m_bAxisNotifiedX");
+    }
+
+    pub fn try_set_axis_notified_x(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_X;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_bAxisNotifiedY`.
-    pub fn axis_notified_y(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn axis_notified_y(&self) -> bool {
+        crate::schema::expect_access(self.try_axis_notified_y(), "CGenericConstraint::m_bAxisNotifiedY")
+    }
+
+    pub fn try_axis_notified_y(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Y;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_axis_notified_y(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis_notified_y(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_axis_notified_y(value), "CGenericConstraint::m_bAxisNotifiedY");
+    }
+
+    pub fn try_set_axis_notified_y(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Y;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_bAxisNotifiedZ`.
-    pub fn axis_notified_z(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn axis_notified_z(&self) -> bool {
+        crate::schema::expect_access(self.try_axis_notified_z(), "CGenericConstraint::m_bAxisNotifiedZ")
+    }
+
+    pub fn try_axis_notified_z(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Z;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_axis_notified_z(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis_notified_z(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_axis_notified_z(value), "CGenericConstraint::m_bAxisNotifiedZ");
+    }
+
+    pub fn try_set_axis_notified_z(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Z;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_nAngularMotionX`.
-    pub fn angular_motion_x(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_motion_x(&self) -> crate::schema::enums::JointMotion_t {
+        crate::schema::expect_access(self.try_angular_motion_x(), "CGenericConstraint::m_nAngularMotionX")
+    }
+
+    pub fn try_angular_motion_x(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_X;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_angular_motion_x(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_motion_x(&self, value: crate::schema::enums::JointMotion_t) {
+        crate::schema::expect_access(self.try_set_angular_motion_x(value), "CGenericConstraint::m_nAngularMotionX");
+    }
+
+    pub fn try_set_angular_motion_x(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_X;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGenericConstraint::m_nAngularMotionY`.
-    pub fn angular_motion_y(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_motion_y(&self) -> crate::schema::enums::JointMotion_t {
+        crate::schema::expect_access(self.try_angular_motion_y(), "CGenericConstraint::m_nAngularMotionY")
+    }
+
+    pub fn try_angular_motion_y(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Y;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_angular_motion_y(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_motion_y(&self, value: crate::schema::enums::JointMotion_t) {
+        crate::schema::expect_access(self.try_set_angular_motion_y(value), "CGenericConstraint::m_nAngularMotionY");
+    }
+
+    pub fn try_set_angular_motion_y(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Y;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGenericConstraint::m_nAngularMotionZ`.
-    pub fn angular_motion_z(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_motion_z(&self) -> crate::schema::enums::JointMotion_t {
+        crate::schema::expect_access(self.try_angular_motion_z(), "CGenericConstraint::m_nAngularMotionZ")
+    }
+
+    pub fn try_angular_motion_z(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Z;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_angular_motion_z(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_motion_z(&self, value: crate::schema::enums::JointMotion_t) {
+        crate::schema::expect_access(self.try_set_angular_motion_z(value), "CGenericConstraint::m_nAngularMotionZ");
+    }
+
+    pub fn try_set_angular_motion_z(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Z;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGenericConstraint::m_flAngularFrequencyX`.
-    pub fn angular_frequency_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_frequency_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_frequency_x(), "CGenericConstraint::m_flAngularFrequencyX")
+    }
+
+    pub fn try_angular_frequency_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_frequency_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_frequency_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_frequency_x(value), "CGenericConstraint::m_flAngularFrequencyX");
+    }
+
+    pub fn try_set_angular_frequency_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flAngularFrequencyY`.
-    pub fn angular_frequency_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_frequency_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_frequency_y(), "CGenericConstraint::m_flAngularFrequencyY")
+    }
+
+    pub fn try_angular_frequency_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_frequency_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_frequency_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_frequency_y(value), "CGenericConstraint::m_flAngularFrequencyY");
+    }
+
+    pub fn try_set_angular_frequency_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flAngularFrequencyZ`.
-    pub fn angular_frequency_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_frequency_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_frequency_z(), "CGenericConstraint::m_flAngularFrequencyZ")
+    }
+
+    pub fn try_angular_frequency_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_frequency_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_frequency_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_frequency_z(value), "CGenericConstraint::m_flAngularFrequencyZ");
+    }
+
+    pub fn try_set_angular_frequency_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flAngularDampingRatioX`.
-    pub fn angular_damping_ratio_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_damping_ratio_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_damping_ratio_x(), "CGenericConstraint::m_flAngularDampingRatioX")
+    }
+
+    pub fn try_angular_damping_ratio_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_damping_ratio_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_damping_ratio_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_damping_ratio_x(value), "CGenericConstraint::m_flAngularDampingRatioX");
+    }
+
+    pub fn try_set_angular_damping_ratio_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flAngularDampingRatioY`.
-    pub fn angular_damping_ratio_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_damping_ratio_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_damping_ratio_y(), "CGenericConstraint::m_flAngularDampingRatioY")
+    }
+
+    pub fn try_angular_damping_ratio_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_damping_ratio_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_damping_ratio_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_damping_ratio_y(value), "CGenericConstraint::m_flAngularDampingRatioY");
+    }
+
+    pub fn try_set_angular_damping_ratio_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flAngularDampingRatioZ`.
-    pub fn angular_damping_ratio_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_damping_ratio_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_damping_ratio_z(), "CGenericConstraint::m_flAngularDampingRatioZ")
+    }
+
+    pub fn try_angular_damping_ratio_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_damping_ratio_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_damping_ratio_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_damping_ratio_z(value), "CGenericConstraint::m_flAngularDampingRatioZ");
+    }
+
+    pub fn try_set_angular_damping_ratio_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flMaxAngularImpulseX`.
-    pub fn max_angular_impulse_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_angular_impulse_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_angular_impulse_x(), "CGenericConstraint::m_flMaxAngularImpulseX")
+    }
+
+    pub fn try_max_angular_impulse_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_angular_impulse_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_angular_impulse_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_angular_impulse_x(value), "CGenericConstraint::m_flMaxAngularImpulseX");
+    }
+
+    pub fn try_set_max_angular_impulse_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flMaxAngularImpulseY`.
-    pub fn max_angular_impulse_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_angular_impulse_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_angular_impulse_y(), "CGenericConstraint::m_flMaxAngularImpulseY")
+    }
+
+    pub fn try_max_angular_impulse_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_angular_impulse_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_angular_impulse_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_angular_impulse_y(value), "CGenericConstraint::m_flMaxAngularImpulseY");
+    }
+
+    pub fn try_set_max_angular_impulse_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGenericConstraint::m_flMaxAngularImpulseZ`.
-    pub fn max_angular_impulse_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_angular_impulse_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_angular_impulse_z(), "CGenericConstraint::m_flMaxAngularImpulseZ")
+    }
+
+    pub fn try_max_angular_impulse_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_angular_impulse_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_angular_impulse_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_angular_impulse_z(value), "CGenericConstraint::m_flMaxAngularImpulseZ");
+    }
+
+    pub fn try_set_max_angular_impulse_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Z;
         self.object().set_float(field.class, field.field, value, true)
     }

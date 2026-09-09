@@ -29,12 +29,22 @@ impl CFilterAttributeInt {
     }
 
     /// `CFilterAttributeInt::m_sAttributeName`.
-    pub fn s_attribute_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_attribute_name(&self) -> String {
+        crate::schema::expect_access(self.try_s_attribute_name(), "CFilterAttributeInt::m_sAttributeName")
+    }
+
+    pub fn try_s_attribute_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ATTRIBUTE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_attribute_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_attribute_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_attribute_name(value), "CFilterAttributeInt::m_sAttributeName");
+    }
+
+    pub fn try_set_s_attribute_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ATTRIBUTE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

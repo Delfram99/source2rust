@@ -14,11 +14,14 @@ fn generated_accessors_keep_field_types_inheritance_and_unique_names() {
     ]);
     let files = emit::generate(&schema).unwrap();
     let entity = &files["wrappers/CBaseEntity.rs"];
-    assert!(entity.contains("fn health(&self) -> Result<i32, crate::ApiError>"));
-    assert!(entity.contains("fn set_health(&self, value: i32) -> Result<(), crate::ApiError>"));
+    assert!(entity.contains("fn health(&self) -> i32"));
+    assert!(entity.contains("fn try_health(&self) -> Result<i32, crate::ApiError>"));
+    assert!(entity.contains("fn set_health(&self, value: i32) {"));
+    assert!(entity.contains("fn try_set_health(&self, value: i32) -> Result<(), crate::ApiError>"));
     assert!(entity.contains("fn health_2(&self)"));
-    assert!(entity.contains("fn takes_damage(&self) -> Result<bool, crate::ApiError>"));
-    assert!(entity.contains("fn flags(&self) -> Result<u32, crate::ApiError>"));
+    assert!(entity.contains("fn takes_damage(&self) -> bool"));
+    assert!(entity.contains("fn try_takes_damage(&self) -> Result<bool, crate::ApiError>"));
+    assert!(entity.contains("fn flags(&self) -> u32"));
     assert!(files["classes/CBaseEntity.rs"].contains("pub const CLASS_2:"));
     assert!(files["classes/CBaseEntity.rs"].contains("c\"CBaseEntity\", c\"m_iHealth\""));
     assert!(files["wrappers/Pawn.rs"].contains("type Target = super::CBaseEntity;"));
@@ -40,16 +43,30 @@ fn generates_nested_collections_strings_math_and_open_enum_values() {
     ]);
     let files = emit::generate(&schema).unwrap();
     let wrapper = &files["wrappers/Example.rs"];
-    assert!(wrapper.contains("fn wide(&self) -> Result<u64"));
-    assert!(wrapper.contains("fn double(&self) -> Result<f64"));
+    assert!(wrapper.contains("fn try_wide(&self) -> Result<u64"));
+    assert!(wrapper.contains("fn try_double(&self) -> Result<f64"));
     assert!(wrapper.contains("fn set_name(&self, value: &str)"));
-    assert!(wrapper.contains("fn text(&self) -> Result<String"));
+    assert!(wrapper.contains("fn text(&self) -> String"));
+    assert!(wrapper.contains("fn try_text(&self) -> Result<String"));
     assert!(!wrapper.contains("fn set_text("));
+    assert!(!wrapper.contains("fn try_set_text("));
     assert!(!wrapper.contains("fn set_resource("));
+    assert!(!wrapper.contains("fn try_set_resource("));
     assert!(wrapper.contains("SchemaArray<crate::schema::SchemaVector<crate::schema::enums::Flags>>"));
     assert!(wrapper.contains("fn set_transform(&self, value: crate::schema::Transform)"));
     assert!(files["enums/Flags.rs"].contains("pub struct Flags(pub u64)"));
     assert!(files["enums/Flags.rs"].contains("pub const Alias: Self = Self(-1i64 as u64)"));
+}
+
+#[test]
+fn accessor_names_reserve_try_and_set_prefixes() {
+    let schema = schema(&["class Example\n{\nint32 m_iHealth;\nint32 m_tryHealth;\nint32 m_trySetHealth;\nint32 m_setHealth;\n};"]);
+    let files = emit::generate(&schema).unwrap();
+    let wrapper = &files["wrappers/Example.rs"];
+    assert!(wrapper.contains("fn try_health(&self) -> Result<i32"));
+    assert!(wrapper.contains("fn try_health_2(&self) -> i32"));
+    assert!(wrapper.contains("fn try_set_health_2(&self) -> i32"));
+    assert!(wrapper.contains("fn set_health_3(&self) -> i32"));
 }
 
 #[test]

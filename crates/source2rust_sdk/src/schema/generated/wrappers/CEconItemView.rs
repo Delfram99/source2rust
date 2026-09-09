@@ -24,100 +24,190 @@ impl CEconItemView {
     }
 
     /// `CEconItemView::m_iItemDefinitionIndex`.
-    pub fn item_definition_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn item_definition_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_item_definition_index(), "CEconItemView::m_iItemDefinitionIndex")
+    }
+
+    pub fn try_item_definition_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_ITEM_DEFINITION_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_item_definition_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_item_definition_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_item_definition_index(value), "CEconItemView::m_iItemDefinitionIndex");
+    }
+
+    pub fn try_set_item_definition_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_DEFINITION_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemView::m_iEntityQuality`.
-    pub fn entity_quality(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_quality(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_quality(), "CEconItemView::m_iEntityQuality")
+    }
+
+    pub fn try_entity_quality(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ENTITY_QUALITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_quality(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_quality(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_quality(value), "CEconItemView::m_iEntityQuality");
+    }
+
+    pub fn try_set_entity_quality(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ENTITY_QUALITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEconItemView::m_iEntityLevel`.
-    pub fn entity_level(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_level(&self) -> u32 {
+        crate::schema::expect_access(self.try_entity_level(), "CEconItemView::m_iEntityLevel")
+    }
+
+    pub fn try_entity_level(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ENTITY_LEVEL;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_level(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_level(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_entity_level(value), "CEconItemView::m_iEntityLevel");
+    }
+
+    pub fn try_set_entity_level(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ENTITY_LEVEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemView::m_iItemID`.
-    pub fn item_id(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn item_id(&self) -> u64 {
+        crate::schema::expect_access(self.try_item_id(), "CEconItemView::m_iItemID")
+    }
+
+    pub fn try_item_id(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::I_ITEM_ID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_item_id(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_item_id(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_item_id(value), "CEconItemView::m_iItemID");
+    }
+
+    pub fn try_set_item_id(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemView::m_iItemIDHigh`.
-    pub fn item_id_high(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn item_id_high(&self) -> u32 {
+        crate::schema::expect_access(self.try_item_id_high(), "CEconItemView::m_iItemIDHigh")
+    }
+
+    pub fn try_item_id_high(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ITEM_ID_HIGH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_item_id_high(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_item_id_high(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_item_id_high(value), "CEconItemView::m_iItemIDHigh");
+    }
+
+    pub fn try_set_item_id_high(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_ID_HIGH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemView::m_iItemIDLow`.
-    pub fn item_id_low(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn item_id_low(&self) -> u32 {
+        crate::schema::expect_access(self.try_item_id_low(), "CEconItemView::m_iItemIDLow")
+    }
+
+    pub fn try_item_id_low(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ITEM_ID_LOW;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_item_id_low(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_item_id_low(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_item_id_low(value), "CEconItemView::m_iItemIDLow");
+    }
+
+    pub fn try_set_item_id_low(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_ID_LOW;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemView::m_iAccountID`.
-    pub fn account_id(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn account_id(&self) -> u32 {
+        crate::schema::expect_access(self.try_account_id(), "CEconItemView::m_iAccountID")
+    }
+
+    pub fn try_account_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ACCOUNT_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_account_id(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_account_id(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_account_id(value), "CEconItemView::m_iAccountID");
+    }
+
+    pub fn try_set_account_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACCOUNT_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemView::m_iInventoryPosition`.
-    pub fn inventory_position(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn inventory_position(&self) -> u32 {
+        crate::schema::expect_access(self.try_inventory_position(), "CEconItemView::m_iInventoryPosition")
+    }
+
+    pub fn try_inventory_position(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_INVENTORY_POSITION;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_inventory_position(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inventory_position(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_inventory_position(value), "CEconItemView::m_iInventoryPosition");
+    }
+
+    pub fn try_set_inventory_position(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INVENTORY_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemView::m_bInitialized`.
-    pub fn initialized(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn initialized(&self) -> bool {
+        crate::schema::expect_access(self.try_initialized(), "CEconItemView::m_bInitialized")
+    }
+
+    pub fn try_initialized(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INITIALIZED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_initialized(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initialized(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_initialized(value), "CEconItemView::m_bInitialized");
+    }
+
+    pub fn try_set_initialized(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INITIALIZED;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -135,23 +225,43 @@ impl CEconItemView {
     }
 
     /// `CEconItemView::m_szCustomName`.
-    pub fn custom_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_name(&self) -> String {
+        crate::schema::expect_access(self.try_custom_name(), "CEconItemView::m_szCustomName")
+    }
+
+    pub fn try_custom_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_custom_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_custom_name(value), "CEconItemView::m_szCustomName");
+    }
+
+    pub fn try_set_custom_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEconItemView::m_szCustomNameOverride`.
-    pub fn custom_name_override(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_name_override(&self) -> String {
+        crate::schema::expect_access(self.try_custom_name_override(), "CEconItemView::m_szCustomNameOverride")
+    }
+
+    pub fn try_custom_name_override(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_custom_name_override(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_name_override(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_custom_name_override(value), "CEconItemView::m_szCustomNameOverride");
+    }
+
+    pub fn try_set_custom_name_override(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -24,34 +24,64 @@ impl ResponseContext_t {
     }
 
     /// `ResponseContext_t::m_iszName`.
-    pub fn name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name(&self) -> String {
+        crate::schema::expect_access(self.try_name(), "ResponseContext_t::m_iszName")
+    }
+
+    pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name(value), "ResponseContext_t::m_iszName");
+    }
+
+    pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `ResponseContext_t::m_iszValue`.
-    pub fn value(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn value(&self) -> String {
+        crate::schema::expect_access(self.try_value(), "ResponseContext_t::m_iszValue")
+    }
+
+    pub fn try_value(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_VALUE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_value(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_value(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_value(value), "ResponseContext_t::m_iszValue");
+    }
+
+    pub fn try_set_value(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_VALUE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `ResponseContext_t::m_fExpirationTime`.
-    pub fn expiration_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn expiration_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_expiration_time(), "ResponseContext_t::m_fExpirationTime")
+    }
+
+    pub fn try_expiration_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_EXPIRATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_expiration_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_expiration_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_expiration_time(value), "ResponseContext_t::m_fExpirationTime");
+    }
+
+    pub fn try_set_expiration_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_EXPIRATION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

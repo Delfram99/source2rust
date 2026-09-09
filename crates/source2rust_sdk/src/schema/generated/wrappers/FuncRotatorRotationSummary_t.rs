@@ -24,23 +24,43 @@ impl FuncRotatorRotationSummary_t {
     }
 
     /// `FuncRotatorRotationSummary_t::nTick`.
-    pub fn tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_tick(), "FuncRotatorRotationSummary_t::nTick")
+    }
+
+    pub fn try_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_tick(value), "FuncRotatorRotationSummary_t::nTick");
+    }
+
+    pub fn try_set_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `FuncRotatorRotationSummary_t::nFlags`.
-    pub fn flags(&self) -> Result<crate::schema::enums::FuncRotatorRotationSummaryFlags_t, crate::ApiError> {
+    #[track_caller]
+    pub fn flags(&self) -> crate::schema::enums::FuncRotatorRotationSummaryFlags_t {
+        crate::schema::expect_access(self.try_flags(), "FuncRotatorRotationSummary_t::nFlags")
+    }
+
+    pub fn try_flags(&self) -> Result<crate::schema::enums::FuncRotatorRotationSummaryFlags_t, crate::ApiError> {
         let field = &fields::N_FLAGS;
         <crate::schema::enums::FuncRotatorRotationSummaryFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_flags(&self, value: crate::schema::enums::FuncRotatorRotationSummaryFlags_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flags(&self, value: crate::schema::enums::FuncRotatorRotationSummaryFlags_t) {
+        crate::schema::expect_access(self.try_set_flags(value), "FuncRotatorRotationSummary_t::nFlags");
+    }
+
+    pub fn try_set_flags(&self, value: crate::schema::enums::FuncRotatorRotationSummaryFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

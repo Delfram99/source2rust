@@ -29,23 +29,43 @@ impl CMolotovProjectile {
     }
 
     /// `CMolotovProjectile::m_bIsIncGrenade`.
-    pub fn is_inc_grenade(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_inc_grenade(&self) -> bool {
+        crate::schema::expect_access(self.try_is_inc_grenade(), "CMolotovProjectile::m_bIsIncGrenade")
+    }
+
+    pub fn try_is_inc_grenade(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_INC_GRENADE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_inc_grenade(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_inc_grenade(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_inc_grenade(value), "CMolotovProjectile::m_bIsIncGrenade");
+    }
+
+    pub fn try_set_is_inc_grenade(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_INC_GRENADE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMolotovProjectile::m_bDetonated`.
-    pub fn detonated(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn detonated(&self) -> bool {
+        crate::schema::expect_access(self.try_detonated(), "CMolotovProjectile::m_bDetonated")
+    }
+
+    pub fn try_detonated(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DETONATED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_detonated(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_detonated(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_detonated(value), "CMolotovProjectile::m_bDetonated");
+    }
+
+    pub fn try_set_detonated(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DETONATED;
         self.object().set_bool(field.class, field.field, value, true)
     }

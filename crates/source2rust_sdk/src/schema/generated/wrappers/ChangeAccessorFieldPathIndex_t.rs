@@ -24,12 +24,22 @@ impl ChangeAccessorFieldPathIndex_t {
     }
 
     /// `ChangeAccessorFieldPathIndex_t::m_Value`.
-    pub fn value(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn value(&self) -> i32 {
+        crate::schema::expect_access(self.try_value(), "ChangeAccessorFieldPathIndex_t::m_Value")
+    }
+
+    pub fn try_value(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VALUE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_value(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_value(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_value(value), "ChangeAccessorFieldPathIndex_t::m_Value");
+    }
+
+    pub fn try_set_value(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VALUE;
         self.object().set_int(field.class, field.field, value, true)
     }

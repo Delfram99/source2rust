@@ -29,12 +29,22 @@ impl CRotDoor {
     }
 
     /// `CRotDoor::m_bSolidBsp`.
-    pub fn solid_bsp(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn solid_bsp(&self) -> bool {
+        crate::schema::expect_access(self.try_solid_bsp(), "CRotDoor::m_bSolidBsp")
+    }
+
+    pub fn try_solid_bsp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_solid_bsp(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_solid_bsp(value), "CRotDoor::m_bSolidBsp");
+    }
+
+    pub fn try_set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().set_bool(field.class, field.field, value, true)
     }

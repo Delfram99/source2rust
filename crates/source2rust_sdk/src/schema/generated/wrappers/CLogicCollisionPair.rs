@@ -29,78 +29,148 @@ impl CLogicCollisionPair {
     }
 
     /// `CLogicCollisionPair::m_nameAttach1`.
-    pub fn name_attach1(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach1(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach1(), "CLogicCollisionPair::m_nameAttach1")
+    }
+
+    pub fn try_name_attach1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach1(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach1(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach1(value), "CLogicCollisionPair::m_nameAttach1");
+    }
+
+    pub fn try_set_name_attach1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicCollisionPair::m_nameAttach2`.
-    pub fn name_attach2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach2(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach2(), "CLogicCollisionPair::m_nameAttach2")
+    }
+
+    pub fn try_name_attach2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach2(value), "CLogicCollisionPair::m_nameAttach2");
+    }
+
+    pub fn try_set_name_attach2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicCollisionPair::m_includeHierarchy`.
-    pub fn include_hierarchy(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn include_hierarchy(&self) -> bool {
+        crate::schema::expect_access(self.try_include_hierarchy(), "CLogicCollisionPair::m_includeHierarchy")
+    }
+
+    pub fn try_include_hierarchy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::INCLUDE_HIERARCHY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_include_hierarchy(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_include_hierarchy(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_include_hierarchy(value), "CLogicCollisionPair::m_includeHierarchy");
+    }
+
+    pub fn try_set_include_hierarchy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::INCLUDE_HIERARCHY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicCollisionPair::m_supportMultipleEntitiesWithSameName`.
-    pub fn support_multiple_entities_with_same_name(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn support_multiple_entities_with_same_name(&self) -> bool {
+        crate::schema::expect_access(self.try_support_multiple_entities_with_same_name(), "CLogicCollisionPair::m_supportMultipleEntitiesWithSameName")
+    }
+
+    pub fn try_support_multiple_entities_with_same_name(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::SUPPORT_MULTIPLE_ENTITIES_WITH_SAME_NAME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_support_multiple_entities_with_same_name(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_support_multiple_entities_with_same_name(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_support_multiple_entities_with_same_name(value), "CLogicCollisionPair::m_supportMultipleEntitiesWithSameName");
+    }
+
+    pub fn try_set_support_multiple_entities_with_same_name(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::SUPPORT_MULTIPLE_ENTITIES_WITH_SAME_NAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicCollisionPair::m_disabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CLogicCollisionPair::m_disabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CLogicCollisionPair::m_disabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicCollisionPair::m_succeeded`.
-    pub fn succeeded(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn succeeded(&self) -> bool {
+        crate::schema::expect_access(self.try_succeeded(), "CLogicCollisionPair::m_succeeded")
+    }
+
+    pub fn try_succeeded(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::SUCCEEDED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_succeeded(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_succeeded(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_succeeded(value), "CLogicCollisionPair::m_succeeded");
+    }
+
+    pub fn try_set_succeeded(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::SUCCEEDED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicCollisionPair::m_allowMissing`.
-    pub fn allow_missing(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_missing(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_missing(), "CLogicCollisionPair::m_allowMissing")
+    }
+
+    pub fn try_allow_missing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ALLOW_MISSING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_missing(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_missing(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_missing(value), "CLogicCollisionPair::m_allowMissing");
+    }
+
+    pub fn try_set_allow_missing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ALLOW_MISSING;
         self.object().set_bool(field.class, field.field, value, true)
     }

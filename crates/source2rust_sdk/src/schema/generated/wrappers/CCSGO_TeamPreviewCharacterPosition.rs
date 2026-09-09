@@ -29,56 +29,106 @@ impl CCSGO_TeamPreviewCharacterPosition {
     }
 
     /// `CCSGO_TeamPreviewCharacterPosition::m_nVariant`.
-    pub fn variant(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn variant(&self) -> i32 {
+        crate::schema::expect_access(self.try_variant(), "CCSGO_TeamPreviewCharacterPosition::m_nVariant")
+    }
+
+    pub fn try_variant(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VARIANT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_variant(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_variant(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_variant(value), "CCSGO_TeamPreviewCharacterPosition::m_nVariant");
+    }
+
+    pub fn try_set_variant(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VARIANT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSGO_TeamPreviewCharacterPosition::m_nRandom`.
-    pub fn random(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn random(&self) -> i32 {
+        crate::schema::expect_access(self.try_random(), "CCSGO_TeamPreviewCharacterPosition::m_nRandom")
+    }
+
+    pub fn try_random(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RANDOM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_random(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_random(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_random(value), "CCSGO_TeamPreviewCharacterPosition::m_nRandom");
+    }
+
+    pub fn try_set_random(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RANDOM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSGO_TeamPreviewCharacterPosition::m_nOrdinal`.
-    pub fn ordinal(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn ordinal(&self) -> i32 {
+        crate::schema::expect_access(self.try_ordinal(), "CCSGO_TeamPreviewCharacterPosition::m_nOrdinal")
+    }
+
+    pub fn try_ordinal(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ORDINAL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_ordinal(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ordinal(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ordinal(value), "CCSGO_TeamPreviewCharacterPosition::m_nOrdinal");
+    }
+
+    pub fn try_set_ordinal(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ORDINAL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSGO_TeamPreviewCharacterPosition::m_sWeaponName`.
-    pub fn s_weapon_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_weapon_name(&self) -> String {
+        crate::schema::expect_access(self.try_s_weapon_name(), "CCSGO_TeamPreviewCharacterPosition::m_sWeaponName")
+    }
+
+    pub fn try_s_weapon_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_WEAPON_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_weapon_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_weapon_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_weapon_name(value), "CCSGO_TeamPreviewCharacterPosition::m_sWeaponName");
+    }
+
+    pub fn try_set_s_weapon_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_WEAPON_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCSGO_TeamPreviewCharacterPosition::m_xuid`.
-    pub fn xuid(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn xuid(&self) -> u64 {
+        crate::schema::expect_access(self.try_xuid(), "CCSGO_TeamPreviewCharacterPosition::m_xuid")
+    }
+
+    pub fn try_xuid(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::XUID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_xuid(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_xuid(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_xuid(value), "CCSGO_TeamPreviewCharacterPosition::m_xuid");
+    }
+
+    pub fn try_set_xuid(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::XUID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

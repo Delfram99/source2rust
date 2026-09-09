@@ -35,111 +35,211 @@ impl CEnvWindController {
     }
 
     /// `CEnvWindController::m_fDirectionVariation`.
-    pub fn direction_variation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn direction_variation(&self) -> f32 {
+        crate::schema::expect_access(self.try_direction_variation(), "CEnvWindController::m_fDirectionVariation")
+    }
+
+    pub fn try_direction_variation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_DIRECTION_VARIATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_direction_variation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_direction_variation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_direction_variation(value), "CEnvWindController::m_fDirectionVariation");
+    }
+
+    pub fn try_set_direction_variation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_DIRECTION_VARIATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_fSpeedVariation`.
-    pub fn speed_variation(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed_variation(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed_variation(), "CEnvWindController::m_fSpeedVariation")
+    }
+
+    pub fn try_speed_variation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_SPEED_VARIATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed_variation(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed_variation(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed_variation(value), "CEnvWindController::m_fSpeedVariation");
+    }
+
+    pub fn try_set_speed_variation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_SPEED_VARIATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_fTurbulence`.
-    pub fn turbulence(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn turbulence(&self) -> f32 {
+        crate::schema::expect_access(self.try_turbulence(), "CEnvWindController::m_fTurbulence")
+    }
+
+    pub fn try_turbulence(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_TURBULENCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_turbulence(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_turbulence(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_turbulence(value), "CEnvWindController::m_fTurbulence");
+    }
+
+    pub fn try_set_turbulence(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_TURBULENCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_fVolumeHalfExtentXY`.
-    pub fn volume_half_extent_xy(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn volume_half_extent_xy(&self) -> f32 {
+        crate::schema::expect_access(self.try_volume_half_extent_xy(), "CEnvWindController::m_fVolumeHalfExtentXY")
+    }
+
+    pub fn try_volume_half_extent_xy(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_VOLUME_HALF_EXTENT_XY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_volume_half_extent_xy(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_volume_half_extent_xy(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_volume_half_extent_xy(value), "CEnvWindController::m_fVolumeHalfExtentXY");
+    }
+
+    pub fn try_set_volume_half_extent_xy(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_VOLUME_HALF_EXTENT_XY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_fVolumeHalfExtentZ`.
-    pub fn volume_half_extent_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn volume_half_extent_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_volume_half_extent_z(), "CEnvWindController::m_fVolumeHalfExtentZ")
+    }
+
+    pub fn try_volume_half_extent_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_VOLUME_HALF_EXTENT_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_volume_half_extent_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_volume_half_extent_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_volume_half_extent_z(value), "CEnvWindController::m_fVolumeHalfExtentZ");
+    }
+
+    pub fn try_set_volume_half_extent_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_VOLUME_HALF_EXTENT_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_nVolumeResolutionXY`.
-    pub fn volume_resolution_xy(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn volume_resolution_xy(&self) -> i32 {
+        crate::schema::expect_access(self.try_volume_resolution_xy(), "CEnvWindController::m_nVolumeResolutionXY")
+    }
+
+    pub fn try_volume_resolution_xy(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VOLUME_RESOLUTION_XY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_volume_resolution_xy(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_volume_resolution_xy(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_volume_resolution_xy(value), "CEnvWindController::m_nVolumeResolutionXY");
+    }
+
+    pub fn try_set_volume_resolution_xy(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VOLUME_RESOLUTION_XY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_nVolumeResolutionZ`.
-    pub fn volume_resolution_z(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn volume_resolution_z(&self) -> i32 {
+        crate::schema::expect_access(self.try_volume_resolution_z(), "CEnvWindController::m_nVolumeResolutionZ")
+    }
+
+    pub fn try_volume_resolution_z(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VOLUME_RESOLUTION_Z;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_volume_resolution_z(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_volume_resolution_z(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_volume_resolution_z(value), "CEnvWindController::m_nVolumeResolutionZ");
+    }
+
+    pub fn try_set_volume_resolution_z(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VOLUME_RESOLUTION_Z;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_nClipmapLevels`.
-    pub fn clipmap_levels(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn clipmap_levels(&self) -> i32 {
+        crate::schema::expect_access(self.try_clipmap_levels(), "CEnvWindController::m_nClipmapLevels")
+    }
+
+    pub fn try_clipmap_levels(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CLIPMAP_LEVELS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_clipmap_levels(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clipmap_levels(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_clipmap_levels(value), "CEnvWindController::m_nClipmapLevels");
+    }
+
+    pub fn try_set_clipmap_levels(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CLIPMAP_LEVELS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_bIsMaster`.
-    pub fn is_master(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_master(&self) -> bool {
+        crate::schema::expect_access(self.try_is_master(), "CEnvWindController::m_bIsMaster")
+    }
+
+    pub fn try_is_master(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_MASTER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_master(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_master(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_master(value), "CEnvWindController::m_bIsMaster");
+    }
+
+    pub fn try_set_is_master(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_MASTER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvWindController::m_bFirstTime`.
-    pub fn first_time(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn first_time(&self) -> bool {
+        crate::schema::expect_access(self.try_first_time(), "CEnvWindController::m_bFirstTime")
+    }
+
+    pub fn try_first_time(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_TIME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_first_time(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_first_time(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_first_time(value), "CEnvWindController::m_bFirstTime");
+    }
+
+    pub fn try_set_first_time(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_TIME;
         self.object().set_bool(field.class, field.field, value, true)
     }

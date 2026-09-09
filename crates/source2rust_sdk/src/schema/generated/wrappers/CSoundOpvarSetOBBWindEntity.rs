@@ -29,89 +29,169 @@ impl CSoundOpvarSetOBBWindEntity {
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_vMins`.
-    pub fn mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_mins(), "CSoundOpvarSetOBBWindEntity::m_vMins")
+    }
+
+    pub fn try_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_mins(value), "CSoundOpvarSetOBBWindEntity::m_vMins");
+    }
+
+    pub fn try_set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_vMaxs`.
-    pub fn maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_maxs(), "CSoundOpvarSetOBBWindEntity::m_vMaxs")
+    }
+
+    pub fn try_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_maxs(value), "CSoundOpvarSetOBBWindEntity::m_vMaxs");
+    }
+
+    pub fn try_set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_vDistanceMins`.
-    pub fn distance_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_mins(), "CSoundOpvarSetOBBWindEntity::m_vDistanceMins")
+    }
+
+    pub fn try_distance_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_mins(value), "CSoundOpvarSetOBBWindEntity::m_vDistanceMins");
+    }
+
+    pub fn try_set_distance_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_vDistanceMaxs`.
-    pub fn distance_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_maxs(), "CSoundOpvarSetOBBWindEntity::m_vDistanceMaxs")
+    }
+
+    pub fn try_distance_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_maxs(value), "CSoundOpvarSetOBBWindEntity::m_vDistanceMaxs");
+    }
+
+    pub fn try_set_distance_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_flWindMin`.
-    pub fn wind_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_min(), "CSoundOpvarSetOBBWindEntity::m_flWindMin")
+    }
+
+    pub fn try_wind_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_min(value), "CSoundOpvarSetOBBWindEntity::m_flWindMin");
+    }
+
+    pub fn try_set_wind_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_flWindMax`.
-    pub fn wind_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_max(), "CSoundOpvarSetOBBWindEntity::m_flWindMax")
+    }
+
+    pub fn try_wind_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_max(value), "CSoundOpvarSetOBBWindEntity::m_flWindMax");
+    }
+
+    pub fn try_set_wind_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_flWindMapMin`.
-    pub fn wind_map_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_map_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_map_min(), "CSoundOpvarSetOBBWindEntity::m_flWindMapMin")
+    }
+
+    pub fn try_wind_map_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_map_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_map_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_map_min(value), "CSoundOpvarSetOBBWindEntity::m_flWindMapMin");
+    }
+
+    pub fn try_set_wind_map_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetOBBWindEntity::m_flWindMapMax`.
-    pub fn wind_map_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_map_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_map_max(), "CSoundOpvarSetOBBWindEntity::m_flWindMapMax")
+    }
+
+    pub fn try_wind_map_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_map_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_map_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_map_max(value), "CSoundOpvarSetOBBWindEntity::m_flWindMapMax");
+    }
+
+    pub fn try_set_wind_map_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }

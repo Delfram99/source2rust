@@ -29,155 +29,295 @@ impl CCSTeam {
     }
 
     /// `CCSTeam::m_nLastRecievedShorthandedRoundBonus`.
-    pub fn last_recieved_shorthanded_round_bonus(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_recieved_shorthanded_round_bonus(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_recieved_shorthanded_round_bonus(), "CCSTeam::m_nLastRecievedShorthandedRoundBonus")
+    }
+
+    pub fn try_last_recieved_shorthanded_round_bonus(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_RECIEVED_SHORTHANDED_ROUND_BONUS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_recieved_shorthanded_round_bonus(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_recieved_shorthanded_round_bonus(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_recieved_shorthanded_round_bonus(value), "CCSTeam::m_nLastRecievedShorthandedRoundBonus");
+    }
+
+    pub fn try_set_last_recieved_shorthanded_round_bonus(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_RECIEVED_SHORTHANDED_ROUND_BONUS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_nShorthandedRoundBonusStartRound`.
-    pub fn shorthanded_round_bonus_start_round(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shorthanded_round_bonus_start_round(&self) -> i32 {
+        crate::schema::expect_access(self.try_shorthanded_round_bonus_start_round(), "CCSTeam::m_nShorthandedRoundBonusStartRound")
+    }
+
+    pub fn try_shorthanded_round_bonus_start_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHORTHANDED_ROUND_BONUS_START_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shorthanded_round_bonus_start_round(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shorthanded_round_bonus_start_round(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shorthanded_round_bonus_start_round(value), "CCSTeam::m_nShorthandedRoundBonusStartRound");
+    }
+
+    pub fn try_set_shorthanded_round_bonus_start_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHORTHANDED_ROUND_BONUS_START_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_bSurrendered`.
-    pub fn surrendered(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn surrendered(&self) -> bool {
+        crate::schema::expect_access(self.try_surrendered(), "CCSTeam::m_bSurrendered")
+    }
+
+    pub fn try_surrendered(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SURRENDERED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_surrendered(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_surrendered(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_surrendered(value), "CCSTeam::m_bSurrendered");
+    }
+
+    pub fn try_set_surrendered(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SURRENDERED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_szTeamMatchStat`.
-    pub fn team_match_stat(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn team_match_stat(&self) -> String {
+        crate::schema::expect_access(self.try_team_match_stat(), "CCSTeam::m_szTeamMatchStat")
+    }
+
+    pub fn try_team_match_stat(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAM_MATCH_STAT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_team_match_stat(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_team_match_stat(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_team_match_stat(value), "CCSTeam::m_szTeamMatchStat");
+    }
+
+    pub fn try_set_team_match_stat(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAM_MATCH_STAT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCSTeam::m_numMapVictories`.
-    pub fn num_map_victories(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_map_victories(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_map_victories(), "CCSTeam::m_numMapVictories")
+    }
+
+    pub fn try_num_map_victories(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NUM_MAP_VICTORIES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_map_victories(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_map_victories(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_map_victories(value), "CCSTeam::m_numMapVictories");
+    }
+
+    pub fn try_set_num_map_victories(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_MAP_VICTORIES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_scoreFirstHalf`.
-    pub fn score_first_half(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn score_first_half(&self) -> i32 {
+        crate::schema::expect_access(self.try_score_first_half(), "CCSTeam::m_scoreFirstHalf")
+    }
+
+    pub fn try_score_first_half(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SCORE_FIRST_HALF;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_score_first_half(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_score_first_half(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_score_first_half(value), "CCSTeam::m_scoreFirstHalf");
+    }
+
+    pub fn try_set_score_first_half(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SCORE_FIRST_HALF;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_scoreSecondHalf`.
-    pub fn score_second_half(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn score_second_half(&self) -> i32 {
+        crate::schema::expect_access(self.try_score_second_half(), "CCSTeam::m_scoreSecondHalf")
+    }
+
+    pub fn try_score_second_half(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SCORE_SECOND_HALF;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_score_second_half(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_score_second_half(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_score_second_half(value), "CCSTeam::m_scoreSecondHalf");
+    }
+
+    pub fn try_set_score_second_half(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SCORE_SECOND_HALF;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_scoreOvertime`.
-    pub fn score_overtime(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn score_overtime(&self) -> i32 {
+        crate::schema::expect_access(self.try_score_overtime(), "CCSTeam::m_scoreOvertime")
+    }
+
+    pub fn try_score_overtime(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SCORE_OVERTIME;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_score_overtime(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_score_overtime(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_score_overtime(value), "CCSTeam::m_scoreOvertime");
+    }
+
+    pub fn try_set_score_overtime(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SCORE_OVERTIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_szClanTeamname`.
-    pub fn clan_teamname(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn clan_teamname(&self) -> String {
+        crate::schema::expect_access(self.try_clan_teamname(), "CCSTeam::m_szClanTeamname")
+    }
+
+    pub fn try_clan_teamname(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CLAN_TEAMNAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_clan_teamname(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clan_teamname(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_clan_teamname(value), "CCSTeam::m_szClanTeamname");
+    }
+
+    pub fn try_set_clan_teamname(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CLAN_TEAMNAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCSTeam::m_iClanID`.
-    pub fn clan_id(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn clan_id(&self) -> u32 {
+        crate::schema::expect_access(self.try_clan_id(), "CCSTeam::m_iClanID")
+    }
+
+    pub fn try_clan_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_CLAN_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_clan_id(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clan_id(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_clan_id(value), "CCSTeam::m_iClanID");
+    }
+
+    pub fn try_set_clan_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLAN_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSTeam::m_szTeamFlagImage`.
-    pub fn team_flag_image(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn team_flag_image(&self) -> String {
+        crate::schema::expect_access(self.try_team_flag_image(), "CCSTeam::m_szTeamFlagImage")
+    }
+
+    pub fn try_team_flag_image(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAM_FLAG_IMAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_team_flag_image(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_team_flag_image(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_team_flag_image(value), "CCSTeam::m_szTeamFlagImage");
+    }
+
+    pub fn try_set_team_flag_image(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAM_FLAG_IMAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCSTeam::m_szTeamLogoImage`.
-    pub fn team_logo_image(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn team_logo_image(&self) -> String {
+        crate::schema::expect_access(self.try_team_logo_image(), "CCSTeam::m_szTeamLogoImage")
+    }
+
+    pub fn try_team_logo_image(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAM_LOGO_IMAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_team_logo_image(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_team_logo_image(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_team_logo_image(value), "CCSTeam::m_szTeamLogoImage");
+    }
+
+    pub fn try_set_team_logo_image(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAM_LOGO_IMAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCSTeam::m_flNextResourceTime`.
-    pub fn next_resource_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_resource_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_resource_time(), "CCSTeam::m_flNextResourceTime")
+    }
+
+    pub fn try_next_resource_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_RESOURCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_resource_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_resource_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_resource_time(value), "CCSTeam::m_flNextResourceTime");
+    }
+
+    pub fn try_set_next_resource_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_RESOURCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSTeam::m_iLastUpdateSentAt`.
-    pub fn last_update_sent_at(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_update_sent_at(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_update_sent_at(), "CCSTeam::m_iLastUpdateSentAt")
+    }
+
+    pub fn try_last_update_sent_at(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LAST_UPDATE_SENT_AT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_update_sent_at(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_update_sent_at(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_update_sent_at(value), "CCSTeam::m_iLastUpdateSentAt");
+    }
+
+    pub fn try_set_last_update_sent_at(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LAST_UPDATE_SENT_AT;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -41,34 +41,64 @@ impl CSoundOpvarSetAutoRoomEntity {
     }
 
     /// `CSoundOpvarSetAutoRoomEntity::m_flSize`.
-    pub fn size(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn size(&self) -> f32 {
+        crate::schema::expect_access(self.try_size(), "CSoundOpvarSetAutoRoomEntity::m_flSize")
+    }
+
+    pub fn try_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_size(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_size(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_size(value), "CSoundOpvarSetAutoRoomEntity::m_flSize");
+    }
+
+    pub fn try_set_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetAutoRoomEntity::m_flHeightTolerance`.
-    pub fn height_tolerance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height_tolerance(&self) -> f32 {
+        crate::schema::expect_access(self.try_height_tolerance(), "CSoundOpvarSetAutoRoomEntity::m_flHeightTolerance")
+    }
+
+    pub fn try_height_tolerance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT_TOLERANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height_tolerance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height_tolerance(value), "CSoundOpvarSetAutoRoomEntity::m_flHeightTolerance");
+    }
+
+    pub fn try_set_height_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT_TOLERANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetAutoRoomEntity::m_flSizeSqr`.
-    pub fn size_sqr(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn size_sqr(&self) -> f32 {
+        crate::schema::expect_access(self.try_size_sqr(), "CSoundOpvarSetAutoRoomEntity::m_flSizeSqr")
+    }
+
+    pub fn try_size_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIZE_SQR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_size_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_size_sqr(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_size_sqr(value), "CSoundOpvarSetAutoRoomEntity::m_flSizeSqr");
+    }
+
+    pub fn try_set_size_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIZE_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }

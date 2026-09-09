@@ -29,6 +29,11 @@ public:
     bool FireToClient(IGameEvent* event, int32_t slot);
     int LoadFromFile(const char* path, bool searchAll);
 
+    IGameEventManager2* GetManager() const
+    {
+        return m_Manager;
+    }
+
     void FireGameEvent(IGameEvent*) override
     {
     }

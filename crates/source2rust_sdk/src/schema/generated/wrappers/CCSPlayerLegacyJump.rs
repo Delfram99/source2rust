@@ -24,23 +24,43 @@ impl CCSPlayerLegacyJump {
     }
 
     /// `CCSPlayerLegacyJump::m_bOldJumpPressed`.
-    pub fn old_jump_pressed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn old_jump_pressed(&self) -> bool {
+        crate::schema::expect_access(self.try_old_jump_pressed(), "CCSPlayerLegacyJump::m_bOldJumpPressed")
+    }
+
+    pub fn try_old_jump_pressed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OLD_JUMP_PRESSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_old_jump_pressed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_jump_pressed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_old_jump_pressed(value), "CCSPlayerLegacyJump::m_bOldJumpPressed");
+    }
+
+    pub fn try_set_old_jump_pressed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OLD_JUMP_PRESSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerLegacyJump::m_flJumpPressedTime`.
-    pub fn jump_pressed_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn jump_pressed_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_jump_pressed_time(), "CCSPlayerLegacyJump::m_flJumpPressedTime")
+    }
+
+    pub fn try_jump_pressed_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_JUMP_PRESSED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_jump_pressed_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_jump_pressed_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_jump_pressed_time(value), "CCSPlayerLegacyJump::m_flJumpPressedTime");
+    }
+
+    pub fn try_set_jump_pressed_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_JUMP_PRESSED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

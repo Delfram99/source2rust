@@ -29,34 +29,64 @@ impl CLogicAutosave {
     }
 
     /// `CLogicAutosave::m_bForceNewLevelUnit`.
-    pub fn force_new_level_unit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_new_level_unit(&self) -> bool {
+        crate::schema::expect_access(self.try_force_new_level_unit(), "CLogicAutosave::m_bForceNewLevelUnit")
+    }
+
+    pub fn try_force_new_level_unit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_new_level_unit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_new_level_unit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_new_level_unit(value), "CLogicAutosave::m_bForceNewLevelUnit");
+    }
+
+    pub fn try_set_force_new_level_unit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicAutosave::m_minHitPoints`.
-    pub fn min_hit_points(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_hit_points(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_hit_points(), "CLogicAutosave::m_minHitPoints")
+    }
+
+    pub fn try_min_hit_points(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_hit_points(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_hit_points(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_hit_points(value), "CLogicAutosave::m_minHitPoints");
+    }
+
+    pub fn try_set_min_hit_points(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicAutosave::m_minHitPointsToCommit`.
-    pub fn min_hit_points_to_commit(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_hit_points_to_commit(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_hit_points_to_commit(), "CLogicAutosave::m_minHitPointsToCommit")
+    }
+
+    pub fn try_min_hit_points_to_commit(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS_TO_COMMIT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_hit_points_to_commit(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_hit_points_to_commit(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_hit_points_to_commit(value), "CLogicAutosave::m_minHitPointsToCommit");
+    }
+
+    pub fn try_set_min_hit_points_to_commit(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS_TO_COMMIT;
         self.object().set_int(field.class, field.field, value, true)
     }

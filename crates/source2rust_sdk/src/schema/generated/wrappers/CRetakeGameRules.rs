@@ -24,56 +24,106 @@ impl CRetakeGameRules {
     }
 
     /// `CRetakeGameRules::m_nMatchSeed`.
-    pub fn match_seed(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn match_seed(&self) -> i32 {
+        crate::schema::expect_access(self.try_match_seed(), "CRetakeGameRules::m_nMatchSeed")
+    }
+
+    pub fn try_match_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MATCH_SEED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_match_seed(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_match_seed(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_match_seed(value), "CRetakeGameRules::m_nMatchSeed");
+    }
+
+    pub fn try_set_match_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MATCH_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CRetakeGameRules::m_bBlockersPresent`.
-    pub fn blockers_present(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn blockers_present(&self) -> bool {
+        crate::schema::expect_access(self.try_blockers_present(), "CRetakeGameRules::m_bBlockersPresent")
+    }
+
+    pub fn try_blockers_present(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BLOCKERS_PRESENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_blockers_present(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blockers_present(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_blockers_present(value), "CRetakeGameRules::m_bBlockersPresent");
+    }
+
+    pub fn try_set_blockers_present(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BLOCKERS_PRESENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRetakeGameRules::m_bRoundInProgress`.
-    pub fn round_in_progress(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn round_in_progress(&self) -> bool {
+        crate::schema::expect_access(self.try_round_in_progress(), "CRetakeGameRules::m_bRoundInProgress")
+    }
+
+    pub fn try_round_in_progress(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ROUND_IN_PROGRESS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_round_in_progress(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_round_in_progress(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_round_in_progress(value), "CRetakeGameRules::m_bRoundInProgress");
+    }
+
+    pub fn try_set_round_in_progress(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ROUND_IN_PROGRESS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRetakeGameRules::m_iFirstSecondHalfRound`.
-    pub fn first_second_half_round(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn first_second_half_round(&self) -> i32 {
+        crate::schema::expect_access(self.try_first_second_half_round(), "CRetakeGameRules::m_iFirstSecondHalfRound")
+    }
+
+    pub fn try_first_second_half_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_FIRST_SECOND_HALF_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_first_second_half_round(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_first_second_half_round(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_first_second_half_round(value), "CRetakeGameRules::m_iFirstSecondHalfRound");
+    }
+
+    pub fn try_set_first_second_half_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FIRST_SECOND_HALF_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CRetakeGameRules::m_iBombSite`.
-    pub fn bomb_site(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_site(&self) -> i32 {
+        crate::schema::expect_access(self.try_bomb_site(), "CRetakeGameRules::m_iBombSite")
+    }
+
+    pub fn try_bomb_site(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_BOMB_SITE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_bomb_site(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_site(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_bomb_site(value), "CRetakeGameRules::m_iBombSite");
+    }
+
+    pub fn try_set_bomb_site(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_BOMB_SITE;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -84,9 +134,14 @@ impl CRetakeGameRules {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_bomb_planter(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_planter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_bomb_planter(value), "CRetakeGameRules::m_hBombPlanter");
+    }
+
+    pub fn try_set_bomb_planter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_BOMB_PLANTER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 }
 

@@ -29,100 +29,190 @@ impl CEnvShake {
     }
 
     /// `CEnvShake::m_limitToEntity`.
-    pub fn limit_to_entity(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn limit_to_entity(&self) -> String {
+        crate::schema::expect_access(self.try_limit_to_entity(), "CEnvShake::m_limitToEntity")
+    }
+
+    pub fn try_limit_to_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LIMIT_TO_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_limit_to_entity(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_limit_to_entity(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_limit_to_entity(value), "CEnvShake::m_limitToEntity");
+    }
+
+    pub fn try_set_limit_to_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LIMIT_TO_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvShake::m_Amplitude`.
-    pub fn amplitude(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn amplitude(&self) -> f32 {
+        crate::schema::expect_access(self.try_amplitude(), "CEnvShake::m_Amplitude")
+    }
+
+    pub fn try_amplitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AMPLITUDE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_amplitude(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_amplitude(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_amplitude(value), "CEnvShake::m_Amplitude");
+    }
+
+    pub fn try_set_amplitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AMPLITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvShake::m_Frequency`.
-    pub fn frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_frequency(), "CEnvShake::m_Frequency")
+    }
+
+    pub fn try_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_frequency(value), "CEnvShake::m_Frequency");
+    }
+
+    pub fn try_set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvShake::m_Duration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "CEnvShake::m_Duration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "CEnvShake::m_Duration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvShake::m_Radius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CEnvShake::m_Radius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CEnvShake::m_Radius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvShake::m_stopTime`.
-    pub fn stop_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn stop_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_stop_time(), "CEnvShake::m_stopTime")
+    }
+
+    pub fn try_stop_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_stop_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stop_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stop_time(value), "CEnvShake::m_stopTime");
+    }
+
+    pub fn try_set_stop_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvShake::m_nextShake`.
-    pub fn next_shake(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_shake(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_shake(), "CEnvShake::m_nextShake")
+    }
+
+    pub fn try_next_shake(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NEXT_SHAKE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_shake(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_shake(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_shake(value), "CEnvShake::m_nextShake");
+    }
+
+    pub fn try_set_next_shake(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NEXT_SHAKE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvShake::m_currentAmp`.
-    pub fn current_amp(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn current_amp(&self) -> f32 {
+        crate::schema::expect_access(self.try_current_amp(), "CEnvShake::m_currentAmp")
+    }
+
+    pub fn try_current_amp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::CURRENT_AMP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_current_amp(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_amp(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_current_amp(value), "CEnvShake::m_currentAmp");
+    }
+
+    pub fn try_set_current_amp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_AMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvShake::m_maxForce`.
-    pub fn max_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn max_force(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_max_force(), "CEnvShake::m_maxForce")
+    }
+
+    pub fn try_max_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::MAX_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_max_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_force(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_max_force(value), "CEnvShake::m_maxForce");
+    }
+
+    pub fn try_set_max_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -24,12 +24,22 @@ impl CMoodVData {
     }
 
     /// `CMoodVData::m_nMoodType`.
-    pub fn mood_type(&self) -> Result<crate::schema::enums::MoodType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn mood_type(&self) -> crate::schema::enums::MoodType_t {
+        crate::schema::expect_access(self.try_mood_type(), "CMoodVData::m_nMoodType")
+    }
+
+    pub fn try_mood_type(&self) -> Result<crate::schema::enums::MoodType_t, crate::ApiError> {
         let field = &fields::N_MOOD_TYPE;
         <crate::schema::enums::MoodType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_mood_type(&self, value: crate::schema::enums::MoodType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mood_type(&self, value: crate::schema::enums::MoodType_t) {
+        crate::schema::expect_access(self.try_set_mood_type(value), "CMoodVData::m_nMoodType");
+    }
+
+    pub fn try_set_mood_type(&self, value: crate::schema::enums::MoodType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOOD_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

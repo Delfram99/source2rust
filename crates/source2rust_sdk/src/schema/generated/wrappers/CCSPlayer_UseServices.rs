@@ -29,29 +29,54 @@ impl CCSPlayer_UseServices {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_last_known_use_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_known_use_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_known_use_entity(value), "CCSPlayer_UseServices::m_hLastKnownUseEntity");
+    }
+
+    pub fn try_set_last_known_use_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_KNOWN_USE_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_UseServices::m_flLastUseTimeStamp`.
-    pub fn last_use_time_stamp(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_use_time_stamp(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_use_time_stamp(), "CCSPlayer_UseServices::m_flLastUseTimeStamp")
+    }
+
+    pub fn try_last_use_time_stamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_USE_TIME_STAMP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_use_time_stamp(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_use_time_stamp(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_use_time_stamp(value), "CCSPlayer_UseServices::m_flLastUseTimeStamp");
+    }
+
+    pub fn try_set_last_use_time_stamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_USE_TIME_STAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_UseServices::m_flTimeLastUsedWindow`.
-    pub fn time_last_used_window(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn time_last_used_window(&self) -> f32 {
+        crate::schema::expect_access(self.try_time_last_used_window(), "CCSPlayer_UseServices::m_flTimeLastUsedWindow")
+    }
+
+    pub fn try_time_last_used_window(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_LAST_USED_WINDOW;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_time_last_used_window(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_time_last_used_window(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_time_last_used_window(value), "CCSPlayer_UseServices::m_flTimeLastUsedWindow");
+    }
+
+    pub fn try_set_time_last_used_window(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_LAST_USED_WINDOW;
         self.object().set_float(field.class, field.field, value, true)
     }

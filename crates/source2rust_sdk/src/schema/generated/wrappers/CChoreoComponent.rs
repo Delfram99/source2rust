@@ -35,29 +35,54 @@ impl CChoreoComponent {
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owner(value), "CChoreoComponent::m_hOwner");
+    }
+
+    pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CChoreoComponent::m_nExernalChoreoGraphCount`.
-    pub fn exernal_choreo_graph_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn exernal_choreo_graph_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_exernal_choreo_graph_count(), "CChoreoComponent::m_nExernalChoreoGraphCount")
+    }
+
+    pub fn try_exernal_choreo_graph_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXERNAL_CHOREO_GRAPH_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_exernal_choreo_graph_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_exernal_choreo_graph_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_exernal_choreo_graph_count(value), "CChoreoComponent::m_nExernalChoreoGraphCount");
+    }
+
+    pub fn try_set_exernal_choreo_graph_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXERNAL_CHOREO_GRAPH_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CChoreoComponent::m_sActiveExternalChoreoGraphSlotID`.
-    pub fn s_active_external_choreo_graph_slot_id(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_active_external_choreo_graph_slot_id(&self) -> String {
+        crate::schema::expect_access(self.try_s_active_external_choreo_graph_slot_id(), "CChoreoComponent::m_sActiveExternalChoreoGraphSlotID")
+    }
+
+    pub fn try_s_active_external_choreo_graph_slot_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ACTIVE_EXTERNAL_CHOREO_GRAPH_SLOT_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_active_external_choreo_graph_slot_id(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_active_external_choreo_graph_slot_id(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_active_external_choreo_graph_slot_id(value), "CChoreoComponent::m_sActiveExternalChoreoGraphSlotID");
+    }
+
+    pub fn try_set_s_active_external_choreo_graph_slot_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ACTIVE_EXTERNAL_CHOREO_GRAPH_SLOT_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -69,12 +94,22 @@ impl CChoreoComponent {
     }
 
     /// `CChoreoComponent::m_flAllowResponsesEndTime`.
-    pub fn allow_responses_end_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_responses_end_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_allow_responses_end_time(), "CChoreoComponent::m_flAllowResponsesEndTime")
+    }
+
+    pub fn try_allow_responses_end_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ALLOW_RESPONSES_END_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_allow_responses_end_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_responses_end_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_allow_responses_end_time(value), "CChoreoComponent::m_flAllowResponsesEndTime");
+    }
+
+    pub fn try_set_allow_responses_end_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ALLOW_RESPONSES_END_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

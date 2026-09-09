@@ -24,23 +24,43 @@ impl AutoRoomDoorwayPairs_t {
     }
 
     /// `AutoRoomDoorwayPairs_t::vP1`.
-    pub fn p1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn p1(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_p1(), "AutoRoomDoorwayPairs_t::vP1")
+    }
+
+    pub fn try_p1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_P1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_p1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_p1(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_p1(value), "AutoRoomDoorwayPairs_t::vP1");
+    }
+
+    pub fn try_set_p1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_P1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `AutoRoomDoorwayPairs_t::vP2`.
-    pub fn p2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn p2(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_p2(), "AutoRoomDoorwayPairs_t::vP2")
+    }
+
+    pub fn try_p2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_P2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_p2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_p2(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_p2(value), "AutoRoomDoorwayPairs_t::vP2");
+    }
+
+    pub fn try_set_p2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_P2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

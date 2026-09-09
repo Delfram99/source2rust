@@ -29,23 +29,43 @@ impl CFuncShatterglass {
     }
 
     /// `CFuncShatterglass::m_matPanelTransform`.
-    pub fn mat_panel_transform(&self) -> Result<crate::schema::Matrix3x4, crate::ApiError> {
+    #[track_caller]
+    pub fn mat_panel_transform(&self) -> crate::schema::Matrix3x4 {
+        crate::schema::expect_access(self.try_mat_panel_transform(), "CFuncShatterglass::m_matPanelTransform")
+    }
+
+    pub fn try_mat_panel_transform(&self) -> Result<crate::schema::Matrix3x4, crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM;
         <crate::schema::Matrix3x4 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_mat_panel_transform(&self, value: crate::schema::Matrix3x4) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mat_panel_transform(&self, value: crate::schema::Matrix3x4) {
+        crate::schema::expect_access(self.try_set_mat_panel_transform(value), "CFuncShatterglass::m_matPanelTransform");
+    }
+
+    pub fn try_set_mat_panel_transform(&self, value: crate::schema::Matrix3x4) -> Result<(), crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncShatterglass::m_matPanelTransformWsTemp`.
-    pub fn mat_panel_transform_ws_temp(&self) -> Result<crate::schema::Matrix3x4, crate::ApiError> {
+    #[track_caller]
+    pub fn mat_panel_transform_ws_temp(&self) -> crate::schema::Matrix3x4 {
+        crate::schema::expect_access(self.try_mat_panel_transform_ws_temp(), "CFuncShatterglass::m_matPanelTransformWsTemp")
+    }
+
+    pub fn try_mat_panel_transform_ws_temp(&self) -> Result<crate::schema::Matrix3x4, crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM_WS_TEMP;
         <crate::schema::Matrix3x4 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_mat_panel_transform_ws_temp(&self, value: crate::schema::Matrix3x4) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mat_panel_transform_ws_temp(&self, value: crate::schema::Matrix3x4) {
+        crate::schema::expect_access(self.try_set_mat_panel_transform_ws_temp(value), "CFuncShatterglass::m_matPanelTransformWsTemp");
+    }
+
+    pub fn try_set_mat_panel_transform_ws_temp(&self, value: crate::schema::Matrix3x4) -> Result<(), crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM_WS_TEMP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -57,188 +77,358 @@ impl CFuncShatterglass {
     }
 
     /// `CFuncShatterglass::m_PanelSize`.
-    pub fn panel_size(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
+    #[track_caller]
+    pub fn panel_size(&self) -> crate::schema::Vector2D {
+        crate::schema::expect_access(self.try_panel_size(), "CFuncShatterglass::m_PanelSize")
+    }
+
+    pub fn try_panel_size(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::PANEL_SIZE;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_panel_size(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panel_size(&self, value: crate::schema::Vector2D) {
+        crate::schema::expect_access(self.try_set_panel_size(value), "CFuncShatterglass::m_PanelSize");
+    }
+
+    pub fn try_set_panel_size(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::PANEL_SIZE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncShatterglass::m_flLastShatterSoundEmitTime`.
-    pub fn last_shatter_sound_emit_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_shatter_sound_emit_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_shatter_sound_emit_time(), "CFuncShatterglass::m_flLastShatterSoundEmitTime")
+    }
+
+    pub fn try_last_shatter_sound_emit_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_SHATTER_SOUND_EMIT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_shatter_sound_emit_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_shatter_sound_emit_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_shatter_sound_emit_time(value), "CFuncShatterglass::m_flLastShatterSoundEmitTime");
+    }
+
+    pub fn try_set_last_shatter_sound_emit_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_SHATTER_SOUND_EMIT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_flLastCleanupTime`.
-    pub fn last_cleanup_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_cleanup_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_cleanup_time(), "CFuncShatterglass::m_flLastCleanupTime")
+    }
+
+    pub fn try_last_cleanup_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_CLEANUP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_cleanup_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_cleanup_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_cleanup_time(value), "CFuncShatterglass::m_flLastCleanupTime");
+    }
+
+    pub fn try_set_last_cleanup_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_CLEANUP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_flInitAtTime`.
-    pub fn init_at_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn init_at_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_init_at_time(), "CFuncShatterglass::m_flInitAtTime")
+    }
+
+    pub fn try_init_at_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INIT_AT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_init_at_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_init_at_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_init_at_time(value), "CFuncShatterglass::m_flInitAtTime");
+    }
+
+    pub fn try_set_init_at_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INIT_AT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_flGlassThickness`.
-    pub fn glass_thickness(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn glass_thickness(&self) -> f32 {
+        crate::schema::expect_access(self.try_glass_thickness(), "CFuncShatterglass::m_flGlassThickness")
+    }
+
+    pub fn try_glass_thickness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLASS_THICKNESS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_glass_thickness(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glass_thickness(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_glass_thickness(value), "CFuncShatterglass::m_flGlassThickness");
+    }
+
+    pub fn try_set_glass_thickness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLASS_THICKNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_flSpawnInvulnerability`.
-    pub fn spawn_invulnerability(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_invulnerability(&self) -> f32 {
+        crate::schema::expect_access(self.try_spawn_invulnerability(), "CFuncShatterglass::m_flSpawnInvulnerability")
+    }
+
+    pub fn try_spawn_invulnerability(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPAWN_INVULNERABILITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_spawn_invulnerability(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_invulnerability(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_spawn_invulnerability(value), "CFuncShatterglass::m_flSpawnInvulnerability");
+    }
+
+    pub fn try_set_spawn_invulnerability(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPAWN_INVULNERABILITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_bBreakSilent`.
-    pub fn break_silent(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn break_silent(&self) -> bool {
+        crate::schema::expect_access(self.try_break_silent(), "CFuncShatterglass::m_bBreakSilent")
+    }
+
+    pub fn try_break_silent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BREAK_SILENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_break_silent(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_silent(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_break_silent(value), "CFuncShatterglass::m_bBreakSilent");
+    }
+
+    pub fn try_set_break_silent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BREAK_SILENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_bBreakShardless`.
-    pub fn break_shardless(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn break_shardless(&self) -> bool {
+        crate::schema::expect_access(self.try_break_shardless(), "CFuncShatterglass::m_bBreakShardless")
+    }
+
+    pub fn try_break_shardless(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BREAK_SHARDLESS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_break_shardless(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_shardless(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_break_shardless(value), "CFuncShatterglass::m_bBreakShardless");
+    }
+
+    pub fn try_set_break_shardless(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BREAK_SHARDLESS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_bBroken`.
-    pub fn broken(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn broken(&self) -> bool {
+        crate::schema::expect_access(self.try_broken(), "CFuncShatterglass::m_bBroken")
+    }
+
+    pub fn try_broken(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BROKEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_broken(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_broken(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_broken(value), "CFuncShatterglass::m_bBroken");
+    }
+
+    pub fn try_set_broken(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BROKEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_bGlassNavIgnore`.
-    pub fn glass_nav_ignore(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn glass_nav_ignore(&self) -> bool {
+        crate::schema::expect_access(self.try_glass_nav_ignore(), "CFuncShatterglass::m_bGlassNavIgnore")
+    }
+
+    pub fn try_glass_nav_ignore(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GLASS_NAV_IGNORE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_glass_nav_ignore(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glass_nav_ignore(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_glass_nav_ignore(value), "CFuncShatterglass::m_bGlassNavIgnore");
+    }
+
+    pub fn try_set_glass_nav_ignore(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GLASS_NAV_IGNORE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_bGlassInFrame`.
-    pub fn glass_in_frame(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn glass_in_frame(&self) -> bool {
+        crate::schema::expect_access(self.try_glass_in_frame(), "CFuncShatterglass::m_bGlassInFrame")
+    }
+
+    pub fn try_glass_in_frame(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GLASS_IN_FRAME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_glass_in_frame(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glass_in_frame(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_glass_in_frame(value), "CFuncShatterglass::m_bGlassInFrame");
+    }
+
+    pub fn try_set_glass_in_frame(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GLASS_IN_FRAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_bStartBroken`.
-    pub fn start_broken(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_broken(&self) -> bool {
+        crate::schema::expect_access(self.try_start_broken(), "CFuncShatterglass::m_bStartBroken")
+    }
+
+    pub fn try_start_broken(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_BROKEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_broken(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_broken(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_broken(value), "CFuncShatterglass::m_bStartBroken");
+    }
+
+    pub fn try_set_start_broken(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_BROKEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncShatterglass::m_iInitialDamageType`.
-    pub fn initial_damage_type(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_damage_type(&self) -> u8 {
+        crate::schema::expect_access(self.try_initial_damage_type(), "CFuncShatterglass::m_iInitialDamageType")
+    }
+
+    pub fn try_initial_damage_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_INITIAL_DAMAGE_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_initial_damage_type(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_damage_type(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_initial_damage_type(value), "CFuncShatterglass::m_iInitialDamageType");
+    }
+
+    pub fn try_set_initial_damage_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncShatterglass::m_szDamagePositioningEntityName01`.
-    pub fn damage_positioning_entity_name01(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_positioning_entity_name01(&self) -> String {
+        crate::schema::expect_access(self.try_damage_positioning_entity_name01(), "CFuncShatterglass::m_szDamagePositioningEntityName01")
+    }
+
+    pub fn try_damage_positioning_entity_name01(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME01;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_damage_positioning_entity_name01(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_positioning_entity_name01(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_damage_positioning_entity_name01(value), "CFuncShatterglass::m_szDamagePositioningEntityName01");
+    }
+
+    pub fn try_set_damage_positioning_entity_name01(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME01;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncShatterglass::m_szDamagePositioningEntityName02`.
-    pub fn damage_positioning_entity_name02(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_positioning_entity_name02(&self) -> String {
+        crate::schema::expect_access(self.try_damage_positioning_entity_name02(), "CFuncShatterglass::m_szDamagePositioningEntityName02")
+    }
+
+    pub fn try_damage_positioning_entity_name02(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME02;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_damage_positioning_entity_name02(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_positioning_entity_name02(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_damage_positioning_entity_name02(value), "CFuncShatterglass::m_szDamagePositioningEntityName02");
+    }
+
+    pub fn try_set_damage_positioning_entity_name02(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME02;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncShatterglass::m_szDamagePositioningEntityName03`.
-    pub fn damage_positioning_entity_name03(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_positioning_entity_name03(&self) -> String {
+        crate::schema::expect_access(self.try_damage_positioning_entity_name03(), "CFuncShatterglass::m_szDamagePositioningEntityName03")
+    }
+
+    pub fn try_damage_positioning_entity_name03(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME03;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_damage_positioning_entity_name03(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_positioning_entity_name03(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_damage_positioning_entity_name03(value), "CFuncShatterglass::m_szDamagePositioningEntityName03");
+    }
+
+    pub fn try_set_damage_positioning_entity_name03(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME03;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncShatterglass::m_szDamagePositioningEntityName04`.
-    pub fn damage_positioning_entity_name04(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_positioning_entity_name04(&self) -> String {
+        crate::schema::expect_access(self.try_damage_positioning_entity_name04(), "CFuncShatterglass::m_szDamagePositioningEntityName04")
+    }
+
+    pub fn try_damage_positioning_entity_name04(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME04;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_damage_positioning_entity_name04(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_positioning_entity_name04(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_damage_positioning_entity_name04(value), "CFuncShatterglass::m_szDamagePositioningEntityName04");
+    }
+
+    pub fn try_set_damage_positioning_entity_name04(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME04;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -268,18 +458,33 @@ impl CFuncShatterglass {
     }
 
     /// `CFuncShatterglass::m_iSurfaceType`.
-    pub fn surface_type(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn surface_type(&self) -> u8 {
+        crate::schema::expect_access(self.try_surface_type(), "CFuncShatterglass::m_iSurfaceType")
+    }
+
+    pub fn try_surface_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_SURFACE_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_surface_type(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_surface_type(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_surface_type(value), "CFuncShatterglass::m_iSurfaceType");
+    }
+
+    pub fn try_set_surface_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_SURFACE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncShatterglass::m_hMaterialDamageBase`.
-    pub fn material_damage_base(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn material_damage_base(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_material_damage_base(), "CFuncShatterglass::m_hMaterialDamageBase")
+    }
+
+    pub fn try_material_damage_base(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MATERIAL_DAMAGE_BASE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }

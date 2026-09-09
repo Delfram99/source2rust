@@ -29,56 +29,106 @@ impl CSmokeGrenadeProjectile {
     }
 
     /// `CSmokeGrenadeProjectile::m_nSmokeEffectTickBegin`.
-    pub fn smoke_effect_tick_begin(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn smoke_effect_tick_begin(&self) -> i32 {
+        crate::schema::expect_access(self.try_smoke_effect_tick_begin(), "CSmokeGrenadeProjectile::m_nSmokeEffectTickBegin")
+    }
+
+    pub fn try_smoke_effect_tick_begin(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SMOKE_EFFECT_TICK_BEGIN;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_smoke_effect_tick_begin(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_smoke_effect_tick_begin(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_smoke_effect_tick_begin(value), "CSmokeGrenadeProjectile::m_nSmokeEffectTickBegin");
+    }
+
+    pub fn try_set_smoke_effect_tick_begin(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SMOKE_EFFECT_TICK_BEGIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_bDidSmokeEffect`.
-    pub fn did_smoke_effect(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn did_smoke_effect(&self) -> bool {
+        crate::schema::expect_access(self.try_did_smoke_effect(), "CSmokeGrenadeProjectile::m_bDidSmokeEffect")
+    }
+
+    pub fn try_did_smoke_effect(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DID_SMOKE_EFFECT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_did_smoke_effect(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_did_smoke_effect(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_did_smoke_effect(value), "CSmokeGrenadeProjectile::m_bDidSmokeEffect");
+    }
+
+    pub fn try_set_did_smoke_effect(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DID_SMOKE_EFFECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_nRandomSeed`.
-    pub fn random_seed(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn random_seed(&self) -> i32 {
+        crate::schema::expect_access(self.try_random_seed(), "CSmokeGrenadeProjectile::m_nRandomSeed")
+    }
+
+    pub fn try_random_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RANDOM_SEED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_random_seed(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_random_seed(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_random_seed(value), "CSmokeGrenadeProjectile::m_nRandomSeed");
+    }
+
+    pub fn try_set_random_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RANDOM_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_vSmokeColor`.
-    pub fn smoke_color(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn smoke_color(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_smoke_color(), "CSmokeGrenadeProjectile::m_vSmokeColor")
+    }
+
+    pub fn try_smoke_color(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SMOKE_COLOR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_smoke_color(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_smoke_color(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_smoke_color(value), "CSmokeGrenadeProjectile::m_vSmokeColor");
+    }
+
+    pub fn try_set_smoke_color(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SMOKE_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSmokeGrenadeProjectile::m_vSmokeDetonationPos`.
-    pub fn smoke_detonation_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn smoke_detonation_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_smoke_detonation_pos(), "CSmokeGrenadeProjectile::m_vSmokeDetonationPos")
+    }
+
+    pub fn try_smoke_detonation_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SMOKE_DETONATION_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_smoke_detonation_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_smoke_detonation_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_smoke_detonation_pos(value), "CSmokeGrenadeProjectile::m_vSmokeDetonationPos");
+    }
+
+    pub fn try_set_smoke_detonation_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SMOKE_DETONATION_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -90,67 +140,127 @@ impl CSmokeGrenadeProjectile {
     }
 
     /// `CSmokeGrenadeProjectile::m_nVoxelFrameDataSize`.
-    pub fn voxel_frame_data_size(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn voxel_frame_data_size(&self) -> i32 {
+        crate::schema::expect_access(self.try_voxel_frame_data_size(), "CSmokeGrenadeProjectile::m_nVoxelFrameDataSize")
+    }
+
+    pub fn try_voxel_frame_data_size(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VOXEL_FRAME_DATA_SIZE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_voxel_frame_data_size(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_voxel_frame_data_size(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_voxel_frame_data_size(value), "CSmokeGrenadeProjectile::m_nVoxelFrameDataSize");
+    }
+
+    pub fn try_set_voxel_frame_data_size(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VOXEL_FRAME_DATA_SIZE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_nVoxelUpdate`.
-    pub fn voxel_update(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn voxel_update(&self) -> i32 {
+        crate::schema::expect_access(self.try_voxel_update(), "CSmokeGrenadeProjectile::m_nVoxelUpdate")
+    }
+
+    pub fn try_voxel_update(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VOXEL_UPDATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_voxel_update(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_voxel_update(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_voxel_update(value), "CSmokeGrenadeProjectile::m_nVoxelUpdate");
+    }
+
+    pub fn try_set_voxel_update(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VOXEL_UPDATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_flLastBounce`.
-    pub fn last_bounce(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_bounce(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_bounce(), "CSmokeGrenadeProjectile::m_flLastBounce")
+    }
+
+    pub fn try_last_bounce(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_BOUNCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_bounce(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_bounce(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_bounce(value), "CSmokeGrenadeProjectile::m_flLastBounce");
+    }
+
+    pub fn try_set_last_bounce(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_BOUNCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_fllastSimulationTime`.
-    pub fn fllast_simulation_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fllast_simulation_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_fllast_simulation_time(), "CSmokeGrenadeProjectile::m_fllastSimulationTime")
+    }
+
+    pub fn try_fllast_simulation_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FLLAST_SIMULATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fllast_simulation_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fllast_simulation_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fllast_simulation_time(value), "CSmokeGrenadeProjectile::m_fllastSimulationTime");
+    }
+
+    pub fn try_set_fllast_simulation_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FLLAST_SIMULATION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_bExplodeFromInferno`.
-    pub fn explode_from_inferno(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn explode_from_inferno(&self) -> bool {
+        crate::schema::expect_access(self.try_explode_from_inferno(), "CSmokeGrenadeProjectile::m_bExplodeFromInferno")
+    }
+
+    pub fn try_explode_from_inferno(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXPLODE_FROM_INFERNO;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_explode_from_inferno(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explode_from_inferno(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_explode_from_inferno(value), "CSmokeGrenadeProjectile::m_bExplodeFromInferno");
+    }
+
+    pub fn try_set_explode_from_inferno(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXPLODE_FROM_INFERNO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSmokeGrenadeProjectile::m_bDidGroundScorch`.
-    pub fn did_ground_scorch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn did_ground_scorch(&self) -> bool {
+        crate::schema::expect_access(self.try_did_ground_scorch(), "CSmokeGrenadeProjectile::m_bDidGroundScorch")
+    }
+
+    pub fn try_did_ground_scorch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DID_GROUND_SCORCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_did_ground_scorch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_did_ground_scorch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_did_ground_scorch(value), "CSmokeGrenadeProjectile::m_bDidGroundScorch");
+    }
+
+    pub fn try_set_did_ground_scorch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DID_GROUND_SCORCH;
         self.object().set_bool(field.class, field.field, value, true)
     }

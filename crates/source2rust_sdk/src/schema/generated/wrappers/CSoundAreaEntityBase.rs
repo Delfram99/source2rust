@@ -29,34 +29,64 @@ impl CSoundAreaEntityBase {
     }
 
     /// `CSoundAreaEntityBase::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CSoundAreaEntityBase::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CSoundAreaEntityBase::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundAreaEntityBase::m_iszSoundAreaType`.
-    pub fn sound_area_type(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_area_type(&self) -> String {
+        crate::schema::expect_access(self.try_sound_area_type(), "CSoundAreaEntityBase::m_iszSoundAreaType")
+    }
+
+    pub fn try_sound_area_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_AREA_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_area_type(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_area_type(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_area_type(value), "CSoundAreaEntityBase::m_iszSoundAreaType");
+    }
+
+    pub fn try_set_sound_area_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_AREA_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundAreaEntityBase::m_vPos`.
-    pub fn pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pos(), "CSoundAreaEntityBase::m_vPos")
+    }
+
+    pub fn try_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pos(value), "CSoundAreaEntityBase::m_vPos");
+    }
+
+    pub fn try_set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

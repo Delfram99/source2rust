@@ -41,34 +41,64 @@ impl CRagdollProp {
     }
 
     /// `CRagdollProp::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CRagdollProp::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CRagdollProp::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_massScale`.
-    pub fn mass_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn mass_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_mass_scale(), "CRagdollProp::m_massScale")
+    }
+
+    pub fn try_mass_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mass_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_mass_scale(value), "CRagdollProp::m_massScale");
+    }
+
+    pub fn try_set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_buoyancyScale`.
-    pub fn buoyancy_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn buoyancy_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_buoyancy_scale(), "CRagdollProp::m_buoyancyScale")
+    }
+
+    pub fn try_buoyancy_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BUOYANCY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_buoyancy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_buoyancy_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_buoyancy_scale(value), "CRagdollProp::m_buoyancyScale");
+    }
+
+    pub fn try_set_buoyancy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BUOYANCY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -92,78 +122,148 @@ impl CRagdollProp {
     }
 
     /// `CRagdollProp::m_lastUpdateTickCount`.
-    pub fn last_update_tick_count(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_update_tick_count(&self) -> u32 {
+        crate::schema::expect_access(self.try_last_update_tick_count(), "CRagdollProp::m_lastUpdateTickCount")
+    }
+
+    pub fn try_last_update_tick_count(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::LAST_UPDATE_TICK_COUNT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_update_tick_count(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_update_tick_count(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_last_update_tick_count(value), "CRagdollProp::m_lastUpdateTickCount");
+    }
+
+    pub fn try_set_last_update_tick_count(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_UPDATE_TICK_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollProp::m_allAsleep`.
-    pub fn all_asleep(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn all_asleep(&self) -> bool {
+        crate::schema::expect_access(self.try_all_asleep(), "CRagdollProp::m_allAsleep")
+    }
+
+    pub fn try_all_asleep(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ALL_ASLEEP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_all_asleep(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_all_asleep(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_all_asleep(value), "CRagdollProp::m_allAsleep");
+    }
+
+    pub fn try_set_all_asleep(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ALL_ASLEEP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_bFirstCollisionAfterLaunch`.
-    pub fn first_collision_after_launch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn first_collision_after_launch(&self) -> bool {
+        crate::schema::expect_access(self.try_first_collision_after_launch(), "CRagdollProp::m_bFirstCollisionAfterLaunch")
+    }
+
+    pub fn try_first_collision_after_launch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_COLLISION_AFTER_LAUNCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_first_collision_after_launch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_first_collision_after_launch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_first_collision_after_launch(value), "CRagdollProp::m_bFirstCollisionAfterLaunch");
+    }
+
+    pub fn try_set_first_collision_after_launch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_COLLISION_AFTER_LAUNCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_nNavObstacleType`.
-    pub fn nav_obstacle_type(&self) -> Result<crate::schema::enums::INavObstacleNavObstacleType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn nav_obstacle_type(&self) -> crate::schema::enums::INavObstacleNavObstacleType_t {
+        crate::schema::expect_access(self.try_nav_obstacle_type(), "CRagdollProp::m_nNavObstacleType")
+    }
+
+    pub fn try_nav_obstacle_type(&self) -> Result<crate::schema::enums::INavObstacleNavObstacleType_t, crate::ApiError> {
         let field = &fields::N_NAV_OBSTACLE_TYPE;
         <crate::schema::enums::INavObstacleNavObstacleType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_nav_obstacle_type(&self, value: crate::schema::enums::INavObstacleNavObstacleType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_nav_obstacle_type(&self, value: crate::schema::enums::INavObstacleNavObstacleType_t) {
+        crate::schema::expect_access(self.try_set_nav_obstacle_type(value), "CRagdollProp::m_nNavObstacleType");
+    }
+
+    pub fn try_set_nav_obstacle_type(&self, value: crate::schema::enums::INavObstacleNavObstacleType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_NAV_OBSTACLE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollProp::m_bUpdateNavWhenMoving`.
-    pub fn update_nav_when_moving(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn update_nav_when_moving(&self) -> bool {
+        crate::schema::expect_access(self.try_update_nav_when_moving(), "CRagdollProp::m_bUpdateNavWhenMoving")
+    }
+
+    pub fn try_update_nav_when_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UPDATE_NAV_WHEN_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_update_nav_when_moving(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_update_nav_when_moving(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_update_nav_when_moving(value), "CRagdollProp::m_bUpdateNavWhenMoving");
+    }
+
+    pub fn try_set_update_nav_when_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UPDATE_NAV_WHEN_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_bForceNavObstacleCut`.
-    pub fn force_nav_obstacle_cut(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_nav_obstacle_cut(&self) -> bool {
+        crate::schema::expect_access(self.try_force_nav_obstacle_cut(), "CRagdollProp::m_bForceNavObstacleCut")
+    }
+
+    pub fn try_force_nav_obstacle_cut(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NAV_OBSTACLE_CUT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_nav_obstacle_cut(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_nav_obstacle_cut(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_nav_obstacle_cut(value), "CRagdollProp::m_bForceNavObstacleCut");
+    }
+
+    pub fn try_set_force_nav_obstacle_cut(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NAV_OBSTACLE_CUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_bAttachedToReferenceFrame`.
-    pub fn attached_to_reference_frame(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn attached_to_reference_frame(&self) -> bool {
+        crate::schema::expect_access(self.try_attached_to_reference_frame(), "CRagdollProp::m_bAttachedToReferenceFrame")
+    }
+
+    pub fn try_attached_to_reference_frame(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACHED_TO_REFERENCE_FRAME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_attached_to_reference_frame(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attached_to_reference_frame(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_attached_to_reference_frame(value), "CRagdollProp::m_bAttachedToReferenceFrame");
+    }
+
+    pub fn try_set_attached_to_reference_frame(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACHED_TO_REFERENCE_FRAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -174,9 +274,14 @@ impl CRagdollProp {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_damage_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_entity(value), "CRagdollProp::m_hDamageEntity");
+    }
+
+    pub fn try_set_damage_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_DAMAGE_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_hKiller`.
@@ -185,9 +290,14 @@ impl CRagdollProp {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_killer(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_killer(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_killer(value), "CRagdollProp::m_hKiller");
+    }
+
+    pub fn try_set_killer(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_KILLER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_hPhysicsAttacker`.
@@ -196,139 +306,264 @@ impl CRagdollProp {
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_physics_attacker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_physics_attacker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_physics_attacker(value), "CRagdollProp::m_hPhysicsAttacker");
+    }
+
+    pub fn try_set_physics_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PHYSICS_ATTACKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_flLastPhysicsInfluenceTime`.
-    pub fn last_physics_influence_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_physics_influence_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_physics_influence_time(), "CRagdollProp::m_flLastPhysicsInfluenceTime")
+    }
+
+    pub fn try_last_physics_influence_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_physics_influence_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_physics_influence_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_physics_influence_time(value), "CRagdollProp::m_flLastPhysicsInfluenceTime");
+    }
+
+    pub fn try_set_last_physics_influence_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_flFadeOutStartTime`.
-    pub fn fade_out_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_out_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_out_start_time(), "CRagdollProp::m_flFadeOutStartTime")
+    }
+
+    pub fn try_fade_out_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_out_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_out_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_out_start_time(value), "CRagdollProp::m_flFadeOutStartTime");
+    }
+
+    pub fn try_set_fade_out_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_flFadeTime`.
-    pub fn fade_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_time(), "CRagdollProp::m_flFadeTime")
+    }
+
+    pub fn try_fade_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_time(value), "CRagdollProp::m_flFadeTime");
+    }
+
+    pub fn try_set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_vecLastOrigin`.
-    pub fn last_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn last_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_last_origin(), "CRagdollProp::m_vecLastOrigin")
+    }
+
+    pub fn try_last_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_last_origin(value), "CRagdollProp::m_vecLastOrigin");
+    }
+
+    pub fn try_set_last_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollProp::m_flAwakeTime`.
-    pub fn awake_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn awake_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_awake_time(), "CRagdollProp::m_flAwakeTime")
+    }
+
+    pub fn try_awake_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AWAKE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_awake_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_awake_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_awake_time(value), "CRagdollProp::m_flAwakeTime");
+    }
+
+    pub fn try_set_awake_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AWAKE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_flLastOriginChangeTime`.
-    pub fn last_origin_change_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_origin_change_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_origin_change_time(), "CRagdollProp::m_flLastOriginChangeTime")
+    }
+
+    pub fn try_last_origin_change_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ORIGIN_CHANGE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_origin_change_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_origin_change_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_origin_change_time(value), "CRagdollProp::m_flLastOriginChangeTime");
+    }
+
+    pub fn try_set_last_origin_change_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ORIGIN_CHANGE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_strOriginClassName`.
-    pub fn origin_class_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn origin_class_name(&self) -> String {
+        crate::schema::expect_access(self.try_origin_class_name(), "CRagdollProp::m_strOriginClassName")
+    }
+
+    pub fn try_origin_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ORIGIN_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_origin_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_origin_class_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_origin_class_name(value), "CRagdollProp::m_strOriginClassName");
+    }
+
+    pub fn try_set_origin_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ORIGIN_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CRagdollProp::m_strSourceClassName`.
-    pub fn source_class_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn source_class_name(&self) -> String {
+        crate::schema::expect_access(self.try_source_class_name(), "CRagdollProp::m_strSourceClassName")
+    }
+
+    pub fn try_source_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_SOURCE_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_source_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_class_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_source_class_name(value), "CRagdollProp::m_strSourceClassName");
+    }
+
+    pub fn try_set_source_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_SOURCE_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CRagdollProp::m_bHasBeenPhysgunned`.
-    pub fn has_been_physgunned(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_been_physgunned(&self) -> bool {
+        crate::schema::expect_access(self.try_has_been_physgunned(), "CRagdollProp::m_bHasBeenPhysgunned")
+    }
+
+    pub fn try_has_been_physgunned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_BEEN_PHYSGUNNED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_been_physgunned(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_been_physgunned(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_been_physgunned(value), "CRagdollProp::m_bHasBeenPhysgunned");
+    }
+
+    pub fn try_set_has_been_physgunned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_BEEN_PHYSGUNNED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_bAllowStretch`.
-    pub fn allow_stretch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_stretch(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_stretch(), "CRagdollProp::m_bAllowStretch")
+    }
+
+    pub fn try_allow_stretch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_STRETCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_stretch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_stretch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_stretch(value), "CRagdollProp::m_bAllowStretch");
+    }
+
+    pub fn try_set_allow_stretch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_STRETCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_flBlendWeight`.
-    pub fn blend_weight(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn blend_weight(&self) -> f32 {
+        crate::schema::expect_access(self.try_blend_weight(), "CRagdollProp::m_flBlendWeight")
+    }
+
+    pub fn try_blend_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLEND_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_blend_weight(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blend_weight(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_blend_weight(value), "CRagdollProp::m_flBlendWeight");
+    }
+
+    pub fn try_set_blend_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLEND_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollProp::m_flDefaultFadeScale`.
-    pub fn default_fade_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn default_fade_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_default_fade_scale(), "CRagdollProp::m_flDefaultFadeScale")
+    }
+
+    pub fn try_default_fade_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_default_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_fade_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_default_fade_scale(value), "CRagdollProp::m_flDefaultFadeScale");
+    }
+
+    pub fn try_set_default_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -346,12 +581,22 @@ impl CRagdollProp {
     }
 
     /// `CRagdollProp::m_bShouldDeleteActivationRecord`.
-    pub fn should_delete_activation_record(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn should_delete_activation_record(&self) -> bool {
+        crate::schema::expect_access(self.try_should_delete_activation_record(), "CRagdollProp::m_bShouldDeleteActivationRecord")
+    }
+
+    pub fn try_should_delete_activation_record(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ACTIVATION_RECORD;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_should_delete_activation_record(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_should_delete_activation_record(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_delete_activation_record(value), "CRagdollProp::m_bShouldDeleteActivationRecord");
+    }
+
+    pub fn try_set_should_delete_activation_record(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ACTIVATION_RECORD;
         self.object().set_bool(field.class, field.field, value, true)
     }

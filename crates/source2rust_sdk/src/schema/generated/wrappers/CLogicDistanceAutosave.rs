@@ -29,67 +29,127 @@ impl CLogicDistanceAutosave {
     }
 
     /// `CLogicDistanceAutosave::m_iszTargetEntity`.
-    pub fn target_entity(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target_entity(&self) -> String {
+        crate::schema::expect_access(self.try_target_entity(), "CLogicDistanceAutosave::m_iszTargetEntity")
+    }
+
+    pub fn try_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target_entity(value), "CLogicDistanceAutosave::m_iszTargetEntity");
+    }
+
+    pub fn try_set_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicDistanceAutosave::m_flDistanceToPlayer`.
-    pub fn distance_to_player(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_to_player(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance_to_player(), "CLogicDistanceAutosave::m_flDistanceToPlayer")
+    }
+
+    pub fn try_distance_to_player(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_PLAYER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance_to_player(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_to_player(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance_to_player(value), "CLogicDistanceAutosave::m_flDistanceToPlayer");
+    }
+
+    pub fn try_set_distance_to_player(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_PLAYER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicDistanceAutosave::m_bForceNewLevelUnit`.
-    pub fn force_new_level_unit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_new_level_unit(&self) -> bool {
+        crate::schema::expect_access(self.try_force_new_level_unit(), "CLogicDistanceAutosave::m_bForceNewLevelUnit")
+    }
+
+    pub fn try_force_new_level_unit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_new_level_unit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_new_level_unit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_new_level_unit(value), "CLogicDistanceAutosave::m_bForceNewLevelUnit");
+    }
+
+    pub fn try_set_force_new_level_unit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicDistanceAutosave::m_bCheckCough`.
-    pub fn check_cough(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn check_cough(&self) -> bool {
+        crate::schema::expect_access(self.try_check_cough(), "CLogicDistanceAutosave::m_bCheckCough")
+    }
+
+    pub fn try_check_cough(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CHECK_COUGH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_check_cough(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_check_cough(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_check_cough(value), "CLogicDistanceAutosave::m_bCheckCough");
+    }
+
+    pub fn try_set_check_cough(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CHECK_COUGH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicDistanceAutosave::m_bThinkDangerous`.
-    pub fn think_dangerous(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn think_dangerous(&self) -> bool {
+        crate::schema::expect_access(self.try_think_dangerous(), "CLogicDistanceAutosave::m_bThinkDangerous")
+    }
+
+    pub fn try_think_dangerous(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_THINK_DANGEROUS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_think_dangerous(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_think_dangerous(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_think_dangerous(value), "CLogicDistanceAutosave::m_bThinkDangerous");
+    }
+
+    pub fn try_set_think_dangerous(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_THINK_DANGEROUS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicDistanceAutosave::m_flDangerousTime`.
-    pub fn dangerous_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dangerous_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_dangerous_time(), "CLogicDistanceAutosave::m_flDangerousTime")
+    }
+
+    pub fn try_dangerous_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DANGEROUS_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dangerous_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dangerous_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dangerous_time(value), "CLogicDistanceAutosave::m_flDangerousTime");
+    }
+
+    pub fn try_set_dangerous_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DANGEROUS_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

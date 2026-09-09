@@ -24,23 +24,43 @@ impl WeaponPurchaseCount_t {
     }
 
     /// `WeaponPurchaseCount_t::m_nItemDefIndex`.
-    pub fn item_def_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn item_def_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_item_def_index(), "WeaponPurchaseCount_t::m_nItemDefIndex")
+    }
+
+    pub fn try_item_def_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_ITEM_DEF_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_item_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_item_def_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_item_def_index(value), "WeaponPurchaseCount_t::m_nItemDefIndex");
+    }
+
+    pub fn try_set_item_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_ITEM_DEF_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `WeaponPurchaseCount_t::m_nCount`.
-    pub fn count(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn count(&self) -> u16 {
+        crate::schema::expect_access(self.try_count(), "WeaponPurchaseCount_t::m_nCount")
+    }
+
+    pub fn try_count(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_COUNT;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_count(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_count(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_count(value), "WeaponPurchaseCount_t::m_nCount");
+    }
+
+    pub fn try_set_count(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -29,276 +29,526 @@ impl CPointCamera {
     }
 
     /// `CPointCamera::m_FOV`.
-    pub fn fov(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fov(&self) -> f32 {
+        crate::schema::expect_access(self.try_fov(), "CPointCamera::m_FOV")
+    }
+
+    pub fn try_fov(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FOV;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fov(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fov(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fov(value), "CPointCamera::m_FOV");
+    }
+
+    pub fn try_set_fov(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FOV;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_Resolution`.
-    pub fn resolution(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn resolution(&self) -> f32 {
+        crate::schema::expect_access(self.try_resolution(), "CPointCamera::m_Resolution")
+    }
+
+    pub fn try_resolution(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RESOLUTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_resolution(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_resolution(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_resolution(value), "CPointCamera::m_Resolution");
+    }
+
+    pub fn try_set_resolution(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RESOLUTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bFogEnable`.
-    pub fn fog_enable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_enable(&self) -> bool {
+        crate::schema::expect_access(self.try_fog_enable(), "CPointCamera::m_bFogEnable")
+    }
+
+    pub fn try_fog_enable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FOG_ENABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fog_enable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_enable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fog_enable(value), "CPointCamera::m_bFogEnable");
+    }
+
+    pub fn try_set_fog_enable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FOG_ENABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_FogColor`.
-    pub fn fog_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_fog_color(), "CPointCamera::m_FogColor")
+    }
+
+    pub fn try_fog_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::FOG_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fog_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_fog_color(value), "CPointCamera::m_FogColor");
+    }
+
+    pub fn try_set_fog_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::FOG_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointCamera::m_flFogStart`.
-    pub fn fog_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_start(), "CPointCamera::m_flFogStart")
+    }
+
+    pub fn try_fog_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_start(value), "CPointCamera::m_flFogStart");
+    }
+
+    pub fn try_set_fog_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flFogEnd`.
-    pub fn fog_end(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_end(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_end(), "CPointCamera::m_flFogEnd")
+    }
+
+    pub fn try_fog_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_END;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_end(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_end(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_end(value), "CPointCamera::m_flFogEnd");
+    }
+
+    pub fn try_set_fog_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flFogMaxDensity`.
-    pub fn fog_max_density(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_max_density(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_max_density(), "CPointCamera::m_flFogMaxDensity")
+    }
+
+    pub fn try_fog_max_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_max_density(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_max_density(value), "CPointCamera::m_flFogMaxDensity");
+    }
+
+    pub fn try_set_fog_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CPointCamera::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CPointCamera::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bUseScreenAspectRatio`.
-    pub fn use_screen_aspect_ratio(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_screen_aspect_ratio(&self) -> bool {
+        crate::schema::expect_access(self.try_use_screen_aspect_ratio(), "CPointCamera::m_bUseScreenAspectRatio")
+    }
+
+    pub fn try_use_screen_aspect_ratio(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_SCREEN_ASPECT_RATIO;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_screen_aspect_ratio(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_screen_aspect_ratio(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_screen_aspect_ratio(value), "CPointCamera::m_bUseScreenAspectRatio");
+    }
+
+    pub fn try_set_use_screen_aspect_ratio(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_SCREEN_ASPECT_RATIO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flAspectRatio`.
-    pub fn aspect_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn aspect_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_aspect_ratio(), "CPointCamera::m_flAspectRatio")
+    }
+
+    pub fn try_aspect_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ASPECT_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_aspect_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_aspect_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_aspect_ratio(value), "CPointCamera::m_flAspectRatio");
+    }
+
+    pub fn try_set_aspect_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ASPECT_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bNoSky`.
-    pub fn no_sky(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_sky(&self) -> bool {
+        crate::schema::expect_access(self.try_no_sky(), "CPointCamera::m_bNoSky")
+    }
+
+    pub fn try_no_sky(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_SKY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_sky(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_sky(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_sky(value), "CPointCamera::m_bNoSky");
+    }
+
+    pub fn try_set_no_sky(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_SKY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_fBrightness`.
-    pub fn brightness(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness(), "CPointCamera::m_fBrightness")
+    }
+
+    pub fn try_brightness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_BRIGHTNESS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness(value), "CPointCamera::m_fBrightness");
+    }
+
+    pub fn try_set_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_BRIGHTNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flZFar`.
-    pub fn z_far(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn z_far(&self) -> f32 {
+        crate::schema::expect_access(self.try_z_far(), "CPointCamera::m_flZFar")
+    }
+
+    pub fn try_z_far(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_Z_FAR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_z_far(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_z_far(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_z_far(value), "CPointCamera::m_flZFar");
+    }
+
+    pub fn try_set_z_far(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_Z_FAR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flZNear`.
-    pub fn z_near(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn z_near(&self) -> f32 {
+        crate::schema::expect_access(self.try_z_near(), "CPointCamera::m_flZNear")
+    }
+
+    pub fn try_z_near(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_Z_NEAR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_z_near(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_z_near(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_z_near(value), "CPointCamera::m_flZNear");
+    }
+
+    pub fn try_set_z_near(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_Z_NEAR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bCanHLTVUse`.
-    pub fn can_hltv_use(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn can_hltv_use(&self) -> bool {
+        crate::schema::expect_access(self.try_can_hltv_use(), "CPointCamera::m_bCanHLTVUse")
+    }
+
+    pub fn try_can_hltv_use(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_HLTV_USE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_can_hltv_use(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_can_hltv_use(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_can_hltv_use(value), "CPointCamera::m_bCanHLTVUse");
+    }
+
+    pub fn try_set_can_hltv_use(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_HLTV_USE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bAlignWithParent`.
-    pub fn align_with_parent(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn align_with_parent(&self) -> bool {
+        crate::schema::expect_access(self.try_align_with_parent(), "CPointCamera::m_bAlignWithParent")
+    }
+
+    pub fn try_align_with_parent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALIGN_WITH_PARENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_align_with_parent(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_align_with_parent(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_align_with_parent(value), "CPointCamera::m_bAlignWithParent");
+    }
+
+    pub fn try_set_align_with_parent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALIGN_WITH_PARENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bDofEnabled`.
-    pub fn dof_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn dof_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_dof_enabled(), "CPointCamera::m_bDofEnabled")
+    }
+
+    pub fn try_dof_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DOF_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_dof_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dof_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_dof_enabled(value), "CPointCamera::m_bDofEnabled");
+    }
+
+    pub fn try_set_dof_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DOF_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flDofNearBlurry`.
-    pub fn dof_near_blurry(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dof_near_blurry(&self) -> f32 {
+        crate::schema::expect_access(self.try_dof_near_blurry(), "CPointCamera::m_flDofNearBlurry")
+    }
+
+    pub fn try_dof_near_blurry(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_BLURRY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dof_near_blurry(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dof_near_blurry(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dof_near_blurry(value), "CPointCamera::m_flDofNearBlurry");
+    }
+
+    pub fn try_set_dof_near_blurry(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_BLURRY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flDofNearCrisp`.
-    pub fn dof_near_crisp(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dof_near_crisp(&self) -> f32 {
+        crate::schema::expect_access(self.try_dof_near_crisp(), "CPointCamera::m_flDofNearCrisp")
+    }
+
+    pub fn try_dof_near_crisp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_CRISP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dof_near_crisp(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dof_near_crisp(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dof_near_crisp(value), "CPointCamera::m_flDofNearCrisp");
+    }
+
+    pub fn try_set_dof_near_crisp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_CRISP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flDofFarCrisp`.
-    pub fn dof_far_crisp(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dof_far_crisp(&self) -> f32 {
+        crate::schema::expect_access(self.try_dof_far_crisp(), "CPointCamera::m_flDofFarCrisp")
+    }
+
+    pub fn try_dof_far_crisp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_FAR_CRISP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dof_far_crisp(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dof_far_crisp(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dof_far_crisp(value), "CPointCamera::m_flDofFarCrisp");
+    }
+
+    pub fn try_set_dof_far_crisp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_FAR_CRISP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flDofFarBlurry`.
-    pub fn dof_far_blurry(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dof_far_blurry(&self) -> f32 {
+        crate::schema::expect_access(self.try_dof_far_blurry(), "CPointCamera::m_flDofFarBlurry")
+    }
+
+    pub fn try_dof_far_blurry(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_FAR_BLURRY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dof_far_blurry(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dof_far_blurry(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dof_far_blurry(value), "CPointCamera::m_flDofFarBlurry");
+    }
+
+    pub fn try_set_dof_far_blurry(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_FAR_BLURRY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_flDofTiltToGround`.
-    pub fn dof_tilt_to_ground(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dof_tilt_to_ground(&self) -> f32 {
+        crate::schema::expect_access(self.try_dof_tilt_to_ground(), "CPointCamera::m_flDofTiltToGround")
+    }
+
+    pub fn try_dof_tilt_to_ground(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_TILT_TO_GROUND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dof_tilt_to_ground(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dof_tilt_to_ground(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dof_tilt_to_ground(value), "CPointCamera::m_flDofTiltToGround");
+    }
+
+    pub fn try_set_dof_tilt_to_ground(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_TILT_TO_GROUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_TargetFOV`.
-    pub fn target_fov(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn target_fov(&self) -> f32 {
+        crate::schema::expect_access(self.try_target_fov(), "CPointCamera::m_TargetFOV")
+    }
+
+    pub fn try_target_fov(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TARGET_FOV;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_target_fov(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_fov(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_target_fov(value), "CPointCamera::m_TargetFOV");
+    }
+
+    pub fn try_set_target_fov(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_FOV;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_DegreesPerSecond`.
-    pub fn degrees_per_second(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn degrees_per_second(&self) -> f32 {
+        crate::schema::expect_access(self.try_degrees_per_second(), "CPointCamera::m_DegreesPerSecond")
+    }
+
+    pub fn try_degrees_per_second(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DEGREES_PER_SECOND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_degrees_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_degrees_per_second(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_degrees_per_second(value), "CPointCamera::m_DegreesPerSecond");
+    }
+
+    pub fn try_set_degrees_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DEGREES_PER_SECOND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointCamera::m_bIsOn`.
-    pub fn is_on(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_on(&self) -> bool {
+        crate::schema::expect_access(self.try_is_on(), "CPointCamera::m_bIsOn")
+    }
+
+    pub fn try_is_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ON;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_on(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_on(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_on(value), "CPointCamera::m_bIsOn");
+    }
+
+    pub fn try_set_is_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ON;
         self.object().set_bool(field.class, field.field, value, true)
     }

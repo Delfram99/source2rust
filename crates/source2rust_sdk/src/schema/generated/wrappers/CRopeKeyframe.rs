@@ -29,183 +29,348 @@ impl CRopeKeyframe {
     }
 
     /// `CRopeKeyframe::m_RopeFlags`.
-    pub fn rope_flags(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn rope_flags(&self) -> u16 {
+        crate::schema::expect_access(self.try_rope_flags(), "CRopeKeyframe::m_RopeFlags")
+    }
+
+    pub fn try_rope_flags(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::ROPE_FLAGS;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rope_flags(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rope_flags(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_rope_flags(value), "CRopeKeyframe::m_RopeFlags");
+    }
+
+    pub fn try_set_rope_flags(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::ROPE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_iNextLinkName`.
-    pub fn next_link_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn next_link_name(&self) -> String {
+        crate::schema::expect_access(self.try_next_link_name(), "CRopeKeyframe::m_iNextLinkName")
+    }
+
+    pub fn try_next_link_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_NEXT_LINK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_next_link_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_link_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_next_link_name(value), "CRopeKeyframe::m_iNextLinkName");
+    }
+
+    pub fn try_set_next_link_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_NEXT_LINK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CRopeKeyframe::m_Slack`.
-    pub fn slack(&self) -> Result<i16, crate::ApiError> {
+    #[track_caller]
+    pub fn slack(&self) -> i16 {
+        crate::schema::expect_access(self.try_slack(), "CRopeKeyframe::m_Slack")
+    }
+
+    pub fn try_slack(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::SLACK;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_slack(&self, value: i16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_slack(&self, value: i16) {
+        crate::schema::expect_access(self.try_set_slack(value), "CRopeKeyframe::m_Slack");
+    }
+
+    pub fn try_set_slack(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::SLACK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_Width`.
-    pub fn width(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn width(&self) -> f32 {
+        crate::schema::expect_access(self.try_width(), "CRopeKeyframe::m_Width")
+    }
+
+    pub fn try_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_width(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_width(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_width(value), "CRopeKeyframe::m_Width");
+    }
+
+    pub fn try_set_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_TextureScale`.
-    pub fn texture_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn texture_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_texture_scale(), "CRopeKeyframe::m_TextureScale")
+    }
+
+    pub fn try_texture_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TEXTURE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_texture_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_texture_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_texture_scale(value), "CRopeKeyframe::m_TextureScale");
+    }
+
+    pub fn try_set_texture_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TEXTURE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_nSegments`.
-    pub fn segments(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn segments(&self) -> u8 {
+        crate::schema::expect_access(self.try_segments(), "CRopeKeyframe::m_nSegments")
+    }
+
+    pub fn try_segments(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_SEGMENTS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_segments(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_segments(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_segments(value), "CRopeKeyframe::m_nSegments");
+    }
+
+    pub fn try_set_segments(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_SEGMENTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_bConstrainBetweenEndpoints`.
-    pub fn constrain_between_endpoints(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn constrain_between_endpoints(&self) -> bool {
+        crate::schema::expect_access(self.try_constrain_between_endpoints(), "CRopeKeyframe::m_bConstrainBetweenEndpoints")
+    }
+
+    pub fn try_constrain_between_endpoints(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONSTRAIN_BETWEEN_ENDPOINTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_constrain_between_endpoints(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_constrain_between_endpoints(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_constrain_between_endpoints(value), "CRopeKeyframe::m_bConstrainBetweenEndpoints");
+    }
+
+    pub fn try_set_constrain_between_endpoints(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONSTRAIN_BETWEEN_ENDPOINTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_strRopeMaterialModel`.
-    pub fn rope_material_model(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn rope_material_model(&self) -> String {
+        crate::schema::expect_access(self.try_rope_material_model(), "CRopeKeyframe::m_strRopeMaterialModel")
+    }
+
+    pub fn try_rope_material_model(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ROPE_MATERIAL_MODEL;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_rope_material_model(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rope_material_model(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_rope_material_model(value), "CRopeKeyframe::m_strRopeMaterialModel");
+    }
+
+    pub fn try_set_rope_material_model(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ROPE_MATERIAL_MODEL;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CRopeKeyframe::m_iRopeMaterialModelIndex`.
-    pub fn rope_material_model_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn rope_material_model_index(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_rope_material_model_index(), "CRopeKeyframe::m_iRopeMaterialModelIndex")
+    }
+
+    pub fn try_rope_material_model_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::I_ROPE_MATERIAL_MODEL_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_Subdiv`.
-    pub fn subdiv(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn subdiv(&self) -> u8 {
+        crate::schema::expect_access(self.try_subdiv(), "CRopeKeyframe::m_Subdiv")
+    }
+
+    pub fn try_subdiv(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::SUBDIV;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_subdiv(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_subdiv(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_subdiv(value), "CRopeKeyframe::m_Subdiv");
+    }
+
+    pub fn try_set_subdiv(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::SUBDIV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_nChangeCount`.
-    pub fn change_count(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn change_count(&self) -> u8 {
+        crate::schema::expect_access(self.try_change_count(), "CRopeKeyframe::m_nChangeCount")
+    }
+
+    pub fn try_change_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_CHANGE_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_change_count(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_change_count(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_change_count(value), "CRopeKeyframe::m_nChangeCount");
+    }
+
+    pub fn try_set_change_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_CHANGE_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_RopeLength`.
-    pub fn rope_length(&self) -> Result<i16, crate::ApiError> {
+    #[track_caller]
+    pub fn rope_length(&self) -> i16 {
+        crate::schema::expect_access(self.try_rope_length(), "CRopeKeyframe::m_RopeLength")
+    }
+
+    pub fn try_rope_length(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::ROPE_LENGTH;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rope_length(&self, value: i16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rope_length(&self, value: i16) {
+        crate::schema::expect_access(self.try_set_rope_length(value), "CRopeKeyframe::m_RopeLength");
+    }
+
+    pub fn try_set_rope_length(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::ROPE_LENGTH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_fLockedPoints`.
-    pub fn locked_points(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn locked_points(&self) -> u8 {
+        crate::schema::expect_access(self.try_locked_points(), "CRopeKeyframe::m_fLockedPoints")
+    }
+
+    pub fn try_locked_points(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::F_LOCKED_POINTS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_locked_points(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_locked_points(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_locked_points(value), "CRopeKeyframe::m_fLockedPoints");
+    }
+
+    pub fn try_set_locked_points(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::F_LOCKED_POINTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_bCreatedFromMapFile`.
-    pub fn created_from_map_file(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn created_from_map_file(&self) -> bool {
+        crate::schema::expect_access(self.try_created_from_map_file(), "CRopeKeyframe::m_bCreatedFromMapFile")
+    }
+
+    pub fn try_created_from_map_file(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATED_FROM_MAP_FILE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_created_from_map_file(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_created_from_map_file(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_created_from_map_file(value), "CRopeKeyframe::m_bCreatedFromMapFile");
+    }
+
+    pub fn try_set_created_from_map_file(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATED_FROM_MAP_FILE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_flScrollSpeed`.
-    pub fn scroll_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn scroll_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_scroll_speed(), "CRopeKeyframe::m_flScrollSpeed")
+    }
+
+    pub fn try_scroll_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCROLL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_scroll_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scroll_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_scroll_speed(value), "CRopeKeyframe::m_flScrollSpeed");
+    }
+
+    pub fn try_set_scroll_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCROLL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_bStartPointValid`.
-    pub fn start_point_valid(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_point_valid(&self) -> bool {
+        crate::schema::expect_access(self.try_start_point_valid(), "CRopeKeyframe::m_bStartPointValid")
+    }
+
+    pub fn try_start_point_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_POINT_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_point_valid(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_point_valid(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_point_valid(value), "CRopeKeyframe::m_bStartPointValid");
+    }
+
+    pub fn try_set_start_point_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_POINT_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_bEndPointValid`.
-    pub fn end_point_valid(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn end_point_valid(&self) -> bool {
+        crate::schema::expect_access(self.try_end_point_valid(), "CRopeKeyframe::m_bEndPointValid")
+    }
+
+    pub fn try_end_point_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_END_POINT_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_end_point_valid(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_point_valid(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_end_point_valid(value), "CRopeKeyframe::m_bEndPointValid");
+    }
+
+    pub fn try_set_end_point_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_END_POINT_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -216,9 +381,14 @@ impl CRopeKeyframe {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_start_point(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_point(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_start_point(value), "CRopeKeyframe::m_hStartPoint");
+    }
+
+    pub fn try_set_start_point(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_START_POINT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_hEndPoint`.
@@ -227,29 +397,54 @@ impl CRopeKeyframe {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_end_point(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_point(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_end_point(value), "CRopeKeyframe::m_hEndPoint");
+    }
+
+    pub fn try_set_end_point(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_END_POINT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CRopeKeyframe::m_iStartAttachment`.
-    pub fn start_attachment(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn start_attachment(&self) -> i8 {
+        crate::schema::expect_access(self.try_start_attachment(), "CRopeKeyframe::m_iStartAttachment")
+    }
+
+    pub fn try_start_attachment(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::I_START_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_start_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_attachment(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_start_attachment(value), "CRopeKeyframe::m_iStartAttachment");
+    }
+
+    pub fn try_set_start_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::I_START_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRopeKeyframe::m_iEndAttachment`.
-    pub fn end_attachment(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn end_attachment(&self) -> i8 {
+        crate::schema::expect_access(self.try_end_attachment(), "CRopeKeyframe::m_iEndAttachment")
+    }
+
+    pub fn try_end_attachment(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::I_END_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_end_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_attachment(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_end_attachment(value), "CRopeKeyframe::m_iEndAttachment");
+    }
+
+    pub fn try_set_end_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::I_END_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

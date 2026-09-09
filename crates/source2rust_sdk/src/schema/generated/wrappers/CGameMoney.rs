@@ -41,23 +41,43 @@ impl CGameMoney {
     }
 
     /// `CGameMoney::m_nMoney`.
-    pub fn money(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn money(&self) -> i32 {
+        crate::schema::expect_access(self.try_money(), "CGameMoney::m_nMoney")
+    }
+
+    pub fn try_money(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MONEY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_money(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_money(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_money(value), "CGameMoney::m_nMoney");
+    }
+
+    pub fn try_set_money(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MONEY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CGameMoney::m_strAwardText`.
-    pub fn award_text(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn award_text(&self) -> String {
+        crate::schema::expect_access(self.try_award_text(), "CGameMoney::m_strAwardText")
+    }
+
+    pub fn try_award_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_AWARD_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_award_text(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_award_text(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_award_text(value), "CGameMoney::m_strAwardText");
+    }
+
+    pub fn try_set_award_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_AWARD_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

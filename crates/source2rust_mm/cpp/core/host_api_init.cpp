@@ -4,6 +4,8 @@
 #include "../natives/players.hpp"
 #include "../natives/schema.hpp"
 #include "../natives/events.hpp"
+#include "../natives/commands.hpp"
+#include "../natives/console.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -38,10 +40,8 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         return nullptr;
 
     static const InterfaceEntry kInterfaces[] = {
-        {"S2RPlayerApi", &gPlugin.m_PlayerApi},
-        {"S2RListenerApi", &gPlugin.m_ListenerApi},
-        {"S2RSchemaApi", &gPlugin.m_schemaApi},
-        {"S2REventApi", &gPlugin.m_EventApi},
+        {"S2RPlayerApi", &gPlugin.m_PlayerApi}, {"S2RListenerApi", &gPlugin.m_ListenerApi}, {"S2RSchemaApi", &gPlugin.m_schemaApi},
+        {"S2REventApi", &gPlugin.m_EventApi},   {"S2RCommandApi", &gPlugin.m_CommandApi},   {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -114,6 +114,20 @@ void Source2RustPlugin::InitializeHostApi()
     m_EventApi.event_set_player_controller_handle_by_key = &EventSetPlayerControllerHandleByKey;
     m_EventApi.clear_plugin_events = &ClearPluginEvents;
     m_EventApi.event_get_name = &EventGetName;
+
+    m_CommandApi.register_command = &RegisterCommand;
+    m_CommandApi.add_command_listener = &AddCommandListener;
+    m_CommandApi.remove_command_listener = &RemoveCommandListener;
+    m_CommandApi.client_command = &ClientCommand;
+    m_CommandApi.fake_client_command = &FakeClientCommand;
+    m_CommandApi.clear_plugin_commands = &ClearPluginCommands;
+
+    m_ConsoleApi.print_to_server = &PrintToServer;
+    m_ConsoleApi.print_to_client = &PrintToClient;
+    m_ConsoleApi.print_to_all_clients = &PrintToAllClients;
+    m_ConsoleApi.print_center_html = &PrintCenterHtml;
+    m_ConsoleApi.print_center_html_all = &PrintCenterHtmlAll;
+    m_ConsoleApi.enable_html_hud_fix = &EnableHtmlHudFix;
 }
 
 }  // namespace source2rust

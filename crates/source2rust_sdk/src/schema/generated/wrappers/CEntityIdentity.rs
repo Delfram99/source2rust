@@ -24,67 +24,127 @@ impl CEntityIdentity {
     }
 
     /// `CEntityIdentity::m_nameStringTableIndex`.
-    pub fn name_string_table_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn name_string_table_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_name_string_table_index(), "CEntityIdentity::m_nameStringTableIndex")
+    }
+
+    pub fn try_name_string_table_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NAME_STRING_TABLE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_name_string_table_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_string_table_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_name_string_table_index(value), "CEntityIdentity::m_nameStringTableIndex");
+    }
+
+    pub fn try_set_name_string_table_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_STRING_TABLE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEntityIdentity::m_name`.
-    pub fn name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name(&self) -> String {
+        crate::schema::expect_access(self.try_name(), "CEntityIdentity::m_name")
+    }
+
+    pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name(value), "CEntityIdentity::m_name");
+    }
+
+    pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEntityIdentity::m_designerName`.
-    pub fn designer_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn designer_name(&self) -> String {
+        crate::schema::expect_access(self.try_designer_name(), "CEntityIdentity::m_designerName")
+    }
+
+    pub fn try_designer_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DESIGNER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_designer_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_designer_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_designer_name(value), "CEntityIdentity::m_designerName");
+    }
+
+    pub fn try_set_designer_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DESIGNER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEntityIdentity::m_flags`.
-    pub fn flags(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn flags(&self) -> u32 {
+        crate::schema::expect_access(self.try_flags(), "CEntityIdentity::m_flags")
+    }
+
+    pub fn try_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_flags(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flags(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_flags(value), "CEntityIdentity::m_flags");
+    }
+
+    pub fn try_set_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEntityIdentity::m_worldGroupId`.
-    pub fn world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
+    #[track_caller]
+    pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
+        crate::schema::expect_access(self.try_world_group_id(), "CEntityIdentity::m_worldGroupId")
+    }
+
+    pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
+        crate::schema::expect_access(self.try_set_world_group_id(value), "CEntityIdentity::m_worldGroupId");
+    }
+
+    pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEntityIdentity::m_fDataObjectTypes`.
-    pub fn data_object_types(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn data_object_types(&self) -> u32 {
+        crate::schema::expect_access(self.try_data_object_types(), "CEntityIdentity::m_fDataObjectTypes")
+    }
+
+    pub fn try_data_object_types(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::F_DATA_OBJECT_TYPES;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_data_object_types(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_data_object_types(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_data_object_types(value), "CEntityIdentity::m_fDataObjectTypes");
+    }
+
+    pub fn try_set_data_object_types(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::F_DATA_OBJECT_TYPES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

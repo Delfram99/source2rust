@@ -29,23 +29,43 @@ impl CBasePlayerController {
     }
 
     /// `CBasePlayerController::m_nInButtonsWhichAreToggles`.
-    pub fn in_buttons_which_are_toggles(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn in_buttons_which_are_toggles(&self) -> u64 {
+        crate::schema::expect_access(self.try_in_buttons_which_are_toggles(), "CBasePlayerController::m_nInButtonsWhichAreToggles")
+    }
+
+    pub fn try_in_buttons_which_are_toggles(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_IN_BUTTONS_WHICH_ARE_TOGGLES;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_in_buttons_which_are_toggles(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_buttons_which_are_toggles(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_in_buttons_which_are_toggles(value), "CBasePlayerController::m_nInButtonsWhichAreToggles");
+    }
+
+    pub fn try_set_in_buttons_which_are_toggles(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_IN_BUTTONS_WHICH_ARE_TOGGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerController::m_nTickBase`.
-    pub fn tick_base(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn tick_base(&self) -> u32 {
+        crate::schema::expect_access(self.try_tick_base(), "CBasePlayerController::m_nTickBase")
+    }
+
+    pub fn try_tick_base(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_TICK_BASE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_tick_base(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tick_base(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_tick_base(value), "CBasePlayerController::m_nTickBase");
+    }
+
+    pub fn try_set_tick_base(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK_BASE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -56,29 +76,54 @@ impl CBasePlayerController {
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_pawn(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pawn(value), "CBasePlayerController::m_hPawn");
+    }
+
+    pub fn try_set_pawn(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PAWN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_bKnownTeamMismatch`.
-    pub fn known_team_mismatch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn known_team_mismatch(&self) -> bool {
+        crate::schema::expect_access(self.try_known_team_mismatch(), "CBasePlayerController::m_bKnownTeamMismatch")
+    }
+
+    pub fn try_known_team_mismatch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_KNOWN_TEAM_MISMATCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_known_team_mismatch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_known_team_mismatch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_known_team_mismatch(value), "CBasePlayerController::m_bKnownTeamMismatch");
+    }
+
+    pub fn try_set_known_team_mismatch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_KNOWN_TEAM_MISMATCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_nSplitScreenSlot`.
-    pub fn split_screen_slot(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn split_screen_slot(&self) -> i32 {
+        crate::schema::expect_access(self.try_split_screen_slot(), "CBasePlayerController::m_nSplitScreenSlot")
+    }
+
+    pub fn try_split_screen_slot(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPLIT_SCREEN_SLOT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_split_screen_slot(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_split_screen_slot(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_split_screen_slot(value), "CBasePlayerController::m_nSplitScreenSlot");
+    }
+
+    pub fn try_set_split_screen_slot(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPLIT_SCREEN_SLOT;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -89,9 +134,14 @@ impl CBasePlayerController {
         super::CBasePlayerController::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_split_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_split_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_split_owner(value), "CBasePlayerController::m_hSplitOwner");
+    }
+
+    pub fn try_set_split_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SPLIT_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_hSplitScreenPlayers`.
@@ -101,199 +151,379 @@ impl CBasePlayerController {
     }
 
     /// `CBasePlayerController::m_bIsHLTV`.
-    pub fn is_hltv(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_hltv(&self) -> bool {
+        crate::schema::expect_access(self.try_is_hltv(), "CBasePlayerController::m_bIsHLTV")
+    }
+
+    pub fn try_is_hltv(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_HLTV;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_hltv(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_hltv(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_hltv(value), "CBasePlayerController::m_bIsHLTV");
+    }
+
+    pub fn try_set_is_hltv(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_HLTV;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_iConnected`.
-    pub fn connected(&self) -> Result<crate::schema::enums::PlayerConnectedState, crate::ApiError> {
+    #[track_caller]
+    pub fn connected(&self) -> crate::schema::enums::PlayerConnectedState {
+        crate::schema::expect_access(self.try_connected(), "CBasePlayerController::m_iConnected")
+    }
+
+    pub fn try_connected(&self) -> Result<crate::schema::enums::PlayerConnectedState, crate::ApiError> {
         let field = &fields::I_CONNECTED;
         <crate::schema::enums::PlayerConnectedState as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_connected(&self, value: crate::schema::enums::PlayerConnectedState) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_connected(&self, value: crate::schema::enums::PlayerConnectedState) {
+        crate::schema::expect_access(self.try_set_connected(value), "CBasePlayerController::m_iConnected");
+    }
+
+    pub fn try_set_connected(&self, value: crate::schema::enums::PlayerConnectedState) -> Result<(), crate::ApiError> {
         let field = &fields::I_CONNECTED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerController::m_iMostConnected`.
-    pub fn most_connected(&self) -> Result<crate::schema::enums::PlayerConnectedState, crate::ApiError> {
+    #[track_caller]
+    pub fn most_connected(&self) -> crate::schema::enums::PlayerConnectedState {
+        crate::schema::expect_access(self.try_most_connected(), "CBasePlayerController::m_iMostConnected")
+    }
+
+    pub fn try_most_connected(&self) -> Result<crate::schema::enums::PlayerConnectedState, crate::ApiError> {
         let field = &fields::I_MOST_CONNECTED;
         <crate::schema::enums::PlayerConnectedState as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_most_connected(&self, value: crate::schema::enums::PlayerConnectedState) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_most_connected(&self, value: crate::schema::enums::PlayerConnectedState) {
+        crate::schema::expect_access(self.try_set_most_connected(value), "CBasePlayerController::m_iMostConnected");
+    }
+
+    pub fn try_set_most_connected(&self, value: crate::schema::enums::PlayerConnectedState) -> Result<(), crate::ApiError> {
         let field = &fields::I_MOST_CONNECTED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerController::m_iszPlayerName`.
-    pub fn player_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn player_name(&self) -> String {
+        crate::schema::expect_access(self.try_player_name(), "CBasePlayerController::m_iszPlayerName")
+    }
+
+    pub fn try_player_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PLAYER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_player_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_player_name(value), "CBasePlayerController::m_iszPlayerName");
+    }
+
+    pub fn try_set_player_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PLAYER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePlayerController::m_szNetworkIDString`.
-    pub fn network_id_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn network_id_string(&self) -> String {
+        crate::schema::expect_access(self.try_network_id_string(), "CBasePlayerController::m_szNetworkIDString")
+    }
+
+    pub fn try_network_id_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_NETWORK_ID_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_network_id_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_network_id_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_network_id_string(value), "CBasePlayerController::m_szNetworkIDString");
+    }
+
+    pub fn try_set_network_id_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_NETWORK_ID_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePlayerController::m_fLerpTime`.
-    pub fn lerp_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_lerp_time(), "CBasePlayerController::m_fLerpTime")
+    }
+
+    pub fn try_lerp_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_LERP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_lerp_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lerp_time(value), "CBasePlayerController::m_fLerpTime");
+    }
+
+    pub fn try_set_lerp_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_LERP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_bLagCompensation`.
-    pub fn lag_compensation(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn lag_compensation(&self) -> bool {
+        crate::schema::expect_access(self.try_lag_compensation(), "CBasePlayerController::m_bLagCompensation")
+    }
+
+    pub fn try_lag_compensation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LAG_COMPENSATION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_lag_compensation(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lag_compensation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_lag_compensation(value), "CBasePlayerController::m_bLagCompensation");
+    }
+
+    pub fn try_set_lag_compensation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LAG_COMPENSATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_bPredict`.
-    pub fn predict(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn predict(&self) -> bool {
+        crate::schema::expect_access(self.try_predict(), "CBasePlayerController::m_bPredict")
+    }
+
+    pub fn try_predict(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREDICT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_predict(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_predict(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_predict(value), "CBasePlayerController::m_bPredict");
+    }
+
+    pub fn try_set_predict(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREDICT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_bIsLowViolence`.
-    pub fn is_low_violence(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_low_violence(&self) -> bool {
+        crate::schema::expect_access(self.try_is_low_violence(), "CBasePlayerController::m_bIsLowViolence")
+    }
+
+    pub fn try_is_low_violence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_LOW_VIOLENCE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_low_violence(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_low_violence(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_low_violence(value), "CBasePlayerController::m_bIsLowViolence");
+    }
+
+    pub fn try_set_is_low_violence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_LOW_VIOLENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_bGamePaused`.
-    pub fn game_paused(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn game_paused(&self) -> bool {
+        crate::schema::expect_access(self.try_game_paused(), "CBasePlayerController::m_bGamePaused")
+    }
+
+    pub fn try_game_paused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_game_paused(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_game_paused(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_game_paused(value), "CBasePlayerController::m_bGamePaused");
+    }
+
+    pub fn try_set_game_paused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_iIgnoreGlobalChat`.
-    pub fn ignore_global_chat(&self) -> Result<crate::schema::enums::ChatIgnoreType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn ignore_global_chat(&self) -> crate::schema::enums::ChatIgnoreType_t {
+        crate::schema::expect_access(self.try_ignore_global_chat(), "CBasePlayerController::m_iIgnoreGlobalChat")
+    }
+
+    pub fn try_ignore_global_chat(&self) -> Result<crate::schema::enums::ChatIgnoreType_t, crate::ApiError> {
         let field = &fields::I_IGNORE_GLOBAL_CHAT;
         <crate::schema::enums::ChatIgnoreType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ignore_global_chat(&self, value: crate::schema::enums::ChatIgnoreType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ignore_global_chat(&self, value: crate::schema::enums::ChatIgnoreType_t) {
+        crate::schema::expect_access(self.try_set_ignore_global_chat(value), "CBasePlayerController::m_iIgnoreGlobalChat");
+    }
+
+    pub fn try_set_ignore_global_chat(&self, value: crate::schema::enums::ChatIgnoreType_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_IGNORE_GLOBAL_CHAT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerController::m_flLastPlayerTalkTime`.
-    pub fn last_player_talk_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_player_talk_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_player_talk_time(), "CBasePlayerController::m_flLastPlayerTalkTime")
+    }
+
+    pub fn try_last_player_talk_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_PLAYER_TALK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_player_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_player_talk_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_player_talk_time(value), "CBasePlayerController::m_flLastPlayerTalkTime");
+    }
+
+    pub fn try_set_last_player_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PLAYER_TALK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_flLastEntitySteadyState`.
-    pub fn last_entity_steady_state(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_entity_steady_state(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_entity_steady_state(), "CBasePlayerController::m_flLastEntitySteadyState")
+    }
+
+    pub fn try_last_entity_steady_state(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ENTITY_STEADY_STATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_entity_steady_state(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_entity_steady_state(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_entity_steady_state(value), "CBasePlayerController::m_flLastEntitySteadyState");
+    }
+
+    pub fn try_set_last_entity_steady_state(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ENTITY_STEADY_STATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_nAvailableEntitySteadyState`.
-    pub fn available_entity_steady_state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn available_entity_steady_state(&self) -> i32 {
+        crate::schema::expect_access(self.try_available_entity_steady_state(), "CBasePlayerController::m_nAvailableEntitySteadyState")
+    }
+
+    pub fn try_available_entity_steady_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_AVAILABLE_ENTITY_STEADY_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_available_entity_steady_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_available_entity_steady_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_available_entity_steady_state(value), "CBasePlayerController::m_nAvailableEntitySteadyState");
+    }
+
+    pub fn try_set_available_entity_steady_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_AVAILABLE_ENTITY_STEADY_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_bHasAnySteadyStateEnts`.
-    pub fn has_any_steady_state_ents(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_any_steady_state_ents(&self) -> bool {
+        crate::schema::expect_access(self.try_has_any_steady_state_ents(), "CBasePlayerController::m_bHasAnySteadyStateEnts")
+    }
+
+    pub fn try_has_any_steady_state_ents(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_ANY_STEADY_STATE_ENTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_any_steady_state_ents(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_any_steady_state_ents(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_any_steady_state_ents(value), "CBasePlayerController::m_bHasAnySteadyStateEnts");
+    }
+
+    pub fn try_set_has_any_steady_state_ents(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_ANY_STEADY_STATE_ENTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_steamID`.
-    pub fn steam_id(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn steam_id(&self) -> u64 {
+        crate::schema::expect_access(self.try_steam_id(), "CBasePlayerController::m_steamID")
+    }
+
+    pub fn try_steam_id(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::STEAM_ID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_steam_id(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_steam_id(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_steam_id(value), "CBasePlayerController::m_steamID");
+    }
+
+    pub fn try_set_steam_id(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::STEAM_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerController::m_bNoClipEnabled`.
-    pub fn no_clip_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_clip_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_no_clip_enabled(), "CBasePlayerController::m_bNoClipEnabled")
+    }
+
+    pub fn try_no_clip_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_CLIP_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_clip_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_clip_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_clip_enabled(value), "CBasePlayerController::m_bNoClipEnabled");
+    }
+
+    pub fn try_set_no_clip_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_CLIP_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerController::m_iDesiredFOV`.
-    pub fn desired_fov(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_fov(&self) -> u32 {
+        crate::schema::expect_access(self.try_desired_fov(), "CBasePlayerController::m_iDesiredFOV")
+    }
+
+    pub fn try_desired_fov(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_DESIRED_FOV;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_desired_fov(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_fov(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_desired_fov(value), "CBasePlayerController::m_iDesiredFOV");
+    }
+
+    pub fn try_set_desired_fov(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DESIRED_FOV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

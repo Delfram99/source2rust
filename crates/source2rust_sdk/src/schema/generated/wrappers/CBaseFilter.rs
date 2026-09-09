@@ -29,12 +29,22 @@ impl CBaseFilter {
     }
 
     /// `CBaseFilter::m_bNegated`.
-    pub fn negated(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn negated(&self) -> bool {
+        crate::schema::expect_access(self.try_negated(), "CBaseFilter::m_bNegated")
+    }
+
+    pub fn try_negated(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEGATED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_negated(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_negated(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_negated(value), "CBaseFilter::m_bNegated");
+    }
+
+    pub fn try_set_negated(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEGATED;
         self.object().set_bool(field.class, field.field, value, true)
     }

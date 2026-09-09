@@ -29,111 +29,211 @@ impl CPhysExplosion {
     }
 
     /// `CPhysExplosion::m_bExplodeOnSpawn`.
-    pub fn explode_on_spawn(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn explode_on_spawn(&self) -> bool {
+        crate::schema::expect_access(self.try_explode_on_spawn(), "CPhysExplosion::m_bExplodeOnSpawn")
+    }
+
+    pub fn try_explode_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXPLODE_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_explode_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explode_on_spawn(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_explode_on_spawn(value), "CPhysExplosion::m_bExplodeOnSpawn");
+    }
+
+    pub fn try_set_explode_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXPLODE_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_flMagnitude`.
-    pub fn magnitude(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn magnitude(&self) -> f32 {
+        crate::schema::expect_access(self.try_magnitude(), "CPhysExplosion::m_flMagnitude")
+    }
+
+    pub fn try_magnitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_magnitude(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_magnitude(value), "CPhysExplosion::m_flMagnitude");
+    }
+
+    pub fn try_set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_flDamage`.
-    pub fn damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_damage(), "CPhysExplosion::m_flDamage")
+    }
+
+    pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damage(value), "CPhysExplosion::m_flDamage");
+    }
+
+    pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_radius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CPhysExplosion::m_radius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CPhysExplosion::m_radius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_targetEntityName`.
-    pub fn target_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_target_entity_name(), "CPhysExplosion::m_targetEntityName")
+    }
+
+    pub fn try_target_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target_entity_name(value), "CPhysExplosion::m_targetEntityName");
+    }
+
+    pub fn try_set_target_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysExplosion::m_flInnerRadius`.
-    pub fn inner_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_inner_radius(), "CPhysExplosion::m_flInnerRadius")
+    }
+
+    pub fn try_inner_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_inner_radius(value), "CPhysExplosion::m_flInnerRadius");
+    }
+
+    pub fn try_set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_flPushScale`.
-    pub fn push_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn push_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_push_scale(), "CPhysExplosion::m_flPushScale")
+    }
+
+    pub fn try_push_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PUSH_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_push_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_push_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_push_scale(value), "CPhysExplosion::m_flPushScale");
+    }
+
+    pub fn try_set_push_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PUSH_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_bConvertToDebrisWhenPossible`.
-    pub fn convert_to_debris_when_possible(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn convert_to_debris_when_possible(&self) -> bool {
+        crate::schema::expect_access(self.try_convert_to_debris_when_possible(), "CPhysExplosion::m_bConvertToDebrisWhenPossible")
+    }
+
+    pub fn try_convert_to_debris_when_possible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_convert_to_debris_when_possible(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_convert_to_debris_when_possible(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_convert_to_debris_when_possible(value), "CPhysExplosion::m_bConvertToDebrisWhenPossible");
+    }
+
+    pub fn try_set_convert_to_debris_when_possible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_bAffectInvulnerableEnts`.
-    pub fn affect_invulnerable_ents(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn affect_invulnerable_ents(&self) -> bool {
+        crate::schema::expect_access(self.try_affect_invulnerable_ents(), "CPhysExplosion::m_bAffectInvulnerableEnts")
+    }
+
+    pub fn try_affect_invulnerable_ents(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AFFECT_INVULNERABLE_ENTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_affect_invulnerable_ents(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_affect_invulnerable_ents(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_affect_invulnerable_ents(value), "CPhysExplosion::m_bAffectInvulnerableEnts");
+    }
+
+    pub fn try_set_affect_invulnerable_ents(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AFFECT_INVULNERABLE_ENTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysExplosion::m_bDisablePushClamp`.
-    pub fn disable_push_clamp(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disable_push_clamp(&self) -> bool {
+        crate::schema::expect_access(self.try_disable_push_clamp(), "CPhysExplosion::m_bDisablePushClamp")
+    }
+
+    pub fn try_disable_push_clamp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_PUSH_CLAMP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disable_push_clamp(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disable_push_clamp(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disable_push_clamp(value), "CPhysExplosion::m_bDisablePushClamp");
+    }
+
+    pub fn try_set_disable_push_clamp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_PUSH_CLAMP;
         self.object().set_bool(field.class, field.field, value, true)
     }

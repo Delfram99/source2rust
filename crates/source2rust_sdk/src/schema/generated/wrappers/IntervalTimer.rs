@@ -24,23 +24,43 @@ impl IntervalTimer {
     }
 
     /// `IntervalTimer::m_timestamp`.
-    pub fn timestamp(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn timestamp(&self) -> f32 {
+        crate::schema::expect_access(self.try_timestamp(), "IntervalTimer::m_timestamp")
+    }
+
+    pub fn try_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timestamp(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_timestamp(value), "IntervalTimer::m_timestamp");
+    }
+
+    pub fn try_set_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `IntervalTimer::m_nWorldGroupId`.
-    pub fn world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
+    #[track_caller]
+    pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
+        crate::schema::expect_access(self.try_world_group_id(), "IntervalTimer::m_nWorldGroupId")
+    }
+
+    pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
+        crate::schema::expect_access(self.try_set_world_group_id(value), "IntervalTimer::m_nWorldGroupId");
+    }
+
+    pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

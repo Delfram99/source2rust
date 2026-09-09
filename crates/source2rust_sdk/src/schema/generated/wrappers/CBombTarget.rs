@@ -47,45 +47,85 @@ impl CBombTarget {
     }
 
     /// `CBombTarget::m_bIsBombSiteB`.
-    pub fn is_bomb_site_b(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_bomb_site_b(&self) -> bool {
+        crate::schema::expect_access(self.try_is_bomb_site_b(), "CBombTarget::m_bIsBombSiteB")
+    }
+
+    pub fn try_is_bomb_site_b(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_BOMB_SITE_B;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_bomb_site_b(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_bomb_site_b(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_bomb_site_b(value), "CBombTarget::m_bIsBombSiteB");
+    }
+
+    pub fn try_set_is_bomb_site_b(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_BOMB_SITE_B;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBombTarget::m_bIsHeistBombTarget`.
-    pub fn is_heist_bomb_target(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_heist_bomb_target(&self) -> bool {
+        crate::schema::expect_access(self.try_is_heist_bomb_target(), "CBombTarget::m_bIsHeistBombTarget")
+    }
+
+    pub fn try_is_heist_bomb_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_HEIST_BOMB_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_heist_bomb_target(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_heist_bomb_target(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_heist_bomb_target(value), "CBombTarget::m_bIsHeistBombTarget");
+    }
+
+    pub fn try_set_is_heist_bomb_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_HEIST_BOMB_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBombTarget::m_bBombPlantedHere`.
-    pub fn bomb_planted_here(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_planted_here(&self) -> bool {
+        crate::schema::expect_access(self.try_bomb_planted_here(), "CBombTarget::m_bBombPlantedHere")
+    }
+
+    pub fn try_bomb_planted_here(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED_HERE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_bomb_planted_here(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_planted_here(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_bomb_planted_here(value), "CBombTarget::m_bBombPlantedHere");
+    }
+
+    pub fn try_set_bomb_planted_here(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED_HERE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBombTarget::m_szMountTarget`.
-    pub fn mount_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn mount_target(&self) -> String {
+        crate::schema::expect_access(self.try_mount_target(), "CBombTarget::m_szMountTarget")
+    }
+
+    pub fn try_mount_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_MOUNT_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_mount_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mount_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_mount_target(value), "CBombTarget::m_szMountTarget");
+    }
+
+    pub fn try_set_mount_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_MOUNT_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -96,18 +136,33 @@ impl CBombTarget {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_instructor_hint(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_instructor_hint(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_instructor_hint(value), "CBombTarget::m_hInstructorHint");
+    }
+
+    pub fn try_set_instructor_hint(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INSTRUCTOR_HINT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBombTarget::m_nBombSiteDesignation`.
-    pub fn bomb_site_designation(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_site_designation(&self) -> i32 {
+        crate::schema::expect_access(self.try_bomb_site_designation(), "CBombTarget::m_nBombSiteDesignation")
+    }
+
+    pub fn try_bomb_site_designation(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOMB_SITE_DESIGNATION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_bomb_site_designation(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_site_designation(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_bomb_site_designation(value), "CBombTarget::m_nBombSiteDesignation");
+    }
+
+    pub fn try_set_bomb_site_designation(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOMB_SITE_DESIGNATION;
         self.object().set_int(field.class, field.field, value, true)
     }

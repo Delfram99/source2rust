@@ -24,67 +24,127 @@ impl CCSPlayer_WaterServices {
     }
 
     /// `CCSPlayer_WaterServices::m_NextDrownDamageTime`.
-    pub fn next_drown_damage_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_drown_damage_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_drown_damage_time(), "CCSPlayer_WaterServices::m_NextDrownDamageTime")
+    }
+
+    pub fn try_next_drown_damage_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NEXT_DROWN_DAMAGE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_drown_damage_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_drown_damage_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_drown_damage_time(value), "CCSPlayer_WaterServices::m_NextDrownDamageTime");
+    }
+
+    pub fn try_set_next_drown_damage_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NEXT_DROWN_DAMAGE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_WaterServices::m_nDrownDmgRate`.
-    pub fn drown_dmg_rate(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn drown_dmg_rate(&self) -> i32 {
+        crate::schema::expect_access(self.try_drown_dmg_rate(), "CCSPlayer_WaterServices::m_nDrownDmgRate")
+    }
+
+    pub fn try_drown_dmg_rate(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DROWN_DMG_RATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_drown_dmg_rate(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_drown_dmg_rate(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_drown_dmg_rate(value), "CCSPlayer_WaterServices::m_nDrownDmgRate");
+    }
+
+    pub fn try_set_drown_dmg_rate(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DROWN_DMG_RATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_WaterServices::m_AirFinishedTime`.
-    pub fn air_finished_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn air_finished_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_air_finished_time(), "CCSPlayer_WaterServices::m_AirFinishedTime")
+    }
+
+    pub fn try_air_finished_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AIR_FINISHED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_air_finished_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_air_finished_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_air_finished_time(value), "CCSPlayer_WaterServices::m_AirFinishedTime");
+    }
+
+    pub fn try_set_air_finished_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AIR_FINISHED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_WaterServices::m_flWaterJumpTime`.
-    pub fn water_jump_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn water_jump_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_water_jump_time(), "CCSPlayer_WaterServices::m_flWaterJumpTime")
+    }
+
+    pub fn try_water_jump_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WATER_JUMP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_water_jump_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_water_jump_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_water_jump_time(value), "CCSPlayer_WaterServices::m_flWaterJumpTime");
+    }
+
+    pub fn try_set_water_jump_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WATER_JUMP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_WaterServices::m_vecWaterJumpVel`.
-    pub fn water_jump_vel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn water_jump_vel(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_water_jump_vel(), "CCSPlayer_WaterServices::m_vecWaterJumpVel")
+    }
+
+    pub fn try_water_jump_vel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_WATER_JUMP_VEL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_water_jump_vel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_water_jump_vel(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_water_jump_vel(value), "CCSPlayer_WaterServices::m_vecWaterJumpVel");
+    }
+
+    pub fn try_set_water_jump_vel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_WATER_JUMP_VEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_WaterServices::m_flSwimSoundTime`.
-    pub fn swim_sound_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn swim_sound_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_swim_sound_time(), "CCSPlayer_WaterServices::m_flSwimSoundTime")
+    }
+
+    pub fn try_swim_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SWIM_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_swim_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_swim_sound_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_swim_sound_time(value), "CCSPlayer_WaterServices::m_flSwimSoundTime");
+    }
+
+    pub fn try_set_swim_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SWIM_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

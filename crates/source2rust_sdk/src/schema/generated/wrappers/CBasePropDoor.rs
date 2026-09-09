@@ -29,12 +29,22 @@ impl CBasePropDoor {
     }
 
     /// `CBasePropDoor::m_flAutoReturnDelay`.
-    pub fn auto_return_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_return_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_auto_return_delay(), "CBasePropDoor::m_flAutoReturnDelay")
+    }
+
+    pub fn try_auto_return_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AUTO_RETURN_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_auto_return_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_return_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_auto_return_delay(value), "CBasePropDoor::m_flAutoReturnDelay");
+    }
+
+    pub fn try_set_auto_return_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AUTO_RETURN_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -46,78 +56,148 @@ impl CBasePropDoor {
     }
 
     /// `CBasePropDoor::m_nHardwareType`.
-    pub fn hardware_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn hardware_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_hardware_type(), "CBasePropDoor::m_nHardwareType")
+    }
+
+    pub fn try_hardware_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HARDWARE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_hardware_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hardware_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_hardware_type(value), "CBasePropDoor::m_nHardwareType");
+    }
+
+    pub fn try_set_hardware_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HARDWARE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_bNeedsHardware`.
-    pub fn needs_hardware(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn needs_hardware(&self) -> bool {
+        crate::schema::expect_access(self.try_needs_hardware(), "CBasePropDoor::m_bNeedsHardware")
+    }
+
+    pub fn try_needs_hardware(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEEDS_HARDWARE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_needs_hardware(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_needs_hardware(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_needs_hardware(value), "CBasePropDoor::m_bNeedsHardware");
+    }
+
+    pub fn try_set_needs_hardware(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEEDS_HARDWARE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_eDoorState`.
-    pub fn door_state(&self) -> Result<crate::schema::enums::DoorState_t, crate::ApiError> {
+    #[track_caller]
+    pub fn door_state(&self) -> crate::schema::enums::DoorState_t {
+        crate::schema::expect_access(self.try_door_state(), "CBasePropDoor::m_eDoorState")
+    }
+
+    pub fn try_door_state(&self) -> Result<crate::schema::enums::DoorState_t, crate::ApiError> {
         let field = &fields::E_DOOR_STATE;
         <crate::schema::enums::DoorState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_door_state(&self, value: crate::schema::enums::DoorState_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_door_state(&self, value: crate::schema::enums::DoorState_t) {
+        crate::schema::expect_access(self.try_set_door_state(value), "CBasePropDoor::m_eDoorState");
+    }
+
+    pub fn try_set_door_state(&self, value: crate::schema::enums::DoorState_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_DOOR_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePropDoor::m_bLocked`.
-    pub fn locked(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn locked(&self) -> bool {
+        crate::schema::expect_access(self.try_locked(), "CBasePropDoor::m_bLocked")
+    }
+
+    pub fn try_locked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_locked(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_locked(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_locked(value), "CBasePropDoor::m_bLocked");
+    }
+
+    pub fn try_set_locked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_bNoNPCs`.
-    pub fn no_np_cs(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_np_cs(&self) -> bool {
+        crate::schema::expect_access(self.try_no_np_cs(), "CBasePropDoor::m_bNoNPCs")
+    }
+
+    pub fn try_no_np_cs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_NP_CS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_np_cs(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_np_cs(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_np_cs(value), "CBasePropDoor::m_bNoNPCs");
+    }
+
+    pub fn try_set_no_np_cs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_NP_CS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_closedPosition`.
-    pub fn closed_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn closed_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_closed_position(), "CBasePropDoor::m_closedPosition")
+    }
+
+    pub fn try_closed_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::CLOSED_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_closed_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_closed_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_closed_position(value), "CBasePropDoor::m_closedPosition");
+    }
+
+    pub fn try_set_closed_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::CLOSED_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePropDoor::m_closedAngles`.
-    pub fn closed_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn closed_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_closed_angles(), "CBasePropDoor::m_closedAngles")
+    }
+
+    pub fn try_closed_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::CLOSED_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_closed_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_closed_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_closed_angles(value), "CBasePropDoor::m_closedAngles");
+    }
+
+    pub fn try_set_closed_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::CLOSED_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -128,18 +208,33 @@ impl CBasePropDoor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_blocker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blocker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_blocker(value), "CBasePropDoor::m_hBlocker");
+    }
+
+    pub fn try_set_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_BLOCKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_bFirstBlocked`.
-    pub fn first_blocked(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn first_blocked(&self) -> bool {
+        crate::schema::expect_access(self.try_first_blocked(), "CBasePropDoor::m_bFirstBlocked")
+    }
+
+    pub fn try_first_blocked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_BLOCKED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_first_blocked(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_first_blocked(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_first_blocked(value), "CBasePropDoor::m_bFirstBlocked");
+    }
+
+    pub fn try_set_first_blocked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_BLOCKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -151,23 +246,43 @@ impl CBasePropDoor {
     }
 
     /// `CBasePropDoor::m_bForceClosed`.
-    pub fn force_closed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_closed(&self) -> bool {
+        crate::schema::expect_access(self.try_force_closed(), "CBasePropDoor::m_bForceClosed")
+    }
+
+    pub fn try_force_closed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_CLOSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_closed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_closed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_closed(value), "CBasePropDoor::m_bForceClosed");
+    }
+
+    pub fn try_set_force_closed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_CLOSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_vecLatchWorldPosition`.
-    pub fn latch_world_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn latch_world_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_latch_world_position(), "CBasePropDoor::m_vecLatchWorldPosition")
+    }
+
+    pub fn try_latch_world_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LATCH_WORLD_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_latch_world_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_latch_world_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_latch_world_position(value), "CBasePropDoor::m_vecLatchWorldPosition");
+    }
+
+    pub fn try_set_latch_world_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LATCH_WORLD_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -178,150 +293,285 @@ impl CBasePropDoor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_activator(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activator(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_activator(value), "CBasePropDoor::m_hActivator");
+    }
+
+    pub fn try_set_activator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ACTIVATOR;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CBasePropDoor::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CBasePropDoor::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_SoundMoving`.
-    pub fn sound_moving(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_moving(&self) -> String {
+        crate::schema::expect_access(self.try_sound_moving(), "CBasePropDoor::m_SoundMoving")
+    }
+
+    pub fn try_sound_moving(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_MOVING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_moving(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_moving(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_moving(value), "CBasePropDoor::m_SoundMoving");
+    }
+
+    pub fn try_set_sound_moving(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_MOVING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundOpen`.
-    pub fn sound_open(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_open(&self) -> String {
+        crate::schema::expect_access(self.try_sound_open(), "CBasePropDoor::m_SoundOpen")
+    }
+
+    pub fn try_sound_open(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_OPEN;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_open(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_open(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_open(value), "CBasePropDoor::m_SoundOpen");
+    }
+
+    pub fn try_set_sound_open(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_OPEN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundClose`.
-    pub fn sound_close(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_close(&self) -> String {
+        crate::schema::expect_access(self.try_sound_close(), "CBasePropDoor::m_SoundClose")
+    }
+
+    pub fn try_sound_close(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_CLOSE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_close(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_close(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_close(value), "CBasePropDoor::m_SoundClose");
+    }
+
+    pub fn try_set_sound_close(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_CLOSE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundLock`.
-    pub fn sound_lock(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_lock(&self) -> String {
+        crate::schema::expect_access(self.try_sound_lock(), "CBasePropDoor::m_SoundLock")
+    }
+
+    pub fn try_sound_lock(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_LOCK;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_lock(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_lock(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_lock(value), "CBasePropDoor::m_SoundLock");
+    }
+
+    pub fn try_set_sound_lock(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_LOCK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundUnlock`.
-    pub fn sound_unlock(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_unlock(&self) -> String {
+        crate::schema::expect_access(self.try_sound_unlock(), "CBasePropDoor::m_SoundUnlock")
+    }
+
+    pub fn try_sound_unlock(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_UNLOCK;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_unlock(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_unlock(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_unlock(value), "CBasePropDoor::m_SoundUnlock");
+    }
+
+    pub fn try_set_sound_unlock(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_UNLOCK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundLatch`.
-    pub fn sound_latch(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_latch(&self) -> String {
+        crate::schema::expect_access(self.try_sound_latch(), "CBasePropDoor::m_SoundLatch")
+    }
+
+    pub fn try_sound_latch(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_LATCH;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_latch(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_latch(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_latch(value), "CBasePropDoor::m_SoundLatch");
+    }
+
+    pub fn try_set_sound_latch(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_LATCH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundPound`.
-    pub fn sound_pound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_pound(&self) -> String {
+        crate::schema::expect_access(self.try_sound_pound(), "CBasePropDoor::m_SoundPound")
+    }
+
+    pub fn try_sound_pound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_POUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_pound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_pound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_pound(value), "CBasePropDoor::m_SoundPound");
+    }
+
+    pub fn try_set_sound_pound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_POUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundJiggle`.
-    pub fn sound_jiggle(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_jiggle(&self) -> String {
+        crate::schema::expect_access(self.try_sound_jiggle(), "CBasePropDoor::m_SoundJiggle")
+    }
+
+    pub fn try_sound_jiggle(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_JIGGLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_jiggle(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_jiggle(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_jiggle(value), "CBasePropDoor::m_SoundJiggle");
+    }
+
+    pub fn try_set_sound_jiggle(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_JIGGLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_SoundLockedAnim`.
-    pub fn sound_locked_anim(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_locked_anim(&self) -> String {
+        crate::schema::expect_access(self.try_sound_locked_anim(), "CBasePropDoor::m_SoundLockedAnim")
+    }
+
+    pub fn try_sound_locked_anim(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_LOCKED_ANIM;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_locked_anim(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_locked_anim(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_locked_anim(value), "CBasePropDoor::m_SoundLockedAnim");
+    }
+
+    pub fn try_set_sound_locked_anim(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_LOCKED_ANIM;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePropDoor::m_numCloseAttempts`.
-    pub fn num_close_attempts(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_close_attempts(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_close_attempts(), "CBasePropDoor::m_numCloseAttempts")
+    }
+
+    pub fn try_num_close_attempts(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NUM_CLOSE_ATTEMPTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_close_attempts(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_close_attempts(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_close_attempts(value), "CBasePropDoor::m_numCloseAttempts");
+    }
+
+    pub fn try_set_num_close_attempts(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_CLOSE_ATTEMPTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_nPhysicsMaterial`.
-    pub fn physics_material(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn physics_material(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_physics_material(), "CBasePropDoor::m_nPhysicsMaterial")
+    }
+
+    pub fn try_physics_material(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::N_PHYSICS_MATERIAL;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_physics_material(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_physics_material(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_physics_material(value), "CBasePropDoor::m_nPhysicsMaterial");
+    }
+
+    pub fn try_set_physics_material(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::N_PHYSICS_MATERIAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePropDoor::m_SlaveName`.
-    pub fn slave_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn slave_name(&self) -> String {
+        crate::schema::expect_access(self.try_slave_name(), "CBasePropDoor::m_SlaveName")
+    }
+
+    pub fn try_slave_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SLAVE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_slave_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_slave_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_slave_name(value), "CBasePropDoor::m_SlaveName");
+    }
+
+    pub fn try_set_slave_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SLAVE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -332,9 +582,14 @@ impl CBasePropDoor {
         super::CBasePropDoor::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_master(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_master(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_master(value), "CBasePropDoor::m_hMaster");
+    }
+
+    pub fn try_set_master(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MASTER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBasePropDoor::m_OnBlockedClosing`.

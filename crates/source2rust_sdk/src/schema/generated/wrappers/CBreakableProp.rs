@@ -53,67 +53,127 @@ impl CBreakableProp {
     }
 
     /// `CBreakableProp::m_impactEnergyScale`.
-    pub fn impact_energy_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn impact_energy_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_impact_energy_scale(), "CBreakableProp::m_impactEnergyScale")
+    }
+
+    pub fn try_impact_energy_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::IMPACT_ENERGY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_impact_energy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_impact_energy_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_impact_energy_scale(value), "CBreakableProp::m_impactEnergyScale");
+    }
+
+    pub fn try_set_impact_energy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::IMPACT_ENERGY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_iMinHealthDmg`.
-    pub fn min_health_dmg(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_health_dmg(&self) -> i32 {
+        crate::schema::expect_access(self.try_min_health_dmg(), "CBreakableProp::m_iMinHealthDmg")
+    }
+
+    pub fn try_min_health_dmg(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MIN_HEALTH_DMG;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_min_health_dmg(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_health_dmg(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_min_health_dmg(value), "CBreakableProp::m_iMinHealthDmg");
+    }
+
+    pub fn try_set_min_health_dmg(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MIN_HEALTH_DMG;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_preferredCarryAngles`.
-    pub fn preferred_carry_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn preferred_carry_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_preferred_carry_angles(), "CBreakableProp::m_preferredCarryAngles")
+    }
+
+    pub fn try_preferred_carry_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::PREFERRED_CARRY_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_preferred_carry_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_preferred_carry_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_preferred_carry_angles(value), "CBreakableProp::m_preferredCarryAngles");
+    }
+
+    pub fn try_set_preferred_carry_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::PREFERRED_CARRY_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBreakableProp::m_flPressureDelay`.
-    pub fn pressure_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn pressure_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_pressure_delay(), "CBreakableProp::m_flPressureDelay")
+    }
+
+    pub fn try_pressure_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRESSURE_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_pressure_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pressure_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_pressure_delay(value), "CBreakableProp::m_flPressureDelay");
+    }
+
+    pub fn try_set_pressure_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRESSURE_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_flDefBurstScale`.
-    pub fn def_burst_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn def_burst_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_def_burst_scale(), "CBreakableProp::m_flDefBurstScale")
+    }
+
+    pub fn try_def_burst_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEF_BURST_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_def_burst_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_def_burst_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_def_burst_scale(value), "CBreakableProp::m_flDefBurstScale");
+    }
+
+    pub fn try_set_def_burst_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEF_BURST_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_vDefBurstOffset`.
-    pub fn def_burst_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn def_burst_offset(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_def_burst_offset(), "CBreakableProp::m_vDefBurstOffset")
+    }
+
+    pub fn try_def_burst_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DEF_BURST_OFFSET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_def_burst_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_def_burst_offset(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_def_burst_offset(value), "CBreakableProp::m_vDefBurstOffset");
+    }
+
+    pub fn try_set_def_burst_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DEF_BURST_OFFSET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -124,161 +184,306 @@ impl CBreakableProp {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_breaker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_breaker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_breaker(value), "CBreakableProp::m_hBreaker");
+    }
+
+    pub fn try_set_breaker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_BREAKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_PerformanceMode`.
-    pub fn performance_mode(&self) -> Result<crate::schema::enums::PerformanceMode_t, crate::ApiError> {
+    #[track_caller]
+    pub fn performance_mode(&self) -> crate::schema::enums::PerformanceMode_t {
+        crate::schema::expect_access(self.try_performance_mode(), "CBreakableProp::m_PerformanceMode")
+    }
+
+    pub fn try_performance_mode(&self) -> Result<crate::schema::enums::PerformanceMode_t, crate::ApiError> {
         let field = &fields::PERFORMANCE_MODE;
         <crate::schema::enums::PerformanceMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_performance_mode(&self, value: crate::schema::enums::PerformanceMode_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_performance_mode(&self, value: crate::schema::enums::PerformanceMode_t) {
+        crate::schema::expect_access(self.try_set_performance_mode(value), "CBreakableProp::m_PerformanceMode");
+    }
+
+    pub fn try_set_performance_mode(&self, value: crate::schema::enums::PerformanceMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::PERFORMANCE_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBreakableProp::m_flPreventDamageBeforeTime`.
-    pub fn prevent_damage_before_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn prevent_damage_before_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_prevent_damage_before_time(), "CBreakableProp::m_flPreventDamageBeforeTime")
+    }
+
+    pub fn try_prevent_damage_before_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVENT_DAMAGE_BEFORE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_prevent_damage_before_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prevent_damage_before_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_prevent_damage_before_time(value), "CBreakableProp::m_flPreventDamageBeforeTime");
+    }
+
+    pub fn try_set_prevent_damage_before_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVENT_DAMAGE_BEFORE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_BreakableContentsType`.
-    pub fn breakable_contents_type(&self) -> Result<crate::schema::enums::BreakableContentsType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn breakable_contents_type(&self) -> crate::schema::enums::BreakableContentsType_t {
+        crate::schema::expect_access(self.try_breakable_contents_type(), "CBreakableProp::m_BreakableContentsType")
+    }
+
+    pub fn try_breakable_contents_type(&self) -> Result<crate::schema::enums::BreakableContentsType_t, crate::ApiError> {
         let field = &fields::BREAKABLE_CONTENTS_TYPE;
         <crate::schema::enums::BreakableContentsType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_breakable_contents_type(&self, value: crate::schema::enums::BreakableContentsType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_breakable_contents_type(&self, value: crate::schema::enums::BreakableContentsType_t) {
+        crate::schema::expect_access(self.try_set_breakable_contents_type(value), "CBreakableProp::m_BreakableContentsType");
+    }
+
+    pub fn try_set_breakable_contents_type(&self, value: crate::schema::enums::BreakableContentsType_t) -> Result<(), crate::ApiError> {
         let field = &fields::BREAKABLE_CONTENTS_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBreakableProp::m_strBreakableContentsPropGroupOverride`.
-    pub fn breakable_contents_prop_group_override(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn breakable_contents_prop_group_override(&self) -> String {
+        crate::schema::expect_access(self.try_breakable_contents_prop_group_override(), "CBreakableProp::m_strBreakableContentsPropGroupOverride")
+    }
+
+    pub fn try_breakable_contents_prop_group_override(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PROP_GROUP_OVERRIDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_breakable_contents_prop_group_override(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_breakable_contents_prop_group_override(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_breakable_contents_prop_group_override(value), "CBreakableProp::m_strBreakableContentsPropGroupOverride");
+    }
+
+    pub fn try_set_breakable_contents_prop_group_override(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PROP_GROUP_OVERRIDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBreakableProp::m_strBreakableContentsParticleOverride`.
-    pub fn breakable_contents_particle_override(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn breakable_contents_particle_override(&self) -> String {
+        crate::schema::expect_access(self.try_breakable_contents_particle_override(), "CBreakableProp::m_strBreakableContentsParticleOverride")
+    }
+
+    pub fn try_breakable_contents_particle_override(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PARTICLE_OVERRIDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_breakable_contents_particle_override(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_breakable_contents_particle_override(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_breakable_contents_particle_override(value), "CBreakableProp::m_strBreakableContentsParticleOverride");
+    }
+
+    pub fn try_set_breakable_contents_particle_override(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PARTICLE_OVERRIDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBreakableProp::m_bHasBreakPiecesOrCommands`.
-    pub fn has_break_pieces_or_commands(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_break_pieces_or_commands(&self) -> bool {
+        crate::schema::expect_access(self.try_has_break_pieces_or_commands(), "CBreakableProp::m_bHasBreakPiecesOrCommands")
+    }
+
+    pub fn try_has_break_pieces_or_commands(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_BREAK_PIECES_OR_COMMANDS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_break_pieces_or_commands(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_break_pieces_or_commands(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_break_pieces_or_commands(value), "CBreakableProp::m_bHasBreakPiecesOrCommands");
+    }
+
+    pub fn try_set_has_break_pieces_or_commands(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_BREAK_PIECES_OR_COMMANDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_explodeDamage`.
-    pub fn explode_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn explode_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_explode_damage(), "CBreakableProp::m_explodeDamage")
+    }
+
+    pub fn try_explode_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPLODE_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_explode_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explode_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_explode_damage(value), "CBreakableProp::m_explodeDamage");
+    }
+
+    pub fn try_set_explode_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLODE_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_explodeRadius`.
-    pub fn explode_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn explode_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_explode_radius(), "CBreakableProp::m_explodeRadius")
+    }
+
+    pub fn try_explode_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPLODE_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_explode_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explode_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_explode_radius(value), "CBreakableProp::m_explodeRadius");
+    }
+
+    pub fn try_set_explode_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLODE_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_sExplosionType`.
-    pub fn s_explosion_type(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_explosion_type(&self) -> String {
+        crate::schema::expect_access(self.try_s_explosion_type(), "CBreakableProp::m_sExplosionType")
+    }
+
+    pub fn try_s_explosion_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_EXPLOSION_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_explosion_type(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_explosion_type(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_explosion_type(value), "CBreakableProp::m_sExplosionType");
+    }
+
+    pub fn try_set_s_explosion_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_EXPLOSION_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBreakableProp::m_explosionDelay`.
-    pub fn explosion_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn explosion_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_explosion_delay(), "CBreakableProp::m_explosionDelay")
+    }
+
+    pub fn try_explosion_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPLOSION_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_explosion_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explosion_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_explosion_delay(value), "CBreakableProp::m_explosionDelay");
+    }
+
+    pub fn try_set_explosion_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_explosionBuildupSound`.
-    pub fn explosion_buildup_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn explosion_buildup_sound(&self) -> String {
+        crate::schema::expect_access(self.try_explosion_buildup_sound(), "CBreakableProp::m_explosionBuildupSound")
+    }
+
+    pub fn try_explosion_buildup_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_BUILDUP_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_explosion_buildup_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explosion_buildup_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_explosion_buildup_sound(value), "CBreakableProp::m_explosionBuildupSound");
+    }
+
+    pub fn try_set_explosion_buildup_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_BUILDUP_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBreakableProp::m_explosionCustomEffect`.
-    pub fn explosion_custom_effect(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn explosion_custom_effect(&self) -> String {
+        crate::schema::expect_access(self.try_explosion_custom_effect(), "CBreakableProp::m_explosionCustomEffect")
+    }
+
+    pub fn try_explosion_custom_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_explosion_custom_effect(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explosion_custom_effect(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_explosion_custom_effect(value), "CBreakableProp::m_explosionCustomEffect");
+    }
+
+    pub fn try_set_explosion_custom_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBreakableProp::m_explosionCustomSound`.
-    pub fn explosion_custom_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn explosion_custom_sound(&self) -> String {
+        crate::schema::expect_access(self.try_explosion_custom_sound(), "CBreakableProp::m_explosionCustomSound")
+    }
+
+    pub fn try_explosion_custom_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_explosion_custom_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explosion_custom_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_explosion_custom_sound(value), "CBreakableProp::m_explosionCustomSound");
+    }
+
+    pub fn try_set_explosion_custom_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBreakableProp::m_explosionModifier`.
-    pub fn explosion_modifier(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn explosion_modifier(&self) -> String {
+        crate::schema::expect_access(self.try_explosion_modifier(), "CBreakableProp::m_explosionModifier")
+    }
+
+    pub fn try_explosion_modifier(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_MODIFIER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_explosion_modifier(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explosion_modifier(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_explosion_modifier(value), "CBreakableProp::m_explosionModifier");
+    }
+
+    pub fn try_set_explosion_modifier(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_MODIFIER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -289,29 +494,54 @@ impl CBreakableProp {
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_physics_attacker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_physics_attacker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_physics_attacker(value), "CBreakableProp::m_hPhysicsAttacker");
+    }
+
+    pub fn try_set_physics_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PHYSICS_ATTACKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_flLastPhysicsInfluenceTime`.
-    pub fn last_physics_influence_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_physics_influence_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_physics_influence_time(), "CBreakableProp::m_flLastPhysicsInfluenceTime")
+    }
+
+    pub fn try_last_physics_influence_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_physics_influence_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_physics_influence_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_physics_influence_time(value), "CBreakableProp::m_flLastPhysicsInfluenceTime");
+    }
+
+    pub fn try_set_last_physics_influence_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_flDefaultFadeScale`.
-    pub fn default_fade_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn default_fade_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_default_fade_scale(), "CBreakableProp::m_flDefaultFadeScale")
+    }
+
+    pub fn try_default_fade_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_default_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_fade_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_default_fade_scale(value), "CBreakableProp::m_flDefaultFadeScale");
+    }
+
+    pub fn try_set_default_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -322,40 +552,75 @@ impl CBreakableProp {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_last_attacker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_attacker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_attacker(value), "CBreakableProp::m_hLastAttacker");
+    }
+
+    pub fn try_set_last_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_ATTACKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_iszPuntSound`.
-    pub fn punt_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn punt_sound(&self) -> String {
+        crate::schema::expect_access(self.try_punt_sound(), "CBreakableProp::m_iszPuntSound")
+    }
+
+    pub fn try_punt_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PUNT_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_punt_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_punt_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_punt_sound(value), "CBreakableProp::m_iszPuntSound");
+    }
+
+    pub fn try_set_punt_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PUNT_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBreakableProp::m_bUsePuntSound`.
-    pub fn use_punt_sound(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_punt_sound(&self) -> bool {
+        crate::schema::expect_access(self.try_use_punt_sound(), "CBreakableProp::m_bUsePuntSound")
+    }
+
+    pub fn try_use_punt_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PUNT_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_punt_sound(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_punt_sound(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_punt_sound(value), "CBreakableProp::m_bUsePuntSound");
+    }
+
+    pub fn try_set_use_punt_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PUNT_SOUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBreakableProp::m_bOriginalBlockLOS`.
-    pub fn original_block_los(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn original_block_los(&self) -> bool {
+        crate::schema::expect_access(self.try_original_block_los(), "CBreakableProp::m_bOriginalBlockLOS")
+    }
+
+    pub fn try_original_block_los(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ORIGINAL_BLOCK_LOS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_original_block_los(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_block_los(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_original_block_los(value), "CBreakableProp::m_bOriginalBlockLOS");
+    }
+
+    pub fn try_set_original_block_los(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ORIGINAL_BLOCK_LOS;
         self.object().set_bool(field.class, field.field, value, true)
     }

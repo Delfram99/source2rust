@@ -29,23 +29,43 @@ impl CKeepUpright {
     }
 
     /// `CKeepUpright::m_worldGoalAxis`.
-    pub fn world_goal_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn world_goal_axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_world_goal_axis(), "CKeepUpright::m_worldGoalAxis")
+    }
+
+    pub fn try_world_goal_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::WORLD_GOAL_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_goal_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_goal_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_world_goal_axis(value), "CKeepUpright::m_worldGoalAxis");
+    }
+
+    pub fn try_set_world_goal_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_GOAL_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CKeepUpright::m_localTestAxis`.
-    pub fn local_test_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn local_test_axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_local_test_axis(), "CKeepUpright::m_localTestAxis")
+    }
+
+    pub fn try_local_test_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LOCAL_TEST_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_local_test_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_local_test_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_local_test_axis(value), "CKeepUpright::m_localTestAxis");
+    }
+
+    pub fn try_set_local_test_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LOCAL_TEST_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -57,12 +77,22 @@ impl CKeepUpright {
     }
 
     /// `CKeepUpright::m_nameAttach`.
-    pub fn name_attach(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach(), "CKeepUpright::m_nameAttach")
+    }
+
+    pub fn try_name_attach(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach(value), "CKeepUpright::m_nameAttach");
+    }
+
+    pub fn try_set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -73,40 +103,75 @@ impl CKeepUpright {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attached_object(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attached_object(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attached_object(value), "CKeepUpright::m_attachedObject");
+    }
+
+    pub fn try_set_attached_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHED_OBJECT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CKeepUpright::m_angularLimit`.
-    pub fn angular_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_limit(), "CKeepUpright::m_angularLimit")
+    }
+
+    pub fn try_angular_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_limit(value), "CKeepUpright::m_angularLimit");
+    }
+
+    pub fn try_set_angular_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CKeepUpright::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CKeepUpright::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CKeepUpright::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CKeepUpright::m_bDampAllRotation`.
-    pub fn damp_all_rotation(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn damp_all_rotation(&self) -> bool {
+        crate::schema::expect_access(self.try_damp_all_rotation(), "CKeepUpright::m_bDampAllRotation")
+    }
+
+    pub fn try_damp_all_rotation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DAMP_ALL_ROTATION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_damp_all_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damp_all_rotation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_damp_all_rotation(value), "CKeepUpright::m_bDampAllRotation");
+    }
+
+    pub fn try_set_damp_all_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DAMP_ALL_ROTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }

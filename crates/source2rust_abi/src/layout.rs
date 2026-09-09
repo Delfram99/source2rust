@@ -1,9 +1,18 @@
 //! ABI layout registry for matching C++ declarations.
 
-use crate::{
-    S2REventApi, S2REventContext, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi, S2RSchemaField,
-    S2RSchemaObject,
-};
+use crate::{S2RHostApi, S2RPluginApi, S2RPluginInfo};
+
+use crate::S2RPlayerApi;
+
+use crate::S2RListenerApi;
+
+use crate::{S2RSchemaApi, S2RSchemaField, S2RSchemaObject};
+
+use crate::{S2REventApi, S2REventContext};
+
+use crate::{S2RCommandApi, S2RCommandArgs};
+
+use crate::S2RConsoleApi;
 
 pub struct AbiField {
     pub name: &'static str,
@@ -115,6 +124,28 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         event_set_player_controller_handle_by_key,
         clear_plugin_events,
         event_get_name,
+    }),
+    abi_struct!(S2RCommandArgs {
+        count,
+        values,
+        command_line,
+        args_string
+    }),
+    abi_struct!(S2RCommandApi {
+        register_command,
+        add_command_listener,
+        remove_command_listener,
+        client_command,
+        fake_client_command,
+        clear_plugin_commands,
+    }),
+    abi_struct!(S2RConsoleApi {
+        print_to_server,
+        print_to_client,
+        print_to_all_clients,
+        print_center_html,
+        print_center_html_all,
+        enable_html_hud_fix,
     }),
     abi_struct!(S2REventContext { dont_broadcast }),
     abi_struct!(S2RSchemaField {

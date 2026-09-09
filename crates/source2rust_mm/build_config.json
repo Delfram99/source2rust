@@ -3,6 +3,7 @@
   "cxx_standard": "c++20",
   "project_sources": [
     "cpp/core/clients.cpp",
+    "cpp/core/commands.cpp",
     "cpp/core/entity_listener.cpp",
     "cpp/core/events.cpp",
     "cpp/core/gamedata.cpp",
@@ -15,6 +16,8 @@
     "cpp/core/sdk/schema_values.cpp",
     "cpp/core/utils/module.cpp",
     "cpp/core/utils/utils.cpp",
+    "cpp/natives/commands.cpp",
+    "cpp/natives/console.cpp",
     "cpp/natives/events.cpp",
     "cpp/natives/players.cpp",
     "cpp/natives/schema.cpp",
@@ -27,7 +30,11 @@
     "tier1/convar.cpp"
   ],
   "proto_files": [
-    "network_connection.proto"
+    "gameevents.proto",
+    "network_connection.proto",
+    "networkbasetypes.proto",
+    "valveextensions.proto",
+    "usermessages.proto"
   ],
   "proto_optional_files": [],
   "additional_include_paths": [

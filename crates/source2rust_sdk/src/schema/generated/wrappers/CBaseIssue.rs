@@ -24,56 +24,106 @@ impl CBaseIssue {
     }
 
     /// `CBaseIssue::m_szTypeString`.
-    pub fn type_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn type_string(&self) -> String {
+        crate::schema::expect_access(self.try_type_string(), "CBaseIssue::m_szTypeString")
+    }
+
+    pub fn try_type_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TYPE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_type_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_type_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_type_string(value), "CBaseIssue::m_szTypeString");
+    }
+
+    pub fn try_set_type_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TYPE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseIssue::m_szDetailsString`.
-    pub fn details_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn details_string(&self) -> String {
+        crate::schema::expect_access(self.try_details_string(), "CBaseIssue::m_szDetailsString")
+    }
+
+    pub fn try_details_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DETAILS_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_details_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_details_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_details_string(value), "CBaseIssue::m_szDetailsString");
+    }
+
+    pub fn try_set_details_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DETAILS_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseIssue::m_iNumYesVotes`.
-    pub fn num_yes_votes(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_yes_votes(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_yes_votes(), "CBaseIssue::m_iNumYesVotes")
+    }
+
+    pub fn try_num_yes_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_YES_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_yes_votes(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_yes_votes(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_yes_votes(value), "CBaseIssue::m_iNumYesVotes");
+    }
+
+    pub fn try_set_num_yes_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_YES_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseIssue::m_iNumNoVotes`.
-    pub fn num_no_votes(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_no_votes(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_no_votes(), "CBaseIssue::m_iNumNoVotes")
+    }
+
+    pub fn try_num_no_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_NO_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_no_votes(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_no_votes(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_no_votes(value), "CBaseIssue::m_iNumNoVotes");
+    }
+
+    pub fn try_set_num_no_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_NO_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseIssue::m_iNumPotentialVotes`.
-    pub fn num_potential_votes(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_potential_votes(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_potential_votes(), "CBaseIssue::m_iNumPotentialVotes")
+    }
+
+    pub fn try_num_potential_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_POTENTIAL_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_potential_votes(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_potential_votes(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_potential_votes(value), "CBaseIssue::m_iNumPotentialVotes");
+    }
+
+    pub fn try_set_num_potential_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_POTENTIAL_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -24,34 +24,64 @@ impl CCSGameModeRules_Deathmatch {
     }
 
     /// `CCSGameModeRules_Deathmatch::m_flDMBonusStartTime`.
-    pub fn dm_bonus_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dm_bonus_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_dm_bonus_start_time(), "CCSGameModeRules_Deathmatch::m_flDMBonusStartTime")
+    }
+
+    pub fn try_dm_bonus_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DM_BONUS_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dm_bonus_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dm_bonus_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dm_bonus_start_time(value), "CCSGameModeRules_Deathmatch::m_flDMBonusStartTime");
+    }
+
+    pub fn try_set_dm_bonus_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DM_BONUS_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSGameModeRules_Deathmatch::m_flDMBonusTimeLength`.
-    pub fn dm_bonus_time_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dm_bonus_time_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_dm_bonus_time_length(), "CCSGameModeRules_Deathmatch::m_flDMBonusTimeLength")
+    }
+
+    pub fn try_dm_bonus_time_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DM_BONUS_TIME_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dm_bonus_time_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dm_bonus_time_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dm_bonus_time_length(value), "CCSGameModeRules_Deathmatch::m_flDMBonusTimeLength");
+    }
+
+    pub fn try_set_dm_bonus_time_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DM_BONUS_TIME_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSGameModeRules_Deathmatch::m_sDMBonusWeapon`.
-    pub fn s_dm_bonus_weapon(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_dm_bonus_weapon(&self) -> String {
+        crate::schema::expect_access(self.try_s_dm_bonus_weapon(), "CCSGameModeRules_Deathmatch::m_sDMBonusWeapon")
+    }
+
+    pub fn try_s_dm_bonus_weapon(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_DM_BONUS_WEAPON;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_dm_bonus_weapon(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_dm_bonus_weapon(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_dm_bonus_weapon(value), "CCSGameModeRules_Deathmatch::m_sDMBonusWeapon");
+    }
+
+    pub fn try_set_s_dm_bonus_weapon(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_DM_BONUS_WEAPON;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

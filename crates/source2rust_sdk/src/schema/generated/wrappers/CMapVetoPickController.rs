@@ -29,67 +29,127 @@ impl CMapVetoPickController {
     }
 
     /// `CMapVetoPickController::m_bPlayedIntroVcd`.
-    pub fn played_intro_vcd(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn played_intro_vcd(&self) -> bool {
+        crate::schema::expect_access(self.try_played_intro_vcd(), "CMapVetoPickController::m_bPlayedIntroVcd")
+    }
+
+    pub fn try_played_intro_vcd(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYED_INTRO_VCD;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_played_intro_vcd(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_played_intro_vcd(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_played_intro_vcd(value), "CMapVetoPickController::m_bPlayedIntroVcd");
+    }
+
+    pub fn try_set_played_intro_vcd(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYED_INTRO_VCD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMapVetoPickController::m_bNeedToPlayFiveSecondsRemaining`.
-    pub fn need_to_play_five_seconds_remaining(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn need_to_play_five_seconds_remaining(&self) -> bool {
+        crate::schema::expect_access(self.try_need_to_play_five_seconds_remaining(), "CMapVetoPickController::m_bNeedToPlayFiveSecondsRemaining")
+    }
+
+    pub fn try_need_to_play_five_seconds_remaining(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEED_TO_PLAY_FIVE_SECONDS_REMAINING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_need_to_play_five_seconds_remaining(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_need_to_play_five_seconds_remaining(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_need_to_play_five_seconds_remaining(value), "CMapVetoPickController::m_bNeedToPlayFiveSecondsRemaining");
+    }
+
+    pub fn try_set_need_to_play_five_seconds_remaining(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEED_TO_PLAY_FIVE_SECONDS_REMAINING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMapVetoPickController::m_dblPreMatchDraftSequenceTime`.
-    pub fn dbl_pre_match_draft_sequence_time(&self) -> Result<f64, crate::ApiError> {
+    #[track_caller]
+    pub fn dbl_pre_match_draft_sequence_time(&self) -> f64 {
+        crate::schema::expect_access(self.try_dbl_pre_match_draft_sequence_time(), "CMapVetoPickController::m_dblPreMatchDraftSequenceTime")
+    }
+
+    pub fn try_dbl_pre_match_draft_sequence_time(&self) -> Result<f64, crate::ApiError> {
         let field = &fields::DBL_PRE_MATCH_DRAFT_SEQUENCE_TIME;
         <f64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dbl_pre_match_draft_sequence_time(&self, value: f64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dbl_pre_match_draft_sequence_time(&self, value: f64) {
+        crate::schema::expect_access(self.try_set_dbl_pre_match_draft_sequence_time(value), "CMapVetoPickController::m_dblPreMatchDraftSequenceTime");
+    }
+
+    pub fn try_set_dbl_pre_match_draft_sequence_time(&self, value: f64) -> Result<(), crate::ApiError> {
         let field = &fields::DBL_PRE_MATCH_DRAFT_SEQUENCE_TIME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CMapVetoPickController::m_bPreMatchDraftStateChanged`.
-    pub fn pre_match_draft_state_changed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn pre_match_draft_state_changed(&self) -> bool {
+        crate::schema::expect_access(self.try_pre_match_draft_state_changed(), "CMapVetoPickController::m_bPreMatchDraftStateChanged")
+    }
+
+    pub fn try_pre_match_draft_state_changed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PRE_MATCH_DRAFT_STATE_CHANGED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_pre_match_draft_state_changed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pre_match_draft_state_changed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_pre_match_draft_state_changed(value), "CMapVetoPickController::m_bPreMatchDraftStateChanged");
+    }
+
+    pub fn try_set_pre_match_draft_state_changed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PRE_MATCH_DRAFT_STATE_CHANGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMapVetoPickController::m_nDraftType`.
-    pub fn draft_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn draft_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_draft_type(), "CMapVetoPickController::m_nDraftType")
+    }
+
+    pub fn try_draft_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DRAFT_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_draft_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_draft_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_draft_type(value), "CMapVetoPickController::m_nDraftType");
+    }
+
+    pub fn try_set_draft_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DRAFT_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CMapVetoPickController::m_nTeamWinningCoinToss`.
-    pub fn team_winning_coin_toss(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn team_winning_coin_toss(&self) -> i32 {
+        crate::schema::expect_access(self.try_team_winning_coin_toss(), "CMapVetoPickController::m_nTeamWinningCoinToss")
+    }
+
+    pub fn try_team_winning_coin_toss(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TEAM_WINNING_COIN_TOSS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_team_winning_coin_toss(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_team_winning_coin_toss(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_team_winning_coin_toss(value), "CMapVetoPickController::m_nTeamWinningCoinToss");
+    }
+
+    pub fn try_set_team_winning_coin_toss(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TEAM_WINNING_COIN_TOSS;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -155,34 +215,64 @@ impl CMapVetoPickController {
     }
 
     /// `CMapVetoPickController::m_nCurrentPhase`.
-    pub fn current_phase(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn current_phase(&self) -> i32 {
+        crate::schema::expect_access(self.try_current_phase(), "CMapVetoPickController::m_nCurrentPhase")
+    }
+
+    pub fn try_current_phase(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CURRENT_PHASE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_current_phase(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_phase(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_current_phase(value), "CMapVetoPickController::m_nCurrentPhase");
+    }
+
+    pub fn try_set_current_phase(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CURRENT_PHASE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CMapVetoPickController::m_nPhaseStartTick`.
-    pub fn phase_start_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn phase_start_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_phase_start_tick(), "CMapVetoPickController::m_nPhaseStartTick")
+    }
+
+    pub fn try_phase_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PHASE_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_phase_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_phase_start_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_phase_start_tick(value), "CMapVetoPickController::m_nPhaseStartTick");
+    }
+
+    pub fn try_set_phase_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PHASE_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CMapVetoPickController::m_nPhaseDurationTicks`.
-    pub fn phase_duration_ticks(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn phase_duration_ticks(&self) -> i32 {
+        crate::schema::expect_access(self.try_phase_duration_ticks(), "CMapVetoPickController::m_nPhaseDurationTicks")
+    }
+
+    pub fn try_phase_duration_ticks(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PHASE_DURATION_TICKS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_phase_duration_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_phase_duration_ticks(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_phase_duration_ticks(value), "CMapVetoPickController::m_nPhaseDurationTicks");
+    }
+
+    pub fn try_set_phase_duration_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PHASE_DURATION_TICKS;
         self.object().set_int(field.class, field.field, value, true)
     }

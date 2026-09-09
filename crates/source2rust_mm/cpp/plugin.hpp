@@ -95,6 +95,8 @@ private:
     S2RListenerApi m_ListenerApi{};
     S2RSchemaApi m_schemaApi{};
     S2REventApi m_EventApi{};
+    S2RCommandApi m_CommandApi{};
+    S2RConsoleApi m_ConsoleApi{};
 };
 
 extern Source2RustPlugin gPlugin;

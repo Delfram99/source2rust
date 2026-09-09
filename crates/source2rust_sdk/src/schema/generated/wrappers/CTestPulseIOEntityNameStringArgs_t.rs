@@ -24,12 +24,22 @@ impl CTestPulseIOEntityNameStringArgs_t {
     }
 
     /// `CTestPulseIO::EntityNameStringArgs_t::strValueB`.
-    pub fn value_b(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn value_b(&self) -> String {
+        crate::schema::expect_access(self.try_value_b(), "CTestPulseIO::EntityNameStringArgs_t::strValueB")
+    }
+
+    pub fn try_value_b(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_VALUE_B;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_value_b(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_value_b(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_value_b(value), "CTestPulseIO::EntityNameStringArgs_t::strValueB");
+    }
+
+    pub fn try_set_value_b(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_VALUE_B;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

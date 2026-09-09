@@ -34,9 +34,14 @@ impl CItemDogtags {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_owning_player(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owning_player(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owning_player(value), "CItemDogtags::m_OwningPlayer");
+    }
+
+    pub fn try_set_owning_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::OWNING_PLAYER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CItemDogtags::m_KillingPlayer`.
@@ -45,9 +50,14 @@ impl CItemDogtags {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_killing_player(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_killing_player(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_killing_player(value), "CItemDogtags::m_KillingPlayer");
+    }
+
+    pub fn try_set_killing_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::KILLING_PLAYER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CItem {

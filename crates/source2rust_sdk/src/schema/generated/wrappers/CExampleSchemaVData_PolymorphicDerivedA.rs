@@ -24,12 +24,22 @@ impl CExampleSchemaVData_PolymorphicDerivedA {
     }
 
     /// `CExampleSchemaVData_PolymorphicDerivedA::m_nDerivedA`.
-    pub fn derived_a(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn derived_a(&self) -> i32 {
+        crate::schema::expect_access(self.try_derived_a(), "CExampleSchemaVData_PolymorphicDerivedA::m_nDerivedA")
+    }
+
+    pub fn try_derived_a(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DERIVED_A;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_derived_a(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_derived_a(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_derived_a(value), "CExampleSchemaVData_PolymorphicDerivedA::m_nDerivedA");
+    }
+
+    pub fn try_set_derived_a(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DERIVED_A;
         self.object().set_int(field.class, field.field, value, true)
     }

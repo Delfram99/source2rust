@@ -1,11 +1,20 @@
-use source2rust_abi::S2REventApi;
-use std::sync::LazyLock as EventLazyLock;
-static EVENT: EventLazyLock<S2REventApi> = EventLazyLock::new(S2REventApi::default);
-
 use std::cell::Cell;
 use std::ffi::{CStr, c_char, c_void};
+use std::sync::LazyLock;
 
-use source2rust_abi::{API_VERSION, S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RSchemaApi, S2RSchemaObject};
+use source2rust_abi::{API_VERSION, S2RHostApi};
+
+use source2rust_abi::S2RPlayerApi;
+
+use source2rust_abi::S2RListenerApi;
+
+use source2rust_abi::{S2RSchemaApi, S2RSchemaObject};
+
+use source2rust_abi::S2REventApi;
+
+use source2rust_abi::S2RCommandApi;
+
+use source2rust_abi::S2RConsoleApi;
 use source2rust_host::players::get_player_controller_handle;
 use source2rust_host::{ApiError, clear_host, init_host, schema::*};
 
@@ -154,13 +163,35 @@ static SCHEMA: S2RSchemaApi = S2RSchemaApi {
     schema_is_networked: Some(is_networked),
 };
 
+static EVENT: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+
+static COMMAND: S2RCommandApi = S2RCommandApi {
+    register_command: None,
+    add_command_listener: None,
+    remove_command_listener: None,
+    client_command: None,
+    fake_client_command: None,
+    clear_plugin_commands: None,
+};
+
+static CONSOLE: S2RConsoleApi = S2RConsoleApi {
+    print_to_server: None,
+    print_to_client: None,
+    print_to_all_clients: None,
+    print_center_html: None,
+    print_center_html_all: None,
+    enable_html_hud_fix: None,
+};
+
 unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
     assert_eq!(version, API_VERSION as i32);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER).cast(),
-        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
         b"S2RSchemaApi" => (&raw const SCHEMA).cast(),
+        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
+        b"S2RCommandApi" => (&raw const COMMAND).cast(),
+        b"S2RConsoleApi" => (&raw const CONSOLE).cast(),
         _ => core::ptr::null(),
     }
 }
@@ -190,7 +221,14 @@ fn lifecycle_and_thread_binding() {
     for version in [-1, 0, API_VERSION as i32 + 1] {
         assert!(!unsafe { init_host(&S2RHostApi { version, ..host() }) });
     }
-    for name in [c"S2RPlayerApi", c"S2RListenerApi", c"S2RSchemaApi", c"S2REventApi"] {
+    for name in [
+        c"S2RPlayerApi",
+        c"S2RListenerApi",
+        c"S2RSchemaApi",
+        c"S2REventApi",
+        c"S2RCommandApi",
+        c"S2RConsoleApi",
+    ] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {
             init_host(&S2RHostApi {

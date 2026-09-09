@@ -24,12 +24,22 @@ impl CMultiplayer_Expresser {
     }
 
     /// `CMultiplayer_Expresser::m_bAllowMultipleScenes`.
-    pub fn allow_multiple_scenes(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_multiple_scenes(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_multiple_scenes(), "CMultiplayer_Expresser::m_bAllowMultipleScenes")
+    }
+
+    pub fn try_allow_multiple_scenes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_MULTIPLE_SCENES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_multiple_scenes(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_multiple_scenes(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_multiple_scenes(value), "CMultiplayer_Expresser::m_bAllowMultipleScenes");
+    }
+
+    pub fn try_set_allow_multiple_scenes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_MULTIPLE_SCENES;
         self.object().set_bool(field.class, field.field, value, true)
     }

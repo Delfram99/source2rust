@@ -34,9 +34,14 @@ impl CItemGenericTriggerHelper {
         super::CItemGeneric::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_parent_item(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_item(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_parent_item(value), "CItemGenericTriggerHelper::m_hParentItem");
+    }
+
+    pub fn try_set_parent_item(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PARENT_ITEM;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBaseModelEntity {

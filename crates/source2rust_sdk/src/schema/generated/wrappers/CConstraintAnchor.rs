@@ -29,12 +29,22 @@ impl CConstraintAnchor {
     }
 
     /// `CConstraintAnchor::m_massScale`.
-    pub fn mass_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn mass_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_mass_scale(), "CConstraintAnchor::m_massScale")
+    }
+
+    pub fn try_mass_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mass_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_mass_scale(value), "CConstraintAnchor::m_massScale");
+    }
+
+    pub fn try_set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }

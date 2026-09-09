@@ -29,34 +29,64 @@ impl CPropDoorRotatingBreakable {
     }
 
     /// `CPropDoorRotatingBreakable::m_bBreakable`.
-    pub fn breakable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn breakable(&self) -> bool {
+        crate::schema::expect_access(self.try_breakable(), "CPropDoorRotatingBreakable::m_bBreakable")
+    }
+
+    pub fn try_breakable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BREAKABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_breakable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_breakable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_breakable(value), "CPropDoorRotatingBreakable::m_bBreakable");
+    }
+
+    pub fn try_set_breakable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BREAKABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPropDoorRotatingBreakable::m_isAbleToCloseAreaPortals`.
-    pub fn is_able_to_close_area_portals(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_able_to_close_area_portals(&self) -> bool {
+        crate::schema::expect_access(self.try_is_able_to_close_area_portals(), "CPropDoorRotatingBreakable::m_isAbleToCloseAreaPortals")
+    }
+
+    pub fn try_is_able_to_close_area_portals(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ABLE_TO_CLOSE_AREA_PORTALS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_able_to_close_area_portals(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_able_to_close_area_portals(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_able_to_close_area_portals(value), "CPropDoorRotatingBreakable::m_isAbleToCloseAreaPortals");
+    }
+
+    pub fn try_set_is_able_to_close_area_portals(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ABLE_TO_CLOSE_AREA_PORTALS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPropDoorRotatingBreakable::m_currentDamageState`.
-    pub fn current_damage_state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn current_damage_state(&self) -> i32 {
+        crate::schema::expect_access(self.try_current_damage_state(), "CPropDoorRotatingBreakable::m_currentDamageState")
+    }
+
+    pub fn try_current_damage_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::CURRENT_DAMAGE_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_current_damage_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_damage_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_current_damage_state(value), "CPropDoorRotatingBreakable::m_currentDamageState");
+    }
+
+    pub fn try_set_current_damage_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_DAMAGE_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -29,23 +29,43 @@ impl CFuncPlat {
     }
 
     /// `CFuncPlat::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CFuncPlat::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CFuncPlat::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncPlat::m_sNoise`.
-    pub fn s_noise(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_noise(&self) -> String {
+        crate::schema::expect_access(self.try_s_noise(), "CFuncPlat::m_sNoise")
+    }
+
+    pub fn try_s_noise(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_noise(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_noise(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_noise(value), "CFuncPlat::m_sNoise");
+    }
+
+    pub fn try_set_s_noise(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

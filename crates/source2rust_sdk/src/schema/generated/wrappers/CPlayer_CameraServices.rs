@@ -24,34 +24,64 @@ impl CPlayer_CameraServices {
     }
 
     /// `CPlayer_CameraServices::m_vecCsViewPunchAngle`.
-    pub fn cs_view_punch_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn cs_view_punch_angle(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_cs_view_punch_angle(), "CPlayer_CameraServices::m_vecCsViewPunchAngle")
+    }
+
+    pub fn try_cs_view_punch_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_CS_VIEW_PUNCH_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_cs_view_punch_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cs_view_punch_angle(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_cs_view_punch_angle(value), "CPlayer_CameraServices::m_vecCsViewPunchAngle");
+    }
+
+    pub fn try_set_cs_view_punch_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_CS_VIEW_PUNCH_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPlayer_CameraServices::m_nCsViewPunchAngleTick`.
-    pub fn cs_view_punch_angle_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cs_view_punch_angle_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_cs_view_punch_angle_tick(), "CPlayer_CameraServices::m_nCsViewPunchAngleTick")
+    }
+
+    pub fn try_cs_view_punch_angle_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CS_VIEW_PUNCH_ANGLE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cs_view_punch_angle_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cs_view_punch_angle_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cs_view_punch_angle_tick(value), "CPlayer_CameraServices::m_nCsViewPunchAngleTick");
+    }
+
+    pub fn try_set_cs_view_punch_angle_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CS_VIEW_PUNCH_ANGLE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPlayer_CameraServices::m_flCsViewPunchAngleTickRatio`.
-    pub fn cs_view_punch_angle_tick_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn cs_view_punch_angle_tick_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_cs_view_punch_angle_tick_ratio(), "CPlayer_CameraServices::m_flCsViewPunchAngleTickRatio")
+    }
+
+    pub fn try_cs_view_punch_angle_tick_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CS_VIEW_PUNCH_ANGLE_TICK_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_cs_view_punch_angle_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cs_view_punch_angle_tick_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_cs_view_punch_angle_tick_ratio(value), "CPlayer_CameraServices::m_flCsViewPunchAngleTickRatio");
+    }
+
+    pub fn try_set_cs_view_punch_angle_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CS_VIEW_PUNCH_ANGLE_TICK_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -68,9 +98,14 @@ impl CPlayer_CameraServices {
         super::CColorCorrection::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_color_correction_ctrl(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_correction_ctrl(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_color_correction_ctrl(value), "CPlayer_CameraServices::m_hColorCorrectionCtrl");
+    }
+
+    pub fn try_set_color_correction_ctrl(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_COLOR_CORRECTION_CTRL;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayer_CameraServices::m_hViewEntity`.
@@ -79,9 +114,14 @@ impl CPlayer_CameraServices {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_view_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_view_entity(value), "CPlayer_CameraServices::m_hViewEntity");
+    }
+
+    pub fn try_set_view_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayer_CameraServices::m_hTonemapController`.
@@ -90,9 +130,14 @@ impl CPlayer_CameraServices {
         super::CTonemapController2::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_tonemap_controller(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tonemap_controller(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_tonemap_controller(value), "CPlayer_CameraServices::m_hTonemapController");
+    }
+
+    pub fn try_set_tonemap_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TONEMAP_CONTROLLER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayer_CameraServices::m_audio`.
@@ -108,23 +153,43 @@ impl CPlayer_CameraServices {
     }
 
     /// `CPlayer_CameraServices::m_flOldPlayerZ`.
-    pub fn old_player_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_player_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_player_z(), "CPlayer_CameraServices::m_flOldPlayerZ")
+    }
+
+    pub fn try_old_player_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_player_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_player_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_player_z(value), "CPlayer_CameraServices::m_flOldPlayerZ");
+    }
+
+    pub fn try_set_old_player_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlayer_CameraServices::m_flOldPlayerViewOffsetZ`.
-    pub fn old_player_view_offset_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_player_view_offset_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_player_view_offset_z(), "CPlayer_CameraServices::m_flOldPlayerViewOffsetZ")
+    }
+
+    pub fn try_old_player_view_offset_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_VIEW_OFFSET_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_player_view_offset_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_player_view_offset_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_player_view_offset_z(value), "CPlayer_CameraServices::m_flOldPlayerViewOffsetZ");
+    }
+
+    pub fn try_set_old_player_view_offset_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_VIEW_OFFSET_Z;
         self.object().set_float(field.class, field.field, value, true)
     }

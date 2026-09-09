@@ -35,23 +35,43 @@ impl CPathSimple {
     }
 
     /// `CPathSimple::m_pathString`.
-    pub fn path_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn path_string(&self) -> String {
+        crate::schema::expect_access(self.try_path_string(), "CPathSimple::m_pathString")
+    }
+
+    pub fn try_path_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::PATH_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_path_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_path_string(value), "CPathSimple::m_pathString");
+    }
+
+    pub fn try_set_path_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::PATH_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPathSimple::m_bClosedLoop`.
-    pub fn closed_loop(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn closed_loop(&self) -> bool {
+        crate::schema::expect_access(self.try_closed_loop(), "CPathSimple::m_bClosedLoop")
+    }
+
+    pub fn try_closed_loop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLOSED_LOOP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_closed_loop(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_closed_loop(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_closed_loop(value), "CPathSimple::m_bClosedLoop");
+    }
+
+    pub fn try_set_closed_loop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLOSED_LOOP;
         self.object().set_bool(field.class, field.field, value, true)
     }

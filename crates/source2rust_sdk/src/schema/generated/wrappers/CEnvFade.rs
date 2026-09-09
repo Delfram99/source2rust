@@ -29,34 +29,64 @@ impl CEnvFade {
     }
 
     /// `CEnvFade::m_fadeColor`.
-    pub fn fade_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_fade_color(), "CEnvFade::m_fadeColor")
+    }
+
+    pub fn try_fade_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::FADE_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fade_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_fade_color(value), "CEnvFade::m_fadeColor");
+    }
+
+    pub fn try_set_fade_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvFade::m_Duration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "CEnvFade::m_Duration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "CEnvFade::m_Duration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvFade::m_HoldDuration`.
-    pub fn hold_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hold_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_hold_duration(), "CEnvFade::m_HoldDuration")
+    }
+
+    pub fn try_hold_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HOLD_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hold_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hold_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hold_duration(value), "CEnvFade::m_HoldDuration");
+    }
+
+    pub fn try_set_hold_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HOLD_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }

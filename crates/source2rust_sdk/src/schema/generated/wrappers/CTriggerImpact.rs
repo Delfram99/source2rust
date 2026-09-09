@@ -29,34 +29,64 @@ impl CTriggerImpact {
     }
 
     /// `CTriggerImpact::m_flMagnitude`.
-    pub fn magnitude(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn magnitude(&self) -> f32 {
+        crate::schema::expect_access(self.try_magnitude(), "CTriggerImpact::m_flMagnitude")
+    }
+
+    pub fn try_magnitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_magnitude(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_magnitude(value), "CTriggerImpact::m_flMagnitude");
+    }
+
+    pub fn try_set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerImpact::m_flNoise`.
-    pub fn noise(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn noise(&self) -> f32 {
+        crate::schema::expect_access(self.try_noise(), "CTriggerImpact::m_flNoise")
+    }
+
+    pub fn try_noise(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOISE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_noise(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_noise(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_noise(value), "CTriggerImpact::m_flNoise");
+    }
+
+    pub fn try_set_noise(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOISE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerImpact::m_flViewkick`.
-    pub fn viewkick(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn viewkick(&self) -> f32 {
+        crate::schema::expect_access(self.try_viewkick(), "CTriggerImpact::m_flViewkick")
+    }
+
+    pub fn try_viewkick(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VIEWKICK;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_viewkick(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_viewkick(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_viewkick(value), "CTriggerImpact::m_flViewkick");
+    }
+
+    pub fn try_set_viewkick(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VIEWKICK;
         self.object().set_float(field.class, field.field, value, true)
     }

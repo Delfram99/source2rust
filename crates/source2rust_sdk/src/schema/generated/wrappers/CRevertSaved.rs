@@ -29,34 +29,64 @@ impl CRevertSaved {
     }
 
     /// `CRevertSaved::m_loadTime`.
-    pub fn load_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn load_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_load_time(), "CRevertSaved::m_loadTime")
+    }
+
+    pub fn try_load_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOAD_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_load_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_load_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_load_time(value), "CRevertSaved::m_loadTime");
+    }
+
+    pub fn try_set_load_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOAD_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRevertSaved::m_Duration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "CRevertSaved::m_Duration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "CRevertSaved::m_Duration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRevertSaved::m_HoldTime`.
-    pub fn hold_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hold_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_hold_time(), "CRevertSaved::m_HoldTime")
+    }
+
+    pub fn try_hold_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HOLD_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hold_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hold_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hold_time(value), "CRevertSaved::m_HoldTime");
+    }
+
+    pub fn try_set_hold_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HOLD_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

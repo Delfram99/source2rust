@@ -29,12 +29,22 @@ impl CSplineConstraint {
     }
 
     /// `CSplineConstraint::m_vAnchorOffsetRestore`.
-    pub fn anchor_offset_restore(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn anchor_offset_restore(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_anchor_offset_restore(), "CSplineConstraint::m_vAnchorOffsetRestore")
+    }
+
+    pub fn try_anchor_offset_restore(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ANCHOR_OFFSET_RESTORE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_anchor_offset_restore(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_anchor_offset_restore(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_anchor_offset_restore(value), "CSplineConstraint::m_vAnchorOffsetRestore");
+    }
+
+    pub fn try_set_anchor_offset_restore(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANCHOR_OFFSET_RESTORE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -45,9 +55,14 @@ impl CSplineConstraint {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_spline_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spline_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spline_entity(value), "CSplineConstraint::m_hSplineEntity");
+    }
+
+    pub fn try_set_spline_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SPLINE_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_pSplineBody`.
@@ -57,133 +72,253 @@ impl CSplineConstraint {
     }
 
     /// `CSplineConstraint::m_bEnableLateralConstraint`.
-    pub fn enable_lateral_constraint(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_lateral_constraint(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_lateral_constraint(), "CSplineConstraint::m_bEnableLateralConstraint")
+    }
+
+    pub fn try_enable_lateral_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_LATERAL_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_lateral_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_lateral_constraint(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_lateral_constraint(value), "CSplineConstraint::m_bEnableLateralConstraint");
+    }
+
+    pub fn try_set_enable_lateral_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_LATERAL_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_bEnableVerticalConstraint`.
-    pub fn enable_vertical_constraint(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_vertical_constraint(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_vertical_constraint(), "CSplineConstraint::m_bEnableVerticalConstraint")
+    }
+
+    pub fn try_enable_vertical_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_VERTICAL_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_vertical_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_vertical_constraint(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_vertical_constraint(value), "CSplineConstraint::m_bEnableVerticalConstraint");
+    }
+
+    pub fn try_set_enable_vertical_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_VERTICAL_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_bEnableAngularConstraint`.
-    pub fn enable_angular_constraint(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_angular_constraint(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_angular_constraint(), "CSplineConstraint::m_bEnableAngularConstraint")
+    }
+
+    pub fn try_enable_angular_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_angular_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_angular_constraint(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_angular_constraint(value), "CSplineConstraint::m_bEnableAngularConstraint");
+    }
+
+    pub fn try_set_enable_angular_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_bEnableLimit`.
-    pub fn enable_limit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_limit(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_limit(), "CSplineConstraint::m_bEnableLimit")
+    }
+
+    pub fn try_enable_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_limit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_limit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_limit(value), "CSplineConstraint::m_bEnableLimit");
+    }
+
+    pub fn try_set_enable_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_bFireEventsOnPath`.
-    pub fn fire_events_on_path(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_events_on_path(&self) -> bool {
+        crate::schema::expect_access(self.try_fire_events_on_path(), "CSplineConstraint::m_bFireEventsOnPath")
+    }
+
+    pub fn try_fire_events_on_path(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRE_EVENTS_ON_PATH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fire_events_on_path(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_events_on_path(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fire_events_on_path(value), "CSplineConstraint::m_bFireEventsOnPath");
+    }
+
+    pub fn try_set_fire_events_on_path(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRE_EVENTS_ON_PATH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_flLinearFrequency`.
-    pub fn linear_frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_frequency(), "CSplineConstraint::m_flLinearFrequency")
+    }
+
+    pub fn try_linear_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_frequency(value), "CSplineConstraint::m_flLinearFrequency");
+    }
+
+    pub fn try_set_linear_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_flLinarDampingRatio`.
-    pub fn linar_damping_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linar_damping_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_linar_damping_ratio(), "CSplineConstraint::m_flLinarDampingRatio")
+    }
+
+    pub fn try_linar_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINAR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linar_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linar_damping_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linar_damping_ratio(value), "CSplineConstraint::m_flLinarDampingRatio");
+    }
+
+    pub fn try_set_linar_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINAR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_flJointFriction`.
-    pub fn joint_friction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn joint_friction(&self) -> f32 {
+        crate::schema::expect_access(self.try_joint_friction(), "CSplineConstraint::m_flJointFriction")
+    }
+
+    pub fn try_joint_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_joint_friction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_joint_friction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_joint_friction(value), "CSplineConstraint::m_flJointFriction");
+    }
+
+    pub fn try_set_joint_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_flTransitionTime`.
-    pub fn transition_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn transition_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_transition_time(), "CSplineConstraint::m_flTransitionTime")
+    }
+
+    pub fn try_transition_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transition_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_transition_time(value), "CSplineConstraint::m_flTransitionTime");
+    }
+
+    pub fn try_set_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_vPreSolveAnchorPos`.
-    pub fn pre_solve_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pre_solve_anchor_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pre_solve_anchor_pos(), "CSplineConstraint::m_vPreSolveAnchorPos")
+    }
+
+    pub fn try_pre_solve_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRE_SOLVE_ANCHOR_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pre_solve_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pre_solve_anchor_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pre_solve_anchor_pos(value), "CSplineConstraint::m_vPreSolveAnchorPos");
+    }
+
+    pub fn try_set_pre_solve_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRE_SOLVE_ANCHOR_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSplineConstraint::m_StartTransitionTime`.
-    pub fn start_transition_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_transition_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_transition_time(), "CSplineConstraint::m_StartTransitionTime")
+    }
+
+    pub fn try_start_transition_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START_TRANSITION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_transition_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_transition_time(value), "CSplineConstraint::m_StartTransitionTime");
+    }
+
+    pub fn try_set_start_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START_TRANSITION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSplineConstraint::m_vTangentSpaceAnchorAtTransitionStart`.
-    pub fn tangent_space_anchor_at_transition_start(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn tangent_space_anchor_at_transition_start(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_tangent_space_anchor_at_transition_start(), "CSplineConstraint::m_vTangentSpaceAnchorAtTransitionStart")
+    }
+
+    pub fn try_tangent_space_anchor_at_transition_start(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_TANGENT_SPACE_ANCHOR_AT_TRANSITION_START;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_tangent_space_anchor_at_transition_start(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tangent_space_anchor_at_transition_start(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_tangent_space_anchor_at_transition_start(value), "CSplineConstraint::m_vTangentSpaceAnchorAtTransitionStart");
+    }
+
+    pub fn try_set_tangent_space_anchor_at_transition_start(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_TANGENT_SPACE_ANCHOR_AT_TRANSITION_START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

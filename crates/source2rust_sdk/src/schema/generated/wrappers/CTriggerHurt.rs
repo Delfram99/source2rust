@@ -29,122 +29,232 @@ impl CTriggerHurt {
     }
 
     /// `CTriggerHurt::m_flOriginalDamage`.
-    pub fn original_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn original_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_original_damage(), "CTriggerHurt::m_flOriginalDamage")
+    }
+
+    pub fn try_original_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ORIGINAL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_original_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_original_damage(value), "CTriggerHurt::m_flOriginalDamage");
+    }
+
+    pub fn try_set_original_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ORIGINAL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_flDamage`.
-    pub fn damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_damage(), "CTriggerHurt::m_flDamage")
+    }
+
+    pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damage(value), "CTriggerHurt::m_flDamage");
+    }
+
+    pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_flDamageCap`.
-    pub fn damage_cap(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_cap(&self) -> f32 {
+        crate::schema::expect_access(self.try_damage_cap(), "CTriggerHurt::m_flDamageCap")
+    }
+
+    pub fn try_damage_cap(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE_CAP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damage_cap(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_cap(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damage_cap(value), "CTriggerHurt::m_flDamageCap");
+    }
+
+    pub fn try_set_damage_cap(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE_CAP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_flLastDmgTime`.
-    pub fn last_dmg_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_dmg_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_dmg_time(), "CTriggerHurt::m_flLastDmgTime")
+    }
+
+    pub fn try_last_dmg_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_DMG_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_dmg_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_dmg_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_dmg_time(value), "CTriggerHurt::m_flLastDmgTime");
+    }
+
+    pub fn try_set_last_dmg_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_DMG_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_flForgivenessDelay`.
-    pub fn forgiveness_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn forgiveness_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_forgiveness_delay(), "CTriggerHurt::m_flForgivenessDelay")
+    }
+
+    pub fn try_forgiveness_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORGIVENESS_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_forgiveness_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forgiveness_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_forgiveness_delay(value), "CTriggerHurt::m_flForgivenessDelay");
+    }
+
+    pub fn try_set_forgiveness_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORGIVENESS_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_bitsDamageInflict`.
-    pub fn bits_damage_inflict(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
+    #[track_caller]
+    pub fn bits_damage_inflict(&self) -> crate::schema::enums::DamageTypes_t {
+        crate::schema::expect_access(self.try_bits_damage_inflict(), "CTriggerHurt::m_bitsDamageInflict")
+    }
+
+    pub fn try_bits_damage_inflict(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::BITS_DAMAGE_INFLICT;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_bits_damage_inflict(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bits_damage_inflict(&self, value: crate::schema::enums::DamageTypes_t) {
+        crate::schema::expect_access(self.try_set_bits_damage_inflict(value), "CTriggerHurt::m_bitsDamageInflict");
+    }
+
+    pub fn try_set_bits_damage_inflict(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::BITS_DAMAGE_INFLICT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerHurt::m_damageModel`.
-    pub fn damage_model(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_model(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_model(), "CTriggerHurt::m_damageModel")
+    }
+
+    pub fn try_damage_model(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_MODEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_model(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_model(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_model(value), "CTriggerHurt::m_damageModel");
+    }
+
+    pub fn try_set_damage_model(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_MODEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_bNoDmgForce`.
-    pub fn no_dmg_force(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_dmg_force(&self) -> bool {
+        crate::schema::expect_access(self.try_no_dmg_force(), "CTriggerHurt::m_bNoDmgForce")
+    }
+
+    pub fn try_no_dmg_force(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_DMG_FORCE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_dmg_force(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_dmg_force(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_dmg_force(value), "CTriggerHurt::m_bNoDmgForce");
+    }
+
+    pub fn try_set_no_dmg_force(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_DMG_FORCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_vDamageForce`.
-    pub fn damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_force(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_damage_force(), "CTriggerHurt::m_vDamageForce")
+    }
+
+    pub fn try_damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DAMAGE_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_force(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_damage_force(value), "CTriggerHurt::m_vDamageForce");
+    }
+
+    pub fn try_set_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DAMAGE_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerHurt::m_thinkAlways`.
-    pub fn think_always(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn think_always(&self) -> bool {
+        crate::schema::expect_access(self.try_think_always(), "CTriggerHurt::m_thinkAlways")
+    }
+
+    pub fn try_think_always(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::THINK_ALWAYS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_think_always(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_think_always(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_think_always(value), "CTriggerHurt::m_thinkAlways");
+    }
+
+    pub fn try_set_think_always(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::THINK_ALWAYS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerHurt::m_hurtThinkPeriod`.
-    pub fn hurt_think_period(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hurt_think_period(&self) -> f32 {
+        crate::schema::expect_access(self.try_hurt_think_period(), "CTriggerHurt::m_hurtThinkPeriod")
+    }
+
+    pub fn try_hurt_think_period(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HURT_THINK_PERIOD;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hurt_think_period(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hurt_think_period(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hurt_think_period(value), "CTriggerHurt::m_hurtThinkPeriod");
+    }
+
+    pub fn try_set_hurt_think_period(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HURT_THINK_PERIOD;
         self.object().set_float(field.class, field.field, value, true)
     }

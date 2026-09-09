@@ -29,56 +29,106 @@ impl CMathCounter {
     }
 
     /// `CMathCounter::m_flMin`.
-    pub fn min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min(&self) -> f32 {
+        crate::schema::expect_access(self.try_min(), "CMathCounter::m_flMin")
+    }
+
+    pub fn try_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min(value), "CMathCounter::m_flMin");
+    }
+
+    pub fn try_set_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathCounter::m_flMax`.
-    pub fn max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max(&self) -> f32 {
+        crate::schema::expect_access(self.try_max(), "CMathCounter::m_flMax")
+    }
+
+    pub fn try_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max(value), "CMathCounter::m_flMax");
+    }
+
+    pub fn try_set_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathCounter::m_bHitMin`.
-    pub fn hit_min(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn hit_min(&self) -> bool {
+        crate::schema::expect_access(self.try_hit_min(), "CMathCounter::m_bHitMin")
+    }
+
+    pub fn try_hit_min(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIT_MIN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_hit_min(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hit_min(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_hit_min(value), "CMathCounter::m_bHitMin");
+    }
+
+    pub fn try_set_hit_min(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIT_MIN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMathCounter::m_bHitMax`.
-    pub fn hit_max(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn hit_max(&self) -> bool {
+        crate::schema::expect_access(self.try_hit_max(), "CMathCounter::m_bHitMax")
+    }
+
+    pub fn try_hit_max(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIT_MAX;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_hit_max(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hit_max(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_hit_max(value), "CMathCounter::m_bHitMax");
+    }
+
+    pub fn try_set_hit_max(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIT_MAX;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMathCounter::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CMathCounter::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CMathCounter::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -24,23 +24,43 @@ impl CTestPulseIOEntityHandleIntArgs_t {
     }
 
     /// `CTestPulseIO::EntityHandleIntArgs_t::handleA`.
-    pub fn handle_a(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn handle_a(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_handle_a(), "CTestPulseIO::EntityHandleIntArgs_t::handleA")
+    }
+
+    pub fn try_handle_a(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::HANDLE_A;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_handle_a(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_handle_a(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_handle_a(value), "CTestPulseIO::EntityHandleIntArgs_t::handleA");
+    }
+
+    pub fn try_set_handle_a(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::HANDLE_A;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTestPulseIO::EntityHandleIntArgs_t::valueB`.
-    pub fn value_b(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn value_b(&self) -> i32 {
+        crate::schema::expect_access(self.try_value_b(), "CTestPulseIO::EntityHandleIntArgs_t::valueB")
+    }
+
+    pub fn try_value_b(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VALUE_B;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_value_b(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_value_b(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_value_b(value), "CTestPulseIO::EntityHandleIntArgs_t::valueB");
+    }
+
+    pub fn try_set_value_b(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VALUE_B;
         self.object().set_int(field.class, field.field, value, true)
     }

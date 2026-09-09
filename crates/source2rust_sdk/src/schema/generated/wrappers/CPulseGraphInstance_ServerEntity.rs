@@ -29,62 +29,117 @@ impl CPulseGraphInstance_ServerEntity {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owner(value), "CPulseGraphInstance_ServerEntity::m_hOwner");
+    }
+
+    pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPulseGraphInstance_ServerEntity::m_bActivated`.
-    pub fn activated(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn activated(&self) -> bool {
+        crate::schema::expect_access(self.try_activated(), "CPulseGraphInstance_ServerEntity::m_bActivated")
+    }
+
+    pub fn try_activated(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVATED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_activated(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activated(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_activated(value), "CPulseGraphInstance_ServerEntity::m_bActivated");
+    }
+
+    pub fn try_set_activated(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVATED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPulseGraphInstance_ServerEntity::m_sNameFixupStaticPrefix`.
-    pub fn s_name_fixup_static_prefix(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_name_fixup_static_prefix(&self) -> String {
+        crate::schema::expect_access(self.try_s_name_fixup_static_prefix(), "CPulseGraphInstance_ServerEntity::m_sNameFixupStaticPrefix")
+    }
+
+    pub fn try_s_name_fixup_static_prefix(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_STATIC_PREFIX;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_name_fixup_static_prefix(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_name_fixup_static_prefix(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_name_fixup_static_prefix(value), "CPulseGraphInstance_ServerEntity::m_sNameFixupStaticPrefix");
+    }
+
+    pub fn try_set_s_name_fixup_static_prefix(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_STATIC_PREFIX;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPulseGraphInstance_ServerEntity::m_sNameFixupParent`.
-    pub fn s_name_fixup_parent(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_name_fixup_parent(&self) -> String {
+        crate::schema::expect_access(self.try_s_name_fixup_parent(), "CPulseGraphInstance_ServerEntity::m_sNameFixupParent")
+    }
+
+    pub fn try_s_name_fixup_parent(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_PARENT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_name_fixup_parent(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_name_fixup_parent(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_name_fixup_parent(value), "CPulseGraphInstance_ServerEntity::m_sNameFixupParent");
+    }
+
+    pub fn try_set_s_name_fixup_parent(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_PARENT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPulseGraphInstance_ServerEntity::m_sNameFixupLocal`.
-    pub fn s_name_fixup_local(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_name_fixup_local(&self) -> String {
+        crate::schema::expect_access(self.try_s_name_fixup_local(), "CPulseGraphInstance_ServerEntity::m_sNameFixupLocal")
+    }
+
+    pub fn try_s_name_fixup_local(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_LOCAL;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_name_fixup_local(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_name_fixup_local(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_name_fixup_local(value), "CPulseGraphInstance_ServerEntity::m_sNameFixupLocal");
+    }
+
+    pub fn try_set_s_name_fixup_local(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_LOCAL;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPulseGraphInstance_ServerEntity::m_sProceduralWorldNameForRelays`.
-    pub fn s_procedural_world_name_for_relays(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_procedural_world_name_for_relays(&self) -> String {
+        crate::schema::expect_access(self.try_s_procedural_world_name_for_relays(), "CPulseGraphInstance_ServerEntity::m_sProceduralWorldNameForRelays")
+    }
+
+    pub fn try_s_procedural_world_name_for_relays(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_PROCEDURAL_WORLD_NAME_FOR_RELAYS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_procedural_world_name_for_relays(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_procedural_world_name_for_relays(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_procedural_world_name_for_relays(value), "CPulseGraphInstance_ServerEntity::m_sProceduralWorldNameForRelays");
+    }
+
+    pub fn try_set_s_procedural_world_name_for_relays(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_PROCEDURAL_WORLD_NAME_FOR_RELAYS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

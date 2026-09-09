@@ -29,12 +29,22 @@ impl CShatterGlassShardPhysics {
     }
 
     /// `CShatterGlassShardPhysics::m_hParentShard`.
-    pub fn parent_shard(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn parent_shard(&self) -> u32 {
+        crate::schema::expect_access(self.try_parent_shard(), "CShatterGlassShardPhysics::m_hParentShard")
+    }
+
+    pub fn try_parent_shard(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::H_PARENT_SHARD;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_parent_shard(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_shard(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_parent_shard(value), "CShatterGlassShardPhysics::m_hParentShard");
+    }
+
+    pub fn try_set_parent_shard(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PARENT_SHARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -46,23 +56,43 @@ impl CShatterGlassShardPhysics {
     }
 
     /// `CShatterGlassShardPhysics::m_nPoolState`.
-    pub fn pool_state(&self) -> Result<crate::schema::enums::ShatterGlassEntityPoolState_t, crate::ApiError> {
+    #[track_caller]
+    pub fn pool_state(&self) -> crate::schema::enums::ShatterGlassEntityPoolState_t {
+        crate::schema::expect_access(self.try_pool_state(), "CShatterGlassShardPhysics::m_nPoolState")
+    }
+
+    pub fn try_pool_state(&self) -> Result<crate::schema::enums::ShatterGlassEntityPoolState_t, crate::ApiError> {
         let field = &fields::N_POOL_STATE;
         <crate::schema::enums::ShatterGlassEntityPoolState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pool_state(&self, value: crate::schema::enums::ShatterGlassEntityPoolState_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pool_state(&self, value: crate::schema::enums::ShatterGlassEntityPoolState_t) {
+        crate::schema::expect_access(self.try_set_pool_state(value), "CShatterGlassShardPhysics::m_nPoolState");
+    }
+
+    pub fn try_set_pool_state(&self, value: crate::schema::enums::ShatterGlassEntityPoolState_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_POOL_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CShatterGlassShardPhysics::m_bTouchedByPlayer`.
-    pub fn touched_by_player(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn touched_by_player(&self) -> bool {
+        crate::schema::expect_access(self.try_touched_by_player(), "CShatterGlassShardPhysics::m_bTouchedByPlayer")
+    }
+
+    pub fn try_touched_by_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TOUCHED_BY_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_touched_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_touched_by_player(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_touched_by_player(value), "CShatterGlassShardPhysics::m_bTouchedByPlayer");
+    }
+
+    pub fn try_set_touched_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TOUCHED_BY_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }

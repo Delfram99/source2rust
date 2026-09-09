@@ -24,276 +24,526 @@ impl CBasePlayerWeaponVData {
     }
 
     /// `CBasePlayerWeaponVData::m_bBuiltRightHanded`.
-    pub fn built_right_handed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn built_right_handed(&self) -> bool {
+        crate::schema::expect_access(self.try_built_right_handed(), "CBasePlayerWeaponVData::m_bBuiltRightHanded")
+    }
+
+    pub fn try_built_right_handed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BUILT_RIGHT_HANDED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_built_right_handed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_built_right_handed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_built_right_handed(value), "CBasePlayerWeaponVData::m_bBuiltRightHanded");
+    }
+
+    pub fn try_set_built_right_handed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BUILT_RIGHT_HANDED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bAllowFlipping`.
-    pub fn allow_flipping(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_flipping(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_flipping(), "CBasePlayerWeaponVData::m_bAllowFlipping")
+    }
+
+    pub fn try_allow_flipping(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_FLIPPING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_flipping(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_flipping(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_flipping(value), "CBasePlayerWeaponVData::m_bAllowFlipping");
+    }
+
+    pub fn try_set_allow_flipping(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_FLIPPING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_szMuzzleFlashParticleConfig`.
-    pub fn muzzle_flash_particle_config(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn muzzle_flash_particle_config(&self) -> String {
+        crate::schema::expect_access(self.try_muzzle_flash_particle_config(), "CBasePlayerWeaponVData::m_szMuzzleFlashParticleConfig")
+    }
+
+    pub fn try_muzzle_flash_particle_config(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_MUZZLE_FLASH_PARTICLE_CONFIG;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_muzzle_flash_particle_config(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_muzzle_flash_particle_config(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_muzzle_flash_particle_config(value), "CBasePlayerWeaponVData::m_szMuzzleFlashParticleConfig");
+    }
+
+    pub fn try_set_muzzle_flash_particle_config(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_MUZZLE_FLASH_PARTICLE_CONFIG;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_nMuzzleSmokeShotThreshold`.
-    pub fn muzzle_smoke_shot_threshold(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn muzzle_smoke_shot_threshold(&self) -> u8 {
+        crate::schema::expect_access(self.try_muzzle_smoke_shot_threshold(), "CBasePlayerWeaponVData::m_nMuzzleSmokeShotThreshold")
+    }
+
+    pub fn try_muzzle_smoke_shot_threshold(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_MUZZLE_SMOKE_SHOT_THRESHOLD;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_muzzle_smoke_shot_threshold(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_muzzle_smoke_shot_threshold(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_muzzle_smoke_shot_threshold(value), "CBasePlayerWeaponVData::m_nMuzzleSmokeShotThreshold");
+    }
+
+    pub fn try_set_muzzle_smoke_shot_threshold(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_MUZZLE_SMOKE_SHOT_THRESHOLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerWeaponVData::m_flMuzzleSmokeTimeout`.
-    pub fn muzzle_smoke_timeout(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn muzzle_smoke_timeout(&self) -> f32 {
+        crate::schema::expect_access(self.try_muzzle_smoke_timeout(), "CBasePlayerWeaponVData::m_flMuzzleSmokeTimeout")
+    }
+
+    pub fn try_muzzle_smoke_timeout(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_TIMEOUT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_muzzle_smoke_timeout(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_muzzle_smoke_timeout(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_muzzle_smoke_timeout(value), "CBasePlayerWeaponVData::m_flMuzzleSmokeTimeout");
+    }
+
+    pub fn try_set_muzzle_smoke_timeout(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_TIMEOUT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_flMuzzleSmokeDecrementRate`.
-    pub fn muzzle_smoke_decrement_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn muzzle_smoke_decrement_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_muzzle_smoke_decrement_rate(), "CBasePlayerWeaponVData::m_flMuzzleSmokeDecrementRate")
+    }
+
+    pub fn try_muzzle_smoke_decrement_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_DECREMENT_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_muzzle_smoke_decrement_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_muzzle_smoke_decrement_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_muzzle_smoke_decrement_rate(value), "CBasePlayerWeaponVData::m_flMuzzleSmokeDecrementRate");
+    }
+
+    pub fn try_set_muzzle_smoke_decrement_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_DECREMENT_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bGenerateMuzzleLight`.
-    pub fn generate_muzzle_light(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn generate_muzzle_light(&self) -> bool {
+        crate::schema::expect_access(self.try_generate_muzzle_light(), "CBasePlayerWeaponVData::m_bGenerateMuzzleLight")
+    }
+
+    pub fn try_generate_muzzle_light(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GENERATE_MUZZLE_LIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_generate_muzzle_light(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_generate_muzzle_light(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_generate_muzzle_light(value), "CBasePlayerWeaponVData::m_bGenerateMuzzleLight");
+    }
+
+    pub fn try_set_generate_muzzle_light(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GENERATE_MUZZLE_LIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bLinkedCooldowns`.
-    pub fn linked_cooldowns(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn linked_cooldowns(&self) -> bool {
+        crate::schema::expect_access(self.try_linked_cooldowns(), "CBasePlayerWeaponVData::m_bLinkedCooldowns")
+    }
+
+    pub fn try_linked_cooldowns(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LINKED_COOLDOWNS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_linked_cooldowns(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linked_cooldowns(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_linked_cooldowns(value), "CBasePlayerWeaponVData::m_bLinkedCooldowns");
+    }
+
+    pub fn try_set_linked_cooldowns(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LINKED_COOLDOWNS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_iFlags`.
-    pub fn flags(&self) -> Result<crate::schema::enums::ItemFlagTypes_t, crate::ApiError> {
+    #[track_caller]
+    pub fn flags(&self) -> crate::schema::enums::ItemFlagTypes_t {
+        crate::schema::expect_access(self.try_flags(), "CBasePlayerWeaponVData::m_iFlags")
+    }
+
+    pub fn try_flags(&self) -> Result<crate::schema::enums::ItemFlagTypes_t, crate::ApiError> {
         let field = &fields::I_FLAGS;
         <crate::schema::enums::ItemFlagTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_flags(&self, value: crate::schema::enums::ItemFlagTypes_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flags(&self, value: crate::schema::enums::ItemFlagTypes_t) {
+        crate::schema::expect_access(self.try_set_flags(value), "CBasePlayerWeaponVData::m_iFlags");
+    }
+
+    pub fn try_set_flags(&self, value: crate::schema::enums::ItemFlagTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerWeaponVData::m_iWeight`.
-    pub fn weight(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn weight(&self) -> i32 {
+        crate::schema::expect_access(self.try_weight(), "CBasePlayerWeaponVData::m_iWeight")
+    }
+
+    pub fn try_weight(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_WEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_weight(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_weight(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_weight(value), "CBasePlayerWeaponVData::m_iWeight");
+    }
+
+    pub fn try_set_weight(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_WEIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bAutoSwitchTo`.
-    pub fn auto_switch_to(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_switch_to(&self) -> bool {
+        crate::schema::expect_access(self.try_auto_switch_to(), "CBasePlayerWeaponVData::m_bAutoSwitchTo")
+    }
+
+    pub fn try_auto_switch_to(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_TO;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_auto_switch_to(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_switch_to(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_auto_switch_to(value), "CBasePlayerWeaponVData::m_bAutoSwitchTo");
+    }
+
+    pub fn try_set_auto_switch_to(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_TO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bAutoSwitchFrom`.
-    pub fn auto_switch_from(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_switch_from(&self) -> bool {
+        crate::schema::expect_access(self.try_auto_switch_from(), "CBasePlayerWeaponVData::m_bAutoSwitchFrom")
+    }
+
+    pub fn try_auto_switch_from(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_FROM;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_auto_switch_from(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_switch_from(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_auto_switch_from(value), "CBasePlayerWeaponVData::m_bAutoSwitchFrom");
+    }
+
+    pub fn try_set_auto_switch_from(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_FROM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_nPrimaryAmmoType`.
-    pub fn primary_ammo_type(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn primary_ammo_type(&self) -> u8 {
+        crate::schema::expect_access(self.try_primary_ammo_type(), "CBasePlayerWeaponVData::m_nPrimaryAmmoType")
+    }
+
+    pub fn try_primary_ammo_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_PRIMARY_AMMO_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_primary_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_primary_ammo_type(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_primary_ammo_type(value), "CBasePlayerWeaponVData::m_nPrimaryAmmoType");
+    }
+
+    pub fn try_set_primary_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_PRIMARY_AMMO_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerWeaponVData::m_nSecondaryAmmoType`.
-    pub fn secondary_ammo_type(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn secondary_ammo_type(&self) -> u8 {
+        crate::schema::expect_access(self.try_secondary_ammo_type(), "CBasePlayerWeaponVData::m_nSecondaryAmmoType")
+    }
+
+    pub fn try_secondary_ammo_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_SECONDARY_AMMO_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_secondary_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_secondary_ammo_type(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_secondary_ammo_type(value), "CBasePlayerWeaponVData::m_nSecondaryAmmoType");
+    }
+
+    pub fn try_set_secondary_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_SECONDARY_AMMO_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerWeaponVData::m_iMaxClip1`.
-    pub fn max_clip1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_clip1(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_clip1(), "CBasePlayerWeaponVData::m_iMaxClip1")
+    }
+
+    pub fn try_max_clip1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_CLIP1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_clip1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_clip1(value), "CBasePlayerWeaponVData::m_iMaxClip1");
+    }
+
+    pub fn try_set_max_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_CLIP1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_iMaxClip2`.
-    pub fn max_clip2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_clip2(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_clip2(), "CBasePlayerWeaponVData::m_iMaxClip2")
+    }
+
+    pub fn try_max_clip2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_CLIP2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_clip2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_clip2(value), "CBasePlayerWeaponVData::m_iMaxClip2");
+    }
+
+    pub fn try_set_max_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_CLIP2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_iDefaultClip1`.
-    pub fn default_clip1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn default_clip1(&self) -> i32 {
+        crate::schema::expect_access(self.try_default_clip1(), "CBasePlayerWeaponVData::m_iDefaultClip1")
+    }
+
+    pub fn try_default_clip1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_default_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_clip1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_default_clip1(value), "CBasePlayerWeaponVData::m_iDefaultClip1");
+    }
+
+    pub fn try_set_default_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_iDefaultClip2`.
-    pub fn default_clip2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn default_clip2(&self) -> i32 {
+        crate::schema::expect_access(self.try_default_clip2(), "CBasePlayerWeaponVData::m_iDefaultClip2")
+    }
+
+    pub fn try_default_clip2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_default_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_clip2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_default_clip2(value), "CBasePlayerWeaponVData::m_iDefaultClip2");
+    }
+
+    pub fn try_set_default_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bReserveAmmoAsClips`.
-    pub fn reserve_ammo_as_clips(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn reserve_ammo_as_clips(&self) -> bool {
+        crate::schema::expect_access(self.try_reserve_ammo_as_clips(), "CBasePlayerWeaponVData::m_bReserveAmmoAsClips")
+    }
+
+    pub fn try_reserve_ammo_as_clips(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RESERVE_AMMO_AS_CLIPS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_reserve_ammo_as_clips(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reserve_ammo_as_clips(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_reserve_ammo_as_clips(value), "CBasePlayerWeaponVData::m_bReserveAmmoAsClips");
+    }
+
+    pub fn try_set_reserve_ammo_as_clips(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RESERVE_AMMO_AS_CLIPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bTreatAsSingleClip`.
-    pub fn treat_as_single_clip(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn treat_as_single_clip(&self) -> bool {
+        crate::schema::expect_access(self.try_treat_as_single_clip(), "CBasePlayerWeaponVData::m_bTreatAsSingleClip")
+    }
+
+    pub fn try_treat_as_single_clip(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TREAT_AS_SINGLE_CLIP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_treat_as_single_clip(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_treat_as_single_clip(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_treat_as_single_clip(value), "CBasePlayerWeaponVData::m_bTreatAsSingleClip");
+    }
+
+    pub fn try_set_treat_as_single_clip(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TREAT_AS_SINGLE_CLIP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_bKeepLoadedAmmo`.
-    pub fn keep_loaded_ammo(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn keep_loaded_ammo(&self) -> bool {
+        crate::schema::expect_access(self.try_keep_loaded_ammo(), "CBasePlayerWeaponVData::m_bKeepLoadedAmmo")
+    }
+
+    pub fn try_keep_loaded_ammo(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_KEEP_LOADED_AMMO;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_keep_loaded_ammo(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_keep_loaded_ammo(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_keep_loaded_ammo(value), "CBasePlayerWeaponVData::m_bKeepLoadedAmmo");
+    }
+
+    pub fn try_set_keep_loaded_ammo(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_KEEP_LOADED_AMMO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_iRumbleEffect`.
-    pub fn rumble_effect(&self) -> Result<crate::schema::enums::RumbleEffect_t, crate::ApiError> {
+    #[track_caller]
+    pub fn rumble_effect(&self) -> crate::schema::enums::RumbleEffect_t {
+        crate::schema::expect_access(self.try_rumble_effect(), "CBasePlayerWeaponVData::m_iRumbleEffect")
+    }
+
+    pub fn try_rumble_effect(&self) -> Result<crate::schema::enums::RumbleEffect_t, crate::ApiError> {
         let field = &fields::I_RUMBLE_EFFECT;
         <crate::schema::enums::RumbleEffect_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rumble_effect(&self, value: crate::schema::enums::RumbleEffect_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rumble_effect(&self, value: crate::schema::enums::RumbleEffect_t) {
+        crate::schema::expect_access(self.try_set_rumble_effect(value), "CBasePlayerWeaponVData::m_iRumbleEffect");
+    }
+
+    pub fn try_set_rumble_effect(&self, value: crate::schema::enums::RumbleEffect_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_RUMBLE_EFFECT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerWeaponVData::m_flDropSpeed`.
-    pub fn drop_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn drop_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_drop_speed(), "CBasePlayerWeaponVData::m_flDropSpeed")
+    }
+
+    pub fn try_drop_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DROP_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_drop_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_drop_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_drop_speed(value), "CBasePlayerWeaponVData::m_flDropSpeed");
+    }
+
+    pub fn try_set_drop_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DROP_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_iSlot`.
-    pub fn slot(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn slot(&self) -> i32 {
+        crate::schema::expect_access(self.try_slot(), "CBasePlayerWeaponVData::m_iSlot")
+    }
+
+    pub fn try_slot(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SLOT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_slot(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_slot(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_slot(value), "CBasePlayerWeaponVData::m_iSlot");
+    }
+
+    pub fn try_set_slot(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SLOT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeaponVData::m_iPosition`.
-    pub fn position(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn position(&self) -> i32 {
+        crate::schema::expect_access(self.try_position(), "CBasePlayerWeaponVData::m_iPosition")
+    }
+
+    pub fn try_position(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_POSITION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_position(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_position(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_position(value), "CBasePlayerWeaponVData::m_iPosition");
+    }
+
+    pub fn try_set_position(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_POSITION;
         self.object().set_int(field.class, field.field, value, true)
     }

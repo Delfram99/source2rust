@@ -35,12 +35,22 @@ impl CItemDefuser {
     }
 
     /// `CItemDefuser::m_nSpotRules`.
-    pub fn spot_rules(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn spot_rules(&self) -> i32 {
+        crate::schema::expect_access(self.try_spot_rules(), "CItemDefuser::m_nSpotRules")
+    }
+
+    pub fn try_spot_rules(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spot_rules(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spot_rules(value), "CItemDefuser::m_nSpotRules");
+    }
+
+    pub fn try_set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().set_int(field.class, field.field, value, true)
     }

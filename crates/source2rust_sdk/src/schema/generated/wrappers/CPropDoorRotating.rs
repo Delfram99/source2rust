@@ -29,188 +29,358 @@ impl CPropDoorRotating {
     }
 
     /// `CPropDoorRotating::m_vecAxis`.
-    pub fn axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_axis(), "CPropDoorRotating::m_vecAxis")
+    }
+
+    pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_axis(value), "CPropDoorRotating::m_vecAxis");
+    }
+
+    pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_flDistance`.
-    pub fn distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance(), "CPropDoorRotating::m_flDistance")
+    }
+
+    pub fn try_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance(value), "CPropDoorRotating::m_flDistance");
+    }
+
+    pub fn try_set_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPropDoorRotating::m_eSpawnPosition`.
-    pub fn spawn_position(&self) -> Result<crate::schema::enums::PropDoorRotatingSpawnPos_t, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_position(&self) -> crate::schema::enums::PropDoorRotatingSpawnPos_t {
+        crate::schema::expect_access(self.try_spawn_position(), "CPropDoorRotating::m_eSpawnPosition")
+    }
+
+    pub fn try_spawn_position(&self) -> Result<crate::schema::enums::PropDoorRotatingSpawnPos_t, crate::ApiError> {
         let field = &fields::E_SPAWN_POSITION;
         <crate::schema::enums::PropDoorRotatingSpawnPos_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_spawn_position(&self, value: crate::schema::enums::PropDoorRotatingSpawnPos_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_position(&self, value: crate::schema::enums::PropDoorRotatingSpawnPos_t) {
+        crate::schema::expect_access(self.try_set_spawn_position(value), "CPropDoorRotating::m_eSpawnPosition");
+    }
+
+    pub fn try_set_spawn_position(&self, value: crate::schema::enums::PropDoorRotatingSpawnPos_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_SPAWN_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_eOpenDirection`.
-    pub fn open_direction(&self) -> Result<crate::schema::enums::PropDoorRotatingOpenDirection_e, crate::ApiError> {
+    #[track_caller]
+    pub fn open_direction(&self) -> crate::schema::enums::PropDoorRotatingOpenDirection_e {
+        crate::schema::expect_access(self.try_open_direction(), "CPropDoorRotating::m_eOpenDirection")
+    }
+
+    pub fn try_open_direction(&self) -> Result<crate::schema::enums::PropDoorRotatingOpenDirection_e, crate::ApiError> {
         let field = &fields::E_OPEN_DIRECTION;
         <crate::schema::enums::PropDoorRotatingOpenDirection_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) {
+        crate::schema::expect_access(self.try_set_open_direction(value), "CPropDoorRotating::m_eOpenDirection");
+    }
+
+    pub fn try_set_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) -> Result<(), crate::ApiError> {
         let field = &fields::E_OPEN_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_eCurrentOpenDirection`.
-    pub fn current_open_direction(&self) -> Result<crate::schema::enums::PropDoorRotatingOpenDirection_e, crate::ApiError> {
+    #[track_caller]
+    pub fn current_open_direction(&self) -> crate::schema::enums::PropDoorRotatingOpenDirection_e {
+        crate::schema::expect_access(self.try_current_open_direction(), "CPropDoorRotating::m_eCurrentOpenDirection")
+    }
+
+    pub fn try_current_open_direction(&self) -> Result<crate::schema::enums::PropDoorRotatingOpenDirection_e, crate::ApiError> {
         let field = &fields::E_CURRENT_OPEN_DIRECTION;
         <crate::schema::enums::PropDoorRotatingOpenDirection_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_current_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) {
+        crate::schema::expect_access(self.try_set_current_open_direction(value), "CPropDoorRotating::m_eCurrentOpenDirection");
+    }
+
+    pub fn try_set_current_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) -> Result<(), crate::ApiError> {
         let field = &fields::E_CURRENT_OPEN_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_eDefaultCheckDirection`.
-    pub fn default_check_direction(&self) -> Result<crate::schema::enums::doorCheck_e, crate::ApiError> {
+    #[track_caller]
+    pub fn default_check_direction(&self) -> crate::schema::enums::doorCheck_e {
+        crate::schema::expect_access(self.try_default_check_direction(), "CPropDoorRotating::m_eDefaultCheckDirection")
+    }
+
+    pub fn try_default_check_direction(&self) -> Result<crate::schema::enums::doorCheck_e, crate::ApiError> {
         let field = &fields::E_DEFAULT_CHECK_DIRECTION;
         <crate::schema::enums::doorCheck_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_default_check_direction(&self, value: crate::schema::enums::doorCheck_e) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_check_direction(&self, value: crate::schema::enums::doorCheck_e) {
+        crate::schema::expect_access(self.try_set_default_check_direction(value), "CPropDoorRotating::m_eDefaultCheckDirection");
+    }
+
+    pub fn try_set_default_check_direction(&self, value: crate::schema::enums::doorCheck_e) -> Result<(), crate::ApiError> {
         let field = &fields::E_DEFAULT_CHECK_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_flAjarAngle`.
-    pub fn ajar_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ajar_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_ajar_angle(), "CPropDoorRotating::m_flAjarAngle")
+    }
+
+    pub fn try_ajar_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AJAR_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ajar_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ajar_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ajar_angle(value), "CPropDoorRotating::m_flAjarAngle");
+    }
+
+    pub fn try_set_ajar_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AJAR_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPropDoorRotating::m_angRotationAjarDeprecated`.
-    pub fn rotation_ajar_deprecated(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn rotation_ajar_deprecated(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_rotation_ajar_deprecated(), "CPropDoorRotating::m_angRotationAjarDeprecated")
+    }
+
+    pub fn try_rotation_ajar_deprecated(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_AJAR_DEPRECATED;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rotation_ajar_deprecated(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rotation_ajar_deprecated(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_rotation_ajar_deprecated(value), "CPropDoorRotating::m_angRotationAjarDeprecated");
+    }
+
+    pub fn try_set_rotation_ajar_deprecated(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_AJAR_DEPRECATED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_angRotationClosed`.
-    pub fn rotation_closed(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn rotation_closed(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_rotation_closed(), "CPropDoorRotating::m_angRotationClosed")
+    }
+
+    pub fn try_rotation_closed(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_CLOSED;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rotation_closed(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rotation_closed(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_rotation_closed(value), "CPropDoorRotating::m_angRotationClosed");
+    }
+
+    pub fn try_set_rotation_closed(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_CLOSED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_angRotationOpenForward`.
-    pub fn rotation_open_forward(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn rotation_open_forward(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_rotation_open_forward(), "CPropDoorRotating::m_angRotationOpenForward")
+    }
+
+    pub fn try_rotation_open_forward(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_FORWARD;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rotation_open_forward(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rotation_open_forward(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_rotation_open_forward(value), "CPropDoorRotating::m_angRotationOpenForward");
+    }
+
+    pub fn try_set_rotation_open_forward(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_FORWARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_angRotationOpenBack`.
-    pub fn rotation_open_back(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn rotation_open_back(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_rotation_open_back(), "CPropDoorRotating::m_angRotationOpenBack")
+    }
+
+    pub fn try_rotation_open_back(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_BACK;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rotation_open_back(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rotation_open_back(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_rotation_open_back(value), "CPropDoorRotating::m_angRotationOpenBack");
+    }
+
+    pub fn try_set_rotation_open_back(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_BACK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_angGoal`.
-    pub fn goal(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn goal(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_goal(), "CPropDoorRotating::m_angGoal")
+    }
+
+    pub fn try_goal(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_GOAL;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_goal(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_goal(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_goal(value), "CPropDoorRotating::m_angGoal");
+    }
+
+    pub fn try_set_goal(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_GOAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_vecForwardBoundsMin`.
-    pub fn forward_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn forward_bounds_min(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_forward_bounds_min(), "CPropDoorRotating::m_vecForwardBoundsMin")
+    }
+
+    pub fn try_forward_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_forward_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forward_bounds_min(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_forward_bounds_min(value), "CPropDoorRotating::m_vecForwardBoundsMin");
+    }
+
+    pub fn try_set_forward_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_vecForwardBoundsMax`.
-    pub fn forward_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn forward_bounds_max(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_forward_bounds_max(), "CPropDoorRotating::m_vecForwardBoundsMax")
+    }
+
+    pub fn try_forward_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MAX;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_forward_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forward_bounds_max(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_forward_bounds_max(value), "CPropDoorRotating::m_vecForwardBoundsMax");
+    }
+
+    pub fn try_set_forward_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_vecBackBoundsMin`.
-    pub fn back_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn back_bounds_min(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_back_bounds_min(), "CPropDoorRotating::m_vecBackBoundsMin")
+    }
+
+    pub fn try_back_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_back_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_back_bounds_min(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_back_bounds_min(value), "CPropDoorRotating::m_vecBackBoundsMin");
+    }
+
+    pub fn try_set_back_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_vecBackBoundsMax`.
-    pub fn back_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn back_bounds_max(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_back_bounds_max(), "CPropDoorRotating::m_vecBackBoundsMax")
+    }
+
+    pub fn try_back_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MAX;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_back_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_back_bounds_max(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_back_bounds_max(value), "CPropDoorRotating::m_vecBackBoundsMax");
+    }
+
+    pub fn try_set_back_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPropDoorRotating::m_bAjarDoorShouldntAlwaysOpen`.
-    pub fn ajar_door_shouldnt_always_open(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ajar_door_shouldnt_always_open(&self) -> bool {
+        crate::schema::expect_access(self.try_ajar_door_shouldnt_always_open(), "CPropDoorRotating::m_bAjarDoorShouldntAlwaysOpen")
+    }
+
+    pub fn try_ajar_door_shouldnt_always_open(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AJAR_DOOR_SHOULDNT_ALWAYS_OPEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ajar_door_shouldnt_always_open(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ajar_door_shouldnt_always_open(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ajar_door_shouldnt_always_open(value), "CPropDoorRotating::m_bAjarDoorShouldntAlwaysOpen");
+    }
+
+    pub fn try_set_ajar_door_shouldnt_always_open(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AJAR_DOOR_SHOULDNT_ALWAYS_OPEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -221,9 +391,14 @@ impl CPropDoorRotating {
         super::CEntityBlocker::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_entity_blocker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_blocker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_blocker(value), "CPropDoorRotating::m_hEntityBlocker");
+    }
+
+    pub fn try_set_entity_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY_BLOCKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBasePropDoor {

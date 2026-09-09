@@ -41,34 +41,64 @@ impl CPhysMagnet {
     }
 
     /// `CPhysMagnet::m_massScale`.
-    pub fn mass_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn mass_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_mass_scale(), "CPhysMagnet::m_massScale")
+    }
+
+    pub fn try_mass_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mass_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_mass_scale(value), "CPhysMagnet::m_massScale");
+    }
+
+    pub fn try_set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMagnet::m_forceLimit`.
-    pub fn force_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_force_limit(), "CPhysMagnet::m_forceLimit")
+    }
+
+    pub fn try_force_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force_limit(value), "CPhysMagnet::m_forceLimit");
+    }
+
+    pub fn try_set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMagnet::m_torqueLimit`.
-    pub fn torque_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn torque_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_torque_limit(), "CPhysMagnet::m_torqueLimit")
+    }
+
+    pub fn try_torque_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_torque_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_torque_limit(value), "CPhysMagnet::m_torqueLimit");
+    }
+
+    pub fn try_set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -80,67 +110,127 @@ impl CPhysMagnet {
     }
 
     /// `CPhysMagnet::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CPhysMagnet::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CPhysMagnet::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysMagnet::m_bHasHitSomething`.
-    pub fn has_hit_something(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_hit_something(&self) -> bool {
+        crate::schema::expect_access(self.try_has_hit_something(), "CPhysMagnet::m_bHasHitSomething")
+    }
+
+    pub fn try_has_hit_something(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_HIT_SOMETHING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_hit_something(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_hit_something(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_hit_something(value), "CPhysMagnet::m_bHasHitSomething");
+    }
+
+    pub fn try_set_has_hit_something(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_HIT_SOMETHING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysMagnet::m_flTotalMass`.
-    pub fn total_mass(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn total_mass(&self) -> f32 {
+        crate::schema::expect_access(self.try_total_mass(), "CPhysMagnet::m_flTotalMass")
+    }
+
+    pub fn try_total_mass(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTAL_MASS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_total_mass(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total_mass(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_total_mass(value), "CPhysMagnet::m_flTotalMass");
+    }
+
+    pub fn try_set_total_mass(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTAL_MASS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMagnet::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CPhysMagnet::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CPhysMagnet::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMagnet::m_flNextSuckTime`.
-    pub fn next_suck_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_suck_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_suck_time(), "CPhysMagnet::m_flNextSuckTime")
+    }
+
+    pub fn try_next_suck_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_SUCK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_suck_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_suck_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_suck_time(value), "CPhysMagnet::m_flNextSuckTime");
+    }
+
+    pub fn try_set_next_suck_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_SUCK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMagnet::m_iMaxObjectsAttached`.
-    pub fn max_objects_attached(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_objects_attached(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_objects_attached(), "CPhysMagnet::m_iMaxObjectsAttached")
+    }
+
+    pub fn try_max_objects_attached(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_OBJECTS_ATTACHED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_objects_attached(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_objects_attached(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_objects_attached(value), "CPhysMagnet::m_iMaxObjectsAttached");
+    }
+
+    pub fn try_set_max_objects_attached(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_OBJECTS_ATTACHED;
         self.object().set_int(field.class, field.field, value, true)
     }

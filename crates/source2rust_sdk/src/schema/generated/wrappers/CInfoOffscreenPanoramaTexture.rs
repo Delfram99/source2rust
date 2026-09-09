@@ -29,67 +29,127 @@ impl CInfoOffscreenPanoramaTexture {
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CInfoOffscreenPanoramaTexture::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CInfoOffscreenPanoramaTexture::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_nResolutionX`.
-    pub fn resolution_x(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn resolution_x(&self) -> i32 {
+        crate::schema::expect_access(self.try_resolution_x(), "CInfoOffscreenPanoramaTexture::m_nResolutionX")
+    }
+
+    pub fn try_resolution_x(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RESOLUTION_X;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_resolution_x(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_resolution_x(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_resolution_x(value), "CInfoOffscreenPanoramaTexture::m_nResolutionX");
+    }
+
+    pub fn try_set_resolution_x(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RESOLUTION_X;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_nResolutionY`.
-    pub fn resolution_y(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn resolution_y(&self) -> i32 {
+        crate::schema::expect_access(self.try_resolution_y(), "CInfoOffscreenPanoramaTexture::m_nResolutionY")
+    }
+
+    pub fn try_resolution_y(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RESOLUTION_Y;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_resolution_y(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_resolution_y(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_resolution_y(value), "CInfoOffscreenPanoramaTexture::m_nResolutionY");
+    }
+
+    pub fn try_set_resolution_y(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RESOLUTION_Y;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_szPanelType`.
-    pub fn panel_type(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn panel_type(&self) -> String {
+        crate::schema::expect_access(self.try_panel_type(), "CInfoOffscreenPanoramaTexture::m_szPanelType")
+    }
+
+    pub fn try_panel_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_PANEL_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_panel_type(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panel_type(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_panel_type(value), "CInfoOffscreenPanoramaTexture::m_szPanelType");
+    }
+
+    pub fn try_set_panel_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_PANEL_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_szLayoutFileName`.
-    pub fn layout_file_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn layout_file_name(&self) -> String {
+        crate::schema::expect_access(self.try_layout_file_name(), "CInfoOffscreenPanoramaTexture::m_szLayoutFileName")
+    }
+
+    pub fn try_layout_file_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_LAYOUT_FILE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_layout_file_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_layout_file_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_layout_file_name(value), "CInfoOffscreenPanoramaTexture::m_szLayoutFileName");
+    }
+
+    pub fn try_set_layout_file_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_LAYOUT_FILE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_RenderAttrName`.
-    pub fn render_attr_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn render_attr_name(&self) -> String {
+        crate::schema::expect_access(self.try_render_attr_name(), "CInfoOffscreenPanoramaTexture::m_RenderAttrName")
+    }
+
+    pub fn try_render_attr_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::RENDER_ATTR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_render_attr_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_attr_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_render_attr_name(value), "CInfoOffscreenPanoramaTexture::m_RenderAttrName");
+    }
+
+    pub fn try_set_render_attr_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::RENDER_ATTR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -101,12 +161,22 @@ impl CInfoOffscreenPanoramaTexture {
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_nTargetChangeCount`.
-    pub fn target_change_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn target_change_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_target_change_count(), "CInfoOffscreenPanoramaTexture::m_nTargetChangeCount")
+    }
+
+    pub fn try_target_change_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TARGET_CHANGE_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_target_change_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_change_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_change_count(value), "CInfoOffscreenPanoramaTexture::m_nTargetChangeCount");
+    }
+
+    pub fn try_set_target_change_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TARGET_CHANGE_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -118,12 +188,22 @@ impl CInfoOffscreenPanoramaTexture {
     }
 
     /// `CInfoOffscreenPanoramaTexture::m_szTargetsName`.
-    pub fn targets_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn targets_name(&self) -> String {
+        crate::schema::expect_access(self.try_targets_name(), "CInfoOffscreenPanoramaTexture::m_szTargetsName")
+    }
+
+    pub fn try_targets_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TARGETS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_targets_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_targets_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_targets_name(value), "CInfoOffscreenPanoramaTexture::m_szTargetsName");
+    }
+
+    pub fn try_set_targets_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TARGETS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

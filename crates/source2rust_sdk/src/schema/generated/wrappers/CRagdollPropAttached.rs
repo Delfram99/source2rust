@@ -29,67 +29,127 @@ impl CRagdollPropAttached {
     }
 
     /// `CRagdollPropAttached::m_boneIndexAttached`.
-    pub fn bone_index_attached(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn bone_index_attached(&self) -> u32 {
+        crate::schema::expect_access(self.try_bone_index_attached(), "CRagdollPropAttached::m_boneIndexAttached")
+    }
+
+    pub fn try_bone_index_attached(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::BONE_INDEX_ATTACHED;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_bone_index_attached(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bone_index_attached(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_bone_index_attached(value), "CRagdollPropAttached::m_boneIndexAttached");
+    }
+
+    pub fn try_set_bone_index_attached(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::BONE_INDEX_ATTACHED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollPropAttached::m_ragdollAttachedObjectIndex`.
-    pub fn ragdoll_attached_object_index(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn ragdoll_attached_object_index(&self) -> u32 {
+        crate::schema::expect_access(self.try_ragdoll_attached_object_index(), "CRagdollPropAttached::m_ragdollAttachedObjectIndex")
+    }
+
+    pub fn try_ragdoll_attached_object_index(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::RAGDOLL_ATTACHED_OBJECT_INDEX;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ragdoll_attached_object_index(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ragdoll_attached_object_index(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_ragdoll_attached_object_index(value), "CRagdollPropAttached::m_ragdollAttachedObjectIndex");
+    }
+
+    pub fn try_set_ragdoll_attached_object_index(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::RAGDOLL_ATTACHED_OBJECT_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollPropAttached::m_attachmentPointBoneSpace`.
-    pub fn attachment_point_bone_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn attachment_point_bone_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_attachment_point_bone_space(), "CRagdollPropAttached::m_attachmentPointBoneSpace")
+    }
+
+    pub fn try_attachment_point_bone_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_BONE_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_attachment_point_bone_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attachment_point_bone_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_attachment_point_bone_space(value), "CRagdollPropAttached::m_attachmentPointBoneSpace");
+    }
+
+    pub fn try_set_attachment_point_bone_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_BONE_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollPropAttached::m_attachmentPointRagdollSpace`.
-    pub fn attachment_point_ragdoll_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn attachment_point_ragdoll_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_attachment_point_ragdoll_space(), "CRagdollPropAttached::m_attachmentPointRagdollSpace")
+    }
+
+    pub fn try_attachment_point_ragdoll_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_RAGDOLL_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_attachment_point_ragdoll_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attachment_point_ragdoll_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_attachment_point_ragdoll_space(value), "CRagdollPropAttached::m_attachmentPointRagdollSpace");
+    }
+
+    pub fn try_set_attachment_point_ragdoll_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_RAGDOLL_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CRagdollPropAttached::m_bShouldDetach`.
-    pub fn should_detach(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn should_detach(&self) -> bool {
+        crate::schema::expect_access(self.try_should_detach(), "CRagdollPropAttached::m_bShouldDetach")
+    }
+
+    pub fn try_should_detach(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_DETACH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_should_detach(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_should_detach(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_detach(value), "CRagdollPropAttached::m_bShouldDetach");
+    }
+
+    pub fn try_set_should_detach(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_DETACH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollPropAttached::m_bShouldDeleteAttachedActivationRecord`.
-    pub fn should_delete_attached_activation_record(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn should_delete_attached_activation_record(&self) -> bool {
+        crate::schema::expect_access(self.try_should_delete_attached_activation_record(), "CRagdollPropAttached::m_bShouldDeleteAttachedActivationRecord")
+    }
+
+    pub fn try_should_delete_attached_activation_record(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ATTACHED_ACTIVATION_RECORD;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_should_delete_attached_activation_record(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_should_delete_attached_activation_record(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_delete_attached_activation_record(value), "CRagdollPropAttached::m_bShouldDeleteAttachedActivationRecord");
+    }
+
+    pub fn try_set_should_delete_attached_activation_record(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ATTACHED_ACTIVATION_RECORD;
         self.object().set_bool(field.class, field.field, value, true)
     }

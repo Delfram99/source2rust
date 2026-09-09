@@ -29,100 +29,190 @@ impl CEnvInstructorVRHint {
     }
 
     /// `CEnvInstructorVRHint::m_iszName`.
-    pub fn name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name(&self) -> String {
+        crate::schema::expect_access(self.try_name(), "CEnvInstructorVRHint::m_iszName")
+    }
+
+    pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name(value), "CEnvInstructorVRHint::m_iszName");
+    }
+
+    pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorVRHint::m_iszHintTargetEntity`.
-    pub fn hint_target_entity(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn hint_target_entity(&self) -> String {
+        crate::schema::expect_access(self.try_hint_target_entity(), "CEnvInstructorVRHint::m_iszHintTargetEntity")
+    }
+
+    pub fn try_hint_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hint_target_entity(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_hint_target_entity(value), "CEnvInstructorVRHint::m_iszHintTargetEntity");
+    }
+
+    pub fn try_set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorVRHint::m_iTimeout`.
-    pub fn timeout(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn timeout(&self) -> i32 {
+        crate::schema::expect_access(self.try_timeout(), "CEnvInstructorVRHint::m_iTimeout")
+    }
+
+    pub fn try_timeout(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_timeout(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timeout(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_timeout(value), "CEnvInstructorVRHint::m_iTimeout");
+    }
+
+    pub fn try_set_timeout(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorVRHint::m_iszCaption`.
-    pub fn caption(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn caption(&self) -> String {
+        crate::schema::expect_access(self.try_caption(), "CEnvInstructorVRHint::m_iszCaption")
+    }
+
+    pub fn try_caption(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_caption(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_caption(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_caption(value), "CEnvInstructorVRHint::m_iszCaption");
+    }
+
+    pub fn try_set_caption(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorVRHint::m_iszStartSound`.
-    pub fn start_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn start_sound(&self) -> String {
+        crate::schema::expect_access(self.try_start_sound(), "CEnvInstructorVRHint::m_iszStartSound")
+    }
+
+    pub fn try_start_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_START_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_start_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_start_sound(value), "CEnvInstructorVRHint::m_iszStartSound");
+    }
+
+    pub fn try_set_start_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_START_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorVRHint::m_iLayoutFileType`.
-    pub fn layout_file_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn layout_file_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_layout_file_type(), "CEnvInstructorVRHint::m_iLayoutFileType")
+    }
+
+    pub fn try_layout_file_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LAYOUT_FILE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_layout_file_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_layout_file_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_layout_file_type(value), "CEnvInstructorVRHint::m_iLayoutFileType");
+    }
+
+    pub fn try_set_layout_file_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LAYOUT_FILE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorVRHint::m_iszCustomLayoutFile`.
-    pub fn custom_layout_file(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn custom_layout_file(&self) -> String {
+        crate::schema::expect_access(self.try_custom_layout_file(), "CEnvInstructorVRHint::m_iszCustomLayoutFile")
+    }
+
+    pub fn try_custom_layout_file(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_LAYOUT_FILE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_custom_layout_file(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_custom_layout_file(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_custom_layout_file(value), "CEnvInstructorVRHint::m_iszCustomLayoutFile");
+    }
+
+    pub fn try_set_custom_layout_file(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_LAYOUT_FILE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorVRHint::m_iAttachType`.
-    pub fn attach_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn attach_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_attach_type(), "CEnvInstructorVRHint::m_iAttachType")
+    }
+
+    pub fn try_attach_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ATTACH_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_attach_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attach_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attach_type(value), "CEnvInstructorVRHint::m_iAttachType");
+    }
+
+    pub fn try_set_attach_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ATTACH_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorVRHint::m_flHeightOffset`.
-    pub fn height_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_height_offset(), "CEnvInstructorVRHint::m_flHeightOffset")
+    }
+
+    pub fn try_height_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height_offset(value), "CEnvInstructorVRHint::m_flHeightOffset");
+    }
+
+    pub fn try_set_height_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }

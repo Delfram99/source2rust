@@ -24,34 +24,64 @@ impl ServerAuthoritativeWeaponSlot_t {
     }
 
     /// `ServerAuthoritativeWeaponSlot_t::unClass`.
-    pub fn class(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn class(&self) -> u16 {
+        crate::schema::expect_access(self.try_class(), "ServerAuthoritativeWeaponSlot_t::unClass")
+    }
+
+    pub fn try_class(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_CLASS;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_class(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_class(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_class(value), "ServerAuthoritativeWeaponSlot_t::unClass");
+    }
+
+    pub fn try_set_class(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_CLASS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `ServerAuthoritativeWeaponSlot_t::unSlot`.
-    pub fn slot(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn slot(&self) -> u16 {
+        crate::schema::expect_access(self.try_slot(), "ServerAuthoritativeWeaponSlot_t::unSlot")
+    }
+
+    pub fn try_slot(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_SLOT;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_slot(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_slot(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_slot(value), "ServerAuthoritativeWeaponSlot_t::unSlot");
+    }
+
+    pub fn try_set_slot(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_SLOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `ServerAuthoritativeWeaponSlot_t::unItemDefIdx`.
-    pub fn item_def_idx(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn item_def_idx(&self) -> u16 {
+        crate::schema::expect_access(self.try_item_def_idx(), "ServerAuthoritativeWeaponSlot_t::unItemDefIdx")
+    }
+
+    pub fn try_item_def_idx(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_ITEM_DEF_IDX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_item_def_idx(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_item_def_idx(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_item_def_idx(value), "ServerAuthoritativeWeaponSlot_t::unItemDefIdx");
+    }
+
+    pub fn try_set_item_def_idx(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_ITEM_DEF_IDX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -29,78 +29,148 @@ impl CC4 {
     }
 
     /// `CC4::m_vecLastValidPlayerHeldPosition`.
-    pub fn last_valid_player_held_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn last_valid_player_held_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_last_valid_player_held_position(), "CC4::m_vecLastValidPlayerHeldPosition")
+    }
+
+    pub fn try_last_valid_player_held_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_PLAYER_HELD_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_valid_player_held_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_valid_player_held_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_last_valid_player_held_position(value), "CC4::m_vecLastValidPlayerHeldPosition");
+    }
+
+    pub fn try_set_last_valid_player_held_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_PLAYER_HELD_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CC4::m_vecLastValidDroppedPosition`.
-    pub fn last_valid_dropped_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn last_valid_dropped_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_last_valid_dropped_position(), "CC4::m_vecLastValidDroppedPosition")
+    }
+
+    pub fn try_last_valid_dropped_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_DROPPED_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_valid_dropped_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_valid_dropped_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_last_valid_dropped_position(value), "CC4::m_vecLastValidDroppedPosition");
+    }
+
+    pub fn try_set_last_valid_dropped_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_DROPPED_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CC4::m_bDoValidDroppedPositionCheck`.
-    pub fn do_valid_dropped_position_check(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn do_valid_dropped_position_check(&self) -> bool {
+        crate::schema::expect_access(self.try_do_valid_dropped_position_check(), "CC4::m_bDoValidDroppedPositionCheck")
+    }
+
+    pub fn try_do_valid_dropped_position_check(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DO_VALID_DROPPED_POSITION_CHECK;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_do_valid_dropped_position_check(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_do_valid_dropped_position_check(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_do_valid_dropped_position_check(value), "CC4::m_bDoValidDroppedPositionCheck");
+    }
+
+    pub fn try_set_do_valid_dropped_position_check(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DO_VALID_DROPPED_POSITION_CHECK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CC4::m_bStartedArming`.
-    pub fn started_arming(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn started_arming(&self) -> bool {
+        crate::schema::expect_access(self.try_started_arming(), "CC4::m_bStartedArming")
+    }
+
+    pub fn try_started_arming(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STARTED_ARMING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_started_arming(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_started_arming(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_started_arming(value), "CC4::m_bStartedArming");
+    }
+
+    pub fn try_set_started_arming(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STARTED_ARMING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CC4::m_fArmedTime`.
-    pub fn armed_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn armed_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_armed_time(), "CC4::m_fArmedTime")
+    }
+
+    pub fn try_armed_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_ARMED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_armed_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_armed_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_armed_time(value), "CC4::m_fArmedTime");
+    }
+
+    pub fn try_set_armed_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_ARMED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CC4::m_bBombPlacedAnimation`.
-    pub fn bomb_placed_animation(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_placed_animation(&self) -> bool {
+        crate::schema::expect_access(self.try_bomb_placed_animation(), "CC4::m_bBombPlacedAnimation")
+    }
+
+    pub fn try_bomb_placed_animation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_PLACED_ANIMATION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_bomb_placed_animation(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_placed_animation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_bomb_placed_animation(value), "CC4::m_bBombPlacedAnimation");
+    }
+
+    pub fn try_set_bomb_placed_animation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_PLACED_ANIMATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CC4::m_bIsPlantingViaUse`.
-    pub fn is_planting_via_use(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_planting_via_use(&self) -> bool {
+        crate::schema::expect_access(self.try_is_planting_via_use(), "CC4::m_bIsPlantingViaUse")
+    }
+
+    pub fn try_is_planting_via_use(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLANTING_VIA_USE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_planting_via_use(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_planting_via_use(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_planting_via_use(value), "CC4::m_bIsPlantingViaUse");
+    }
+
+    pub fn try_set_is_planting_via_use(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLANTING_VIA_USE;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -112,12 +182,22 @@ impl CC4 {
     }
 
     /// `CC4::m_nSpotRules`.
-    pub fn spot_rules(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn spot_rules(&self) -> i32 {
+        crate::schema::expect_access(self.try_spot_rules(), "CC4::m_nSpotRules")
+    }
+
+    pub fn try_spot_rules(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spot_rules(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spot_rules(value), "CC4::m_nSpotRules");
+    }
+
+    pub fn try_set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -129,12 +209,22 @@ impl CC4 {
     }
 
     /// `CC4::m_bBombPlanted`.
-    pub fn bomb_planted(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn bomb_planted(&self) -> bool {
+        crate::schema::expect_access(self.try_bomb_planted(), "CC4::m_bBombPlanted")
+    }
+
+    pub fn try_bomb_planted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_bomb_planted(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bomb_planted(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_bomb_planted(value), "CC4::m_bBombPlanted");
+    }
+
+    pub fn try_set_bomb_planted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED;
         self.object().set_bool(field.class, field.field, value, true)
     }

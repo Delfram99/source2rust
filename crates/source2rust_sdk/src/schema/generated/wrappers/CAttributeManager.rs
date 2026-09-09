@@ -30,12 +30,22 @@ impl CAttributeManager {
     }
 
     /// `CAttributeManager::m_iReapplyProvisionParity`.
-    pub fn reapply_provision_parity(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn reapply_provision_parity(&self) -> i32 {
+        crate::schema::expect_access(self.try_reapply_provision_parity(), "CAttributeManager::m_iReapplyProvisionParity")
+    }
+
+    pub fn try_reapply_provision_parity(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_REAPPLY_PROVISION_PARITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_reapply_provision_parity(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reapply_provision_parity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_reapply_provision_parity(value), "CAttributeManager::m_iReapplyProvisionParity");
+    }
+
+    pub fn try_set_reapply_provision_parity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_REAPPLY_PROVISION_PARITY;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -46,29 +56,54 @@ impl CAttributeManager {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_outer(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_outer(value), "CAttributeManager::m_hOuter");
+    }
+
+    pub fn try_set_outer(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OUTER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CAttributeManager::m_bPreventLoopback`.
-    pub fn prevent_loopback(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn prevent_loopback(&self) -> bool {
+        crate::schema::expect_access(self.try_prevent_loopback(), "CAttributeManager::m_bPreventLoopback")
+    }
+
+    pub fn try_prevent_loopback(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_LOOPBACK;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_prevent_loopback(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prevent_loopback(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_prevent_loopback(value), "CAttributeManager::m_bPreventLoopback");
+    }
+
+    pub fn try_set_prevent_loopback(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_LOOPBACK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CAttributeManager::m_ProviderType`.
-    pub fn provider_type(&self) -> Result<crate::schema::enums::attributeprovidertypes_t, crate::ApiError> {
+    #[track_caller]
+    pub fn provider_type(&self) -> crate::schema::enums::attributeprovidertypes_t {
+        crate::schema::expect_access(self.try_provider_type(), "CAttributeManager::m_ProviderType")
+    }
+
+    pub fn try_provider_type(&self) -> Result<crate::schema::enums::attributeprovidertypes_t, crate::ApiError> {
         let field = &fields::PROVIDER_TYPE;
         <crate::schema::enums::attributeprovidertypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_provider_type(&self, value: crate::schema::enums::attributeprovidertypes_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_provider_type(&self, value: crate::schema::enums::attributeprovidertypes_t) {
+        crate::schema::expect_access(self.try_set_provider_type(value), "CAttributeManager::m_ProviderType");
+    }
+
+    pub fn try_set_provider_type(&self, value: crate::schema::enums::attributeprovidertypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::PROVIDER_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

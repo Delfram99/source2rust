@@ -34,62 +34,117 @@ impl CInstancedSceneEntity {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owner(value), "CInstancedSceneEntity::m_hOwner");
+    }
+
+    pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CInstancedSceneEntity::m_bHadOwner`.
-    pub fn had_owner(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn had_owner(&self) -> bool {
+        crate::schema::expect_access(self.try_had_owner(), "CInstancedSceneEntity::m_bHadOwner")
+    }
+
+    pub fn try_had_owner(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAD_OWNER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_had_owner(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_had_owner(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_had_owner(value), "CInstancedSceneEntity::m_bHadOwner");
+    }
+
+    pub fn try_set_had_owner(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAD_OWNER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInstancedSceneEntity::m_flPostSpeakDelay`.
-    pub fn post_speak_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn post_speak_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_post_speak_delay(), "CInstancedSceneEntity::m_flPostSpeakDelay")
+    }
+
+    pub fn try_post_speak_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_POST_SPEAK_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_post_speak_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_speak_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_post_speak_delay(value), "CInstancedSceneEntity::m_flPostSpeakDelay");
+    }
+
+    pub fn try_set_post_speak_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_POST_SPEAK_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInstancedSceneEntity::m_flPreDelay`.
-    pub fn pre_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn pre_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_pre_delay(), "CInstancedSceneEntity::m_flPreDelay")
+    }
+
+    pub fn try_pre_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRE_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_pre_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pre_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_pre_delay(value), "CInstancedSceneEntity::m_flPreDelay");
+    }
+
+    pub fn try_set_pre_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRE_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInstancedSceneEntity::m_bIsBackground`.
-    pub fn is_background(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_background(&self) -> bool {
+        crate::schema::expect_access(self.try_is_background(), "CInstancedSceneEntity::m_bIsBackground")
+    }
+
+    pub fn try_is_background(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_BACKGROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_background(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_background(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_background(value), "CInstancedSceneEntity::m_bIsBackground");
+    }
+
+    pub fn try_set_is_background(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_BACKGROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInstancedSceneEntity::m_bRemoveOnCompletion`.
-    pub fn remove_on_completion(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn remove_on_completion(&self) -> bool {
+        crate::schema::expect_access(self.try_remove_on_completion(), "CInstancedSceneEntity::m_bRemoveOnCompletion")
+    }
+
+    pub fn try_remove_on_completion(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REMOVE_ON_COMPLETION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_remove_on_completion(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remove_on_completion(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_remove_on_completion(value), "CInstancedSceneEntity::m_bRemoveOnCompletion");
+    }
+
+    pub fn try_set_remove_on_completion(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REMOVE_ON_COMPLETION;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -100,9 +155,14 @@ impl CInstancedSceneEntity {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target(value), "CInstancedSceneEntity::m_hTarget");
+    }
+
+    pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CSceneEntity {

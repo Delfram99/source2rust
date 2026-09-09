@@ -29,45 +29,85 @@ impl CDecoyProjectile {
     }
 
     /// `CDecoyProjectile::m_nDecoyShotTick`.
-    pub fn decoy_shot_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn decoy_shot_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_decoy_shot_tick(), "CDecoyProjectile::m_nDecoyShotTick")
+    }
+
+    pub fn try_decoy_shot_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DECOY_SHOT_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_decoy_shot_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_decoy_shot_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_decoy_shot_tick(value), "CDecoyProjectile::m_nDecoyShotTick");
+    }
+
+    pub fn try_set_decoy_shot_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DECOY_SHOT_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CDecoyProjectile::m_shotsRemaining`.
-    pub fn shots_remaining(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shots_remaining(&self) -> i32 {
+        crate::schema::expect_access(self.try_shots_remaining(), "CDecoyProjectile::m_shotsRemaining")
+    }
+
+    pub fn try_shots_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SHOTS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shots_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shots_remaining(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shots_remaining(value), "CDecoyProjectile::m_shotsRemaining");
+    }
+
+    pub fn try_set_shots_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SHOTS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CDecoyProjectile::m_fExpireTime`.
-    pub fn expire_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn expire_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_expire_time(), "CDecoyProjectile::m_fExpireTime")
+    }
+
+    pub fn try_expire_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_EXPIRE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_expire_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_expire_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_expire_time(value), "CDecoyProjectile::m_fExpireTime");
+    }
+
+    pub fn try_set_expire_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_EXPIRE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CDecoyProjectile::m_decoyWeaponDefIndex`.
-    pub fn decoy_weapon_def_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn decoy_weapon_def_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_decoy_weapon_def_index(), "CDecoyProjectile::m_decoyWeaponDefIndex")
+    }
+
+    pub fn try_decoy_weapon_def_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::DECOY_WEAPON_DEF_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_decoy_weapon_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_decoy_weapon_def_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_decoy_weapon_def_index(value), "CDecoyProjectile::m_decoyWeaponDefIndex");
+    }
+
+    pub fn try_set_decoy_weapon_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::DECOY_WEAPON_DEF_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

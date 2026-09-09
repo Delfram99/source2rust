@@ -35,89 +35,169 @@ impl CPhysicsSpring {
     }
 
     /// `CPhysicsSpring::m_flFrequency`.
-    pub fn frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_frequency(), "CPhysicsSpring::m_flFrequency")
+    }
+
+    pub fn try_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_frequency(value), "CPhysicsSpring::m_flFrequency");
+    }
+
+    pub fn try_set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysicsSpring::m_flDampingRatio`.
-    pub fn damping_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damping_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_damping_ratio(), "CPhysicsSpring::m_flDampingRatio")
+    }
+
+    pub fn try_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damping_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damping_ratio(value), "CPhysicsSpring::m_flDampingRatio");
+    }
+
+    pub fn try_set_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysicsSpring::m_flRestLength`.
-    pub fn rest_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn rest_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_rest_length(), "CPhysicsSpring::m_flRestLength")
+    }
+
+    pub fn try_rest_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REST_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_rest_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rest_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_rest_length(value), "CPhysicsSpring::m_flRestLength");
+    }
+
+    pub fn try_set_rest_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REST_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysicsSpring::m_nameAttachStart`.
-    pub fn name_attach_start(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach_start(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach_start(), "CPhysicsSpring::m_nameAttachStart")
+    }
+
+    pub fn try_name_attach_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach_start(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach_start(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach_start(value), "CPhysicsSpring::m_nameAttachStart");
+    }
+
+    pub fn try_set_name_attach_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysicsSpring::m_nameAttachEnd`.
-    pub fn name_attach_end(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach_end(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach_end(), "CPhysicsSpring::m_nameAttachEnd")
+    }
+
+    pub fn try_name_attach_end(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH_END;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach_end(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach_end(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach_end(value), "CPhysicsSpring::m_nameAttachEnd");
+    }
+
+    pub fn try_set_name_attach_end(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH_END;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysicsSpring::m_start`.
-    pub fn start(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn start(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_start(), "CPhysicsSpring::m_start")
+    }
+
+    pub fn try_start(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::START;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_start(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_start(value), "CPhysicsSpring::m_start");
+    }
+
+    pub fn try_set_start(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysicsSpring::m_end`.
-    pub fn end(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn end(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_end(), "CPhysicsSpring::m_end")
+    }
+
+    pub fn try_end(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::END;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_end(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_end(value), "CPhysicsSpring::m_end");
+    }
+
+    pub fn try_set_end(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::END;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPhysicsSpring::m_teleportTick`.
-    pub fn teleport_tick(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn teleport_tick(&self) -> u32 {
+        crate::schema::expect_access(self.try_teleport_tick(), "CPhysicsSpring::m_teleportTick")
+    }
+
+    pub fn try_teleport_tick(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::TELEPORT_TICK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_teleport_tick(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_teleport_tick(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_teleport_tick(value), "CPhysicsSpring::m_teleportTick");
+    }
+
+    pub fn try_set_teleport_tick(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::TELEPORT_TICK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

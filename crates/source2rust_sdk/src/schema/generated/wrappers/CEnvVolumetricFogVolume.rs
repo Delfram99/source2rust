@@ -29,199 +29,379 @@ impl CEnvVolumetricFogVolume {
     }
 
     /// `CEnvVolumetricFogVolume::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CEnvVolumetricFogVolume::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CEnvVolumetricFogVolume::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_vBoxMins`.
-    pub fn box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn box_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_box_mins(), "CEnvVolumetricFogVolume::m_vBoxMins")
+    }
+
+    pub fn try_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_box_mins(value), "CEnvVolumetricFogVolume::m_vBoxMins");
+    }
+
+    pub fn try_set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvVolumetricFogVolume::m_vBoxMaxs`.
-    pub fn box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn box_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_box_maxs(), "CEnvVolumetricFogVolume::m_vBoxMaxs")
+    }
+
+    pub fn try_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_box_maxs(value), "CEnvVolumetricFogVolume::m_vBoxMaxs");
+    }
+
+    pub fn try_set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvVolumetricFogVolume::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CEnvVolumetricFogVolume::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CEnvVolumetricFogVolume::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_bIndirectUseLPVs`.
-    pub fn indirect_use_lp_vs(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn indirect_use_lp_vs(&self) -> bool {
+        crate::schema::expect_access(self.try_indirect_use_lp_vs(), "CEnvVolumetricFogVolume::m_bIndirectUseLPVs")
+    }
+
+    pub fn try_indirect_use_lp_vs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INDIRECT_USE_LP_VS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_indirect_use_lp_vs(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_indirect_use_lp_vs(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_indirect_use_lp_vs(value), "CEnvVolumetricFogVolume::m_bIndirectUseLPVs");
+    }
+
+    pub fn try_set_indirect_use_lp_vs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INDIRECT_USE_LP_VS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_flStrength`.
-    pub fn strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_strength(), "CEnvVolumetricFogVolume::m_flStrength")
+    }
+
+    pub fn try_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_strength(value), "CEnvVolumetricFogVolume::m_flStrength");
+    }
+
+    pub fn try_set_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_nFalloffShape`.
-    pub fn falloff_shape(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn falloff_shape(&self) -> i32 {
+        crate::schema::expect_access(self.try_falloff_shape(), "CEnvVolumetricFogVolume::m_nFalloffShape")
+    }
+
+    pub fn try_falloff_shape(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLOFF_SHAPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_falloff_shape(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_falloff_shape(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_falloff_shape(value), "CEnvVolumetricFogVolume::m_nFalloffShape");
+    }
+
+    pub fn try_set_falloff_shape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLOFF_SHAPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_flFalloffExponent`.
-    pub fn falloff_exponent(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn falloff_exponent(&self) -> f32 {
+        crate::schema::expect_access(self.try_falloff_exponent(), "CEnvVolumetricFogVolume::m_flFalloffExponent")
+    }
+
+    pub fn try_falloff_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FALLOFF_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_falloff_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_falloff_exponent(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_falloff_exponent(value), "CEnvVolumetricFogVolume::m_flFalloffExponent");
+    }
+
+    pub fn try_set_falloff_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FALLOFF_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_flHeightFogDepth`.
-    pub fn height_fog_depth(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height_fog_depth(&self) -> f32 {
+        crate::schema::expect_access(self.try_height_fog_depth(), "CEnvVolumetricFogVolume::m_flHeightFogDepth")
+    }
+
+    pub fn try_height_fog_depth(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT_FOG_DEPTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height_fog_depth(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height_fog_depth(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height_fog_depth(value), "CEnvVolumetricFogVolume::m_flHeightFogDepth");
+    }
+
+    pub fn try_set_height_fog_depth(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT_FOG_DEPTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_fHeightFogEdgeWidth`.
-    pub fn height_fog_edge_width(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height_fog_edge_width(&self) -> f32 {
+        crate::schema::expect_access(self.try_height_fog_edge_width(), "CEnvVolumetricFogVolume::m_fHeightFogEdgeWidth")
+    }
+
+    pub fn try_height_fog_edge_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_HEIGHT_FOG_EDGE_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height_fog_edge_width(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height_fog_edge_width(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height_fog_edge_width(value), "CEnvVolumetricFogVolume::m_fHeightFogEdgeWidth");
+    }
+
+    pub fn try_set_height_fog_edge_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_HEIGHT_FOG_EDGE_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_fIndirectLightStrength`.
-    pub fn indirect_light_strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn indirect_light_strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_indirect_light_strength(), "CEnvVolumetricFogVolume::m_fIndirectLightStrength")
+    }
+
+    pub fn try_indirect_light_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_INDIRECT_LIGHT_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_indirect_light_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_indirect_light_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_indirect_light_strength(value), "CEnvVolumetricFogVolume::m_fIndirectLightStrength");
+    }
+
+    pub fn try_set_indirect_light_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_INDIRECT_LIGHT_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_fSunLightStrength`.
-    pub fn sun_light_strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn sun_light_strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_sun_light_strength(), "CEnvVolumetricFogVolume::m_fSunLightStrength")
+    }
+
+    pub fn try_sun_light_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_SUN_LIGHT_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_sun_light_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sun_light_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_sun_light_strength(value), "CEnvVolumetricFogVolume::m_fSunLightStrength");
+    }
+
+    pub fn try_set_sun_light_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_SUN_LIGHT_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_fNoiseStrength`.
-    pub fn noise_strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn noise_strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_noise_strength(), "CEnvVolumetricFogVolume::m_fNoiseStrength")
+    }
+
+    pub fn try_noise_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NOISE_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_noise_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_noise_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_noise_strength(value), "CEnvVolumetricFogVolume::m_fNoiseStrength");
+    }
+
+    pub fn try_set_noise_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NOISE_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_TintColor`.
-    pub fn tint_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn tint_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_tint_color(), "CEnvVolumetricFogVolume::m_TintColor")
+    }
+
+    pub fn try_tint_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::TINT_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_tint_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tint_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_tint_color(value), "CEnvVolumetricFogVolume::m_TintColor");
+    }
+
+    pub fn try_set_tint_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::TINT_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvVolumetricFogVolume::m_bOverrideTintColor`.
-    pub fn override_tint_color(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn override_tint_color(&self) -> bool {
+        crate::schema::expect_access(self.try_override_tint_color(), "CEnvVolumetricFogVolume::m_bOverrideTintColor")
+    }
+
+    pub fn try_override_tint_color(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_TINT_COLOR;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_override_tint_color(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_override_tint_color(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_override_tint_color(value), "CEnvVolumetricFogVolume::m_bOverrideTintColor");
+    }
+
+    pub fn try_set_override_tint_color(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_TINT_COLOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_bOverrideIndirectLightStrength`.
-    pub fn override_indirect_light_strength(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn override_indirect_light_strength(&self) -> bool {
+        crate::schema::expect_access(self.try_override_indirect_light_strength(), "CEnvVolumetricFogVolume::m_bOverrideIndirectLightStrength")
+    }
+
+    pub fn try_override_indirect_light_strength(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_INDIRECT_LIGHT_STRENGTH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_override_indirect_light_strength(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_override_indirect_light_strength(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_override_indirect_light_strength(value), "CEnvVolumetricFogVolume::m_bOverrideIndirectLightStrength");
+    }
+
+    pub fn try_set_override_indirect_light_strength(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_INDIRECT_LIGHT_STRENGTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_bOverrideSunLightStrength`.
-    pub fn override_sun_light_strength(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn override_sun_light_strength(&self) -> bool {
+        crate::schema::expect_access(self.try_override_sun_light_strength(), "CEnvVolumetricFogVolume::m_bOverrideSunLightStrength")
+    }
+
+    pub fn try_override_sun_light_strength(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_SUN_LIGHT_STRENGTH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_override_sun_light_strength(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_override_sun_light_strength(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_override_sun_light_strength(value), "CEnvVolumetricFogVolume::m_bOverrideSunLightStrength");
+    }
+
+    pub fn try_set_override_sun_light_strength(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_SUN_LIGHT_STRENGTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvVolumetricFogVolume::m_bOverrideNoiseStrength`.
-    pub fn override_noise_strength(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn override_noise_strength(&self) -> bool {
+        crate::schema::expect_access(self.try_override_noise_strength(), "CEnvVolumetricFogVolume::m_bOverrideNoiseStrength")
+    }
+
+    pub fn try_override_noise_strength(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_NOISE_STRENGTH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_override_noise_strength(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_override_noise_strength(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_override_noise_strength(value), "CEnvVolumetricFogVolume::m_bOverrideNoiseStrength");
+    }
+
+    pub fn try_set_override_noise_strength(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_NOISE_STRENGTH;
         self.object().set_bool(field.class, field.field, value, true)
     }

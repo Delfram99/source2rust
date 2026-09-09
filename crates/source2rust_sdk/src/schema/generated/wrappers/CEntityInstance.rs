@@ -29,12 +29,22 @@ impl CEntityInstance {
     }
 
     /// `CEntityInstance::m_iszPrivateVScripts`.
-    pub fn private_v_scripts(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn private_v_scripts(&self) -> String {
+        crate::schema::expect_access(self.try_private_v_scripts(), "CEntityInstance::m_iszPrivateVScripts")
+    }
+
+    pub fn try_private_v_scripts(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PRIVATE_V_SCRIPTS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_private_v_scripts(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_private_v_scripts(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_private_v_scripts(value), "CEntityInstance::m_iszPrivateVScripts");
+    }
+
+    pub fn try_set_private_v_scripts(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PRIVATE_V_SCRIPTS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

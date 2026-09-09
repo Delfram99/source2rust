@@ -29,12 +29,22 @@ impl CCSCustomHudLayout {
     }
 
     /// `CCSCustomHudLayout::m_strLayout`.
-    pub fn layout(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn layout(&self) -> String {
+        crate::schema::expect_access(self.try_layout(), "CCSCustomHudLayout::m_strLayout")
+    }
+
+    pub fn try_layout(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_LAYOUT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_layout(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_layout(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_layout(value), "CCSCustomHudLayout::m_strLayout");
+    }
+
+    pub fn try_set_layout(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_LAYOUT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

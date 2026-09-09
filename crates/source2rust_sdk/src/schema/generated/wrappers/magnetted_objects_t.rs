@@ -29,9 +29,14 @@ impl magnetted_objects_t {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity(value), "magnetted_objects_t::hEntity");
+    }
+
+    pub fn try_set_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 }
 

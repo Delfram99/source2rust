@@ -29,144 +29,274 @@ impl CPointClientUIWorldPanel {
     }
 
     /// `CPointClientUIWorldPanel::m_bIgnoreInput`.
-    pub fn ignore_input(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ignore_input(&self) -> bool {
+        crate::schema::expect_access(self.try_ignore_input(), "CPointClientUIWorldPanel::m_bIgnoreInput")
+    }
+
+    pub fn try_ignore_input(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_INPUT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ignore_input(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ignore_input(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ignore_input(value), "CPointClientUIWorldPanel::m_bIgnoreInput");
+    }
+
+    pub fn try_set_ignore_input(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_INPUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bLit`.
-    pub fn lit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn lit(&self) -> bool {
+        crate::schema::expect_access(self.try_lit(), "CPointClientUIWorldPanel::m_bLit")
+    }
+
+    pub fn try_lit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_lit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_lit(value), "CPointClientUIWorldPanel::m_bLit");
+    }
+
+    pub fn try_set_lit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bFollowPlayerAcrossTeleport`.
-    pub fn follow_player_across_teleport(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn follow_player_across_teleport(&self) -> bool {
+        crate::schema::expect_access(self.try_follow_player_across_teleport(), "CPointClientUIWorldPanel::m_bFollowPlayerAcrossTeleport")
+    }
+
+    pub fn try_follow_player_across_teleport(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FOLLOW_PLAYER_ACROSS_TELEPORT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_follow_player_across_teleport(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_follow_player_across_teleport(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_follow_player_across_teleport(value), "CPointClientUIWorldPanel::m_bFollowPlayerAcrossTeleport");
+    }
+
+    pub fn try_set_follow_player_across_teleport(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FOLLOW_PLAYER_ACROSS_TELEPORT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_flWidth`.
-    pub fn width(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn width(&self) -> f32 {
+        crate::schema::expect_access(self.try_width(), "CPointClientUIWorldPanel::m_flWidth")
+    }
+
+    pub fn try_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_width(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_width(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_width(value), "CPointClientUIWorldPanel::m_flWidth");
+    }
+
+    pub fn try_set_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_flHeight`.
-    pub fn height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height(&self) -> f32 {
+        crate::schema::expect_access(self.try_height(), "CPointClientUIWorldPanel::m_flHeight")
+    }
+
+    pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height(value), "CPointClientUIWorldPanel::m_flHeight");
+    }
+
+    pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_flDPI`.
-    pub fn dpi(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dpi(&self) -> f32 {
+        crate::schema::expect_access(self.try_dpi(), "CPointClientUIWorldPanel::m_flDPI")
+    }
+
+    pub fn try_dpi(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DPI;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dpi(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dpi(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dpi(value), "CPointClientUIWorldPanel::m_flDPI");
+    }
+
+    pub fn try_set_dpi(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DPI;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_flInteractDistance`.
-    pub fn interact_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn interact_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_interact_distance(), "CPointClientUIWorldPanel::m_flInteractDistance")
+    }
+
+    pub fn try_interact_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INTERACT_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_interact_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interact_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_interact_distance(value), "CPointClientUIWorldPanel::m_flInteractDistance");
+    }
+
+    pub fn try_set_interact_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INTERACT_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_flDepthOffset`.
-    pub fn depth_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn depth_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_depth_offset(), "CPointClientUIWorldPanel::m_flDepthOffset")
+    }
+
+    pub fn try_depth_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_depth_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_depth_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_depth_offset(value), "CPointClientUIWorldPanel::m_flDepthOffset");
+    }
+
+    pub fn try_set_depth_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_unOwnerContext`.
-    pub fn owner_context(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn owner_context(&self) -> u32 {
+        crate::schema::expect_access(self.try_owner_context(), "CPointClientUIWorldPanel::m_unOwnerContext")
+    }
+
+    pub fn try_owner_context(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_OWNER_CONTEXT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_owner_context(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner_context(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_owner_context(value), "CPointClientUIWorldPanel::m_unOwnerContext");
+    }
+
+    pub fn try_set_owner_context(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_OWNER_CONTEXT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointClientUIWorldPanel::m_unHorizontalAlign`.
-    pub fn horizontal_align(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn horizontal_align(&self) -> u32 {
+        crate::schema::expect_access(self.try_horizontal_align(), "CPointClientUIWorldPanel::m_unHorizontalAlign")
+    }
+
+    pub fn try_horizontal_align(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_HORIZONTAL_ALIGN;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_horizontal_align(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_horizontal_align(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_horizontal_align(value), "CPointClientUIWorldPanel::m_unHorizontalAlign");
+    }
+
+    pub fn try_set_horizontal_align(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_HORIZONTAL_ALIGN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointClientUIWorldPanel::m_unVerticalAlign`.
-    pub fn vertical_align(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn vertical_align(&self) -> u32 {
+        crate::schema::expect_access(self.try_vertical_align(), "CPointClientUIWorldPanel::m_unVerticalAlign")
+    }
+
+    pub fn try_vertical_align(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_VERTICAL_ALIGN;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_vertical_align(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_vertical_align(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_vertical_align(value), "CPointClientUIWorldPanel::m_unVerticalAlign");
+    }
+
+    pub fn try_set_vertical_align(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_VERTICAL_ALIGN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointClientUIWorldPanel::m_unOrientation`.
-    pub fn orientation(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn orientation(&self) -> u32 {
+        crate::schema::expect_access(self.try_orientation(), "CPointClientUIWorldPanel::m_unOrientation")
+    }
+
+    pub fn try_orientation(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_ORIENTATION;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_orientation(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_orientation(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_orientation(value), "CPointClientUIWorldPanel::m_unOrientation");
+    }
+
+    pub fn try_set_orientation(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_ORIENTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointClientUIWorldPanel::m_bAllowInteractionFromAllSceneWorlds`.
-    pub fn allow_interaction_from_all_scene_worlds(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_interaction_from_all_scene_worlds(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_interaction_from_all_scene_worlds(), "CPointClientUIWorldPanel::m_bAllowInteractionFromAllSceneWorlds")
+    }
+
+    pub fn try_allow_interaction_from_all_scene_worlds(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_INTERACTION_FROM_ALL_SCENE_WORLDS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_interaction_from_all_scene_worlds(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_interaction_from_all_scene_worlds(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_interaction_from_all_scene_worlds(value), "CPointClientUIWorldPanel::m_bAllowInteractionFromAllSceneWorlds");
+    }
+
+    pub fn try_set_allow_interaction_from_all_scene_worlds(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_INTERACTION_FROM_ALL_SCENE_WORLDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -178,122 +308,232 @@ impl CPointClientUIWorldPanel {
     }
 
     /// `CPointClientUIWorldPanel::m_bOpaque`.
-    pub fn opaque(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn opaque(&self) -> bool {
+        crate::schema::expect_access(self.try_opaque(), "CPointClientUIWorldPanel::m_bOpaque")
+    }
+
+    pub fn try_opaque(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OPAQUE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_opaque(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opaque(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_opaque(value), "CPointClientUIWorldPanel::m_bOpaque");
+    }
+
+    pub fn try_set_opaque(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OPAQUE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bNoDepth`.
-    pub fn no_depth(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_depth(&self) -> bool {
+        crate::schema::expect_access(self.try_no_depth(), "CPointClientUIWorldPanel::m_bNoDepth")
+    }
+
+    pub fn try_no_depth(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_DEPTH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_depth(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_depth(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_depth(value), "CPointClientUIWorldPanel::m_bNoDepth");
+    }
+
+    pub fn try_set_no_depth(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_DEPTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bVisibleWhenParentNoDraw`.
-    pub fn visible_when_parent_no_draw(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn visible_when_parent_no_draw(&self) -> bool {
+        crate::schema::expect_access(self.try_visible_when_parent_no_draw(), "CPointClientUIWorldPanel::m_bVisibleWhenParentNoDraw")
+    }
+
+    pub fn try_visible_when_parent_no_draw(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_VISIBLE_WHEN_PARENT_NO_DRAW;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_visible_when_parent_no_draw(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_visible_when_parent_no_draw(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_visible_when_parent_no_draw(value), "CPointClientUIWorldPanel::m_bVisibleWhenParentNoDraw");
+    }
+
+    pub fn try_set_visible_when_parent_no_draw(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_VISIBLE_WHEN_PARENT_NO_DRAW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bRenderBackface`.
-    pub fn render_backface(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn render_backface(&self) -> bool {
+        crate::schema::expect_access(self.try_render_backface(), "CPointClientUIWorldPanel::m_bRenderBackface")
+    }
+
+    pub fn try_render_backface(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_BACKFACE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_render_backface(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_backface(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_render_backface(value), "CPointClientUIWorldPanel::m_bRenderBackface");
+    }
+
+    pub fn try_set_render_backface(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_BACKFACE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bUseOffScreenIndicator`.
-    pub fn use_off_screen_indicator(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_off_screen_indicator(&self) -> bool {
+        crate::schema::expect_access(self.try_use_off_screen_indicator(), "CPointClientUIWorldPanel::m_bUseOffScreenIndicator")
+    }
+
+    pub fn try_use_off_screen_indicator(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_OFF_SCREEN_INDICATOR;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_off_screen_indicator(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_off_screen_indicator(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_off_screen_indicator(value), "CPointClientUIWorldPanel::m_bUseOffScreenIndicator");
+    }
+
+    pub fn try_set_use_off_screen_indicator(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_OFF_SCREEN_INDICATOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bExcludeFromSaveGames`.
-    pub fn exclude_from_save_games(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn exclude_from_save_games(&self) -> bool {
+        crate::schema::expect_access(self.try_exclude_from_save_games(), "CPointClientUIWorldPanel::m_bExcludeFromSaveGames")
+    }
+
+    pub fn try_exclude_from_save_games(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXCLUDE_FROM_SAVE_GAMES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_exclude_from_save_games(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_exclude_from_save_games(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_exclude_from_save_games(value), "CPointClientUIWorldPanel::m_bExcludeFromSaveGames");
+    }
+
+    pub fn try_set_exclude_from_save_games(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXCLUDE_FROM_SAVE_GAMES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bGrabbable`.
-    pub fn grabbable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn grabbable(&self) -> bool {
+        crate::schema::expect_access(self.try_grabbable(), "CPointClientUIWorldPanel::m_bGrabbable")
+    }
+
+    pub fn try_grabbable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRABBABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_grabbable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_grabbable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_grabbable(value), "CPointClientUIWorldPanel::m_bGrabbable");
+    }
+
+    pub fn try_set_grabbable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRABBABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bOnlyRenderToTexture`.
-    pub fn only_render_to_texture(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn only_render_to_texture(&self) -> bool {
+        crate::schema::expect_access(self.try_only_render_to_texture(), "CPointClientUIWorldPanel::m_bOnlyRenderToTexture")
+    }
+
+    pub fn try_only_render_to_texture(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ONLY_RENDER_TO_TEXTURE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_only_render_to_texture(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_only_render_to_texture(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_only_render_to_texture(value), "CPointClientUIWorldPanel::m_bOnlyRenderToTexture");
+    }
+
+    pub fn try_set_only_render_to_texture(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ONLY_RENDER_TO_TEXTURE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bDisableMipGen`.
-    pub fn disable_mip_gen(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disable_mip_gen(&self) -> bool {
+        crate::schema::expect_access(self.try_disable_mip_gen(), "CPointClientUIWorldPanel::m_bDisableMipGen")
+    }
+
+    pub fn try_disable_mip_gen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_MIP_GEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disable_mip_gen(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disable_mip_gen(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disable_mip_gen(value), "CPointClientUIWorldPanel::m_bDisableMipGen");
+    }
+
+    pub fn try_set_disable_mip_gen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_MIP_GEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_nExplicitImageLayout`.
-    pub fn explicit_image_layout(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn explicit_image_layout(&self) -> i32 {
+        crate::schema::expect_access(self.try_explicit_image_layout(), "CPointClientUIWorldPanel::m_nExplicitImageLayout")
+    }
+
+    pub fn try_explicit_image_layout(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXPLICIT_IMAGE_LAYOUT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_explicit_image_layout(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_explicit_image_layout(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_explicit_image_layout(value), "CPointClientUIWorldPanel::m_nExplicitImageLayout");
+    }
+
+    pub fn try_set_explicit_image_layout(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXPLICIT_IMAGE_LAYOUT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPointClientUIWorldPanel::m_bIgnoreParentOrientation`.
-    pub fn ignore_parent_orientation(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ignore_parent_orientation(&self) -> bool {
+        crate::schema::expect_access(self.try_ignore_parent_orientation(), "CPointClientUIWorldPanel::m_bIgnoreParentOrientation")
+    }
+
+    pub fn try_ignore_parent_orientation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_PARENT_ORIENTATION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ignore_parent_orientation(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ignore_parent_orientation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ignore_parent_orientation(value), "CPointClientUIWorldPanel::m_bIgnoreParentOrientation");
+    }
+
+    pub fn try_set_ignore_parent_orientation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_PARENT_ORIENTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }

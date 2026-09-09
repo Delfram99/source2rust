@@ -24,12 +24,22 @@ impl CPlayer_ObserverServices {
     }
 
     /// `CPlayer_ObserverServices::m_iObserverMode`.
-    pub fn observer_mode(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn observer_mode(&self) -> u8 {
+        crate::schema::expect_access(self.try_observer_mode(), "CPlayer_ObserverServices::m_iObserverMode")
+    }
+
+    pub fn try_observer_mode(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_OBSERVER_MODE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_observer_mode(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_observer_mode(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_observer_mode(value), "CPlayer_ObserverServices::m_iObserverMode");
+    }
+
+    pub fn try_set_observer_mode(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_OBSERVER_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -40,29 +50,54 @@ impl CPlayer_ObserverServices {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_observer_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_observer_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_observer_target(value), "CPlayer_ObserverServices::m_hObserverTarget");
+    }
+
+    pub fn try_set_observer_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OBSERVER_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayer_ObserverServices::m_iObserverLastMode`.
-    pub fn observer_last_mode(&self) -> Result<crate::schema::enums::ObserverMode_t, crate::ApiError> {
+    #[track_caller]
+    pub fn observer_last_mode(&self) -> crate::schema::enums::ObserverMode_t {
+        crate::schema::expect_access(self.try_observer_last_mode(), "CPlayer_ObserverServices::m_iObserverLastMode")
+    }
+
+    pub fn try_observer_last_mode(&self) -> Result<crate::schema::enums::ObserverMode_t, crate::ApiError> {
         let field = &fields::I_OBSERVER_LAST_MODE;
         <crate::schema::enums::ObserverMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_observer_last_mode(&self, value: crate::schema::enums::ObserverMode_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_observer_last_mode(&self, value: crate::schema::enums::ObserverMode_t) {
+        crate::schema::expect_access(self.try_set_observer_last_mode(value), "CPlayer_ObserverServices::m_iObserverLastMode");
+    }
+
+    pub fn try_set_observer_last_mode(&self, value: crate::schema::enums::ObserverMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_OBSERVER_LAST_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPlayer_ObserverServices::m_bForcedObserverMode`.
-    pub fn forced_observer_mode(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn forced_observer_mode(&self) -> bool {
+        crate::schema::expect_access(self.try_forced_observer_mode(), "CPlayer_ObserverServices::m_bForcedObserverMode")
+    }
+
+    pub fn try_forced_observer_mode(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCED_OBSERVER_MODE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_forced_observer_mode(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forced_observer_mode(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_forced_observer_mode(value), "CPlayer_ObserverServices::m_bForcedObserverMode");
+    }
+
+    pub fn try_set_forced_observer_mode(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCED_OBSERVER_MODE;
         self.object().set_bool(field.class, field.field, value, true)
     }

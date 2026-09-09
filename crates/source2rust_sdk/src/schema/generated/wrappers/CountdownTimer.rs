@@ -24,45 +24,85 @@ impl CountdownTimer {
     }
 
     /// `CountdownTimer::m_duration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "CountdownTimer::m_duration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "CountdownTimer::m_duration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CountdownTimer::m_timestamp`.
-    pub fn timestamp(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn timestamp(&self) -> f32 {
+        crate::schema::expect_access(self.try_timestamp(), "CountdownTimer::m_timestamp")
+    }
+
+    pub fn try_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timestamp(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_timestamp(value), "CountdownTimer::m_timestamp");
+    }
+
+    pub fn try_set_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CountdownTimer::m_timescale`.
-    pub fn timescale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn timescale(&self) -> f32 {
+        crate::schema::expect_access(self.try_timescale(), "CountdownTimer::m_timescale")
+    }
+
+    pub fn try_timescale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TIMESCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_timescale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timescale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_timescale(value), "CountdownTimer::m_timescale");
+    }
+
+    pub fn try_set_timescale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TIMESCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CountdownTimer::m_nWorldGroupId`.
-    pub fn world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
+    #[track_caller]
+    pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
+        crate::schema::expect_access(self.try_world_group_id(), "CountdownTimer::m_nWorldGroupId")
+    }
+
+    pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
+        crate::schema::expect_access(self.try_set_world_group_id(value), "CountdownTimer::m_nWorldGroupId");
+    }
+
+    pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

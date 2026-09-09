@@ -29,23 +29,43 @@ impl CGunTarget {
     }
 
     /// `CGunTarget::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CGunTarget::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CGunTarget::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGunTarget::m_on`.
-    pub fn on(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn on(&self) -> bool {
+        crate::schema::expect_access(self.try_on(), "CGunTarget::m_on")
+    }
+
+    pub fn try_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ON;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_on(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_on(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_on(value), "CGunTarget::m_on");
+    }
+
+    pub fn try_set_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ON;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -56,9 +76,14 @@ impl CGunTarget {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_ent(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_ent(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_ent(value), "CGunTarget::m_hTargetEnt");
+    }
+
+    pub fn try_set_target_ent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CGunTarget::m_OnDeath`.

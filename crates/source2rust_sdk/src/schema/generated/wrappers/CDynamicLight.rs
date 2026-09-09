@@ -29,100 +29,190 @@ impl CDynamicLight {
     }
 
     /// `CDynamicLight::m_ActualFlags`.
-    pub fn actual_flags(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn actual_flags(&self) -> u8 {
+        crate::schema::expect_access(self.try_actual_flags(), "CDynamicLight::m_ActualFlags")
+    }
+
+    pub fn try_actual_flags(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::ACTUAL_FLAGS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_actual_flags(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_actual_flags(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_actual_flags(value), "CDynamicLight::m_ActualFlags");
+    }
+
+    pub fn try_set_actual_flags(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::ACTUAL_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CDynamicLight::m_Flags`.
-    pub fn flags(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn flags(&self) -> u8 {
+        crate::schema::expect_access(self.try_flags(), "CDynamicLight::m_Flags")
+    }
+
+    pub fn try_flags(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::FLAGS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_flags(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flags(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_flags(value), "CDynamicLight::m_Flags");
+    }
+
+    pub fn try_set_flags(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CDynamicLight::m_LightStyle`.
-    pub fn light_style(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn light_style(&self) -> u8 {
+        crate::schema::expect_access(self.try_light_style(), "CDynamicLight::m_LightStyle")
+    }
+
+    pub fn try_light_style(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::LIGHT_STYLE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_light_style(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_style(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_light_style(value), "CDynamicLight::m_LightStyle");
+    }
+
+    pub fn try_set_light_style(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::LIGHT_STYLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CDynamicLight::m_On`.
-    pub fn on(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn on(&self) -> bool {
+        crate::schema::expect_access(self.try_on(), "CDynamicLight::m_On")
+    }
+
+    pub fn try_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ON;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_on(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_on(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_on(value), "CDynamicLight::m_On");
+    }
+
+    pub fn try_set_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicLight::m_Radius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CDynamicLight::m_Radius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CDynamicLight::m_Radius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CDynamicLight::m_Exponent`.
-    pub fn exponent(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn exponent(&self) -> i32 {
+        crate::schema::expect_access(self.try_exponent(), "CDynamicLight::m_Exponent")
+    }
+
+    pub fn try_exponent(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_exponent(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_exponent(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_exponent(value), "CDynamicLight::m_Exponent");
+    }
+
+    pub fn try_set_exponent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CDynamicLight::m_InnerAngle`.
-    pub fn inner_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_inner_angle(), "CDynamicLight::m_InnerAngle")
+    }
+
+    pub fn try_inner_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::INNER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_inner_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_inner_angle(value), "CDynamicLight::m_InnerAngle");
+    }
+
+    pub fn try_set_inner_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::INNER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CDynamicLight::m_OuterAngle`.
-    pub fn outer_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn outer_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_outer_angle(), "CDynamicLight::m_OuterAngle")
+    }
+
+    pub fn try_outer_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::OUTER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_outer_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_outer_angle(value), "CDynamicLight::m_OuterAngle");
+    }
+
+    pub fn try_set_outer_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::OUTER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CDynamicLight::m_SpotRadius`.
-    pub fn spot_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn spot_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_spot_radius(), "CDynamicLight::m_SpotRadius")
+    }
+
+    pub fn try_spot_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPOT_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_spot_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spot_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_spot_radius(value), "CDynamicLight::m_SpotRadius");
+    }
+
+    pub fn try_set_spot_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPOT_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }

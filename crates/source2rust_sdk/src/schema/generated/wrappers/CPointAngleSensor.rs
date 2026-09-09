@@ -29,23 +29,43 @@ impl CPointAngleSensor {
     }
 
     /// `CPointAngleSensor::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CPointAngleSensor::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CPointAngleSensor::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointAngleSensor::m_nLookAtName`.
-    pub fn look_at_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn look_at_name(&self) -> String {
+        crate::schema::expect_access(self.try_look_at_name(), "CPointAngleSensor::m_nLookAtName")
+    }
+
+    pub fn try_look_at_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::N_LOOK_AT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_look_at_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_look_at_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_look_at_name(value), "CPointAngleSensor::m_nLookAtName");
+    }
+
+    pub fn try_set_look_at_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::N_LOOK_AT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -56,9 +76,14 @@ impl CPointAngleSensor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_entity(value), "CPointAngleSensor::m_hTargetEntity");
+    }
+
+    pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointAngleSensor::m_hLookAtEntity`.
@@ -67,51 +92,96 @@ impl CPointAngleSensor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_look_at_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_look_at_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_look_at_entity(value), "CPointAngleSensor::m_hLookAtEntity");
+    }
+
+    pub fn try_set_look_at_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LOOK_AT_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointAngleSensor::m_flDuration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "CPointAngleSensor::m_flDuration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "CPointAngleSensor::m_flDuration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointAngleSensor::m_flDotTolerance`.
-    pub fn dot_tolerance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dot_tolerance(&self) -> f32 {
+        crate::schema::expect_access(self.try_dot_tolerance(), "CPointAngleSensor::m_flDotTolerance")
+    }
+
+    pub fn try_dot_tolerance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOT_TOLERANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dot_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dot_tolerance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dot_tolerance(value), "CPointAngleSensor::m_flDotTolerance");
+    }
+
+    pub fn try_set_dot_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOT_TOLERANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointAngleSensor::m_flFacingTime`.
-    pub fn facing_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn facing_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_facing_time(), "CPointAngleSensor::m_flFacingTime")
+    }
+
+    pub fn try_facing_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FACING_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_facing_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_facing_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_facing_time(value), "CPointAngleSensor::m_flFacingTime");
+    }
+
+    pub fn try_set_facing_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FACING_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointAngleSensor::m_bFired`.
-    pub fn fired(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fired(&self) -> bool {
+        crate::schema::expect_access(self.try_fired(), "CPointAngleSensor::m_bFired")
+    }
+
+    pub fn try_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fired(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fired(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fired(value), "CPointAngleSensor::m_bFired");
+    }
+
+    pub fn try_set_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -24,56 +24,106 @@ impl CEconItemAttribute {
     }
 
     /// `CEconItemAttribute::m_iAttributeDefinitionIndex`.
-    pub fn attribute_definition_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn attribute_definition_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_attribute_definition_index(), "CEconItemAttribute::m_iAttributeDefinitionIndex")
+    }
+
+    pub fn try_attribute_definition_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_ATTRIBUTE_DEFINITION_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_attribute_definition_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attribute_definition_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_attribute_definition_index(value), "CEconItemAttribute::m_iAttributeDefinitionIndex");
+    }
+
+    pub fn try_set_attribute_definition_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_ATTRIBUTE_DEFINITION_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconItemAttribute::m_flValue`.
-    pub fn value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn value(&self) -> f32 {
+        crate::schema::expect_access(self.try_value(), "CEconItemAttribute::m_flValue")
+    }
+
+    pub fn try_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_value(value), "CEconItemAttribute::m_flValue");
+    }
+
+    pub fn try_set_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEconItemAttribute::m_flInitialValue`.
-    pub fn initial_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_initial_value(), "CEconItemAttribute::m_flInitialValue")
+    }
+
+    pub fn try_initial_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_initial_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_initial_value(value), "CEconItemAttribute::m_flInitialValue");
+    }
+
+    pub fn try_set_initial_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEconItemAttribute::m_nRefundableCurrency`.
-    pub fn refundable_currency(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn refundable_currency(&self) -> i32 {
+        crate::schema::expect_access(self.try_refundable_currency(), "CEconItemAttribute::m_nRefundableCurrency")
+    }
+
+    pub fn try_refundable_currency(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_REFUNDABLE_CURRENCY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_refundable_currency(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_refundable_currency(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_refundable_currency(value), "CEconItemAttribute::m_nRefundableCurrency");
+    }
+
+    pub fn try_set_refundable_currency(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_REFUNDABLE_CURRENCY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEconItemAttribute::m_bSetBonus`.
-    pub fn set_bonus(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn set_bonus(&self) -> bool {
+        crate::schema::expect_access(self.try_set_bonus(), "CEconItemAttribute::m_bSetBonus")
+    }
+
+    pub fn try_set_bonus(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_BONUS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_set_bonus(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_set_bonus(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_set_bonus(value), "CEconItemAttribute::m_bSetBonus");
+    }
+
+    pub fn try_set_set_bonus(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_BONUS;
         self.object().set_bool(field.class, field.field, value, true)
     }

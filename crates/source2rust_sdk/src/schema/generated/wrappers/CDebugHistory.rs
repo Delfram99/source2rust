@@ -29,12 +29,22 @@ impl CDebugHistory {
     }
 
     /// `CDebugHistory::m_nNpcEvents`.
-    pub fn npc_events(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_events(&self) -> i32 {
+        crate::schema::expect_access(self.try_npc_events(), "CDebugHistory::m_nNpcEvents")
+    }
+
+    pub fn try_npc_events(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NPC_EVENTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_npc_events(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_events(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_npc_events(value), "CDebugHistory::m_nNpcEvents");
+    }
+
+    pub fn try_set_npc_events(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NPC_EVENTS;
         self.object().set_int(field.class, field.field, value, true)
     }

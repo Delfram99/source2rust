@@ -29,12 +29,22 @@ impl CLogicGameEvent {
     }
 
     /// `CLogicGameEvent::m_iszEventName`.
-    pub fn event_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn event_name(&self) -> String {
+        crate::schema::expect_access(self.try_event_name(), "CLogicGameEvent::m_iszEventName")
+    }
+
+    pub fn try_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_event_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_event_name(value), "CLogicGameEvent::m_iszEventName");
+    }
+
+    pub fn try_set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

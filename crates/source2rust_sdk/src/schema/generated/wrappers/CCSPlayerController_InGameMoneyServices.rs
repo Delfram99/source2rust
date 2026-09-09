@@ -24,67 +24,127 @@ impl CCSPlayerController_InGameMoneyServices {
     }
 
     /// `CCSPlayerController_InGameMoneyServices::m_bReceivesMoneyNextRound`.
-    pub fn receives_money_next_round(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn receives_money_next_round(&self) -> bool {
+        crate::schema::expect_access(self.try_receives_money_next_round(), "CCSPlayerController_InGameMoneyServices::m_bReceivesMoneyNextRound")
+    }
+
+    pub fn try_receives_money_next_round(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RECEIVES_MONEY_NEXT_ROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_receives_money_next_round(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_receives_money_next_round(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_receives_money_next_round(value), "CCSPlayerController_InGameMoneyServices::m_bReceivesMoneyNextRound");
+    }
+
+    pub fn try_set_receives_money_next_round(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RECEIVES_MONEY_NEXT_ROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InGameMoneyServices::m_iMoneyEarnedForNextRound`.
-    pub fn money_earned_for_next_round(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn money_earned_for_next_round(&self) -> i32 {
+        crate::schema::expect_access(self.try_money_earned_for_next_round(), "CCSPlayerController_InGameMoneyServices::m_iMoneyEarnedForNextRound")
+    }
+
+    pub fn try_money_earned_for_next_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MONEY_EARNED_FOR_NEXT_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_money_earned_for_next_round(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_money_earned_for_next_round(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_money_earned_for_next_round(value), "CCSPlayerController_InGameMoneyServices::m_iMoneyEarnedForNextRound");
+    }
+
+    pub fn try_set_money_earned_for_next_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MONEY_EARNED_FOR_NEXT_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InGameMoneyServices::m_iAccount`.
-    pub fn account(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn account(&self) -> i32 {
+        crate::schema::expect_access(self.try_account(), "CCSPlayerController_InGameMoneyServices::m_iAccount")
+    }
+
+    pub fn try_account(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ACCOUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_account(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_account(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_account(value), "CCSPlayerController_InGameMoneyServices::m_iAccount");
+    }
+
+    pub fn try_set_account(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACCOUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InGameMoneyServices::m_iStartAccount`.
-    pub fn start_account(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_account(&self) -> i32 {
+        crate::schema::expect_access(self.try_start_account(), "CCSPlayerController_InGameMoneyServices::m_iStartAccount")
+    }
+
+    pub fn try_start_account(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_START_ACCOUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_start_account(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_account(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_start_account(value), "CCSPlayerController_InGameMoneyServices::m_iStartAccount");
+    }
+
+    pub fn try_set_start_account(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_START_ACCOUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InGameMoneyServices::m_iTotalCashSpent`.
-    pub fn total_cash_spent(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn total_cash_spent(&self) -> i32 {
+        crate::schema::expect_access(self.try_total_cash_spent(), "CCSPlayerController_InGameMoneyServices::m_iTotalCashSpent")
+    }
+
+    pub fn try_total_cash_spent(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TOTAL_CASH_SPENT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_total_cash_spent(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total_cash_spent(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_total_cash_spent(value), "CCSPlayerController_InGameMoneyServices::m_iTotalCashSpent");
+    }
+
+    pub fn try_set_total_cash_spent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TOTAL_CASH_SPENT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_InGameMoneyServices::m_iCashSpentThisRound`.
-    pub fn cash_spent_this_round(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cash_spent_this_round(&self) -> i32 {
+        crate::schema::expect_access(self.try_cash_spent_this_round(), "CCSPlayerController_InGameMoneyServices::m_iCashSpentThisRound")
+    }
+
+    pub fn try_cash_spent_this_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CASH_SPENT_THIS_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cash_spent_this_round(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cash_spent_this_round(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cash_spent_this_round(value), "CCSPlayerController_InGameMoneyServices::m_iCashSpentThisRound");
+    }
+
+    pub fn try_set_cash_spent_this_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CASH_SPENT_THIS_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }

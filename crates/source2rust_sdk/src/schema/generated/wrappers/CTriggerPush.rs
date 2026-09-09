@@ -29,56 +29,106 @@ impl CTriggerPush {
     }
 
     /// `CTriggerPush::m_angPushEntitySpace`.
-    pub fn push_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn push_entity_space(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_push_entity_space(), "CTriggerPush::m_angPushEntitySpace")
+    }
+
+    pub fn try_push_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_PUSH_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_push_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_push_entity_space(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_push_entity_space(value), "CTriggerPush::m_angPushEntitySpace");
+    }
+
+    pub fn try_set_push_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_PUSH_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerPush::m_vecPushDirEntitySpace`.
-    pub fn push_dir_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn push_dir_entity_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_push_dir_entity_space(), "CTriggerPush::m_vecPushDirEntitySpace")
+    }
+
+    pub fn try_push_dir_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PUSH_DIR_ENTITY_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_push_dir_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_push_dir_entity_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_push_dir_entity_space(value), "CTriggerPush::m_vecPushDirEntitySpace");
+    }
+
+    pub fn try_set_push_dir_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PUSH_DIR_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerPush::m_bTriggerOnStartTouch`.
-    pub fn trigger_on_start_touch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn trigger_on_start_touch(&self) -> bool {
+        crate::schema::expect_access(self.try_trigger_on_start_touch(), "CTriggerPush::m_bTriggerOnStartTouch")
+    }
+
+    pub fn try_trigger_on_start_touch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRIGGER_ON_START_TOUCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_trigger_on_start_touch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_trigger_on_start_touch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_trigger_on_start_touch(value), "CTriggerPush::m_bTriggerOnStartTouch");
+    }
+
+    pub fn try_set_trigger_on_start_touch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRIGGER_ON_START_TOUCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerPush::m_bUsePathSimple`.
-    pub fn use_path_simple(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_path_simple(&self) -> bool {
+        crate::schema::expect_access(self.try_use_path_simple(), "CTriggerPush::m_bUsePathSimple")
+    }
+
+    pub fn try_use_path_simple(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PATH_SIMPLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_path_simple(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_path_simple(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_path_simple(value), "CTriggerPush::m_bUsePathSimple");
+    }
+
+    pub fn try_set_use_path_simple(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PATH_SIMPLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerPush::m_iszPathSimpleName`.
-    pub fn path_simple_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn path_simple_name(&self) -> String {
+        crate::schema::expect_access(self.try_path_simple_name(), "CTriggerPush::m_iszPathSimpleName")
+    }
+
+    pub fn try_path_simple_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_SIMPLE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_path_simple_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_simple_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_path_simple_name(value), "CTriggerPush::m_iszPathSimpleName");
+    }
+
+    pub fn try_set_path_simple_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_SIMPLE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -89,29 +139,54 @@ impl CTriggerPush {
         super::CPathSimple::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_path_simple(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_simple(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_path_simple(value), "CTriggerPush::m_PathSimple");
+    }
+
+    pub fn try_set_path_simple(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PATH_SIMPLE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTriggerPush::m_splinePushType`.
-    pub fn spline_push_type(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn spline_push_type(&self) -> u32 {
+        crate::schema::expect_access(self.try_spline_push_type(), "CTriggerPush::m_splinePushType")
+    }
+
+    pub fn try_spline_push_type(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::SPLINE_PUSH_TYPE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_spline_push_type(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spline_push_type(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_spline_push_type(value), "CTriggerPush::m_splinePushType");
+    }
+
+    pub fn try_set_spline_push_type(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::SPLINE_PUSH_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerPush::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CTriggerPush::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CTriggerPush::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }

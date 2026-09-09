@@ -29,12 +29,22 @@ impl CTriggerLerpObject {
     }
 
     /// `CTriggerLerpObject::m_iszLerpTarget`.
-    pub fn lerp_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_target(&self) -> String {
+        crate::schema::expect_access(self.try_lerp_target(), "CTriggerLerpObject::m_iszLerpTarget")
+    }
+
+    pub fn try_lerp_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_lerp_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_lerp_target(value), "CTriggerLerpObject::m_iszLerpTarget");
+    }
+
+    pub fn try_set_lerp_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -45,73 +55,138 @@ impl CTriggerLerpObject {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_lerp_target_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_target_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_lerp_target_2(value), "CTriggerLerpObject::m_hLerpTarget");
+    }
+
+    pub fn try_set_lerp_target_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LERP_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTriggerLerpObject::m_iszLerpTargetAttachment`.
-    pub fn lerp_target_attachment(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_target_attachment(&self) -> String {
+        crate::schema::expect_access(self.try_lerp_target_attachment(), "CTriggerLerpObject::m_iszLerpTargetAttachment")
+    }
+
+    pub fn try_lerp_target_attachment(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET_ATTACHMENT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_lerp_target_attachment(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_target_attachment(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_lerp_target_attachment(value), "CTriggerLerpObject::m_iszLerpTargetAttachment");
+    }
+
+    pub fn try_set_lerp_target_attachment(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET_ATTACHMENT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerLerpObject::m_hLerpTargetAttachment`.
-    pub fn lerp_target_attachment_2(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_target_attachment_2(&self) -> i8 {
+        crate::schema::expect_access(self.try_lerp_target_attachment_2(), "CTriggerLerpObject::m_hLerpTargetAttachment")
+    }
+
+    pub fn try_lerp_target_attachment_2(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::H_LERP_TARGET_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_lerp_target_attachment_2(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_target_attachment_2(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_lerp_target_attachment_2(value), "CTriggerLerpObject::m_hLerpTargetAttachment");
+    }
+
+    pub fn try_set_lerp_target_attachment_2(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::H_LERP_TARGET_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerLerpObject::m_flLerpDuration`.
-    pub fn lerp_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_lerp_duration(), "CTriggerLerpObject::m_flLerpDuration")
+    }
+
+    pub fn try_lerp_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LERP_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_lerp_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lerp_duration(value), "CTriggerLerpObject::m_flLerpDuration");
+    }
+
+    pub fn try_set_lerp_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LERP_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerLerpObject::m_bAttachedEntityWasParented`.
-    pub fn attached_entity_was_parented(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn attached_entity_was_parented(&self) -> bool {
+        crate::schema::expect_access(self.try_attached_entity_was_parented(), "CTriggerLerpObject::m_bAttachedEntityWasParented")
+    }
+
+    pub fn try_attached_entity_was_parented(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACHED_ENTITY_WAS_PARENTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_attached_entity_was_parented(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attached_entity_was_parented(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_attached_entity_was_parented(value), "CTriggerLerpObject::m_bAttachedEntityWasParented");
+    }
+
+    pub fn try_set_attached_entity_was_parented(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACHED_ENTITY_WAS_PARENTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerLerpObject::m_bLerpRestoreMoveType`.
-    pub fn lerp_restore_move_type(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_restore_move_type(&self) -> bool {
+        crate::schema::expect_access(self.try_lerp_restore_move_type(), "CTriggerLerpObject::m_bLerpRestoreMoveType")
+    }
+
+    pub fn try_lerp_restore_move_type(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LERP_RESTORE_MOVE_TYPE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_lerp_restore_move_type(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_restore_move_type(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_lerp_restore_move_type(value), "CTriggerLerpObject::m_bLerpRestoreMoveType");
+    }
+
+    pub fn try_set_lerp_restore_move_type(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LERP_RESTORE_MOVE_TYPE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerLerpObject::m_bSingleLerpObject`.
-    pub fn single_lerp_object(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn single_lerp_object(&self) -> bool {
+        crate::schema::expect_access(self.try_single_lerp_object(), "CTriggerLerpObject::m_bSingleLerpObject")
+    }
+
+    pub fn try_single_lerp_object(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SINGLE_LERP_OBJECT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_single_lerp_object(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_single_lerp_object(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_single_lerp_object(value), "CTriggerLerpObject::m_bSingleLerpObject");
+    }
+
+    pub fn try_set_single_lerp_object(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SINGLE_LERP_OBJECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -123,34 +198,64 @@ impl CTriggerLerpObject {
     }
 
     /// `CTriggerLerpObject::m_iszLerpEffect`.
-    pub fn lerp_effect(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_effect(&self) -> String {
+        crate::schema::expect_access(self.try_lerp_effect(), "CTriggerLerpObject::m_iszLerpEffect")
+    }
+
+    pub fn try_lerp_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_lerp_effect(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_effect(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_lerp_effect(value), "CTriggerLerpObject::m_iszLerpEffect");
+    }
+
+    pub fn try_set_lerp_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerLerpObject::m_iszLerpSound`.
-    pub fn lerp_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn lerp_sound(&self) -> String {
+        crate::schema::expect_access(self.try_lerp_sound(), "CTriggerLerpObject::m_iszLerpSound")
+    }
+
+    pub fn try_lerp_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_lerp_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerp_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_lerp_sound(value), "CTriggerLerpObject::m_iszLerpSound");
+    }
+
+    pub fn try_set_lerp_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerLerpObject::m_bAttachTouchingObject`.
-    pub fn attach_touching_object(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn attach_touching_object(&self) -> bool {
+        crate::schema::expect_access(self.try_attach_touching_object(), "CTriggerLerpObject::m_bAttachTouchingObject")
+    }
+
+    pub fn try_attach_touching_object(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACH_TOUCHING_OBJECT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_attach_touching_object(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attach_touching_object(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_attach_touching_object(value), "CTriggerLerpObject::m_bAttachTouchingObject");
+    }
+
+    pub fn try_set_attach_touching_object(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACH_TOUCHING_OBJECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -161,9 +266,14 @@ impl CTriggerLerpObject {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_entity_to_wait_for_disconnect(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_to_wait_for_disconnect(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_to_wait_for_disconnect(value), "CTriggerLerpObject::m_hEntityToWaitForDisconnect");
+    }
+
+    pub fn try_set_entity_to_wait_for_disconnect(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY_TO_WAIT_FOR_DISCONNECT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTriggerLerpObject::m_OnLerpStarted`.

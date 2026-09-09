@@ -29,12 +29,22 @@ impl CPhysTorque {
     }
 
     /// `CPhysTorque::m_axis`.
-    pub fn axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_axis(), "CPhysTorque::m_axis")
+    }
+
+    pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_axis(value), "CPhysTorque::m_axis");
+    }
+
+    pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -29,12 +29,22 @@ impl CFilterMultiple {
     }
 
     /// `CFilterMultiple::m_nFilterType`.
-    pub fn filter_type(&self) -> Result<crate::schema::enums::filter_t, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_type(&self) -> crate::schema::enums::filter_t {
+        crate::schema::expect_access(self.try_filter_type(), "CFilterMultiple::m_nFilterType")
+    }
+
+    pub fn try_filter_type(&self) -> Result<crate::schema::enums::filter_t, crate::ApiError> {
         let field = &fields::N_FILTER_TYPE;
         <crate::schema::enums::filter_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_filter_type(&self, value: crate::schema::enums::filter_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_type(&self, value: crate::schema::enums::filter_t) {
+        crate::schema::expect_access(self.try_set_filter_type(value), "CFilterMultiple::m_nFilterType");
+    }
+
+    pub fn try_set_filter_type(&self, value: crate::schema::enums::filter_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FILTER_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -30,766 +30,1461 @@ impl CLightComponent {
     }
 
     /// `CLightComponent::m_Color`.
-    pub fn color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color(), "CLightComponent::m_Color")
+    }
+
+    pub fn try_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color(value), "CLightComponent::m_Color");
+    }
+
+    pub fn try_set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_SecondaryColor`.
-    pub fn secondary_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn secondary_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_secondary_color(), "CLightComponent::m_SecondaryColor")
+    }
+
+    pub fn try_secondary_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::SECONDARY_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_secondary_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_secondary_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_secondary_color(value), "CLightComponent::m_SecondaryColor");
+    }
+
+    pub fn try_set_secondary_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::SECONDARY_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_flBrightness`.
-    pub fn brightness(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness(), "CLightComponent::m_flBrightness")
+    }
+
+    pub fn try_brightness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness(value), "CLightComponent::m_flBrightness");
+    }
+
+    pub fn try_set_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flBrightnessScale`.
-    pub fn brightness_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness_scale(), "CLightComponent::m_flBrightnessScale")
+    }
+
+    pub fn try_brightness_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness_scale(value), "CLightComponent::m_flBrightnessScale");
+    }
+
+    pub fn try_set_brightness_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flBrightnessMult`.
-    pub fn brightness_mult(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness_mult(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness_mult(), "CLightComponent::m_flBrightnessMult")
+    }
+
+    pub fn try_brightness_mult(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_MULT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness_mult(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness_mult(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness_mult(value), "CLightComponent::m_flBrightnessMult");
+    }
+
+    pub fn try_set_brightness_mult(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_MULT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flRange`.
-    pub fn range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn range(&self) -> f32 {
+        crate::schema::expect_access(self.try_range(), "CLightComponent::m_flRange")
+    }
+
+    pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_range(value), "CLightComponent::m_flRange");
+    }
+
+    pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flFalloff`.
-    pub fn falloff(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn falloff(&self) -> f32 {
+        crate::schema::expect_access(self.try_falloff(), "CLightComponent::m_flFalloff")
+    }
+
+    pub fn try_falloff(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FALLOFF;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_falloff(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_falloff(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_falloff(value), "CLightComponent::m_flFalloff");
+    }
+
+    pub fn try_set_falloff(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FALLOFF;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flAttenuation0`.
-    pub fn attenuation0(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn attenuation0(&self) -> f32 {
+        crate::schema::expect_access(self.try_attenuation0(), "CLightComponent::m_flAttenuation0")
+    }
+
+    pub fn try_attenuation0(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTENUATION0;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_attenuation0(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attenuation0(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_attenuation0(value), "CLightComponent::m_flAttenuation0");
+    }
+
+    pub fn try_set_attenuation0(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTENUATION0;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flAttenuation1`.
-    pub fn attenuation1(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn attenuation1(&self) -> f32 {
+        crate::schema::expect_access(self.try_attenuation1(), "CLightComponent::m_flAttenuation1")
+    }
+
+    pub fn try_attenuation1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTENUATION1;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_attenuation1(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attenuation1(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_attenuation1(value), "CLightComponent::m_flAttenuation1");
+    }
+
+    pub fn try_set_attenuation1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTENUATION1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flAttenuation2`.
-    pub fn attenuation2(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn attenuation2(&self) -> f32 {
+        crate::schema::expect_access(self.try_attenuation2(), "CLightComponent::m_flAttenuation2")
+    }
+
+    pub fn try_attenuation2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTENUATION2;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_attenuation2(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attenuation2(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_attenuation2(value), "CLightComponent::m_flAttenuation2");
+    }
+
+    pub fn try_set_attenuation2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTENUATION2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flTheta`.
-    pub fn theta(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn theta(&self) -> f32 {
+        crate::schema::expect_access(self.try_theta(), "CLightComponent::m_flTheta")
+    }
+
+    pub fn try_theta(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_THETA;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_theta(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_theta(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_theta(value), "CLightComponent::m_flTheta");
+    }
+
+    pub fn try_set_theta(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_THETA;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flPhi`.
-    pub fn phi(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn phi(&self) -> f32 {
+        crate::schema::expect_access(self.try_phi(), "CLightComponent::m_flPhi")
+    }
+
+    pub fn try_phi(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PHI;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_phi(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_phi(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_phi(value), "CLightComponent::m_flPhi");
+    }
+
+    pub fn try_set_phi(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PHI;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_hLightCookie`.
-    pub fn light_cookie(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn light_cookie(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_light_cookie(), "CLightComponent::m_hLightCookie")
+    }
+
+    pub fn try_light_cookie(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_LIGHT_COOKIE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_nCascades`.
-    pub fn cascades(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cascades(&self) -> i32 {
+        crate::schema::expect_access(self.try_cascades(), "CLightComponent::m_nCascades")
+    }
+
+    pub fn try_cascades(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CASCADES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cascades(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cascades(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cascades(value), "CLightComponent::m_nCascades");
+    }
+
+    pub fn try_set_cascades(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CASCADES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nCastShadows`.
-    pub fn cast_shadows(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cast_shadows(&self) -> i32 {
+        crate::schema::expect_access(self.try_cast_shadows(), "CLightComponent::m_nCastShadows")
+    }
+
+    pub fn try_cast_shadows(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CAST_SHADOWS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cast_shadows(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cast_shadows(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cast_shadows(value), "CLightComponent::m_nCastShadows");
+    }
+
+    pub fn try_set_cast_shadows(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CAST_SHADOWS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nShadowWidth`.
-    pub fn shadow_width(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_width(&self) -> i32 {
+        crate::schema::expect_access(self.try_shadow_width(), "CLightComponent::m_nShadowWidth")
+    }
+
+    pub fn try_shadow_width(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_WIDTH;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shadow_width(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_width(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shadow_width(value), "CLightComponent::m_nShadowWidth");
+    }
+
+    pub fn try_set_shadow_width(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_WIDTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nShadowHeight`.
-    pub fn shadow_height(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_height(&self) -> i32 {
+        crate::schema::expect_access(self.try_shadow_height(), "CLightComponent::m_nShadowHeight")
+    }
+
+    pub fn try_shadow_height(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_HEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shadow_height(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_height(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shadow_height(value), "CLightComponent::m_nShadowHeight");
+    }
+
+    pub fn try_set_shadow_height(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_HEIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bRenderDiffuse`.
-    pub fn render_diffuse(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn render_diffuse(&self) -> bool {
+        crate::schema::expect_access(self.try_render_diffuse(), "CLightComponent::m_bRenderDiffuse")
+    }
+
+    pub fn try_render_diffuse(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_DIFFUSE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_render_diffuse(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_diffuse(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_render_diffuse(value), "CLightComponent::m_bRenderDiffuse");
+    }
+
+    pub fn try_set_render_diffuse(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_DIFFUSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nRenderSpecular`.
-    pub fn render_specular(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn render_specular(&self) -> i32 {
+        crate::schema::expect_access(self.try_render_specular(), "CLightComponent::m_nRenderSpecular")
+    }
+
+    pub fn try_render_specular(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RENDER_SPECULAR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_render_specular(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_specular(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_render_specular(value), "CLightComponent::m_nRenderSpecular");
+    }
+
+    pub fn try_set_render_specular(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_SPECULAR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bRenderTransmissive`.
-    pub fn render_transmissive(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn render_transmissive(&self) -> bool {
+        crate::schema::expect_access(self.try_render_transmissive(), "CLightComponent::m_bRenderTransmissive")
+    }
+
+    pub fn try_render_transmissive(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_TRANSMISSIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_render_transmissive(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_transmissive(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_render_transmissive(value), "CLightComponent::m_bRenderTransmissive");
+    }
+
+    pub fn try_set_render_transmissive(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_TRANSMISSIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flOrthoLightWidth`.
-    pub fn ortho_light_width(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ortho_light_width(&self) -> f32 {
+        crate::schema::expect_access(self.try_ortho_light_width(), "CLightComponent::m_flOrthoLightWidth")
+    }
+
+    pub fn try_ortho_light_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ortho_light_width(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ortho_light_width(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ortho_light_width(value), "CLightComponent::m_flOrthoLightWidth");
+    }
+
+    pub fn try_set_ortho_light_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flOrthoLightHeight`.
-    pub fn ortho_light_height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ortho_light_height(&self) -> f32 {
+        crate::schema::expect_access(self.try_ortho_light_height(), "CLightComponent::m_flOrthoLightHeight")
+    }
+
+    pub fn try_ortho_light_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ortho_light_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ortho_light_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ortho_light_height(value), "CLightComponent::m_flOrthoLightHeight");
+    }
+
+    pub fn try_set_ortho_light_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nStyle`.
-    pub fn style(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn style(&self) -> i32 {
+        crate::schema::expect_access(self.try_style(), "CLightComponent::m_nStyle")
+    }
+
+    pub fn try_style(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STYLE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_style(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_style(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_style(value), "CLightComponent::m_nStyle");
+    }
+
+    pub fn try_set_style(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STYLE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_Pattern`.
-    pub fn pattern(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn pattern(&self) -> String {
+        crate::schema::expect_access(self.try_pattern(), "CLightComponent::m_Pattern")
+    }
+
+    pub fn try_pattern(&self) -> Result<String, crate::ApiError> {
         let field = &fields::PATTERN;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_pattern(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pattern(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_pattern(value), "CLightComponent::m_Pattern");
+    }
+
+    pub fn try_set_pattern(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::PATTERN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLightComponent::m_nCascadeRenderStaticObjects`.
-    pub fn cascade_render_static_objects(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cascade_render_static_objects(&self) -> i32 {
+        crate::schema::expect_access(self.try_cascade_render_static_objects(), "CLightComponent::m_nCascadeRenderStaticObjects")
+    }
+
+    pub fn try_cascade_render_static_objects(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CASCADE_RENDER_STATIC_OBJECTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cascade_render_static_objects(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cascade_render_static_objects(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cascade_render_static_objects(value), "CLightComponent::m_nCascadeRenderStaticObjects");
+    }
+
+    pub fn try_set_cascade_render_static_objects(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CASCADE_RENDER_STATIC_OBJECTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowCascadeCrossFade`.
-    pub fn shadow_cascade_cross_fade(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_cross_fade(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_cascade_cross_fade(), "CLightComponent::m_flShadowCascadeCrossFade")
+    }
+
+    pub fn try_shadow_cascade_cross_fade(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_CROSS_FADE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_cross_fade(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_cross_fade(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_cross_fade(value), "CLightComponent::m_flShadowCascadeCrossFade");
+    }
+
+    pub fn try_set_shadow_cascade_cross_fade(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_CROSS_FADE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowCascadeDistanceFade`.
-    pub fn shadow_cascade_distance_fade(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_distance_fade(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_cascade_distance_fade(), "CLightComponent::m_flShadowCascadeDistanceFade")
+    }
+
+    pub fn try_shadow_cascade_distance_fade(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE_FADE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_distance_fade(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_distance_fade(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_distance_fade(value), "CLightComponent::m_flShadowCascadeDistanceFade");
+    }
+
+    pub fn try_set_shadow_cascade_distance_fade(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE_FADE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowCascadeDistance0`.
-    pub fn shadow_cascade_distance0(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_distance0(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_cascade_distance0(), "CLightComponent::m_flShadowCascadeDistance0")
+    }
+
+    pub fn try_shadow_cascade_distance0(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE0;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_distance0(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_distance0(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_distance0(value), "CLightComponent::m_flShadowCascadeDistance0");
+    }
+
+    pub fn try_set_shadow_cascade_distance0(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE0;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowCascadeDistance1`.
-    pub fn shadow_cascade_distance1(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_distance1(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_cascade_distance1(), "CLightComponent::m_flShadowCascadeDistance1")
+    }
+
+    pub fn try_shadow_cascade_distance1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE1;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_distance1(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_distance1(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_distance1(value), "CLightComponent::m_flShadowCascadeDistance1");
+    }
+
+    pub fn try_set_shadow_cascade_distance1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowCascadeDistance2`.
-    pub fn shadow_cascade_distance2(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_distance2(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_cascade_distance2(), "CLightComponent::m_flShadowCascadeDistance2")
+    }
+
+    pub fn try_shadow_cascade_distance2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE2;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_distance2(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_distance2(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_distance2(value), "CLightComponent::m_flShadowCascadeDistance2");
+    }
+
+    pub fn try_set_shadow_cascade_distance2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowCascadeDistance3`.
-    pub fn shadow_cascade_distance3(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_distance3(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_cascade_distance3(), "CLightComponent::m_flShadowCascadeDistance3")
+    }
+
+    pub fn try_shadow_cascade_distance3(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE3;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_distance3(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_distance3(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_distance3(value), "CLightComponent::m_flShadowCascadeDistance3");
+    }
+
+    pub fn try_set_shadow_cascade_distance3(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE3;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nShadowCascadeResolution0`.
-    pub fn shadow_cascade_resolution0(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_resolution0(&self) -> i32 {
+        crate::schema::expect_access(self.try_shadow_cascade_resolution0(), "CLightComponent::m_nShadowCascadeResolution0")
+    }
+
+    pub fn try_shadow_cascade_resolution0(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION0;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_resolution0(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_resolution0(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_resolution0(value), "CLightComponent::m_nShadowCascadeResolution0");
+    }
+
+    pub fn try_set_shadow_cascade_resolution0(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION0;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nShadowCascadeResolution1`.
-    pub fn shadow_cascade_resolution1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_resolution1(&self) -> i32 {
+        crate::schema::expect_access(self.try_shadow_cascade_resolution1(), "CLightComponent::m_nShadowCascadeResolution1")
+    }
+
+    pub fn try_shadow_cascade_resolution1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_resolution1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_resolution1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_resolution1(value), "CLightComponent::m_nShadowCascadeResolution1");
+    }
+
+    pub fn try_set_shadow_cascade_resolution1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nShadowCascadeResolution2`.
-    pub fn shadow_cascade_resolution2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_resolution2(&self) -> i32 {
+        crate::schema::expect_access(self.try_shadow_cascade_resolution2(), "CLightComponent::m_nShadowCascadeResolution2")
+    }
+
+    pub fn try_shadow_cascade_resolution2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_resolution2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_resolution2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_resolution2(value), "CLightComponent::m_nShadowCascadeResolution2");
+    }
+
+    pub fn try_set_shadow_cascade_resolution2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nShadowCascadeResolution3`.
-    pub fn shadow_cascade_resolution3(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_cascade_resolution3(&self) -> i32 {
+        crate::schema::expect_access(self.try_shadow_cascade_resolution3(), "CLightComponent::m_nShadowCascadeResolution3")
+    }
+
+    pub fn try_shadow_cascade_resolution3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION3;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shadow_cascade_resolution3(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_cascade_resolution3(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shadow_cascade_resolution3(value), "CLightComponent::m_nShadowCascadeResolution3");
+    }
+
+    pub fn try_set_shadow_cascade_resolution3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bUsesBakedShadowing`.
-    pub fn uses_baked_shadowing(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn uses_baked_shadowing(&self) -> bool {
+        crate::schema::expect_access(self.try_uses_baked_shadowing(), "CLightComponent::m_bUsesBakedShadowing")
+    }
+
+    pub fn try_uses_baked_shadowing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USES_BAKED_SHADOWING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_uses_baked_shadowing(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_uses_baked_shadowing(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_uses_baked_shadowing(value), "CLightComponent::m_bUsesBakedShadowing");
+    }
+
+    pub fn try_set_uses_baked_shadowing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USES_BAKED_SHADOWING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nShadowPriority`.
-    pub fn shadow_priority(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_priority(&self) -> i32 {
+        crate::schema::expect_access(self.try_shadow_priority(), "CLightComponent::m_nShadowPriority")
+    }
+
+    pub fn try_shadow_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shadow_priority(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_priority(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shadow_priority(value), "CLightComponent::m_nShadowPriority");
+    }
+
+    pub fn try_set_shadow_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nBakedShadowIndex`.
-    pub fn baked_shadow_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn baked_shadow_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_baked_shadow_index(), "CLightComponent::m_nBakedShadowIndex")
+    }
+
+    pub fn try_baked_shadow_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BAKED_SHADOW_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_baked_shadow_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_baked_shadow_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_baked_shadow_index(value), "CLightComponent::m_nBakedShadowIndex");
+    }
+
+    pub fn try_set_baked_shadow_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BAKED_SHADOW_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nLightPathUniqueId`.
-    pub fn light_path_unique_id(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn light_path_unique_id(&self) -> i32 {
+        crate::schema::expect_access(self.try_light_path_unique_id(), "CLightComponent::m_nLightPathUniqueId")
+    }
+
+    pub fn try_light_path_unique_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_PATH_UNIQUE_ID;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_light_path_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_path_unique_id(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_light_path_unique_id(value), "CLightComponent::m_nLightPathUniqueId");
+    }
+
+    pub fn try_set_light_path_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_PATH_UNIQUE_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nLightMapUniqueId`.
-    pub fn light_map_unique_id(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn light_map_unique_id(&self) -> i32 {
+        crate::schema::expect_access(self.try_light_map_unique_id(), "CLightComponent::m_nLightMapUniqueId")
+    }
+
+    pub fn try_light_map_unique_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_MAP_UNIQUE_ID;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_light_map_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_map_unique_id(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_light_map_unique_id(value), "CLightComponent::m_nLightMapUniqueId");
+    }
+
+    pub fn try_set_light_map_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_MAP_UNIQUE_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bRenderToCubemaps`.
-    pub fn render_to_cubemaps(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn render_to_cubemaps(&self) -> bool {
+        crate::schema::expect_access(self.try_render_to_cubemaps(), "CLightComponent::m_bRenderToCubemaps")
+    }
+
+    pub fn try_render_to_cubemaps(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_render_to_cubemaps(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_to_cubemaps(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_render_to_cubemaps(value), "CLightComponent::m_bRenderToCubemaps");
+    }
+
+    pub fn try_set_render_to_cubemaps(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bAllowSSTGeneration`.
-    pub fn allow_sst_generation(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_sst_generation(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_sst_generation(), "CLightComponent::m_bAllowSSTGeneration")
+    }
+
+    pub fn try_allow_sst_generation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_SST_GENERATION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_sst_generation(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_sst_generation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_sst_generation(value), "CLightComponent::m_bAllowSSTGeneration");
+    }
+
+    pub fn try_set_allow_sst_generation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_SST_GENERATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nDirectLight`.
-    pub fn direct_light(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn direct_light(&self) -> i32 {
+        crate::schema::expect_access(self.try_direct_light(), "CLightComponent::m_nDirectLight")
+    }
+
+    pub fn try_direct_light(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DIRECT_LIGHT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_direct_light(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_direct_light(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_direct_light(value), "CLightComponent::m_nDirectLight");
+    }
+
+    pub fn try_set_direct_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DIRECT_LIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nBounceLight`.
-    pub fn bounce_light(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn bounce_light(&self) -> i32 {
+        crate::schema::expect_access(self.try_bounce_light(), "CLightComponent::m_nBounceLight")
+    }
+
+    pub fn try_bounce_light(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOUNCE_LIGHT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_bounce_light(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bounce_light(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_bounce_light(value), "CLightComponent::m_nBounceLight");
+    }
+
+    pub fn try_set_bounce_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOUNCE_LIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flBounceScale`.
-    pub fn bounce_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn bounce_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_bounce_scale(), "CLightComponent::m_flBounceScale")
+    }
+
+    pub fn try_bounce_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BOUNCE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_bounce_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bounce_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_bounce_scale(value), "CLightComponent::m_flBounceScale");
+    }
+
+    pub fn try_set_bounce_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BOUNCE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flFadeMinDist`.
-    pub fn fade_min_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_min_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_min_dist(), "CLightComponent::m_flFadeMinDist")
+    }
+
+    pub fn try_fade_min_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_MIN_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_min_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_min_dist(value), "CLightComponent::m_flFadeMinDist");
+    }
+
+    pub fn try_set_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_MIN_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flFadeMaxDist`.
-    pub fn fade_max_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_max_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_max_dist(), "CLightComponent::m_flFadeMaxDist")
+    }
+
+    pub fn try_fade_max_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_MAX_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_max_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_max_dist(value), "CLightComponent::m_flFadeMaxDist");
+    }
+
+    pub fn try_set_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_MAX_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowFadeMinDist`.
-    pub fn shadow_fade_min_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_fade_min_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_fade_min_dist(), "CLightComponent::m_flShadowFadeMinDist")
+    }
+
+    pub fn try_shadow_fade_min_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MIN_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_fade_min_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_fade_min_dist(value), "CLightComponent::m_flShadowFadeMinDist");
+    }
+
+    pub fn try_set_shadow_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MIN_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flShadowFadeMaxDist`.
-    pub fn shadow_fade_max_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_fade_max_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_fade_max_dist(), "CLightComponent::m_flShadowFadeMaxDist")
+    }
+
+    pub fn try_shadow_fade_max_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MAX_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_fade_max_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_fade_max_dist(value), "CLightComponent::m_flShadowFadeMaxDist");
+    }
+
+    pub fn try_set_shadow_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MAX_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CLightComponent::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CLightComponent::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bFlicker`.
-    pub fn flicker(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn flicker(&self) -> bool {
+        crate::schema::expect_access(self.try_flicker(), "CLightComponent::m_bFlicker")
+    }
+
+    pub fn try_flicker(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FLICKER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_flicker(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flicker(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_flicker(value), "CLightComponent::m_bFlicker");
+    }
+
+    pub fn try_set_flicker(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FLICKER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bPrecomputedFieldsValid`.
-    pub fn precomputed_fields_valid(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn precomputed_fields_valid(&self) -> bool {
+        crate::schema::expect_access(self.try_precomputed_fields_valid(), "CLightComponent::m_bPrecomputedFieldsValid")
+    }
+
+    pub fn try_precomputed_fields_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PRECOMPUTED_FIELDS_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_precomputed_fields_valid(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_precomputed_fields_valid(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_precomputed_fields_valid(value), "CLightComponent::m_bPrecomputedFieldsValid");
+    }
+
+    pub fn try_set_precomputed_fields_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PRECOMPUTED_FIELDS_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_vPrecomputedBoundsMins`.
-    pub fn precomputed_bounds_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn precomputed_bounds_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_precomputed_bounds_mins(), "CLightComponent::m_vPrecomputedBoundsMins")
+    }
+
+    pub fn try_precomputed_bounds_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_precomputed_bounds_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_precomputed_bounds_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_precomputed_bounds_mins(value), "CLightComponent::m_vPrecomputedBoundsMins");
+    }
+
+    pub fn try_set_precomputed_bounds_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_vPrecomputedBoundsMaxs`.
-    pub fn precomputed_bounds_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn precomputed_bounds_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_precomputed_bounds_maxs(), "CLightComponent::m_vPrecomputedBoundsMaxs")
+    }
+
+    pub fn try_precomputed_bounds_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_precomputed_bounds_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_precomputed_bounds_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_precomputed_bounds_maxs(value), "CLightComponent::m_vPrecomputedBoundsMaxs");
+    }
+
+    pub fn try_set_precomputed_bounds_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_vPrecomputedOBBOrigin`.
-    pub fn precomputed_obb_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn precomputed_obb_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_precomputed_obb_origin(), "CLightComponent::m_vPrecomputedOBBOrigin")
+    }
+
+    pub fn try_precomputed_obb_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_precomputed_obb_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_precomputed_obb_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_precomputed_obb_origin(value), "CLightComponent::m_vPrecomputedOBBOrigin");
+    }
+
+    pub fn try_set_precomputed_obb_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_vPrecomputedOBBAngles`.
-    pub fn precomputed_obb_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn precomputed_obb_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_precomputed_obb_angles(), "CLightComponent::m_vPrecomputedOBBAngles")
+    }
+
+    pub fn try_precomputed_obb_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_precomputed_obb_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_precomputed_obb_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_precomputed_obb_angles(value), "CLightComponent::m_vPrecomputedOBBAngles");
+    }
+
+    pub fn try_set_precomputed_obb_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_vPrecomputedOBBExtent`.
-    pub fn precomputed_obb_extent(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn precomputed_obb_extent(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_precomputed_obb_extent(), "CLightComponent::m_vPrecomputedOBBExtent")
+    }
+
+    pub fn try_precomputed_obb_extent(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_precomputed_obb_extent(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_precomputed_obb_extent(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_precomputed_obb_extent(value), "CLightComponent::m_vPrecomputedOBBExtent");
+    }
+
+    pub fn try_set_precomputed_obb_extent(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_flPrecomputedMaxRange`.
-    pub fn precomputed_max_range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn precomputed_max_range(&self) -> f32 {
+        crate::schema::expect_access(self.try_precomputed_max_range(), "CLightComponent::m_flPrecomputedMaxRange")
+    }
+
+    pub fn try_precomputed_max_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRECOMPUTED_MAX_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_precomputed_max_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_precomputed_max_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_precomputed_max_range(value), "CLightComponent::m_flPrecomputedMaxRange");
+    }
+
+    pub fn try_set_precomputed_max_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRECOMPUTED_MAX_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_nFogLightingMode`.
-    pub fn fog_lighting_mode(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_lighting_mode(&self) -> i32 {
+        crate::schema::expect_access(self.try_fog_lighting_mode(), "CLightComponent::m_nFogLightingMode")
+    }
+
+    pub fn try_fog_lighting_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG_LIGHTING_MODE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fog_lighting_mode(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_lighting_mode(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fog_lighting_mode(value), "CLightComponent::m_nFogLightingMode");
+    }
+
+    pub fn try_set_fog_lighting_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG_LIGHTING_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flFogContributionStength`.
-    pub fn fog_contribution_stength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_contribution_stength(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_contribution_stength(), "CLightComponent::m_flFogContributionStength")
+    }
+
+    pub fn try_fog_contribution_stength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_CONTRIBUTION_STENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_contribution_stength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_contribution_stength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_contribution_stength(value), "CLightComponent::m_flFogContributionStength");
+    }
+
+    pub fn try_set_fog_contribution_stength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_CONTRIBUTION_STENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flNearClipPlane`.
-    pub fn near_clip_plane(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn near_clip_plane(&self) -> f32 {
+        crate::schema::expect_access(self.try_near_clip_plane(), "CLightComponent::m_flNearClipPlane")
+    }
+
+    pub fn try_near_clip_plane(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEAR_CLIP_PLANE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_near_clip_plane(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_near_clip_plane(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_near_clip_plane(value), "CLightComponent::m_flNearClipPlane");
+    }
+
+    pub fn try_set_near_clip_plane(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEAR_CLIP_PLANE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_SkyColor`.
-    pub fn sky_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn sky_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_sky_color(), "CLightComponent::m_SkyColor")
+    }
+
+    pub fn try_sky_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::SKY_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_sky_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sky_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_sky_color(value), "CLightComponent::m_SkyColor");
+    }
+
+    pub fn try_set_sky_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::SKY_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_flSkyIntensity`.
-    pub fn sky_intensity(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn sky_intensity(&self) -> f32 {
+        crate::schema::expect_access(self.try_sky_intensity(), "CLightComponent::m_flSkyIntensity")
+    }
+
+    pub fn try_sky_intensity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SKY_INTENSITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_sky_intensity(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sky_intensity(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_sky_intensity(value), "CLightComponent::m_flSkyIntensity");
+    }
+
+    pub fn try_set_sky_intensity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SKY_INTENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_SkyAmbientBounce`.
-    pub fn sky_ambient_bounce(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn sky_ambient_bounce(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_sky_ambient_bounce(), "CLightComponent::m_SkyAmbientBounce")
+    }
+
+    pub fn try_sky_ambient_bounce(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::SKY_AMBIENT_BOUNCE;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_sky_ambient_bounce(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sky_ambient_bounce(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_sky_ambient_bounce(value), "CLightComponent::m_SkyAmbientBounce");
+    }
+
+    pub fn try_set_sky_ambient_bounce(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::SKY_AMBIENT_BOUNCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLightComponent::m_bUseSecondaryColor`.
-    pub fn use_secondary_color(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_secondary_color(&self) -> bool {
+        crate::schema::expect_access(self.try_use_secondary_color(), "CLightComponent::m_bUseSecondaryColor")
+    }
+
+    pub fn try_use_secondary_color(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_SECONDARY_COLOR;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_secondary_color(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_secondary_color(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_secondary_color(value), "CLightComponent::m_bUseSecondaryColor");
+    }
+
+    pub fn try_set_use_secondary_color(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_SECONDARY_COLOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bMixedShadows`.
-    pub fn mixed_shadows(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn mixed_shadows(&self) -> bool {
+        crate::schema::expect_access(self.try_mixed_shadows(), "CLightComponent::m_bMixedShadows")
+    }
+
+    pub fn try_mixed_shadows(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MIXED_SHADOWS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_mixed_shadows(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mixed_shadows(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_mixed_shadows(value), "CLightComponent::m_bMixedShadows");
+    }
+
+    pub fn try_set_mixed_shadows(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MIXED_SHADOWS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flLightStyleStartTime`.
-    pub fn light_style_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn light_style_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_light_style_start_time(), "CLightComponent::m_flLightStyleStartTime")
+    }
+
+    pub fn try_light_style_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIGHT_STYLE_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_light_style_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_style_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_light_style_start_time(value), "CLightComponent::m_flLightStyleStartTime");
+    }
+
+    pub fn try_set_light_style_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIGHT_STYLE_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flCapsuleLength`.
-    pub fn capsule_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn capsule_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_capsule_length(), "CLightComponent::m_flCapsuleLength")
+    }
+
+    pub fn try_capsule_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CAPSULE_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_capsule_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_capsule_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_capsule_length(value), "CLightComponent::m_flCapsuleLength");
+    }
+
+    pub fn try_set_capsule_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CAPSULE_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_flMinRoughness`.
-    pub fn min_roughness(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_roughness(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_roughness(), "CLightComponent::m_flMinRoughness")
+    }
+
+    pub fn try_min_roughness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ROUGHNESS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_roughness(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_roughness(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_roughness(value), "CLightComponent::m_flMinRoughness");
+    }
+
+    pub fn try_set_min_roughness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ROUGHNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLightComponent::m_bPvsModifyEntity`.
-    pub fn pvs_modify_entity(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn pvs_modify_entity(&self) -> bool {
+        crate::schema::expect_access(self.try_pvs_modify_entity(), "CLightComponent::m_bPvsModifyEntity")
+    }
+
+    pub fn try_pvs_modify_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PVS_MODIFY_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_pvs_modify_entity(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pvs_modify_entity(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_pvs_modify_entity(value), "CLightComponent::m_bPvsModifyEntity");
+    }
+
+    pub fn try_set_pvs_modify_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PVS_MODIFY_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }

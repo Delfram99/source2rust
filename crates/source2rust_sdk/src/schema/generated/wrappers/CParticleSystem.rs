@@ -29,95 +29,180 @@ impl CParticleSystem {
     }
 
     /// `CParticleSystem::m_szSnapshotFileName`.
-    pub fn snapshot_file_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn snapshot_file_name(&self) -> String {
+        crate::schema::expect_access(self.try_snapshot_file_name(), "CParticleSystem::m_szSnapshotFileName")
+    }
+
+    pub fn try_snapshot_file_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_SNAPSHOT_FILE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_snapshot_file_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_snapshot_file_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_snapshot_file_name(value), "CParticleSystem::m_szSnapshotFileName");
+    }
+
+    pub fn try_set_snapshot_file_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_SNAPSHOT_FILE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CParticleSystem::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CParticleSystem::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CParticleSystem::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_bFrozen`.
-    pub fn frozen(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn frozen(&self) -> bool {
+        crate::schema::expect_access(self.try_frozen(), "CParticleSystem::m_bFrozen")
+    }
+
+    pub fn try_frozen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FROZEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_frozen(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_frozen(value), "CParticleSystem::m_bFrozen");
+    }
+
+    pub fn try_set_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FROZEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_flFreezeTransitionDuration`.
-    pub fn freeze_transition_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn freeze_transition_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_freeze_transition_duration(), "CParticleSystem::m_flFreezeTransitionDuration")
+    }
+
+    pub fn try_freeze_transition_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FREEZE_TRANSITION_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_freeze_transition_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_freeze_transition_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_freeze_transition_duration(value), "CParticleSystem::m_flFreezeTransitionDuration");
+    }
+
+    pub fn try_set_freeze_transition_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FREEZE_TRANSITION_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_nStopType`.
-    pub fn stop_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn stop_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_stop_type(), "CParticleSystem::m_nStopType")
+    }
+
+    pub fn try_stop_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STOP_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_stop_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stop_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_stop_type(value), "CParticleSystem::m_nStopType");
+    }
+
+    pub fn try_set_stop_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STOP_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_bAnimateDuringGameplayPause`.
-    pub fn animate_during_gameplay_pause(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn animate_during_gameplay_pause(&self) -> bool {
+        crate::schema::expect_access(self.try_animate_during_gameplay_pause(), "CParticleSystem::m_bAnimateDuringGameplayPause")
+    }
+
+    pub fn try_animate_during_gameplay_pause(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANIMATE_DURING_GAMEPLAY_PAUSE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_animate_during_gameplay_pause(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_animate_during_gameplay_pause(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_animate_during_gameplay_pause(value), "CParticleSystem::m_bAnimateDuringGameplayPause");
+    }
+
+    pub fn try_set_animate_during_gameplay_pause(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANIMATE_DURING_GAMEPLAY_PAUSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_iEffectIndex`.
-    pub fn effect_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_index(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_effect_index(), "CParticleSystem::m_iEffectIndex")
+    }
+
+    pub fn try_effect_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::I_EFFECT_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CParticleSystem::m_flStartTime`.
-    pub fn start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time(), "CParticleSystem::m_flStartTime")
+    }
+
+    pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time(value), "CParticleSystem::m_flStartTime");
+    }
+
+    pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_flPreSimTime`.
-    pub fn pre_sim_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn pre_sim_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_pre_sim_time(), "CParticleSystem::m_flPreSimTime")
+    }
+
+    pub fn try_pre_sim_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRE_SIM_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_pre_sim_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pre_sim_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_pre_sim_time(value), "CParticleSystem::m_flPreSimTime");
+    }
+
+    pub fn try_set_pre_sim_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRE_SIM_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -141,78 +226,148 @@ impl CParticleSystem {
     }
 
     /// `CParticleSystem::m_bDataStringLocalized`.
-    pub fn data_string_localized(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn data_string_localized(&self) -> bool {
+        crate::schema::expect_access(self.try_data_string_localized(), "CParticleSystem::m_bDataStringLocalized")
+    }
+
+    pub fn try_data_string_localized(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DATA_STRING_LOCALIZED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_data_string_localized(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_data_string_localized(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_data_string_localized(value), "CParticleSystem::m_bDataStringLocalized");
+    }
+
+    pub fn try_set_data_string_localized(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DATA_STRING_LOCALIZED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_strDataString`.
-    pub fn data_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn data_string(&self) -> String {
+        crate::schema::expect_access(self.try_data_string(), "CParticleSystem::m_strDataString")
+    }
+
+    pub fn try_data_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_DATA_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_data_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_data_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_data_string(value), "CParticleSystem::m_strDataString");
+    }
+
+    pub fn try_set_data_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_DATA_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CParticleSystem::m_bNoSave`.
-    pub fn no_save(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_save(&self) -> bool {
+        crate::schema::expect_access(self.try_no_save(), "CParticleSystem::m_bNoSave")
+    }
+
+    pub fn try_no_save(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_SAVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_save(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_save(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_save(value), "CParticleSystem::m_bNoSave");
+    }
+
+    pub fn try_set_no_save(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_SAVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_bNoFreeze`.
-    pub fn no_freeze(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_freeze(&self) -> bool {
+        crate::schema::expect_access(self.try_no_freeze(), "CParticleSystem::m_bNoFreeze")
+    }
+
+    pub fn try_no_freeze(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_FREEZE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_freeze(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_freeze(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_freeze(value), "CParticleSystem::m_bNoFreeze");
+    }
+
+    pub fn try_set_no_freeze(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_FREEZE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_bNoRamp`.
-    pub fn no_ramp(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_ramp(&self) -> bool {
+        crate::schema::expect_access(self.try_no_ramp(), "CParticleSystem::m_bNoRamp")
+    }
+
+    pub fn try_no_ramp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_RAMP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_ramp(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_ramp(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_ramp(value), "CParticleSystem::m_bNoRamp");
+    }
+
+    pub fn try_set_no_ramp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_RAMP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_bStartActive`.
-    pub fn start_active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_active(&self) -> bool {
+        crate::schema::expect_access(self.try_start_active(), "CParticleSystem::m_bStartActive")
+    }
+
+    pub fn try_start_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_active(value), "CParticleSystem::m_bStartActive");
+    }
+
+    pub fn try_set_start_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_iszEffectName`.
-    pub fn effect_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn effect_name(&self) -> String {
+        crate::schema::expect_access(self.try_effect_name(), "CParticleSystem::m_iszEffectName")
+    }
+
+    pub fn try_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_effect_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_effect_name(value), "CParticleSystem::m_iszEffectName");
+    }
+
+    pub fn try_set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -224,45 +379,85 @@ impl CParticleSystem {
     }
 
     /// `CParticleSystem::m_nDataCP`.
-    pub fn data_cp(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn data_cp(&self) -> i32 {
+        crate::schema::expect_access(self.try_data_cp(), "CParticleSystem::m_nDataCP")
+    }
+
+    pub fn try_data_cp(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DATA_CP;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_data_cp(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_data_cp(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_data_cp(value), "CParticleSystem::m_nDataCP");
+    }
+
+    pub fn try_set_data_cp(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DATA_CP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_vecDataCPValue`.
-    pub fn data_cp_value(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn data_cp_value(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_data_cp_value(), "CParticleSystem::m_vecDataCPValue")
+    }
+
+    pub fn try_data_cp_value(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_DATA_CP_VALUE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_data_cp_value(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_data_cp_value(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_data_cp_value(value), "CParticleSystem::m_vecDataCPValue");
+    }
+
+    pub fn try_set_data_cp_value(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_DATA_CP_VALUE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CParticleSystem::m_nTintCP`.
-    pub fn tint_cp(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn tint_cp(&self) -> i32 {
+        crate::schema::expect_access(self.try_tint_cp(), "CParticleSystem::m_nTintCP")
+    }
+
+    pub fn try_tint_cp(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TINT_CP;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_tint_cp(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tint_cp(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_tint_cp(value), "CParticleSystem::m_nTintCP");
+    }
+
+    pub fn try_set_tint_cp(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TINT_CP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CParticleSystem::m_clrTint`.
-    pub fn clr_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn clr_tint(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_clr_tint(), "CParticleSystem::m_clrTint")
+    }
+
+    pub fn try_clr_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::CLR_TINT;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_clr_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clr_tint(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_clr_tint(value), "CParticleSystem::m_clrTint");
+    }
+
+    pub fn try_set_clr_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::CLR_TINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

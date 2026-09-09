@@ -35,67 +35,127 @@ impl CEconEntity {
     }
 
     /// `CEconEntity::m_OriginalOwnerXuidLow`.
-    pub fn original_owner_xuid_low(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn original_owner_xuid_low(&self) -> u32 {
+        crate::schema::expect_access(self.try_original_owner_xuid_low(), "CEconEntity::m_OriginalOwnerXuidLow")
+    }
+
+    pub fn try_original_owner_xuid_low(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_LOW;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_owner_xuid_low(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_owner_xuid_low(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_original_owner_xuid_low(value), "CEconEntity::m_OriginalOwnerXuidLow");
+    }
+
+    pub fn try_set_original_owner_xuid_low(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_LOW;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconEntity::m_OriginalOwnerXuidHigh`.
-    pub fn original_owner_xuid_high(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn original_owner_xuid_high(&self) -> u32 {
+        crate::schema::expect_access(self.try_original_owner_xuid_high(), "CEconEntity::m_OriginalOwnerXuidHigh")
+    }
+
+    pub fn try_original_owner_xuid_high(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_HIGH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_owner_xuid_high(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_owner_xuid_high(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_original_owner_xuid_high(value), "CEconEntity::m_OriginalOwnerXuidHigh");
+    }
+
+    pub fn try_set_original_owner_xuid_high(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_HIGH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEconEntity::m_nFallbackPaintKit`.
-    pub fn fallback_paint_kit(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fallback_paint_kit(&self) -> i32 {
+        crate::schema::expect_access(self.try_fallback_paint_kit(), "CEconEntity::m_nFallbackPaintKit")
+    }
+
+    pub fn try_fallback_paint_kit(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLBACK_PAINT_KIT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fallback_paint_kit(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fallback_paint_kit(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fallback_paint_kit(value), "CEconEntity::m_nFallbackPaintKit");
+    }
+
+    pub fn try_set_fallback_paint_kit(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLBACK_PAINT_KIT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEconEntity::m_nFallbackSeed`.
-    pub fn fallback_seed(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fallback_seed(&self) -> i32 {
+        crate::schema::expect_access(self.try_fallback_seed(), "CEconEntity::m_nFallbackSeed")
+    }
+
+    pub fn try_fallback_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLBACK_SEED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fallback_seed(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fallback_seed(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fallback_seed(value), "CEconEntity::m_nFallbackSeed");
+    }
+
+    pub fn try_set_fallback_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLBACK_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEconEntity::m_flFallbackWear`.
-    pub fn fallback_wear(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fallback_wear(&self) -> f32 {
+        crate::schema::expect_access(self.try_fallback_wear(), "CEconEntity::m_flFallbackWear")
+    }
+
+    pub fn try_fallback_wear(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FALLBACK_WEAR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fallback_wear(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fallback_wear(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fallback_wear(value), "CEconEntity::m_flFallbackWear");
+    }
+
+    pub fn try_set_fallback_wear(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FALLBACK_WEAR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEconEntity::m_nFallbackStatTrak`.
-    pub fn fallback_stat_trak(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fallback_stat_trak(&self) -> i32 {
+        crate::schema::expect_access(self.try_fallback_stat_trak(), "CEconEntity::m_nFallbackStatTrak")
+    }
+
+    pub fn try_fallback_stat_trak(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLBACK_STAT_TRAK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fallback_stat_trak(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fallback_stat_trak(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fallback_stat_trak(value), "CEconEntity::m_nFallbackStatTrak");
+    }
+
+    pub fn try_set_fallback_stat_trak(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLBACK_STAT_TRAK;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -106,18 +166,33 @@ impl CEconEntity {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_old_providee(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_providee(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_old_providee(value), "CEconEntity::m_hOldProvidee");
+    }
+
+    pub fn try_set_old_providee(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OLD_PROVIDEE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEconEntity::m_iOldOwnerClass`.
-    pub fn old_owner_class(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_owner_class(&self) -> i32 {
+        crate::schema::expect_access(self.try_old_owner_class(), "CEconEntity::m_iOldOwnerClass")
+    }
+
+    pub fn try_old_owner_class(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_OLD_OWNER_CLASS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_old_owner_class(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_owner_class(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_old_owner_class(value), "CEconEntity::m_iOldOwnerClass");
+    }
+
+    pub fn try_set_old_owner_class(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_OLD_OWNER_CLASS;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -29,198 +29,373 @@ impl CEnvLightProbeVolume {
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_AmbientCube`.
-    pub fn entity_h_light_probe_texture_ambient_cube(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_texture_ambient_cube(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_texture_ambient_cube(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_AmbientCube")
+    }
+
+    pub fn try_entity_h_light_probe_texture_ambient_cube(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_AMBIENT_CUBE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SDF`.
-    pub fn entity_h_light_probe_texture_sdf(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_texture_sdf(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sdf(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SDF")
+    }
+
+    pub fn try_entity_h_light_probe_texture_sdf(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SDF;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_DC`.
-    pub fn entity_h_light_probe_texture_sh2_dc(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_texture_sh2_dc(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_dc(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_DC")
+    }
+
+    pub fn try_entity_h_light_probe_texture_sh2_dc(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_DC;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_R`.
-    pub fn entity_h_light_probe_texture_sh2_r(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_texture_sh2_r(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_r(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_R")
+    }
+
+    pub fn try_entity_h_light_probe_texture_sh2_r(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_R;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_G`.
-    pub fn entity_h_light_probe_texture_sh2_g(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_texture_sh2_g(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_g(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_G")
+    }
+
+    pub fn try_entity_h_light_probe_texture_sh2_g(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_G;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_B`.
-    pub fn entity_h_light_probe_texture_sh2_b(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_texture_sh2_b(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_b(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_B")
+    }
+
+    pub fn try_entity_h_light_probe_texture_sh2_b(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_B;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightIndicesTexture`.
-    pub fn entity_h_light_probe_direct_light_indices_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_direct_light_indices_texture(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_direct_light_indices_texture(), "CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightIndicesTexture")
+    }
+
+    pub fn try_entity_h_light_probe_direct_light_indices_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_DIRECT_LIGHT_INDICES_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightScalarsTexture`.
-    pub fn entity_h_light_probe_direct_light_scalars_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_direct_light_scalars_texture(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_direct_light_scalars_texture(), "CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightScalarsTexture")
+    }
+
+    pub fn try_entity_h_light_probe_direct_light_scalars_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_DIRECT_LIGHT_SCALARS_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightShadowsTexture`.
-    pub fn entity_h_light_probe_direct_light_shadows_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_h_light_probe_direct_light_shadows_texture(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_direct_light_shadows_texture(), "CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightShadowsTexture")
+    }
+
+    pub fn try_entity_h_light_probe_direct_light_shadows_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_DIRECT_LIGHT_SHADOWS_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_vBoxMins`.
-    pub fn entity_v_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_v_box_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_entity_v_box_mins(), "CEnvLightProbeVolume::m_Entity_vBoxMins")
+    }
+
+    pub fn try_entity_v_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_v_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_v_box_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_entity_v_box_mins(value), "CEnvLightProbeVolume::m_Entity_vBoxMins");
+    }
+
+    pub fn try_set_entity_v_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_vBoxMaxs`.
-    pub fn entity_v_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_v_box_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_entity_v_box_maxs(), "CEnvLightProbeVolume::m_Entity_vBoxMaxs")
+    }
+
+    pub fn try_entity_v_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_v_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_v_box_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_entity_v_box_maxs(value), "CEnvLightProbeVolume::m_Entity_vBoxMaxs");
+    }
+
+    pub fn try_set_entity_v_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvLightProbeVolume::m_Entity_bMoveable`.
-    pub fn entity_b_moveable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_moveable(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_moveable(), "CEnvLightProbeVolume::m_Entity_bMoveable")
+    }
+
+    pub fn try_entity_b_moveable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_moveable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_moveable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_moveable(value), "CEnvLightProbeVolume::m_Entity_bMoveable");
+    }
+
+    pub fn try_set_entity_b_moveable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nHandshake`.
-    pub fn entity_n_handshake(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_handshake(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_handshake(), "CEnvLightProbeVolume::m_Entity_nHandshake")
+    }
+
+    pub fn try_entity_n_handshake(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_handshake(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_handshake(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_handshake(value), "CEnvLightProbeVolume::m_Entity_nHandshake");
+    }
+
+    pub fn try_set_entity_n_handshake(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nPriority`.
-    pub fn entity_n_priority(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_priority(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_priority(), "CEnvLightProbeVolume::m_Entity_nPriority")
+    }
+
+    pub fn try_entity_n_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_priority(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_priority(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_priority(value), "CEnvLightProbeVolume::m_Entity_nPriority");
+    }
+
+    pub fn try_set_entity_n_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_bStartDisabled`.
-    pub fn entity_b_start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_start_disabled(), "CEnvLightProbeVolume::m_Entity_bStartDisabled")
+    }
+
+    pub fn try_entity_b_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_start_disabled(value), "CEnvLightProbeVolume::m_Entity_bStartDisabled");
+    }
+
+    pub fn try_set_entity_b_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nLightProbeSizeX`.
-    pub fn entity_n_light_probe_size_x(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_light_probe_size_x(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_light_probe_size_x(), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeX")
+    }
+
+    pub fn try_entity_n_light_probe_size_x(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_X;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_light_probe_size_x(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_light_probe_size_x(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_light_probe_size_x(value), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeX");
+    }
+
+    pub fn try_set_entity_n_light_probe_size_x(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_X;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nLightProbeSizeY`.
-    pub fn entity_n_light_probe_size_y(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_light_probe_size_y(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_light_probe_size_y(), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeY")
+    }
+
+    pub fn try_entity_n_light_probe_size_y(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Y;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_light_probe_size_y(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_light_probe_size_y(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_light_probe_size_y(value), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeY");
+    }
+
+    pub fn try_set_entity_n_light_probe_size_y(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Y;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nLightProbeSizeZ`.
-    pub fn entity_n_light_probe_size_z(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_light_probe_size_z(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_light_probe_size_z(), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeZ")
+    }
+
+    pub fn try_entity_n_light_probe_size_z(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Z;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_light_probe_size_z(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_light_probe_size_z(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_light_probe_size_z(value), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeZ");
+    }
+
+    pub fn try_set_entity_n_light_probe_size_z(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Z;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasX`.
-    pub fn entity_n_light_probe_atlas_x(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_light_probe_atlas_x(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_light_probe_atlas_x(), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasX")
+    }
+
+    pub fn try_entity_n_light_probe_atlas_x(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_X;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_light_probe_atlas_x(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_light_probe_atlas_x(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_light_probe_atlas_x(value), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasX");
+    }
+
+    pub fn try_set_entity_n_light_probe_atlas_x(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_X;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasY`.
-    pub fn entity_n_light_probe_atlas_y(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_light_probe_atlas_y(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_light_probe_atlas_y(), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasY")
+    }
+
+    pub fn try_entity_n_light_probe_atlas_y(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Y;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_light_probe_atlas_y(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_light_probe_atlas_y(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_light_probe_atlas_y(value), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasY");
+    }
+
+    pub fn try_set_entity_n_light_probe_atlas_y(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Y;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasZ`.
-    pub fn entity_n_light_probe_atlas_z(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_n_light_probe_atlas_z(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_n_light_probe_atlas_z(), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasZ")
+    }
+
+    pub fn try_entity_n_light_probe_atlas_z(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Z;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_n_light_probe_atlas_z(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_n_light_probe_atlas_z(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_n_light_probe_atlas_z(value), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasZ");
+    }
+
+    pub fn try_set_entity_n_light_probe_atlas_z(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Z;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvLightProbeVolume::m_Entity_bEnabled`.
-    pub fn entity_b_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_entity_b_enabled(), "CEnvLightProbeVolume::m_Entity_bEnabled")
+    }
+
+    pub fn try_entity_b_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_entity_b_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_entity_b_enabled(value), "CEnvLightProbeVolume::m_Entity_bEnabled");
+    }
+
+    pub fn try_set_entity_b_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

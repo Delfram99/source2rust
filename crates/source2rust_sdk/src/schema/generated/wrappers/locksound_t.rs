@@ -24,34 +24,64 @@ impl locksound_t {
     }
 
     /// `locksound_t::sLockedSound`.
-    pub fn s_locked_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_locked_sound(&self) -> String {
+        crate::schema::expect_access(self.try_s_locked_sound(), "locksound_t::sLockedSound")
+    }
+
+    pub fn try_s_locked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_locked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_locked_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_locked_sound(value), "locksound_t::sLockedSound");
+    }
+
+    pub fn try_set_s_locked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `locksound_t::sUnlockedSound`.
-    pub fn s_unlocked_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_unlocked_sound(&self) -> String {
+        crate::schema::expect_access(self.try_s_unlocked_sound(), "locksound_t::sUnlockedSound")
+    }
+
+    pub fn try_s_unlocked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_unlocked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_unlocked_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_unlocked_sound(value), "locksound_t::sUnlockedSound");
+    }
+
+    pub fn try_set_s_unlocked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `locksound_t::flwaitSound`.
-    pub fn flwait_sound(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn flwait_sound(&self) -> f32 {
+        crate::schema::expect_access(self.try_flwait_sound(), "locksound_t::flwaitSound")
+    }
+
+    pub fn try_flwait_sound(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FLWAIT_SOUND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_flwait_sound(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flwait_sound(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_flwait_sound(value), "locksound_t::flwaitSound");
+    }
+
+    pub fn try_set_flwait_sound(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FLWAIT_SOUND;
         self.object().set_float(field.class, field.field, value, true)
     }

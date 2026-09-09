@@ -24,23 +24,43 @@ impl constraint_hingeparams_t {
     }
 
     /// `constraint_hingeparams_t::worldPosition`.
-    pub fn world_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn world_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_world_position(), "constraint_hingeparams_t::worldPosition")
+    }
+
+    pub fn try_world_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::WORLD_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_world_position(value), "constraint_hingeparams_t::worldPosition");
+    }
+
+    pub fn try_set_world_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `constraint_hingeparams_t::worldAxisDirection`.
-    pub fn world_axis_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn world_axis_direction(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_world_axis_direction(), "constraint_hingeparams_t::worldAxisDirection")
+    }
+
+    pub fn try_world_axis_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::WORLD_AXIS_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_axis_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_axis_direction(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_world_axis_direction(value), "constraint_hingeparams_t::worldAxisDirection");
+    }
+
+    pub fn try_set_world_axis_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_AXIS_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

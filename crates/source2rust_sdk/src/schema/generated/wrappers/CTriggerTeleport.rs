@@ -29,45 +29,85 @@ impl CTriggerTeleport {
     }
 
     /// `CTriggerTeleport::m_iLandmark`.
-    pub fn landmark(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn landmark(&self) -> String {
+        crate::schema::expect_access(self.try_landmark(), "CTriggerTeleport::m_iLandmark")
+    }
+
+    pub fn try_landmark(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_LANDMARK;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_landmark(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_landmark(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_landmark(value), "CTriggerTeleport::m_iLandmark");
+    }
+
+    pub fn try_set_landmark(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_LANDMARK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerTeleport::m_bUseLandmarkAngles`.
-    pub fn use_landmark_angles(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_landmark_angles(&self) -> bool {
+        crate::schema::expect_access(self.try_use_landmark_angles(), "CTriggerTeleport::m_bUseLandmarkAngles")
+    }
+
+    pub fn try_use_landmark_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_LANDMARK_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_landmark_angles(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_landmark_angles(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_landmark_angles(value), "CTriggerTeleport::m_bUseLandmarkAngles");
+    }
+
+    pub fn try_set_use_landmark_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_LANDMARK_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerTeleport::m_bMirrorPlayer`.
-    pub fn mirror_player(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn mirror_player(&self) -> bool {
+        crate::schema::expect_access(self.try_mirror_player(), "CTriggerTeleport::m_bMirrorPlayer")
+    }
+
+    pub fn try_mirror_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MIRROR_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_mirror_player(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mirror_player(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_mirror_player(value), "CTriggerTeleport::m_bMirrorPlayer");
+    }
+
+    pub fn try_set_mirror_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MIRROR_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerTeleport::m_bCheckDestIfClearForPlayer`.
-    pub fn check_dest_if_clear_for_player(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn check_dest_if_clear_for_player(&self) -> bool {
+        crate::schema::expect_access(self.try_check_dest_if_clear_for_player(), "CTriggerTeleport::m_bCheckDestIfClearForPlayer")
+    }
+
+    pub fn try_check_dest_if_clear_for_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CHECK_DEST_IF_CLEAR_FOR_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_check_dest_if_clear_for_player(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_check_dest_if_clear_for_player(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_check_dest_if_clear_for_player(value), "CTriggerTeleport::m_bCheckDestIfClearForPlayer");
+    }
+
+    pub fn try_set_check_dest_if_clear_for_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CHECK_DEST_IF_CLEAR_FOR_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }

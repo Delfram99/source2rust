@@ -29,23 +29,43 @@ impl CEnvEntityMaker {
     }
 
     /// `CEnvEntityMaker::m_vecEntityMins`.
-    pub fn entity_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_entity_mins(), "CEnvEntityMaker::m_vecEntityMins")
+    }
+
+    pub fn try_entity_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ENTITY_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_entity_mins(value), "CEnvEntityMaker::m_vecEntityMins");
+    }
+
+    pub fn try_set_entity_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ENTITY_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvEntityMaker::m_vecEntityMaxs`.
-    pub fn entity_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_entity_maxs(), "CEnvEntityMaker::m_vecEntityMaxs")
+    }
+
+    pub fn try_entity_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ENTITY_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_entity_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_entity_maxs(value), "CEnvEntityMaker::m_vecEntityMaxs");
+    }
+
+    pub fn try_set_entity_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ENTITY_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -56,9 +76,14 @@ impl CEnvEntityMaker {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_current_instance(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_instance(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_current_instance(value), "CEnvEntityMaker::m_hCurrentInstance");
+    }
+
+    pub fn try_set_current_instance(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CURRENT_INSTANCE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEnvEntityMaker::m_hCurrentBlocker`.
@@ -67,73 +92,138 @@ impl CEnvEntityMaker {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_current_blocker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_blocker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_current_blocker(value), "CEnvEntityMaker::m_hCurrentBlocker");
+    }
+
+    pub fn try_set_current_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CURRENT_BLOCKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CEnvEntityMaker::m_vecBlockerOrigin`.
-    pub fn blocker_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn blocker_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_blocker_origin(), "CEnvEntityMaker::m_vecBlockerOrigin")
+    }
+
+    pub fn try_blocker_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_BLOCKER_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_blocker_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blocker_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_blocker_origin(value), "CEnvEntityMaker::m_vecBlockerOrigin");
+    }
+
+    pub fn try_set_blocker_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_BLOCKER_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvEntityMaker::m_angPostSpawnDirection`.
-    pub fn post_spawn_direction(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn post_spawn_direction(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_post_spawn_direction(), "CEnvEntityMaker::m_angPostSpawnDirection")
+    }
+
+    pub fn try_post_spawn_direction(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_POST_SPAWN_DIRECTION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_post_spawn_direction(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_spawn_direction(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_post_spawn_direction(value), "CEnvEntityMaker::m_angPostSpawnDirection");
+    }
+
+    pub fn try_set_post_spawn_direction(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_POST_SPAWN_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvEntityMaker::m_flPostSpawnDirectionVariance`.
-    pub fn post_spawn_direction_variance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn post_spawn_direction_variance(&self) -> f32 {
+        crate::schema::expect_access(self.try_post_spawn_direction_variance(), "CEnvEntityMaker::m_flPostSpawnDirectionVariance")
+    }
+
+    pub fn try_post_spawn_direction_variance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_DIRECTION_VARIANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_post_spawn_direction_variance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_spawn_direction_variance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_post_spawn_direction_variance(value), "CEnvEntityMaker::m_flPostSpawnDirectionVariance");
+    }
+
+    pub fn try_set_post_spawn_direction_variance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_DIRECTION_VARIANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvEntityMaker::m_flPostSpawnSpeed`.
-    pub fn post_spawn_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn post_spawn_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_post_spawn_speed(), "CEnvEntityMaker::m_flPostSpawnSpeed")
+    }
+
+    pub fn try_post_spawn_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_post_spawn_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_spawn_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_post_spawn_speed(value), "CEnvEntityMaker::m_flPostSpawnSpeed");
+    }
+
+    pub fn try_set_post_spawn_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvEntityMaker::m_bPostSpawnUseAngles`.
-    pub fn post_spawn_use_angles(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn post_spawn_use_angles(&self) -> bool {
+        crate::schema::expect_access(self.try_post_spawn_use_angles(), "CEnvEntityMaker::m_bPostSpawnUseAngles")
+    }
+
+    pub fn try_post_spawn_use_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_POST_SPAWN_USE_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_post_spawn_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_spawn_use_angles(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_post_spawn_use_angles(value), "CEnvEntityMaker::m_bPostSpawnUseAngles");
+    }
+
+    pub fn try_set_post_spawn_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_POST_SPAWN_USE_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvEntityMaker::m_iszTemplate`.
-    pub fn template(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn template(&self) -> String {
+        crate::schema::expect_access(self.try_template(), "CEnvEntityMaker::m_iszTemplate")
+    }
+
+    pub fn try_template(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TEMPLATE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_template(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_template(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_template(value), "CEnvEntityMaker::m_iszTemplate");
+    }
+
+    pub fn try_set_template(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TEMPLATE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

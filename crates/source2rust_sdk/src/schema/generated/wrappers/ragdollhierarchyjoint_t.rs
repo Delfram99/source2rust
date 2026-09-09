@@ -24,23 +24,43 @@ impl ragdollhierarchyjoint_t {
     }
 
     /// `ragdollhierarchyjoint_t::parentIndex`.
-    pub fn parent_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn parent_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_parent_index(), "ragdollhierarchyjoint_t::parentIndex")
+    }
+
+    pub fn try_parent_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_parent_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_parent_index(value), "ragdollhierarchyjoint_t::parentIndex");
+    }
+
+    pub fn try_set_parent_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `ragdollhierarchyjoint_t::childIndex`.
-    pub fn child_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn child_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_child_index(), "ragdollhierarchyjoint_t::childIndex")
+    }
+
+    pub fn try_child_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::CHILD_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_child_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_child_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_child_index(value), "ragdollhierarchyjoint_t::childIndex");
+    }
+
+    pub fn try_set_child_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CHILD_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }

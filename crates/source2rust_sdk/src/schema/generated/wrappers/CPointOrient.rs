@@ -29,12 +29,22 @@ impl CPointOrient {
     }
 
     /// `CPointOrient::m_iszSpawnTargetName`.
-    pub fn spawn_target_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_target_name(&self) -> String {
+        crate::schema::expect_access(self.try_spawn_target_name(), "CPointOrient::m_iszSpawnTargetName")
+    }
+
+    pub fn try_spawn_target_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPAWN_TARGET_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_spawn_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_target_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_spawn_target_name(value), "CPointOrient::m_iszSpawnTargetName");
+    }
+
+    pub fn try_set_spawn_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPAWN_TARGET_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -45,62 +55,117 @@ impl CPointOrient {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target(value), "CPointOrient::m_hTarget");
+    }
+
+    pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointOrient::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CPointOrient::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CPointOrient::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointOrient::m_nGoalDirection`.
-    pub fn goal_direction(&self) -> Result<crate::schema::enums::PointOrientGoalDirectionType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn goal_direction(&self) -> crate::schema::enums::PointOrientGoalDirectionType_t {
+        crate::schema::expect_access(self.try_goal_direction(), "CPointOrient::m_nGoalDirection")
+    }
+
+    pub fn try_goal_direction(&self) -> Result<crate::schema::enums::PointOrientGoalDirectionType_t, crate::ApiError> {
         let field = &fields::N_GOAL_DIRECTION;
         <crate::schema::enums::PointOrientGoalDirectionType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_goal_direction(&self, value: crate::schema::enums::PointOrientGoalDirectionType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_goal_direction(&self, value: crate::schema::enums::PointOrientGoalDirectionType_t) {
+        crate::schema::expect_access(self.try_set_goal_direction(value), "CPointOrient::m_nGoalDirection");
+    }
+
+    pub fn try_set_goal_direction(&self, value: crate::schema::enums::PointOrientGoalDirectionType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_GOAL_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointOrient::m_nConstraint`.
-    pub fn constraint(&self) -> Result<crate::schema::enums::PointOrientConstraint_t, crate::ApiError> {
+    #[track_caller]
+    pub fn constraint(&self) -> crate::schema::enums::PointOrientConstraint_t {
+        crate::schema::expect_access(self.try_constraint(), "CPointOrient::m_nConstraint")
+    }
+
+    pub fn try_constraint(&self) -> Result<crate::schema::enums::PointOrientConstraint_t, crate::ApiError> {
         let field = &fields::N_CONSTRAINT;
         <crate::schema::enums::PointOrientConstraint_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_constraint(&self, value: crate::schema::enums::PointOrientConstraint_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_constraint(&self, value: crate::schema::enums::PointOrientConstraint_t) {
+        crate::schema::expect_access(self.try_set_constraint(value), "CPointOrient::m_nConstraint");
+    }
+
+    pub fn try_set_constraint(&self, value: crate::schema::enums::PointOrientConstraint_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_CONSTRAINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointOrient::m_flMaxTurnRate`.
-    pub fn max_turn_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_turn_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_turn_rate(), "CPointOrient::m_flMaxTurnRate")
+    }
+
+    pub fn try_max_turn_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_TURN_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_turn_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_turn_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_turn_rate(value), "CPointOrient::m_flMaxTurnRate");
+    }
+
+    pub fn try_set_max_turn_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_TURN_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointOrient::m_flLastGameTime`.
-    pub fn last_game_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_game_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_game_time(), "CPointOrient::m_flLastGameTime")
+    }
+
+    pub fn try_last_game_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_GAME_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_game_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_game_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_game_time(value), "CPointOrient::m_flLastGameTime");
+    }
+
+    pub fn try_set_last_game_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_GAME_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

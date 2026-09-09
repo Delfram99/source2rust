@@ -29,23 +29,43 @@ impl CChangeLevel {
     }
 
     /// `CChangeLevel::m_sMapName`.
-    pub fn s_map_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_map_name(&self) -> String {
+        crate::schema::expect_access(self.try_s_map_name(), "CChangeLevel::m_sMapName")
+    }
+
+    pub fn try_s_map_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_MAP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_map_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_map_name(value), "CChangeLevel::m_sMapName");
+    }
+
+    pub fn try_set_s_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_MAP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CChangeLevel::m_sLandmarkName`.
-    pub fn s_landmark_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_landmark_name(&self) -> String {
+        crate::schema::expect_access(self.try_s_landmark_name(), "CChangeLevel::m_sLandmarkName")
+    }
+
+    pub fn try_s_landmark_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_LANDMARK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_landmark_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_landmark_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_landmark_name(value), "CChangeLevel::m_sLandmarkName");
+    }
+
+    pub fn try_set_s_landmark_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_LANDMARK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -57,45 +77,85 @@ impl CChangeLevel {
     }
 
     /// `CChangeLevel::m_bTouched`.
-    pub fn touched(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn touched(&self) -> bool {
+        crate::schema::expect_access(self.try_touched(), "CChangeLevel::m_bTouched")
+    }
+
+    pub fn try_touched(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TOUCHED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_touched(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_touched(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_touched(value), "CChangeLevel::m_bTouched");
+    }
+
+    pub fn try_set_touched(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TOUCHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CChangeLevel::m_bNoTouch`.
-    pub fn no_touch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_touch(&self) -> bool {
+        crate::schema::expect_access(self.try_no_touch(), "CChangeLevel::m_bNoTouch")
+    }
+
+    pub fn try_no_touch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_TOUCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_touch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_touch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_touch(value), "CChangeLevel::m_bNoTouch");
+    }
+
+    pub fn try_set_no_touch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_TOUCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CChangeLevel::m_bNewChapter`.
-    pub fn new_chapter(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn new_chapter(&self) -> bool {
+        crate::schema::expect_access(self.try_new_chapter(), "CChangeLevel::m_bNewChapter")
+    }
+
+    pub fn try_new_chapter(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEW_CHAPTER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_new_chapter(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_chapter(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_new_chapter(value), "CChangeLevel::m_bNewChapter");
+    }
+
+    pub fn try_set_new_chapter(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEW_CHAPTER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CChangeLevel::m_bOnChangeLevelFired`.
-    pub fn on_change_level_fired(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn on_change_level_fired(&self) -> bool {
+        crate::schema::expect_access(self.try_on_change_level_fired(), "CChangeLevel::m_bOnChangeLevelFired")
+    }
+
+    pub fn try_on_change_level_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ON_CHANGE_LEVEL_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_on_change_level_fired(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_on_change_level_fired(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_on_change_level_fired(value), "CChangeLevel::m_bOnChangeLevelFired");
+    }
+
+    pub fn try_set_on_change_level_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ON_CHANGE_LEVEL_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }

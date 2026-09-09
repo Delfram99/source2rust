@@ -29,23 +29,43 @@ impl CFootstepControl {
     }
 
     /// `CFootstepControl::m_source`.
-    pub fn source(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn source(&self) -> String {
+        crate::schema::expect_access(self.try_source(), "CFootstepControl::m_source")
+    }
+
+    pub fn try_source(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOURCE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_source(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_source(value), "CFootstepControl::m_source");
+    }
+
+    pub fn try_set_source(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOURCE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFootstepControl::m_destination`.
-    pub fn destination(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn destination(&self) -> String {
+        crate::schema::expect_access(self.try_destination(), "CFootstepControl::m_destination")
+    }
+
+    pub fn try_destination(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DESTINATION;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_destination(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destination(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_destination(value), "CFootstepControl::m_destination");
+    }
+
+    pub fn try_set_destination(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DESTINATION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

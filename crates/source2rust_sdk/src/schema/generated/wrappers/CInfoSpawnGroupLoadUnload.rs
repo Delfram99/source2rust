@@ -53,100 +53,190 @@ impl CInfoSpawnGroupLoadUnload {
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName`.
-    pub fn spawn_group_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_group_name(&self) -> String {
+        crate::schema::expect_access(self.try_spawn_group_name(), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName")
+    }
+
+    pub fn try_spawn_group_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_spawn_group_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_group_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_spawn_group_name(value), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName");
+    }
+
+    pub fn try_set_spawn_group_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_iszSpawnGroupFilterName`.
-    pub fn spawn_group_filter_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_group_filter_name(&self) -> String {
+        crate::schema::expect_access(self.try_spawn_group_filter_name(), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupFilterName")
+    }
+
+    pub fn try_spawn_group_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_spawn_group_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_group_filter_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_spawn_group_filter_name(value), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupFilterName");
+    }
+
+    pub fn try_set_spawn_group_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_iszLandmarkName`.
-    pub fn landmark_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn landmark_name(&self) -> String {
+        crate::schema::expect_access(self.try_landmark_name(), "CInfoSpawnGroupLoadUnload::m_iszLandmarkName")
+    }
+
+    pub fn try_landmark_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LANDMARK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_landmark_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_landmark_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_landmark_name(value), "CInfoSpawnGroupLoadUnload::m_iszLandmarkName");
+    }
+
+    pub fn try_set_landmark_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LANDMARK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName`.
-    pub fn s_fixed_spawn_group_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_fixed_spawn_group_name(&self) -> String {
+        crate::schema::expect_access(self.try_s_fixed_spawn_group_name(), "CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName")
+    }
+
+    pub fn try_s_fixed_spawn_group_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_FIXED_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_fixed_spawn_group_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_fixed_spawn_group_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_fixed_spawn_group_name(value), "CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName");
+    }
+
+    pub fn try_set_s_fixed_spawn_group_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_FIXED_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_flTimeoutInterval`.
-    pub fn timeout_interval(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn timeout_interval(&self) -> f32 {
+        crate::schema::expect_access(self.try_timeout_interval(), "CInfoSpawnGroupLoadUnload::m_flTimeoutInterval")
+    }
+
+    pub fn try_timeout_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_timeout_interval(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timeout_interval(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_timeout_interval(value), "CInfoSpawnGroupLoadUnload::m_flTimeoutInterval");
+    }
+
+    pub fn try_set_timeout_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_bAutoActivate`.
-    pub fn auto_activate(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_activate(&self) -> bool {
+        crate::schema::expect_access(self.try_auto_activate(), "CInfoSpawnGroupLoadUnload::m_bAutoActivate")
+    }
+
+    pub fn try_auto_activate(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_ACTIVATE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_auto_activate(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_activate(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_auto_activate(value), "CInfoSpawnGroupLoadUnload::m_bAutoActivate");
+    }
+
+    pub fn try_set_auto_activate(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_ACTIVATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_bUnloadingStarted`.
-    pub fn unloading_started(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn unloading_started(&self) -> bool {
+        crate::schema::expect_access(self.try_unloading_started(), "CInfoSpawnGroupLoadUnload::m_bUnloadingStarted")
+    }
+
+    pub fn try_unloading_started(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UNLOADING_STARTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_unloading_started(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_unloading_started(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_unloading_started(value), "CInfoSpawnGroupLoadUnload::m_bUnloadingStarted");
+    }
+
+    pub fn try_set_unloading_started(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UNLOADING_STARTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_bQueueActiveSpawnGroupChange`.
-    pub fn queue_active_spawn_group_change(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn queue_active_spawn_group_change(&self) -> bool {
+        crate::schema::expect_access(self.try_queue_active_spawn_group_change(), "CInfoSpawnGroupLoadUnload::m_bQueueActiveSpawnGroupChange")
+    }
+
+    pub fn try_queue_active_spawn_group_change(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_ACTIVE_SPAWN_GROUP_CHANGE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_queue_active_spawn_group_change(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_queue_active_spawn_group_change(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_queue_active_spawn_group_change(value), "CInfoSpawnGroupLoadUnload::m_bQueueActiveSpawnGroupChange");
+    }
+
+    pub fn try_set_queue_active_spawn_group_change(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_ACTIVE_SPAWN_GROUP_CHANGE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoSpawnGroupLoadUnload::m_bQueueFinishLoading`.
-    pub fn queue_finish_loading(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn queue_finish_loading(&self) -> bool {
+        crate::schema::expect_access(self.try_queue_finish_loading(), "CInfoSpawnGroupLoadUnload::m_bQueueFinishLoading")
+    }
+
+    pub fn try_queue_finish_loading(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_FINISH_LOADING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_queue_finish_loading(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_queue_finish_loading(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_queue_finish_loading(value), "CInfoSpawnGroupLoadUnload::m_bQueueFinishLoading");
+    }
+
+    pub fn try_set_queue_finish_loading(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_FINISH_LOADING;
         self.object().set_bool(field.class, field.field, value, true)
     }

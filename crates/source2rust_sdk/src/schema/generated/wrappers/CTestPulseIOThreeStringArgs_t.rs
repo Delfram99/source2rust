@@ -24,34 +24,64 @@ impl CTestPulseIOThreeStringArgs_t {
     }
 
     /// `CTestPulseIO::ThreeStringArgs_t::strArg1`.
-    pub fn arg1(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn arg1(&self) -> String {
+        crate::schema::expect_access(self.try_arg1(), "CTestPulseIO::ThreeStringArgs_t::strArg1")
+    }
+
+    pub fn try_arg1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ARG1;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_arg1(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_arg1(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_arg1(value), "CTestPulseIO::ThreeStringArgs_t::strArg1");
+    }
+
+    pub fn try_set_arg1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ARG1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTestPulseIO::ThreeStringArgs_t::strArg2`.
-    pub fn arg2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn arg2(&self) -> String {
+        crate::schema::expect_access(self.try_arg2(), "CTestPulseIO::ThreeStringArgs_t::strArg2")
+    }
+
+    pub fn try_arg2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ARG2;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_arg2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_arg2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_arg2(value), "CTestPulseIO::ThreeStringArgs_t::strArg2");
+    }
+
+    pub fn try_set_arg2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ARG2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTestPulseIO::ThreeStringArgs_t::strArg3`.
-    pub fn arg3(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn arg3(&self) -> String {
+        crate::schema::expect_access(self.try_arg3(), "CTestPulseIO::ThreeStringArgs_t::strArg3")
+    }
+
+    pub fn try_arg3(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ARG3;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_arg3(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_arg3(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_arg3(value), "CTestPulseIO::ThreeStringArgs_t::strArg3");
+    }
+
+    pub fn try_set_arg3(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ARG3;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

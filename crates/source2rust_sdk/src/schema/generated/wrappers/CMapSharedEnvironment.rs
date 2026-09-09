@@ -29,12 +29,22 @@ impl CMapSharedEnvironment {
     }
 
     /// `CMapSharedEnvironment::m_targetMapName`.
-    pub fn target_map_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target_map_name(&self) -> String {
+        crate::schema::expect_access(self.try_target_map_name(), "CMapSharedEnvironment::m_targetMapName")
+    }
+
+    pub fn try_target_map_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_MAP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_map_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target_map_name(value), "CMapSharedEnvironment::m_targetMapName");
+    }
+
+    pub fn try_set_target_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_MAP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

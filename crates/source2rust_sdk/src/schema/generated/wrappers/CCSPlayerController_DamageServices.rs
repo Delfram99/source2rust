@@ -24,12 +24,22 @@ impl CCSPlayerController_DamageServices {
     }
 
     /// `CCSPlayerController_DamageServices::m_nSendUpdate`.
-    pub fn send_update(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn send_update(&self) -> i32 {
+        crate::schema::expect_access(self.try_send_update(), "CCSPlayerController_DamageServices::m_nSendUpdate")
+    }
+
+    pub fn try_send_update(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SEND_UPDATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_send_update(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_send_update(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_send_update(value), "CCSPlayerController_DamageServices::m_nSendUpdate");
+    }
+
+    pub fn try_set_send_update(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SEND_UPDATE;
         self.object().set_int(field.class, field.field, value, true)
     }

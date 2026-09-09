@@ -24,34 +24,64 @@ impl SoundOpvarTraceResult_t {
     }
 
     /// `SoundOpvarTraceResult_t::vPos`.
-    pub fn pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pos(), "SoundOpvarTraceResult_t::vPos")
+    }
+
+    pub fn try_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pos(value), "SoundOpvarTraceResult_t::vPos");
+    }
+
+    pub fn try_set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `SoundOpvarTraceResult_t::bDidHit`.
-    pub fn did_hit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn did_hit(&self) -> bool {
+        crate::schema::expect_access(self.try_did_hit(), "SoundOpvarTraceResult_t::bDidHit")
+    }
+
+    pub fn try_did_hit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DID_HIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_did_hit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_did_hit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_did_hit(value), "SoundOpvarTraceResult_t::bDidHit");
+    }
+
+    pub fn try_set_did_hit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DID_HIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `SoundOpvarTraceResult_t::flDistSqrToCenter`.
-    pub fn dist_sqr_to_center(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dist_sqr_to_center(&self) -> f32 {
+        crate::schema::expect_access(self.try_dist_sqr_to_center(), "SoundOpvarTraceResult_t::flDistSqrToCenter")
+    }
+
+    pub fn try_dist_sqr_to_center(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIST_SQR_TO_CENTER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dist_sqr_to_center(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dist_sqr_to_center(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dist_sqr_to_center(value), "SoundOpvarTraceResult_t::flDistSqrToCenter");
+    }
+
+    pub fn try_set_dist_sqr_to_center(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIST_SQR_TO_CENTER;
         self.object().set_float(field.class, field.field, value, true)
     }

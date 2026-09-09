@@ -41,56 +41,106 @@ impl CLogicRelay {
     }
 
     /// `CLogicRelay::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CLogicRelay::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CLogicRelay::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicRelay::m_bWaitForRefire`.
-    pub fn wait_for_refire(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn wait_for_refire(&self) -> bool {
+        crate::schema::expect_access(self.try_wait_for_refire(), "CLogicRelay::m_bWaitForRefire")
+    }
+
+    pub fn try_wait_for_refire(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAIT_FOR_REFIRE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_wait_for_refire(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wait_for_refire(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_wait_for_refire(value), "CLogicRelay::m_bWaitForRefire");
+    }
+
+    pub fn try_set_wait_for_refire(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAIT_FOR_REFIRE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicRelay::m_bTriggerOnce`.
-    pub fn trigger_once(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn trigger_once(&self) -> bool {
+        crate::schema::expect_access(self.try_trigger_once(), "CLogicRelay::m_bTriggerOnce")
+    }
+
+    pub fn try_trigger_once(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRIGGER_ONCE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_trigger_once(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_trigger_once(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_trigger_once(value), "CLogicRelay::m_bTriggerOnce");
+    }
+
+    pub fn try_set_trigger_once(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRIGGER_ONCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicRelay::m_bFastRetrigger`.
-    pub fn fast_retrigger(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fast_retrigger(&self) -> bool {
+        crate::schema::expect_access(self.try_fast_retrigger(), "CLogicRelay::m_bFastRetrigger")
+    }
+
+    pub fn try_fast_retrigger(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FAST_RETRIGGER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fast_retrigger(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fast_retrigger(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fast_retrigger(value), "CLogicRelay::m_bFastRetrigger");
+    }
+
+    pub fn try_set_fast_retrigger(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FAST_RETRIGGER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicRelay::m_bPassthoughCaller`.
-    pub fn passthough_caller(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn passthough_caller(&self) -> bool {
+        crate::schema::expect_access(self.try_passthough_caller(), "CLogicRelay::m_bPassthoughCaller")
+    }
+
+    pub fn try_passthough_caller(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PASSTHOUGH_CALLER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_passthough_caller(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_passthough_caller(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_passthough_caller(value), "CLogicRelay::m_bPassthoughCaller");
+    }
+
+    pub fn try_set_passthough_caller(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PASSTHOUGH_CALLER;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -24,45 +24,85 @@ impl CTakeDamageInfo {
     }
 
     /// `CTakeDamageInfo::m_vecDamageForce`.
-    pub fn damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_force(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_damage_force(), "CTakeDamageInfo::m_vecDamageForce")
+    }
+
+    pub fn try_damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_DAMAGE_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_force(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_damage_force(value), "CTakeDamageInfo::m_vecDamageForce");
+    }
+
+    pub fn try_set_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_DAMAGE_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTakeDamageInfo::m_vecDamagePosition`.
-    pub fn damage_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_damage_position(), "CTakeDamageInfo::m_vecDamagePosition")
+    }
+
+    pub fn try_damage_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_DAMAGE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_damage_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_damage_position(value), "CTakeDamageInfo::m_vecDamagePosition");
+    }
+
+    pub fn try_set_damage_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_DAMAGE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTakeDamageInfo::m_vecReportedPosition`.
-    pub fn reported_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn reported_position(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_reported_position(), "CTakeDamageInfo::m_vecReportedPosition")
+    }
+
+    pub fn try_reported_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_REPORTED_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_reported_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reported_position(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_reported_position(value), "CTakeDamageInfo::m_vecReportedPosition");
+    }
+
+    pub fn try_set_reported_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_REPORTED_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTakeDamageInfo::m_vecDamageDirection`.
-    pub fn damage_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_direction(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_damage_direction(), "CTakeDamageInfo::m_vecDamageDirection")
+    }
+
+    pub fn try_damage_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_DAMAGE_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_damage_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_direction(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_damage_direction(value), "CTakeDamageInfo::m_vecDamageDirection");
+    }
+
+    pub fn try_set_damage_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_DAMAGE_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -73,9 +113,14 @@ impl CTakeDamageInfo {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_inflictor(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inflictor(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_inflictor(value), "CTakeDamageInfo::m_hInflictor");
+    }
+
+    pub fn try_set_inflictor(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INFLICTOR;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_hAttacker`.
@@ -84,9 +129,14 @@ impl CTakeDamageInfo {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attacker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attacker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attacker(value), "CTakeDamageInfo::m_hAttacker");
+    }
+
+    pub fn try_set_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_hAbility`.
@@ -95,161 +145,306 @@ impl CTakeDamageInfo {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_ability(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ability(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ability(value), "CTakeDamageInfo::m_hAbility");
+    }
+
+    pub fn try_set_ability(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ABILITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_flDamage`.
-    pub fn damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_damage(), "CTakeDamageInfo::m_flDamage")
+    }
+
+    pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damage(value), "CTakeDamageInfo::m_flDamage");
+    }
+
+    pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_flTotalledDamage`.
-    pub fn totalled_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn totalled_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_totalled_damage(), "CTakeDamageInfo::m_flTotalledDamage")
+    }
+
+    pub fn try_totalled_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTALLED_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_totalled_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_totalled_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_totalled_damage(value), "CTakeDamageInfo::m_flTotalledDamage");
+    }
+
+    pub fn try_set_totalled_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTALLED_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_bitsDamageType`.
-    pub fn bits_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
+    #[track_caller]
+    pub fn bits_damage_type(&self) -> crate::schema::enums::DamageTypes_t {
+        crate::schema::expect_access(self.try_bits_damage_type(), "CTakeDamageInfo::m_bitsDamageType")
+    }
+
+    pub fn try_bits_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::BITS_DAMAGE_TYPE;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) {
+        crate::schema::expect_access(self.try_set_bits_damage_type(value), "CTakeDamageInfo::m_bitsDamageType");
+    }
+
+    pub fn try_set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::BITS_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTakeDamageInfo::m_iDamageCustom`.
-    pub fn damage_custom(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_custom(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_custom(), "CTakeDamageInfo::m_iDamageCustom")
+    }
+
+    pub fn try_damage_custom(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DAMAGE_CUSTOM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_custom(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_custom(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_custom(value), "CTakeDamageInfo::m_iDamageCustom");
+    }
+
+    pub fn try_set_damage_custom(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DAMAGE_CUSTOM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_iAmmoType`.
-    pub fn ammo_type(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn ammo_type(&self) -> u8 {
+        crate::schema::expect_access(self.try_ammo_type(), "CTakeDamageInfo::m_iAmmoType")
+    }
+
+    pub fn try_ammo_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_AMMO_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ammo_type(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_ammo_type(value), "CTakeDamageInfo::m_iAmmoType");
+    }
+
+    pub fn try_set_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_AMMO_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTakeDamageInfo::m_flOriginalDamage`.
-    pub fn original_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn original_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_original_damage(), "CTakeDamageInfo::m_flOriginalDamage")
+    }
+
+    pub fn try_original_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ORIGINAL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_original_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_original_damage(value), "CTakeDamageInfo::m_flOriginalDamage");
+    }
+
+    pub fn try_set_original_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ORIGINAL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_bShouldBleed`.
-    pub fn should_bleed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn should_bleed(&self) -> bool {
+        crate::schema::expect_access(self.try_should_bleed(), "CTakeDamageInfo::m_bShouldBleed")
+    }
+
+    pub fn try_should_bleed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_BLEED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_should_bleed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_should_bleed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_bleed(value), "CTakeDamageInfo::m_bShouldBleed");
+    }
+
+    pub fn try_set_should_bleed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_BLEED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_bShouldSpark`.
-    pub fn should_spark(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn should_spark(&self) -> bool {
+        crate::schema::expect_access(self.try_should_spark(), "CTakeDamageInfo::m_bShouldSpark")
+    }
+
+    pub fn try_should_spark(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_SPARK;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_should_spark(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_should_spark(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_spark(value), "CTakeDamageInfo::m_bShouldSpark");
+    }
+
+    pub fn try_set_should_spark(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_SPARK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_nDamageFlags`.
-    pub fn damage_flags(&self) -> Result<crate::schema::enums::TakeDamageFlags_t, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_flags(&self) -> crate::schema::enums::TakeDamageFlags_t {
+        crate::schema::expect_access(self.try_damage_flags(), "CTakeDamageInfo::m_nDamageFlags")
+    }
+
+    pub fn try_damage_flags(&self) -> Result<crate::schema::enums::TakeDamageFlags_t, crate::ApiError> {
         let field = &fields::N_DAMAGE_FLAGS;
         <crate::schema::enums::TakeDamageFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_damage_flags(&self, value: crate::schema::enums::TakeDamageFlags_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_flags(&self, value: crate::schema::enums::TakeDamageFlags_t) {
+        crate::schema::expect_access(self.try_set_damage_flags(value), "CTakeDamageInfo::m_nDamageFlags");
+    }
+
+    pub fn try_set_damage_flags(&self, value: crate::schema::enums::TakeDamageFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTakeDamageInfo::m_iHitGroupId`.
-    pub fn hit_group_id(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn hit_group_id(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_hit_group_id(), "CTakeDamageInfo::m_iHitGroupId")
+    }
+
+    pub fn try_hit_group_id(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::I_HIT_GROUP_ID;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hit_group_id(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hit_group_id(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_hit_group_id(value), "CTakeDamageInfo::m_iHitGroupId");
+    }
+
+    pub fn try_set_hit_group_id(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_HIT_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTakeDamageInfo::m_nNumObjectsPenetrated`.
-    pub fn num_objects_penetrated(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_objects_penetrated(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_objects_penetrated(), "CTakeDamageInfo::m_nNumObjectsPenetrated")
+    }
+
+    pub fn try_num_objects_penetrated(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NUM_OBJECTS_PENETRATED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_objects_penetrated(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_objects_penetrated(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_objects_penetrated(value), "CTakeDamageInfo::m_nNumObjectsPenetrated");
+    }
+
+    pub fn try_set_num_objects_penetrated(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NUM_OBJECTS_PENETRATED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_flFriendlyFireDamageReductionRatio`.
-    pub fn friendly_fire_damage_reduction_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn friendly_fire_damage_reduction_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_friendly_fire_damage_reduction_ratio(), "CTakeDamageInfo::m_flFriendlyFireDamageReductionRatio")
+    }
+
+    pub fn try_friendly_fire_damage_reduction_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRIENDLY_FIRE_DAMAGE_REDUCTION_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_friendly_fire_damage_reduction_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_friendly_fire_damage_reduction_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_friendly_fire_damage_reduction_ratio(value), "CTakeDamageInfo::m_flFriendlyFireDamageReductionRatio");
+    }
+
+    pub fn try_set_friendly_fire_damage_reduction_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRIENDLY_FIRE_DAMAGE_REDUCTION_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_bStoppedBullet`.
-    pub fn stopped_bullet(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn stopped_bullet(&self) -> bool {
+        crate::schema::expect_access(self.try_stopped_bullet(), "CTakeDamageInfo::m_bStoppedBullet")
+    }
+
+    pub fn try_stopped_bullet(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STOPPED_BULLET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_stopped_bullet(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stopped_bullet(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_stopped_bullet(value), "CTakeDamageInfo::m_bStoppedBullet");
+    }
+
+    pub fn try_set_stopped_bullet(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STOPPED_BULLET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTakeDamageInfo::m_bInTakeDamageFlow`.
-    pub fn in_take_damage_flow(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn in_take_damage_flow(&self) -> bool {
+        crate::schema::expect_access(self.try_in_take_damage_flow(), "CTakeDamageInfo::m_bInTakeDamageFlow")
+    }
+
+    pub fn try_in_take_damage_flow(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_TAKE_DAMAGE_FLOW;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_in_take_damage_flow(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_take_damage_flow(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_take_damage_flow(value), "CTakeDamageInfo::m_bInTakeDamageFlow");
+    }
+
+    pub fn try_set_in_take_damage_flow(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_TAKE_DAMAGE_FLOW;
         self.object().set_bool(field.class, field.field, value, true)
     }

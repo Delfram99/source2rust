@@ -29,45 +29,85 @@ impl CDynamicProp {
     }
 
     /// `CDynamicProp::m_bCreateNavObstacle`.
-    pub fn create_nav_obstacle(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn create_nav_obstacle(&self) -> bool {
+        crate::schema::expect_access(self.try_create_nav_obstacle(), "CDynamicProp::m_bCreateNavObstacle")
+    }
+
+    pub fn try_create_nav_obstacle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_create_nav_obstacle(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_create_nav_obstacle(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_create_nav_obstacle(value), "CDynamicProp::m_bCreateNavObstacle");
+    }
+
+    pub fn try_set_create_nav_obstacle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bNavObstacleUpdatesOverridden`.
-    pub fn nav_obstacle_updates_overridden(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn nav_obstacle_updates_overridden(&self) -> bool {
+        crate::schema::expect_access(self.try_nav_obstacle_updates_overridden(), "CDynamicProp::m_bNavObstacleUpdatesOverridden")
+    }
+
+    pub fn try_nav_obstacle_updates_overridden(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NAV_OBSTACLE_UPDATES_OVERRIDDEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_nav_obstacle_updates_overridden(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_nav_obstacle_updates_overridden(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_nav_obstacle_updates_overridden(value), "CDynamicProp::m_bNavObstacleUpdatesOverridden");
+    }
+
+    pub fn try_set_nav_obstacle_updates_overridden(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NAV_OBSTACLE_UPDATES_OVERRIDDEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bUseHitboxesForRenderBox`.
-    pub fn use_hitboxes_for_render_box(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_hitboxes_for_render_box(&self) -> bool {
+        crate::schema::expect_access(self.try_use_hitboxes_for_render_box(), "CDynamicProp::m_bUseHitboxesForRenderBox")
+    }
+
+    pub fn try_use_hitboxes_for_render_box(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_HITBOXES_FOR_RENDER_BOX;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_hitboxes_for_render_box(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_hitboxes_for_render_box(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_hitboxes_for_render_box(value), "CDynamicProp::m_bUseHitboxesForRenderBox");
+    }
+
+    pub fn try_set_use_hitboxes_for_render_box(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_HITBOXES_FOR_RENDER_BOX;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bUseAnimGraph`.
-    pub fn use_anim_graph(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_anim_graph(&self) -> bool {
+        crate::schema::expect_access(self.try_use_anim_graph(), "CDynamicProp::m_bUseAnimGraph")
+    }
+
+    pub fn try_use_anim_graph(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ANIM_GRAPH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_anim_graph(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_anim_graph(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_anim_graph(value), "CDynamicProp::m_bUseAnimGraph");
+    }
+
+    pub fn try_set_use_anim_graph(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ANIM_GRAPH;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -103,155 +143,295 @@ impl CDynamicProp {
     }
 
     /// `CDynamicProp::m_iszIdleAnim`.
-    pub fn idle_anim(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn idle_anim(&self) -> String {
+        crate::schema::expect_access(self.try_idle_anim(), "CDynamicProp::m_iszIdleAnim")
+    }
+
+    pub fn try_idle_anim(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_IDLE_ANIM;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_idle_anim(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_idle_anim(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_idle_anim(value), "CDynamicProp::m_iszIdleAnim");
+    }
+
+    pub fn try_set_idle_anim(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_IDLE_ANIM;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CDynamicProp::m_nIdleAnimLoopMode`.
-    pub fn idle_anim_loop_mode(&self) -> Result<crate::schema::enums::AnimLoopMode_t, crate::ApiError> {
+    #[track_caller]
+    pub fn idle_anim_loop_mode(&self) -> crate::schema::enums::AnimLoopMode_t {
+        crate::schema::expect_access(self.try_idle_anim_loop_mode(), "CDynamicProp::m_nIdleAnimLoopMode")
+    }
+
+    pub fn try_idle_anim_loop_mode(&self) -> Result<crate::schema::enums::AnimLoopMode_t, crate::ApiError> {
         let field = &fields::N_IDLE_ANIM_LOOP_MODE;
         <crate::schema::enums::AnimLoopMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_idle_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_idle_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) {
+        crate::schema::expect_access(self.try_set_idle_anim_loop_mode(value), "CDynamicProp::m_nIdleAnimLoopMode");
+    }
+
+    pub fn try_set_idle_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_IDLE_ANIM_LOOP_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CDynamicProp::m_bRandomizeCycle`.
-    pub fn randomize_cycle(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn randomize_cycle(&self) -> bool {
+        crate::schema::expect_access(self.try_randomize_cycle(), "CDynamicProp::m_bRandomizeCycle")
+    }
+
+    pub fn try_randomize_cycle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RANDOMIZE_CYCLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_randomize_cycle(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_randomize_cycle(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_randomize_cycle(value), "CDynamicProp::m_bRandomizeCycle");
+    }
+
+    pub fn try_set_randomize_cycle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RANDOMIZE_CYCLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CDynamicProp::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CDynamicProp::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bFiredStartEndOutput`.
-    pub fn fired_start_end_output(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fired_start_end_output(&self) -> bool {
+        crate::schema::expect_access(self.try_fired_start_end_output(), "CDynamicProp::m_bFiredStartEndOutput")
+    }
+
+    pub fn try_fired_start_end_output(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRED_START_END_OUTPUT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fired_start_end_output(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fired_start_end_output(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fired_start_end_output(value), "CDynamicProp::m_bFiredStartEndOutput");
+    }
+
+    pub fn try_set_fired_start_end_output(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRED_START_END_OUTPUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bForceNpcExclude`.
-    pub fn force_npc_exclude(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_npc_exclude(&self) -> bool {
+        crate::schema::expect_access(self.try_force_npc_exclude(), "CDynamicProp::m_bForceNpcExclude")
+    }
+
+    pub fn try_force_npc_exclude(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_npc_exclude(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_npc_exclude(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_npc_exclude(value), "CDynamicProp::m_bForceNpcExclude");
+    }
+
+    pub fn try_set_force_npc_exclude(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bCreateMovableSurfaceGraph`.
-    pub fn create_movable_surface_graph(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn create_movable_surface_graph(&self) -> bool {
+        crate::schema::expect_access(self.try_create_movable_surface_graph(), "CDynamicProp::m_bCreateMovableSurfaceGraph")
+    }
+
+    pub fn try_create_movable_surface_graph(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_SURFACE_GRAPH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_create_movable_surface_graph(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_create_movable_surface_graph(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_create_movable_surface_graph(value), "CDynamicProp::m_bCreateMovableSurfaceGraph");
+    }
+
+    pub fn try_set_create_movable_surface_graph(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_SURFACE_GRAPH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bCreateNonSolid`.
-    pub fn create_non_solid(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn create_non_solid(&self) -> bool {
+        crate::schema::expect_access(self.try_create_non_solid(), "CDynamicProp::m_bCreateNonSolid")
+    }
+
+    pub fn try_create_non_solid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_NON_SOLID;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_create_non_solid(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_create_non_solid(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_create_non_solid(value), "CDynamicProp::m_bCreateNonSolid");
+    }
+
+    pub fn try_set_create_non_solid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_NON_SOLID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_bIsOverrideProp`.
-    pub fn is_override_prop(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_override_prop(&self) -> bool {
+        crate::schema::expect_access(self.try_is_override_prop(), "CDynamicProp::m_bIsOverrideProp")
+    }
+
+    pub fn try_is_override_prop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_OVERRIDE_PROP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_override_prop(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_override_prop(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_override_prop(value), "CDynamicProp::m_bIsOverrideProp");
+    }
+
+    pub fn try_set_is_override_prop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_OVERRIDE_PROP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_iInitialGlowState`.
-    pub fn initial_glow_state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_glow_state(&self) -> i32 {
+        crate::schema::expect_access(self.try_initial_glow_state(), "CDynamicProp::m_iInitialGlowState")
+    }
+
+    pub fn try_initial_glow_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INITIAL_GLOW_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_initial_glow_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_glow_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_initial_glow_state(value), "CDynamicProp::m_iInitialGlowState");
+    }
+
+    pub fn try_set_initial_glow_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_GLOW_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_nGlowRange`.
-    pub fn glow_range(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn glow_range(&self) -> i32 {
+        crate::schema::expect_access(self.try_glow_range(), "CDynamicProp::m_nGlowRange")
+    }
+
+    pub fn try_glow_range(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_glow_range(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glow_range(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_glow_range(value), "CDynamicProp::m_nGlowRange");
+    }
+
+    pub fn try_set_glow_range(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_nGlowRangeMin`.
-    pub fn glow_range_min(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn glow_range_min(&self) -> i32 {
+        crate::schema::expect_access(self.try_glow_range_min(), "CDynamicProp::m_nGlowRangeMin")
+    }
+
+    pub fn try_glow_range_min(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_glow_range_min(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glow_range_min(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_glow_range_min(value), "CDynamicProp::m_nGlowRangeMin");
+    }
+
+    pub fn try_set_glow_range_min(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CDynamicProp::m_glowColor`.
-    pub fn glow_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn glow_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_glow_color(), "CDynamicProp::m_glowColor")
+    }
+
+    pub fn try_glow_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_glow_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glow_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_glow_color(value), "CDynamicProp::m_glowColor");
+    }
+
+    pub fn try_set_glow_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CDynamicProp::m_nGlowTeam`.
-    pub fn glow_team(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn glow_team(&self) -> i32 {
+        crate::schema::expect_access(self.try_glow_team(), "CDynamicProp::m_nGlowTeam")
+    }
+
+    pub fn try_glow_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_glow_team(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glow_team(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_glow_team(value), "CDynamicProp::m_nGlowTeam");
+    }
+
+    pub fn try_set_glow_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }

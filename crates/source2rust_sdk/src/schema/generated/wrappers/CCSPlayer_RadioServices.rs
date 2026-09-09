@@ -24,34 +24,64 @@ impl CCSPlayer_RadioServices {
     }
 
     /// `CCSPlayer_RadioServices::m_flGotHostageTalkTimer`.
-    pub fn got_hostage_talk_timer(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn got_hostage_talk_timer(&self) -> f32 {
+        crate::schema::expect_access(self.try_got_hostage_talk_timer(), "CCSPlayer_RadioServices::m_flGotHostageTalkTimer")
+    }
+
+    pub fn try_got_hostage_talk_timer(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GOT_HOSTAGE_TALK_TIMER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_got_hostage_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_got_hostage_talk_timer(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_got_hostage_talk_timer(value), "CCSPlayer_RadioServices::m_flGotHostageTalkTimer");
+    }
+
+    pub fn try_set_got_hostage_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GOT_HOSTAGE_TALK_TIMER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_RadioServices::m_flDefusingTalkTimer`.
-    pub fn defusing_talk_timer(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn defusing_talk_timer(&self) -> f32 {
+        crate::schema::expect_access(self.try_defusing_talk_timer(), "CCSPlayer_RadioServices::m_flDefusingTalkTimer")
+    }
+
+    pub fn try_defusing_talk_timer(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFUSING_TALK_TIMER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_defusing_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_defusing_talk_timer(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_defusing_talk_timer(value), "CCSPlayer_RadioServices::m_flDefusingTalkTimer");
+    }
+
+    pub fn try_set_defusing_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFUSING_TALK_TIMER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_RadioServices::m_flC4PlantTalkTimer`.
-    pub fn c4_plant_talk_timer(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn c4_plant_talk_timer(&self) -> f32 {
+        crate::schema::expect_access(self.try_c4_plant_talk_timer(), "CCSPlayer_RadioServices::m_flC4PlantTalkTimer")
+    }
+
+    pub fn try_c4_plant_talk_timer(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_C4_PLANT_TALK_TIMER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_c4_plant_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_c4_plant_talk_timer(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_c4_plant_talk_timer(value), "CCSPlayer_RadioServices::m_flC4PlantTalkTimer");
+    }
+
+    pub fn try_set_c4_plant_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_C4_PLANT_TALK_TIMER;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -63,12 +93,22 @@ impl CCSPlayer_RadioServices {
     }
 
     /// `CCSPlayer_RadioServices::m_bIgnoreRadio`.
-    pub fn ignore_radio(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ignore_radio(&self) -> bool {
+        crate::schema::expect_access(self.try_ignore_radio(), "CCSPlayer_RadioServices::m_bIgnoreRadio")
+    }
+
+    pub fn try_ignore_radio(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_RADIO;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ignore_radio(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ignore_radio(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ignore_radio(value), "CCSPlayer_RadioServices::m_bIgnoreRadio");
+    }
+
+    pub fn try_set_ignore_radio(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_RADIO;
         self.object().set_bool(field.class, field.field, value, true)
     }

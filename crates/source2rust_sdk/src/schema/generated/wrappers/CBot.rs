@@ -36,122 +36,232 @@ impl CBot {
     }
 
     /// `CBot::m_bHasSpawned`.
-    pub fn has_spawned(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_spawned(&self) -> bool {
+        crate::schema::expect_access(self.try_has_spawned(), "CBot::m_bHasSpawned")
+    }
+
+    pub fn try_has_spawned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_SPAWNED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_spawned(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_spawned(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_spawned(value), "CBot::m_bHasSpawned");
+    }
+
+    pub fn try_set_has_spawned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_SPAWNED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBot::m_id`.
-    pub fn id(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn id(&self) -> u32 {
+        crate::schema::expect_access(self.try_id(), "CBot::m_id")
+    }
+
+    pub fn try_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_id(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_id(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_id(value), "CBot::m_id");
+    }
+
+    pub fn try_set_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBot::m_isRunning`.
-    pub fn is_running(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_running(&self) -> bool {
+        crate::schema::expect_access(self.try_is_running(), "CBot::m_isRunning")
+    }
+
+    pub fn try_is_running(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_running(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_running(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_running(value), "CBot::m_isRunning");
+    }
+
+    pub fn try_set_is_running(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBot::m_isCrouching`.
-    pub fn is_crouching(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_crouching(&self) -> bool {
+        crate::schema::expect_access(self.try_is_crouching(), "CBot::m_isCrouching")
+    }
+
+    pub fn try_is_crouching(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_crouching(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_crouching(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_crouching(value), "CBot::m_isCrouching");
+    }
+
+    pub fn try_set_is_crouching(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBot::m_forwardSpeed`.
-    pub fn forward_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn forward_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_forward_speed(), "CBot::m_forwardSpeed")
+    }
+
+    pub fn try_forward_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORWARD_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_forward_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forward_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_forward_speed(value), "CBot::m_forwardSpeed");
+    }
+
+    pub fn try_set_forward_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORWARD_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBot::m_leftSpeed`.
-    pub fn left_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn left_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_left_speed(), "CBot::m_leftSpeed")
+    }
+
+    pub fn try_left_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LEFT_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_left_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_left_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_left_speed(value), "CBot::m_leftSpeed");
+    }
+
+    pub fn try_set_left_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LEFT_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBot::m_verticalSpeed`.
-    pub fn vertical_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn vertical_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_vertical_speed(), "CBot::m_verticalSpeed")
+    }
+
+    pub fn try_vertical_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VERTICAL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_vertical_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_vertical_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_vertical_speed(value), "CBot::m_verticalSpeed");
+    }
+
+    pub fn try_set_vertical_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VERTICAL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBot::m_buttonFlags`.
-    pub fn button_flags(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn button_flags(&self) -> u64 {
+        crate::schema::expect_access(self.try_button_flags(), "CBot::m_buttonFlags")
+    }
+
+    pub fn try_button_flags(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::BUTTON_FLAGS;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_button_flags(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_button_flags(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_button_flags(value), "CBot::m_buttonFlags");
+    }
+
+    pub fn try_set_button_flags(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::BUTTON_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBot::m_jumpTimestamp`.
-    pub fn jump_timestamp(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn jump_timestamp(&self) -> f32 {
+        crate::schema::expect_access(self.try_jump_timestamp(), "CBot::m_jumpTimestamp")
+    }
+
+    pub fn try_jump_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::JUMP_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_jump_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_jump_timestamp(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_jump_timestamp(value), "CBot::m_jumpTimestamp");
+    }
+
+    pub fn try_set_jump_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::JUMP_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBot::m_viewForward`.
-    pub fn view_forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn view_forward(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_view_forward(), "CBot::m_viewForward")
+    }
+
+    pub fn try_view_forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VIEW_FORWARD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_view_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_view_forward(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_view_forward(value), "CBot::m_viewForward");
+    }
+
+    pub fn try_set_view_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VIEW_FORWARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBot::m_postureStackIndex`.
-    pub fn posture_stack_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn posture_stack_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_posture_stack_index(), "CBot::m_postureStackIndex")
+    }
+
+    pub fn try_posture_stack_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::POSTURE_STACK_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_posture_stack_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_posture_stack_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_posture_stack_index(value), "CBot::m_postureStackIndex");
+    }
+
+    pub fn try_set_posture_stack_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::POSTURE_STACK_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }

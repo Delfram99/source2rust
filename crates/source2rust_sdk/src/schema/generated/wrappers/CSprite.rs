@@ -29,7 +29,12 @@ impl CSprite {
     }
 
     /// `CSprite::m_hSpriteMaterial`.
-    pub fn sprite_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn sprite_material(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_sprite_material(), "CSprite::m_hSpriteMaterial")
+    }
+
+    pub fn try_sprite_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SPRITE_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
@@ -40,249 +45,474 @@ impl CSprite {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attached_to_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attached_to_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attached_to_entity(value), "CSprite::m_hAttachedToEntity");
+    }
+
+    pub fn try_set_attached_to_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACHED_TO_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_nAttachment`.
-    pub fn attachment(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn attachment(&self) -> i8 {
+        crate::schema::expect_access(self.try_attachment(), "CSprite::m_nAttachment")
+    }
+
+    pub fn try_attachment(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attachment(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_attachment(value), "CSprite::m_nAttachment");
+    }
+
+    pub fn try_set_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSprite::m_flSpriteFramerate`.
-    pub fn sprite_framerate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn sprite_framerate(&self) -> f32 {
+        crate::schema::expect_access(self.try_sprite_framerate(), "CSprite::m_flSpriteFramerate")
+    }
+
+    pub fn try_sprite_framerate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPRITE_FRAMERATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_sprite_framerate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sprite_framerate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_sprite_framerate(value), "CSprite::m_flSpriteFramerate");
+    }
+
+    pub fn try_set_sprite_framerate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPRITE_FRAMERATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flFrame`.
-    pub fn frame(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn frame(&self) -> f32 {
+        crate::schema::expect_access(self.try_frame(), "CSprite::m_flFrame")
+    }
+
+    pub fn try_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_frame(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_frame(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_frame(value), "CSprite::m_flFrame");
+    }
+
+    pub fn try_set_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flDieTime`.
-    pub fn die_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn die_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_die_time(), "CSprite::m_flDieTime")
+    }
+
+    pub fn try_die_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_die_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_die_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_die_time(value), "CSprite::m_flDieTime");
+    }
+
+    pub fn try_set_die_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_nBrightness`.
-    pub fn brightness(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness(&self) -> u32 {
+        crate::schema::expect_access(self.try_brightness(), "CSprite::m_nBrightness")
+    }
+
+    pub fn try_brightness(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_BRIGHTNESS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_brightness(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_brightness(value), "CSprite::m_nBrightness");
+    }
+
+    pub fn try_set_brightness(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BRIGHTNESS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSprite::m_flBrightnessDuration`.
-    pub fn brightness_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness_duration(), "CSprite::m_flBrightnessDuration")
+    }
+
+    pub fn try_brightness_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness_duration(value), "CSprite::m_flBrightnessDuration");
+    }
+
+    pub fn try_set_brightness_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flSpriteScale`.
-    pub fn sprite_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn sprite_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_sprite_scale(), "CSprite::m_flSpriteScale")
+    }
+
+    pub fn try_sprite_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPRITE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_sprite_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sprite_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_sprite_scale(value), "CSprite::m_flSpriteScale");
+    }
+
+    pub fn try_set_sprite_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPRITE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flScaleDuration`.
-    pub fn scale_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn scale_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_scale_duration(), "CSprite::m_flScaleDuration")
+    }
+
+    pub fn try_scale_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_scale_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scale_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_scale_duration(value), "CSprite::m_flScaleDuration");
+    }
+
+    pub fn try_set_scale_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_bWorldSpaceScale`.
-    pub fn world_space_scale(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn world_space_scale(&self) -> bool {
+        crate::schema::expect_access(self.try_world_space_scale(), "CSprite::m_bWorldSpaceScale")
+    }
+
+    pub fn try_world_space_scale(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WORLD_SPACE_SCALE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_world_space_scale(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_space_scale(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_world_space_scale(value), "CSprite::m_bWorldSpaceScale");
+    }
+
+    pub fn try_set_world_space_scale(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WORLD_SPACE_SCALE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flGlowProxySize`.
-    pub fn glow_proxy_size(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn glow_proxy_size(&self) -> f32 {
+        crate::schema::expect_access(self.try_glow_proxy_size(), "CSprite::m_flGlowProxySize")
+    }
+
+    pub fn try_glow_proxy_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLOW_PROXY_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_glow_proxy_size(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glow_proxy_size(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_glow_proxy_size(value), "CSprite::m_flGlowProxySize");
+    }
+
+    pub fn try_set_glow_proxy_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLOW_PROXY_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flHDRColorScale`.
-    pub fn hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hdr_color_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_hdr_color_scale(), "CSprite::m_flHDRColorScale")
+    }
+
+    pub fn try_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hdr_color_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hdr_color_scale(value), "CSprite::m_flHDRColorScale");
+    }
+
+    pub fn try_set_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flLastTime`.
-    pub fn last_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_time(), "CSprite::m_flLastTime")
+    }
+
+    pub fn try_last_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_time(value), "CSprite::m_flLastTime");
+    }
+
+    pub fn try_set_last_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flMaxFrame`.
-    pub fn max_frame(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_frame(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_frame(), "CSprite::m_flMaxFrame")
+    }
+
+    pub fn try_max_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_frame(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_frame(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_frame(value), "CSprite::m_flMaxFrame");
+    }
+
+    pub fn try_set_max_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flStartScale`.
-    pub fn start_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_scale(), "CSprite::m_flStartScale")
+    }
+
+    pub fn try_start_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_scale(value), "CSprite::m_flStartScale");
+    }
+
+    pub fn try_set_start_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flDestScale`.
-    pub fn dest_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dest_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_dest_scale(), "CSprite::m_flDestScale")
+    }
+
+    pub fn try_dest_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEST_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dest_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dest_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dest_scale(value), "CSprite::m_flDestScale");
+    }
+
+    pub fn try_set_dest_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEST_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flScaleTimeStart`.
-    pub fn scale_time_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn scale_time_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_scale_time_start(), "CSprite::m_flScaleTimeStart")
+    }
+
+    pub fn try_scale_time_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE_TIME_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_scale_time_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scale_time_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_scale_time_start(value), "CSprite::m_flScaleTimeStart");
+    }
+
+    pub fn try_set_scale_time_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE_TIME_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_nStartBrightness`.
-    pub fn start_brightness(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_brightness(&self) -> i32 {
+        crate::schema::expect_access(self.try_start_brightness(), "CSprite::m_nStartBrightness")
+    }
+
+    pub fn try_start_brightness(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_START_BRIGHTNESS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_start_brightness(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_brightness(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_start_brightness(value), "CSprite::m_nStartBrightness");
+    }
+
+    pub fn try_set_start_brightness(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_START_BRIGHTNESS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_nDestBrightness`.
-    pub fn dest_brightness(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn dest_brightness(&self) -> i32 {
+        crate::schema::expect_access(self.try_dest_brightness(), "CSprite::m_nDestBrightness")
+    }
+
+    pub fn try_dest_brightness(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DEST_BRIGHTNESS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_dest_brightness(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dest_brightness(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_dest_brightness(value), "CSprite::m_nDestBrightness");
+    }
+
+    pub fn try_set_dest_brightness(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DEST_BRIGHTNESS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flBrightnessTimeStart`.
-    pub fn brightness_time_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness_time_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness_time_start(), "CSprite::m_flBrightnessTimeStart")
+    }
+
+    pub fn try_brightness_time_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_TIME_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness_time_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness_time_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness_time_start(value), "CSprite::m_flBrightnessTimeStart");
+    }
+
+    pub fn try_set_brightness_time_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_TIME_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_nSpriteWidth`.
-    pub fn sprite_width(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn sprite_width(&self) -> i32 {
+        crate::schema::expect_access(self.try_sprite_width(), "CSprite::m_nSpriteWidth")
+    }
+
+    pub fn try_sprite_width(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPRITE_WIDTH;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_sprite_width(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sprite_width(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_sprite_width(value), "CSprite::m_nSpriteWidth");
+    }
+
+    pub fn try_set_sprite_width(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPRITE_WIDTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_nSpriteHeight`.
-    pub fn sprite_height(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn sprite_height(&self) -> i32 {
+        crate::schema::expect_access(self.try_sprite_height(), "CSprite::m_nSpriteHeight")
+    }
+
+    pub fn try_sprite_height(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPRITE_HEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_sprite_height(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sprite_height(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_sprite_height(value), "CSprite::m_nSpriteHeight");
+    }
+
+    pub fn try_set_sprite_height(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPRITE_HEIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSprite::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CSprite::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CSprite::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }

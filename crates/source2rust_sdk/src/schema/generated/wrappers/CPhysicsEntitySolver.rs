@@ -34,9 +34,14 @@ impl CPhysicsEntitySolver {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_moving_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_moving_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_moving_entity(value), "CPhysicsEntitySolver::m_hMovingEntity");
+    }
+
+    pub fn try_set_moving_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MOVING_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPhysicsEntitySolver::m_hPhysicsBlocker`.
@@ -45,29 +50,54 @@ impl CPhysicsEntitySolver {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_physics_blocker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_physics_blocker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_physics_blocker(value), "CPhysicsEntitySolver::m_hPhysicsBlocker");
+    }
+
+    pub fn try_set_physics_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PHYSICS_BLOCKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPhysicsEntitySolver::m_separationDuration`.
-    pub fn separation_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn separation_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_separation_duration(), "CPhysicsEntitySolver::m_separationDuration")
+    }
+
+    pub fn try_separation_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SEPARATION_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_separation_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_separation_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_separation_duration(value), "CPhysicsEntitySolver::m_separationDuration");
+    }
+
+    pub fn try_set_separation_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SEPARATION_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysicsEntitySolver::m_cancelTime`.
-    pub fn cancel_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn cancel_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_cancel_time(), "CPhysicsEntitySolver::m_cancelTime")
+    }
+
+    pub fn try_cancel_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::CANCEL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_cancel_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cancel_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_cancel_time(value), "CPhysicsEntitySolver::m_cancelTime");
+    }
+
+    pub fn try_set_cancel_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::CANCEL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

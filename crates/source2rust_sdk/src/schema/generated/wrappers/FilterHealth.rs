@@ -29,34 +29,64 @@ impl FilterHealth {
     }
 
     /// `FilterHealth::m_bAdrenalineActive`.
-    pub fn adrenaline_active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn adrenaline_active(&self) -> bool {
+        crate::schema::expect_access(self.try_adrenaline_active(), "FilterHealth::m_bAdrenalineActive")
+    }
+
+    pub fn try_adrenaline_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ADRENALINE_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_adrenaline_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_adrenaline_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_adrenaline_active(value), "FilterHealth::m_bAdrenalineActive");
+    }
+
+    pub fn try_set_adrenaline_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ADRENALINE_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `FilterHealth::m_iHealthMin`.
-    pub fn health_min(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn health_min(&self) -> i32 {
+        crate::schema::expect_access(self.try_health_min(), "FilterHealth::m_iHealthMin")
+    }
+
+    pub fn try_health_min(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HEALTH_MIN;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_health_min(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_health_min(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_health_min(value), "FilterHealth::m_iHealthMin");
+    }
+
+    pub fn try_set_health_min(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HEALTH_MIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `FilterHealth::m_iHealthMax`.
-    pub fn health_max(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn health_max(&self) -> i32 {
+        crate::schema::expect_access(self.try_health_max(), "FilterHealth::m_iHealthMax")
+    }
+
+    pub fn try_health_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HEALTH_MAX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_health_max(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_health_max(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_health_max(value), "FilterHealth::m_iHealthMax");
+    }
+
+    pub fn try_set_health_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HEALTH_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }

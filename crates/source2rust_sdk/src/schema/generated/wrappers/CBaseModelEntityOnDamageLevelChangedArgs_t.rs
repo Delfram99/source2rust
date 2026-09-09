@@ -24,45 +24,85 @@ impl CBaseModelEntityOnDamageLevelChangedArgs_t {
     }
 
     /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nHitGroup`.
-    pub fn hit_group(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn hit_group(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_hit_group(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nHitGroup")
+    }
+
+    pub fn try_hit_group(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hit_group(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hit_group(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_hit_group(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nHitGroup");
+    }
+
+    pub fn try_set_hit_group(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevel`.
-    pub fn damage_level(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_level(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_level(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevel")
+    }
+
+    pub fn try_damage_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_level(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_level(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevel");
+    }
+
+    pub fn try_set_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevelsRemaining`.
-    pub fn damage_levels_remaining(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_levels_remaining(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_levels_remaining(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevelsRemaining")
+    }
+
+    pub fn try_damage_levels_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVELS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_levels_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_levels_remaining(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_levels_remaining(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevelsRemaining");
+    }
+
+    pub fn try_set_damage_levels_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVELS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nPrevDamageLevel`.
-    pub fn prev_damage_level(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn prev_damage_level(&self) -> i32 {
+        crate::schema::expect_access(self.try_prev_damage_level(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nPrevDamageLevel")
+    }
+
+    pub fn try_prev_damage_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PREV_DAMAGE_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_prev_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev_damage_level(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_prev_damage_level(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nPrevDamageLevel");
+    }
+
+    pub fn try_set_prev_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREV_DAMAGE_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }

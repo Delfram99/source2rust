@@ -24,23 +24,43 @@ impl EntityRenderAttribute_t {
     }
 
     /// `EntityRenderAttribute_t::m_ID`.
-    pub fn id(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn id(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_id(), "EntityRenderAttribute_t::m_ID")
+    }
+
+    pub fn try_id(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::ID;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_id(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_id(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_id(value), "EntityRenderAttribute_t::m_ID");
+    }
+
+    pub fn try_set_id(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `EntityRenderAttribute_t::m_Values`.
-    pub fn values(&self) -> Result<crate::schema::Vector4D, crate::ApiError> {
+    #[track_caller]
+    pub fn values(&self) -> crate::schema::Vector4D {
+        crate::schema::expect_access(self.try_values(), "EntityRenderAttribute_t::m_Values")
+    }
+
+    pub fn try_values(&self) -> Result<crate::schema::Vector4D, crate::ApiError> {
         let field = &fields::VALUES;
         <crate::schema::Vector4D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_values(&self, value: crate::schema::Vector4D) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_values(&self, value: crate::schema::Vector4D) {
+        crate::schema::expect_access(self.try_set_values(value), "EntityRenderAttribute_t::m_Values");
+    }
+
+    pub fn try_set_values(&self, value: crate::schema::Vector4D) -> Result<(), crate::ApiError> {
         let field = &fields::VALUES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

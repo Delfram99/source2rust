@@ -29,23 +29,43 @@ impl CLogicCompare {
     }
 
     /// `CLogicCompare::m_flInValue`.
-    pub fn in_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn in_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_in_value(), "CLogicCompare::m_flInValue")
+    }
+
+    pub fn try_in_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_in_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_in_value(value), "CLogicCompare::m_flInValue");
+    }
+
+    pub fn try_set_in_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicCompare::m_flCompareValue`.
-    pub fn compare_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn compare_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_compare_value(), "CLogicCompare::m_flCompareValue")
+    }
+
+    pub fn try_compare_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_COMPARE_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_compare_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_compare_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_compare_value(value), "CLogicCompare::m_flCompareValue");
+    }
+
+    pub fn try_set_compare_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_COMPARE_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }

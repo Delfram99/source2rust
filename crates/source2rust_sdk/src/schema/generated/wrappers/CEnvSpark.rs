@@ -29,45 +29,85 @@ impl CEnvSpark {
     }
 
     /// `CEnvSpark::m_flDelay`.
-    pub fn delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_delay(), "CEnvSpark::m_flDelay")
+    }
+
+    pub fn try_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_delay(value), "CEnvSpark::m_flDelay");
+    }
+
+    pub fn try_set_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvSpark::m_nMagnitude`.
-    pub fn magnitude(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn magnitude(&self) -> i32 {
+        crate::schema::expect_access(self.try_magnitude(), "CEnvSpark::m_nMagnitude")
+    }
+
+    pub fn try_magnitude(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_magnitude(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_magnitude(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_magnitude(value), "CEnvSpark::m_nMagnitude");
+    }
+
+    pub fn try_set_magnitude(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvSpark::m_nTrailLength`.
-    pub fn trail_length(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn trail_length(&self) -> i32 {
+        crate::schema::expect_access(self.try_trail_length(), "CEnvSpark::m_nTrailLength")
+    }
+
+    pub fn try_trail_length(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRAIL_LENGTH;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_trail_length(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_trail_length(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_trail_length(value), "CEnvSpark::m_nTrailLength");
+    }
+
+    pub fn try_set_trail_length(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRAIL_LENGTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvSpark::m_nType`.
-    pub fn type_(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn type_(&self) -> i32 {
+        crate::schema::expect_access(self.try_type_(), "CEnvSpark::m_nType")
+    }
+
+    pub fn try_type_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_type_(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_type_(value), "CEnvSpark::m_nType");
+    }
+
+    pub fn try_set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }

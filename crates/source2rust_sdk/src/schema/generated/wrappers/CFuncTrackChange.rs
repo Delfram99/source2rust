@@ -34,9 +34,14 @@ impl CFuncTrackChange {
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_track_top(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_track_top(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_track_top(value), "CFuncTrackChange::m_trackTop");
+    }
+
+    pub fn try_set_track_top(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_TOP;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackChange::m_trackBottom`.
@@ -45,9 +50,14 @@ impl CFuncTrackChange {
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_track_bottom(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_track_bottom(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_track_bottom(value), "CFuncTrackChange::m_trackBottom");
+    }
+
+    pub fn try_set_track_bottom(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_BOTTOM;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackChange::m_train`.
@@ -56,73 +66,138 @@ impl CFuncTrackChange {
         super::CFuncTrackTrain::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_train(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_train(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_train(value), "CFuncTrackChange::m_train");
+    }
+
+    pub fn try_set_train(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TRAIN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackChange::m_trackTopName`.
-    pub fn track_top_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn track_top_name(&self) -> String {
+        crate::schema::expect_access(self.try_track_top_name(), "CFuncTrackChange::m_trackTopName")
+    }
+
+    pub fn try_track_top_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TRACK_TOP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_track_top_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_track_top_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_track_top_name(value), "CFuncTrackChange::m_trackTopName");
+    }
+
+    pub fn try_set_track_top_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_TOP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackChange::m_trackBottomName`.
-    pub fn track_bottom_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn track_bottom_name(&self) -> String {
+        crate::schema::expect_access(self.try_track_bottom_name(), "CFuncTrackChange::m_trackBottomName")
+    }
+
+    pub fn try_track_bottom_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TRACK_BOTTOM_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_track_bottom_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_track_bottom_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_track_bottom_name(value), "CFuncTrackChange::m_trackBottomName");
+    }
+
+    pub fn try_set_track_bottom_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_BOTTOM_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackChange::m_trainName`.
-    pub fn train_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn train_name(&self) -> String {
+        crate::schema::expect_access(self.try_train_name(), "CFuncTrackChange::m_trainName")
+    }
+
+    pub fn try_train_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TRAIN_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_train_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_train_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_train_name(value), "CFuncTrackChange::m_trainName");
+    }
+
+    pub fn try_set_train_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TRAIN_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrackChange::m_code`.
-    pub fn code(&self) -> Result<crate::schema::enums::TRAIN_CODE, crate::ApiError> {
+    #[track_caller]
+    pub fn code(&self) -> crate::schema::enums::TRAIN_CODE {
+        crate::schema::expect_access(self.try_code(), "CFuncTrackChange::m_code")
+    }
+
+    pub fn try_code(&self) -> Result<crate::schema::enums::TRAIN_CODE, crate::ApiError> {
         let field = &fields::CODE;
         <crate::schema::enums::TRAIN_CODE as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_code(&self, value: crate::schema::enums::TRAIN_CODE) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_code(&self, value: crate::schema::enums::TRAIN_CODE) {
+        crate::schema::expect_access(self.try_set_code(value), "CFuncTrackChange::m_code");
+    }
+
+    pub fn try_set_code(&self, value: crate::schema::enums::TRAIN_CODE) -> Result<(), crate::ApiError> {
         let field = &fields::CODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncTrackChange::m_targetState`.
-    pub fn target_state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn target_state(&self) -> i32 {
+        crate::schema::expect_access(self.try_target_state(), "CFuncTrackChange::m_targetState")
+    }
+
+    pub fn try_target_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::TARGET_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_target_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_state(value), "CFuncTrackChange::m_targetState");
+    }
+
+    pub fn try_set_target_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFuncTrackChange::m_use`.
-    pub fn use_(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_(&self) -> i32 {
+        crate::schema::expect_access(self.try_use_(), "CFuncTrackChange::m_use")
+    }
+
+    pub fn try_use_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::USE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_use_(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_use_(value), "CFuncTrackChange::m_use");
+    }
+
+    pub fn try_set_use_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::USE;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -24,45 +24,85 @@ impl CCSPlayerBase_CameraServices {
     }
 
     /// `CCSPlayerBase_CameraServices::m_iFOV`.
-    pub fn fov(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn fov(&self) -> u32 {
+        crate::schema::expect_access(self.try_fov(), "CCSPlayerBase_CameraServices::m_iFOV")
+    }
+
+    pub fn try_fov(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_FOV;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fov(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fov(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_fov(value), "CCSPlayerBase_CameraServices::m_iFOV");
+    }
+
+    pub fn try_set_fov(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FOV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerBase_CameraServices::m_iFOVStart`.
-    pub fn fov_start(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn fov_start(&self) -> u32 {
+        crate::schema::expect_access(self.try_fov_start(), "CCSPlayerBase_CameraServices::m_iFOVStart")
+    }
+
+    pub fn try_fov_start(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_FOV_START;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fov_start(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fov_start(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_fov_start(value), "CCSPlayerBase_CameraServices::m_iFOVStart");
+    }
+
+    pub fn try_set_fov_start(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FOV_START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerBase_CameraServices::m_flFOVTime`.
-    pub fn fov_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fov_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_fov_time(), "CCSPlayerBase_CameraServices::m_flFOVTime")
+    }
+
+    pub fn try_fov_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOV_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fov_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fov_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fov_time(value), "CCSPlayerBase_CameraServices::m_flFOVTime");
+    }
+
+    pub fn try_set_fov_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOV_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerBase_CameraServices::m_flFOVRate`.
-    pub fn fov_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fov_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_fov_rate(), "CCSPlayerBase_CameraServices::m_flFOVRate")
+    }
+
+    pub fn try_fov_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOV_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fov_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fov_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fov_rate(value), "CCSPlayerBase_CameraServices::m_flFOVRate");
+    }
+
+    pub fn try_set_fov_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOV_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -73,9 +113,14 @@ impl CCSPlayerBase_CameraServices {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_zoom_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_zoom_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_zoom_owner(value), "CCSPlayerBase_CameraServices::m_hZoomOwner");
+    }
+
+    pub fn try_set_zoom_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ZOOM_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerBase_CameraServices::m_hTriggerFogList`.
@@ -90,9 +135,14 @@ impl CCSPlayerBase_CameraServices {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_last_fog_trigger(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_fog_trigger(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_fog_trigger(value), "CCSPlayerBase_CameraServices::m_hLastFogTrigger");
+    }
+
+    pub fn try_set_last_fog_trigger(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_FOG_TRIGGER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPlayer_CameraServices {

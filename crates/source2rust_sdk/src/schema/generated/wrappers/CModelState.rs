@@ -24,18 +24,33 @@ impl CModelState {
     }
 
     /// `CModelState::m_hModel`.
-    pub fn model(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn model(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_model(), "CModelState::m_hModel")
+    }
+
+    pub fn try_model(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MODEL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CModelState::m_ModelName`.
-    pub fn model_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn model_name(&self) -> String {
+        crate::schema::expect_access(self.try_model_name(), "CModelState::m_ModelName")
+    }
+
+    pub fn try_model_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MODEL_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_model_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_model_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_model_name(value), "CModelState::m_ModelName");
+    }
+
+    pub fn try_set_model_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MODEL_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -47,78 +62,148 @@ impl CModelState {
     }
 
     /// `CModelState::m_flRootBoneOffset_x`.
-    pub fn root_bone_offset_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn root_bone_offset_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_root_bone_offset_x(), "CModelState::m_flRootBoneOffset_x")
+    }
+
+    pub fn try_root_bone_offset_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_root_bone_offset_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_root_bone_offset_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_root_bone_offset_x(value), "CModelState::m_flRootBoneOffset_x");
+    }
+
+    pub fn try_set_root_bone_offset_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CModelState::m_flRootBoneOffset_y`.
-    pub fn root_bone_offset_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn root_bone_offset_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_root_bone_offset_y(), "CModelState::m_flRootBoneOffset_y")
+    }
+
+    pub fn try_root_bone_offset_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_root_bone_offset_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_root_bone_offset_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_root_bone_offset_y(value), "CModelState::m_flRootBoneOffset_y");
+    }
+
+    pub fn try_set_root_bone_offset_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CModelState::m_flRootBoneOffset_z`.
-    pub fn root_bone_offset_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn root_bone_offset_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_root_bone_offset_z(), "CModelState::m_flRootBoneOffset_z")
+    }
+
+    pub fn try_root_bone_offset_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_root_bone_offset_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_root_bone_offset_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_root_bone_offset_z(value), "CModelState::m_flRootBoneOffset_z");
+    }
+
+    pub fn try_set_root_bone_offset_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CModelState::m_nRootBoneOffsetResetSerialNumber`.
-    pub fn root_bone_offset_reset_serial_number(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn root_bone_offset_reset_serial_number(&self) -> u8 {
+        crate::schema::expect_access(self.try_root_bone_offset_reset_serial_number(), "CModelState::m_nRootBoneOffsetResetSerialNumber")
+    }
+
+    pub fn try_root_bone_offset_reset_serial_number(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_ROOT_BONE_OFFSET_RESET_SERIAL_NUMBER;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_root_bone_offset_reset_serial_number(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_root_bone_offset_reset_serial_number(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_root_bone_offset_reset_serial_number(value), "CModelState::m_nRootBoneOffsetResetSerialNumber");
+    }
+
+    pub fn try_set_root_bone_offset_reset_serial_number(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ROOT_BONE_OFFSET_RESET_SERIAL_NUMBER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CModelState::m_bClientClothCreationSuppressed`.
-    pub fn client_cloth_creation_suppressed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn client_cloth_creation_suppressed(&self) -> bool {
+        crate::schema::expect_access(self.try_client_cloth_creation_suppressed(), "CModelState::m_bClientClothCreationSuppressed")
+    }
+
+    pub fn try_client_cloth_creation_suppressed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLIENT_CLOTH_CREATION_SUPPRESSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_client_cloth_creation_suppressed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_client_cloth_creation_suppressed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_client_cloth_creation_suppressed(value), "CModelState::m_bClientClothCreationSuppressed");
+    }
+
+    pub fn try_set_client_cloth_creation_suppressed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLIENT_CLOTH_CREATION_SUPPRESSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CModelState::m_nAnimStateNoInterpSerialNumber`.
-    pub fn anim_state_no_interp_serial_number(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn anim_state_no_interp_serial_number(&self) -> u8 {
+        crate::schema::expect_access(self.try_anim_state_no_interp_serial_number(), "CModelState::m_nAnimStateNoInterpSerialNumber")
+    }
+
+    pub fn try_anim_state_no_interp_serial_number(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_ANIM_STATE_NO_INTERP_SERIAL_NUMBER;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_anim_state_no_interp_serial_number(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_anim_state_no_interp_serial_number(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_anim_state_no_interp_serial_number(value), "CModelState::m_nAnimStateNoInterpSerialNumber");
+    }
+
+    pub fn try_set_anim_state_no_interp_serial_number(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANIM_STATE_NO_INTERP_SERIAL_NUMBER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CModelState::m_MeshGroupMask`.
-    pub fn mesh_group_mask(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn mesh_group_mask(&self) -> u64 {
+        crate::schema::expect_access(self.try_mesh_group_mask(), "CModelState::m_MeshGroupMask")
+    }
+
+    pub fn try_mesh_group_mask(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::MESH_GROUP_MASK;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_mesh_group_mask(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mesh_group_mask(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_mesh_group_mask(value), "CModelState::m_MeshGroupMask");
+    }
+
+    pub fn try_set_mesh_group_mask(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::MESH_GROUP_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -130,34 +215,64 @@ impl CModelState {
     }
 
     /// `CModelState::m_nIdealMotionType`.
-    pub fn ideal_motion_type(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn ideal_motion_type(&self) -> i8 {
+        crate::schema::expect_access(self.try_ideal_motion_type(), "CModelState::m_nIdealMotionType")
+    }
+
+    pub fn try_ideal_motion_type(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_IDEAL_MOTION_TYPE;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ideal_motion_type(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ideal_motion_type(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_ideal_motion_type(value), "CModelState::m_nIdealMotionType");
+    }
+
+    pub fn try_set_ideal_motion_type(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_IDEAL_MOTION_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CModelState::m_nForceLOD`.
-    pub fn force_lod(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn force_lod(&self) -> i8 {
+        crate::schema::expect_access(self.try_force_lod(), "CModelState::m_nForceLOD")
+    }
+
+    pub fn try_force_lod(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_FORCE_LOD;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_force_lod(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_lod(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_force_lod(value), "CModelState::m_nForceLOD");
+    }
+
+    pub fn try_set_force_lod(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCE_LOD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CModelState::m_nClothUpdateFlags`.
-    pub fn cloth_update_flags(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn cloth_update_flags(&self) -> i8 {
+        crate::schema::expect_access(self.try_cloth_update_flags(), "CModelState::m_nClothUpdateFlags")
+    }
+
+    pub fn try_cloth_update_flags(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_CLOTH_UPDATE_FLAGS;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_cloth_update_flags(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cloth_update_flags(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_cloth_update_flags(value), "CModelState::m_nClothUpdateFlags");
+    }
+
+    pub fn try_set_cloth_update_flags(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_CLOTH_UPDATE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

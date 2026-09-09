@@ -41,9 +41,14 @@ impl CDestructiblePartsComponent {
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owner(value), "CDestructiblePartsComponent::m_hOwner");
+    }
+
+    pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CDestructiblePartsComponent::m_pAnimGraphDestructibleGraphController`.

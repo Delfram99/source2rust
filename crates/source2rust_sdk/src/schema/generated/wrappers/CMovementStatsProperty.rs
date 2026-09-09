@@ -24,12 +24,22 @@ impl CMovementStatsProperty {
     }
 
     /// `CMovementStatsProperty::m_nUseCounter`.
-    pub fn use_counter(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_counter(&self) -> i32 {
+        crate::schema::expect_access(self.try_use_counter(), "CMovementStatsProperty::m_nUseCounter")
+    }
+
+    pub fn try_use_counter(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_USE_COUNTER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_use_counter(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_counter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_use_counter(value), "CMovementStatsProperty::m_nUseCounter");
+    }
+
+    pub fn try_set_use_counter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_USE_COUNTER;
         self.object().set_int(field.class, field.field, value, true)
     }

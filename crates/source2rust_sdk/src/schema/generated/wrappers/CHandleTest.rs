@@ -34,18 +34,33 @@ impl CHandleTest {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_handle(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_handle(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_handle(value), "CHandleTest::m_Handle");
+    }
+
+    pub fn try_set_handle(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::HANDLE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CHandleTest::m_bSendHandle`.
-    pub fn send_handle(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn send_handle(&self) -> bool {
+        crate::schema::expect_access(self.try_send_handle(), "CHandleTest::m_bSendHandle")
+    }
+
+    pub fn try_send_handle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SEND_HANDLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_send_handle(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_send_handle(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_send_handle(value), "CHandleTest::m_bSendHandle");
+    }
+
+    pub fn try_set_send_handle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SEND_HANDLE;
         self.object().set_bool(field.class, field.field, value, true)
     }

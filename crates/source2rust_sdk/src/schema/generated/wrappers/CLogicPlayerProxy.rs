@@ -52,9 +52,14 @@ impl CLogicPlayerProxy {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_player(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_player(value), "CLogicPlayerProxy::m_hPlayer");
+    }
+
+    pub fn try_set_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CLogicalEntity {

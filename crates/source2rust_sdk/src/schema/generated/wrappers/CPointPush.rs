@@ -29,67 +29,127 @@ impl CPointPush {
     }
 
     /// `CPointPush::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CPointPush::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CPointPush::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointPush::m_flMagnitude`.
-    pub fn magnitude(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn magnitude(&self) -> f32 {
+        crate::schema::expect_access(self.try_magnitude(), "CPointPush::m_flMagnitude")
+    }
+
+    pub fn try_magnitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_magnitude(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_magnitude(value), "CPointPush::m_flMagnitude");
+    }
+
+    pub fn try_set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointPush::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CPointPush::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CPointPush::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointPush::m_flInnerRadius`.
-    pub fn inner_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_inner_radius(), "CPointPush::m_flInnerRadius")
+    }
+
+    pub fn try_inner_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_inner_radius(value), "CPointPush::m_flInnerRadius");
+    }
+
+    pub fn try_set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointPush::m_flConeOfInfluence`.
-    pub fn cone_of_influence(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn cone_of_influence(&self) -> f32 {
+        crate::schema::expect_access(self.try_cone_of_influence(), "CPointPush::m_flConeOfInfluence")
+    }
+
+    pub fn try_cone_of_influence(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CONE_OF_INFLUENCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_cone_of_influence(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cone_of_influence(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_cone_of_influence(value), "CPointPush::m_flConeOfInfluence");
+    }
+
+    pub fn try_set_cone_of_influence(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CONE_OF_INFLUENCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointPush::m_iszFilterName`.
-    pub fn filter_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_name(&self) -> String {
+        crate::schema::expect_access(self.try_filter_name(), "CPointPush::m_iszFilterName")
+    }
+
+    pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_filter_name(value), "CPointPush::m_iszFilterName");
+    }
+
+    pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -100,9 +160,14 @@ impl CPointPush {
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_filter(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_filter(value), "CPointPush::m_hFilter");
+    }
+
+    pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPointEntity {

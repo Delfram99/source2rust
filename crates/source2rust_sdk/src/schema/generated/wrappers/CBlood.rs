@@ -29,45 +29,85 @@ impl CBlood {
     }
 
     /// `CBlood::m_vecSprayAngles`.
-    pub fn spray_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn spray_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_spray_angles(), "CBlood::m_vecSprayAngles")
+    }
+
+    pub fn try_spray_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_SPRAY_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_spray_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spray_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_spray_angles(value), "CBlood::m_vecSprayAngles");
+    }
+
+    pub fn try_set_spray_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPRAY_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBlood::m_vecSprayDir`.
-    pub fn spray_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn spray_dir(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_spray_dir(), "CBlood::m_vecSprayDir")
+    }
+
+    pub fn try_spray_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SPRAY_DIR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_spray_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spray_dir(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_spray_dir(value), "CBlood::m_vecSprayDir");
+    }
+
+    pub fn try_set_spray_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPRAY_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBlood::m_flAmount`.
-    pub fn amount(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn amount(&self) -> f32 {
+        crate::schema::expect_access(self.try_amount(), "CBlood::m_flAmount")
+    }
+
+    pub fn try_amount(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AMOUNT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_amount(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_amount(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_amount(value), "CBlood::m_flAmount");
+    }
+
+    pub fn try_set_amount(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AMOUNT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBlood::m_Color`.
-    pub fn color(&self) -> Result<crate::schema::enums::BloodType, crate::ApiError> {
+    #[track_caller]
+    pub fn color(&self) -> crate::schema::enums::BloodType {
+        crate::schema::expect_access(self.try_color(), "CBlood::m_Color")
+    }
+
+    pub fn try_color(&self) -> Result<crate::schema::enums::BloodType, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::enums::BloodType as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color(&self, value: crate::schema::enums::BloodType) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color(&self, value: crate::schema::enums::BloodType) {
+        crate::schema::expect_access(self.try_set_color(value), "CBlood::m_Color");
+    }
+
+    pub fn try_set_color(&self, value: crate::schema::enums::BloodType) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

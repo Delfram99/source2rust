@@ -34,51 +34,96 @@ impl CPointVelocitySensor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_entity(value), "CPointVelocitySensor::m_hTargetEntity");
+    }
+
+    pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointVelocitySensor::m_vecAxis`.
-    pub fn axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_axis(), "CPointVelocitySensor::m_vecAxis")
+    }
+
+    pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_axis(value), "CPointVelocitySensor::m_vecAxis");
+    }
+
+    pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointVelocitySensor::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CPointVelocitySensor::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CPointVelocitySensor::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointVelocitySensor::m_fPrevVelocity`.
-    pub fn prev_velocity(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn prev_velocity(&self) -> f32 {
+        crate::schema::expect_access(self.try_prev_velocity(), "CPointVelocitySensor::m_fPrevVelocity")
+    }
+
+    pub fn try_prev_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_PREV_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_prev_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev_velocity(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_prev_velocity(value), "CPointVelocitySensor::m_fPrevVelocity");
+    }
+
+    pub fn try_set_prev_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_PREV_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointVelocitySensor::m_flAvgInterval`.
-    pub fn avg_interval(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn avg_interval(&self) -> f32 {
+        crate::schema::expect_access(self.try_avg_interval(), "CPointVelocitySensor::m_flAvgInterval")
+    }
+
+    pub fn try_avg_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AVG_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_avg_interval(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_avg_interval(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_avg_interval(value), "CPointVelocitySensor::m_flAvgInterval");
+    }
+
+    pub fn try_set_avg_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AVG_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }

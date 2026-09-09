@@ -29,12 +29,22 @@ impl CSkyboxReference {
     }
 
     /// `CSkyboxReference::m_worldGroupId`.
-    pub fn world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
+    #[track_caller]
+    pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
+        crate::schema::expect_access(self.try_world_group_id(), "CSkyboxReference::m_worldGroupId")
+    }
+
+    pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
+        crate::schema::expect_access(self.try_set_world_group_id(value), "CSkyboxReference::m_worldGroupId");
+    }
+
+    pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -45,9 +55,14 @@ impl CSkyboxReference {
         super::CSkyCamera::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_sky_camera(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sky_camera(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_sky_camera(value), "CSkyboxReference::m_hSkyCamera");
+    }
+
+    pub fn try_set_sky_camera(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SKY_CAMERA;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBaseEntity {

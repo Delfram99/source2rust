@@ -34,18 +34,33 @@ impl CTriggerSoundscape {
         super::CEnvSoundscapeTriggerable::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_soundscape(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_soundscape(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_soundscape(value), "CTriggerSoundscape::m_hSoundscape");
+    }
+
+    pub fn try_set_soundscape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOUNDSCAPE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTriggerSoundscape::m_SoundscapeName`.
-    pub fn soundscape_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn soundscape_name(&self) -> String {
+        crate::schema::expect_access(self.try_soundscape_name(), "CTriggerSoundscape::m_SoundscapeName")
+    }
+
+    pub fn try_soundscape_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_soundscape_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_soundscape_name(value), "CTriggerSoundscape::m_SoundscapeName");
+    }
+
+    pub fn try_set_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

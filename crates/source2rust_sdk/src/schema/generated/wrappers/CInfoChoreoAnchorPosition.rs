@@ -24,67 +24,127 @@ impl CInfoChoreoAnchorPosition {
     }
 
     /// `CInfoChoreoAnchorPosition::m_vOriginLS`.
-    pub fn origin_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn origin_ls(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_origin_ls(), "CInfoChoreoAnchorPosition::m_vOriginLS")
+    }
+
+    pub fn try_origin_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGIN_LS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_origin_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_origin_ls(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_origin_ls(value), "CInfoChoreoAnchorPosition::m_vOriginLS");
+    }
+
+    pub fn try_set_origin_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGIN_LS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInfoChoreoAnchorPosition::m_qAnglesLS`.
-    pub fn q_angles_ls(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
+    #[track_caller]
+    pub fn q_angles_ls(&self) -> crate::schema::Quaternion {
+        crate::schema::expect_access(self.try_q_angles_ls(), "CInfoChoreoAnchorPosition::m_qAnglesLS")
+    }
+
+    pub fn try_q_angles_ls(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_ANGLES_LS;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_q_angles_ls(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_q_angles_ls(&self, value: crate::schema::Quaternion) {
+        crate::schema::expect_access(self.try_set_q_angles_ls(value), "CInfoChoreoAnchorPosition::m_qAnglesLS");
+    }
+
+    pub fn try_set_q_angles_ls(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_ANGLES_LS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInfoChoreoAnchorPosition::m_vExtentsMin`.
-    pub fn extents_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn extents_min(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_extents_min(), "CInfoChoreoAnchorPosition::m_vExtentsMin")
+    }
+
+    pub fn try_extents_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_EXTENTS_MIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_extents_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_extents_min(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_extents_min(value), "CInfoChoreoAnchorPosition::m_vExtentsMin");
+    }
+
+    pub fn try_set_extents_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_EXTENTS_MIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInfoChoreoAnchorPosition::m_vExtentsMax`.
-    pub fn extents_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn extents_max(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_extents_max(), "CInfoChoreoAnchorPosition::m_vExtentsMax")
+    }
+
+    pub fn try_extents_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_EXTENTS_MAX;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_extents_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_extents_max(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_extents_max(value), "CInfoChoreoAnchorPosition::m_vExtentsMax");
+    }
+
+    pub fn try_set_extents_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_EXTENTS_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInfoChoreoAnchorPosition::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CInfoChoreoAnchorPosition::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CInfoChoreoAnchorPosition::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInfoChoreoAnchorPosition::m_bOnlyWarpPosition`.
-    pub fn only_warp_position(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn only_warp_position(&self) -> bool {
+        crate::schema::expect_access(self.try_only_warp_position(), "CInfoChoreoAnchorPosition::m_bOnlyWarpPosition")
+    }
+
+    pub fn try_only_warp_position(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ONLY_WARP_POSITION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_only_warp_position(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_only_warp_position(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_only_warp_position(value), "CInfoChoreoAnchorPosition::m_bOnlyWarpPosition");
+    }
+
+    pub fn try_set_only_warp_position(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ONLY_WARP_POSITION;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -95,18 +155,33 @@ impl CInfoChoreoAnchorPosition {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_parent_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_parent_2(value), "CInfoChoreoAnchorPosition::m_hParent");
+    }
+
+    pub fn try_set_parent_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PARENT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CInfoChoreoAnchorPosition::m_nShapeType`.
-    pub fn shape_type(&self) -> Result<crate::schema::enums::CInfoChoreoLocatorShapeType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn shape_type(&self) -> crate::schema::enums::CInfoChoreoLocatorShapeType_t {
+        crate::schema::expect_access(self.try_shape_type(), "CInfoChoreoAnchorPosition::m_nShapeType")
+    }
+
+    pub fn try_shape_type(&self) -> Result<crate::schema::enums::CInfoChoreoLocatorShapeType_t, crate::ApiError> {
         let field = &fields::N_SHAPE_TYPE;
         <crate::schema::enums::CInfoChoreoLocatorShapeType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_shape_type(&self, value: crate::schema::enums::CInfoChoreoLocatorShapeType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shape_type(&self, value: crate::schema::enums::CInfoChoreoLocatorShapeType_t) {
+        crate::schema::expect_access(self.try_set_shape_type(value), "CInfoChoreoAnchorPosition::m_nShapeType");
+    }
+
+    pub fn try_set_shape_type(&self, value: crate::schema::enums::CInfoChoreoLocatorShapeType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHAPE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

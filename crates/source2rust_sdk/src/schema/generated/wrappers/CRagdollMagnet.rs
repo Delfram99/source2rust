@@ -29,45 +29,85 @@ impl CRagdollMagnet {
     }
 
     /// `CRagdollMagnet::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CRagdollMagnet::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CRagdollMagnet::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CRagdollMagnet::m_radius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CRagdollMagnet::m_radius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CRagdollMagnet::m_radius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollMagnet::m_force`.
-    pub fn force(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force(&self) -> f32 {
+        crate::schema::expect_access(self.try_force(), "CRagdollMagnet::m_force")
+    }
+
+    pub fn try_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force(value), "CRagdollMagnet::m_force");
+    }
+
+    pub fn try_set_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollMagnet::m_axis`.
-    pub fn axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_axis(), "CRagdollMagnet::m_axis")
+    }
+
+    pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_axis(value), "CRagdollMagnet::m_axis");
+    }
+
+    pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

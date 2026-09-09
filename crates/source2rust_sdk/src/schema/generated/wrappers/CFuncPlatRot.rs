@@ -29,23 +29,43 @@ impl CFuncPlatRot {
     }
 
     /// `CFuncPlatRot::m_end`.
-    pub fn end(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn end(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_end(), "CFuncPlatRot::m_end")
+    }
+
+    pub fn try_end(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::END;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_end(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_end(value), "CFuncPlatRot::m_end");
+    }
+
+    pub fn try_set_end(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::END;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncPlatRot::m_start`.
-    pub fn start(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn start(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_start(), "CFuncPlatRot::m_start")
+    }
+
+    pub fn try_start(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::START;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_start(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_start(value), "CFuncPlatRot::m_start");
+    }
+
+    pub fn try_set_start(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

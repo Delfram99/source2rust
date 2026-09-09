@@ -34,9 +34,14 @@ impl CPlayerPing {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_player(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_player(value), "CPlayerPing::m_hPlayer");
+    }
+
+    pub fn try_set_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayerPing::m_hPingedEntity`.
@@ -45,40 +50,75 @@ impl CPlayerPing {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_pinged_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pinged_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pinged_entity(value), "CPlayerPing::m_hPingedEntity");
+    }
+
+    pub fn try_set_pinged_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PINGED_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayerPing::m_iType`.
-    pub fn type_(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn type_(&self) -> i32 {
+        crate::schema::expect_access(self.try_type_(), "CPlayerPing::m_iType")
+    }
+
+    pub fn try_type_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_type_(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_type_(value), "CPlayerPing::m_iType");
+    }
+
+    pub fn try_set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPlayerPing::m_bUrgent`.
-    pub fn urgent(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn urgent(&self) -> bool {
+        crate::schema::expect_access(self.try_urgent(), "CPlayerPing::m_bUrgent")
+    }
+
+    pub fn try_urgent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_URGENT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_urgent(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_urgent(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_urgent(value), "CPlayerPing::m_bUrgent");
+    }
+
+    pub fn try_set_urgent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_URGENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPlayerPing::m_szPlaceName`.
-    pub fn place_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn place_name(&self) -> String {
+        crate::schema::expect_access(self.try_place_name(), "CPlayerPing::m_szPlaceName")
+    }
+
+    pub fn try_place_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_PLACE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_place_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_place_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_place_name(value), "CPlayerPing::m_szPlaceName");
+    }
+
+    pub fn try_set_place_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_PLACE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

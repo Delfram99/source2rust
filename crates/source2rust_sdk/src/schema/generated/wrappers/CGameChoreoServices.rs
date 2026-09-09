@@ -29,9 +29,14 @@ impl CGameChoreoServices {
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owner(value), "CGameChoreoServices::m_hOwner");
+    }
+
+    pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CGameChoreoServices::m_hScriptedSequence`.
@@ -40,18 +45,33 @@ impl CGameChoreoServices {
         super::CScriptedSequence::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_scripted_sequence(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scripted_sequence(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_scripted_sequence(value), "CGameChoreoServices::m_hScriptedSequence");
+    }
+
+    pub fn try_set_scripted_sequence(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SCRIPTED_SEQUENCE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CGameChoreoServices::m_flTimeStartedState`.
-    pub fn time_started_state(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn time_started_state(&self) -> f32 {
+        crate::schema::expect_access(self.try_time_started_state(), "CGameChoreoServices::m_flTimeStartedState")
+    }
+
+    pub fn try_time_started_state(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_STARTED_STATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_time_started_state(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_time_started_state(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_time_started_state(value), "CGameChoreoServices::m_flTimeStartedState");
+    }
+
+    pub fn try_set_time_started_state(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_STARTED_STATE;
         self.object().set_float(field.class, field.field, value, true)
     }

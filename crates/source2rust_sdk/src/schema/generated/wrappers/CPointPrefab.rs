@@ -29,56 +29,106 @@ impl CPointPrefab {
     }
 
     /// `CPointPrefab::m_targetMapName`.
-    pub fn target_map_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target_map_name(&self) -> String {
+        crate::schema::expect_access(self.try_target_map_name(), "CPointPrefab::m_targetMapName")
+    }
+
+    pub fn try_target_map_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_MAP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_map_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target_map_name(value), "CPointPrefab::m_targetMapName");
+    }
+
+    pub fn try_set_target_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_MAP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointPrefab::m_forceWorldGroupID`.
-    pub fn force_world_group_id(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn force_world_group_id(&self) -> String {
+        crate::schema::expect_access(self.try_force_world_group_id(), "CPointPrefab::m_forceWorldGroupID")
+    }
+
+    pub fn try_force_world_group_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::FORCE_WORLD_GROUP_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_force_world_group_id(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_world_group_id(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_force_world_group_id(value), "CPointPrefab::m_forceWorldGroupID");
+    }
+
+    pub fn try_set_force_world_group_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_WORLD_GROUP_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointPrefab::m_associatedRelayTargetName`.
-    pub fn associated_relay_target_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn associated_relay_target_name(&self) -> String {
+        crate::schema::expect_access(self.try_associated_relay_target_name(), "CPointPrefab::m_associatedRelayTargetName")
+    }
+
+    pub fn try_associated_relay_target_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ASSOCIATED_RELAY_TARGET_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_associated_relay_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_associated_relay_target_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_associated_relay_target_name(value), "CPointPrefab::m_associatedRelayTargetName");
+    }
+
+    pub fn try_set_associated_relay_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ASSOCIATED_RELAY_TARGET_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointPrefab::m_fixupNames`.
-    pub fn fixup_names(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fixup_names(&self) -> bool {
+        crate::schema::expect_access(self.try_fixup_names(), "CPointPrefab::m_fixupNames")
+    }
+
+    pub fn try_fixup_names(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::FIXUP_NAMES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fixup_names(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fixup_names(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fixup_names(value), "CPointPrefab::m_fixupNames");
+    }
+
+    pub fn try_set_fixup_names(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::FIXUP_NAMES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointPrefab::m_bLoadDynamic`.
-    pub fn load_dynamic(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn load_dynamic(&self) -> bool {
+        crate::schema::expect_access(self.try_load_dynamic(), "CPointPrefab::m_bLoadDynamic")
+    }
+
+    pub fn try_load_dynamic(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOAD_DYNAMIC;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_load_dynamic(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_load_dynamic(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_load_dynamic(value), "CPointPrefab::m_bLoadDynamic");
+    }
+
+    pub fn try_set_load_dynamic(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOAD_DYNAMIC;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -89,9 +139,14 @@ impl CPointPrefab {
         super::CPointPrefab::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_associated_relay_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_associated_relay_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_associated_relay_entity(value), "CPointPrefab::m_associatedRelayEntity");
+    }
+
+    pub fn try_set_associated_relay_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ASSOCIATED_RELAY_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointPrefab::m_ProceduralRelaySources`.

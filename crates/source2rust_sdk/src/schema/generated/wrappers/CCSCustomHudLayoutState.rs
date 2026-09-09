@@ -24,23 +24,43 @@ impl CCSCustomHudLayoutState {
     }
 
     /// `CCSCustomHudLayoutState::m_playerSlot`.
-    pub fn player_slot(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn player_slot(&self) -> i32 {
+        crate::schema::expect_access(self.try_player_slot(), "CCSCustomHudLayoutState::m_playerSlot")
+    }
+
+    pub fn try_player_slot(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PLAYER_SLOT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_player_slot(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_slot(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_player_slot(value), "CCSCustomHudLayoutState::m_playerSlot");
+    }
+
+    pub fn try_set_player_slot(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_SLOT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSCustomHudLayoutState::m_bInputCaptureEnabled`.
-    pub fn input_capture_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn input_capture_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_input_capture_enabled(), "CCSCustomHudLayoutState::m_bInputCaptureEnabled")
+    }
+
+    pub fn try_input_capture_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INPUT_CAPTURE_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_input_capture_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_input_capture_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_input_capture_enabled(value), "CCSCustomHudLayoutState::m_bInputCaptureEnabled");
+    }
+
+    pub fn try_set_input_capture_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INPUT_CAPTURE_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

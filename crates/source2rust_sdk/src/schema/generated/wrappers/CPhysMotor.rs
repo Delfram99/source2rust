@@ -29,23 +29,43 @@ impl CPhysMotor {
     }
 
     /// `CPhysMotor::m_nameAttach`.
-    pub fn name_attach(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_attach(&self) -> String {
+        crate::schema::expect_access(self.try_name_attach(), "CPhysMotor::m_nameAttach")
+    }
+
+    pub fn try_name_attach(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_attach(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_attach(value), "CPhysMotor::m_nameAttach");
+    }
+
+    pub fn try_set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysMotor::m_nameAnchor`.
-    pub fn name_anchor(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name_anchor(&self) -> String {
+        crate::schema::expect_access(self.try_name_anchor(), "CPhysMotor::m_nameAnchor")
+    }
+
+    pub fn try_name_anchor(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ANCHOR;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name_anchor(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name_anchor(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name_anchor(value), "CPhysMotor::m_nameAnchor");
+    }
+
+    pub fn try_set_name_anchor(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ANCHOR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -56,9 +76,14 @@ impl CPhysMotor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attached_object(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attached_object(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attached_object(value), "CPhysMotor::m_hAttachedObject");
+    }
+
+    pub fn try_set_attached_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACHED_OBJECT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_hAnchorObject`.
@@ -67,95 +92,180 @@ impl CPhysMotor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_anchor_object(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_anchor_object(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_anchor_object(value), "CPhysMotor::m_hAnchorObject");
+    }
+
+    pub fn try_set_anchor_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ANCHOR_OBJECT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_spinUp`.
-    pub fn spin_up(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn spin_up(&self) -> f32 {
+        crate::schema::expect_access(self.try_spin_up(), "CPhysMotor::m_spinUp")
+    }
+
+    pub fn try_spin_up(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPIN_UP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_spin_up(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spin_up(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_spin_up(value), "CPhysMotor::m_spinUp");
+    }
+
+    pub fn try_set_spin_up(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPIN_UP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_spinDown`.
-    pub fn spin_down(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn spin_down(&self) -> f32 {
+        crate::schema::expect_access(self.try_spin_down(), "CPhysMotor::m_spinDown")
+    }
+
+    pub fn try_spin_down(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPIN_DOWN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_spin_down(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spin_down(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_spin_down(value), "CPhysMotor::m_spinDown");
+    }
+
+    pub fn try_set_spin_down(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPIN_DOWN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_flMotorFriction`.
-    pub fn motor_friction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn motor_friction(&self) -> f32 {
+        crate::schema::expect_access(self.try_motor_friction(), "CPhysMotor::m_flMotorFriction")
+    }
+
+    pub fn try_motor_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_motor_friction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_motor_friction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_motor_friction(value), "CPhysMotor::m_flMotorFriction");
+    }
+
+    pub fn try_set_motor_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_additionalAcceleration`.
-    pub fn additional_acceleration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn additional_acceleration(&self) -> f32 {
+        crate::schema::expect_access(self.try_additional_acceleration(), "CPhysMotor::m_additionalAcceleration")
+    }
+
+    pub fn try_additional_acceleration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ADDITIONAL_ACCELERATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_additional_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_additional_acceleration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_additional_acceleration(value), "CPhysMotor::m_additionalAcceleration");
+    }
+
+    pub fn try_set_additional_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ADDITIONAL_ACCELERATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_angularAcceleration`.
-    pub fn angular_acceleration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_acceleration(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_acceleration(), "CPhysMotor::m_angularAcceleration")
+    }
+
+    pub fn try_angular_acceleration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_ACCELERATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_acceleration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_acceleration(value), "CPhysMotor::m_angularAcceleration");
+    }
+
+    pub fn try_set_angular_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_ACCELERATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_flTorqueScale`.
-    pub fn torque_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn torque_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_torque_scale(), "CPhysMotor::m_flTorqueScale")
+    }
+
+    pub fn try_torque_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TORQUE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_torque_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_torque_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_torque_scale(value), "CPhysMotor::m_flTorqueScale");
+    }
+
+    pub fn try_set_torque_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TORQUE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_flTargetSpeed`.
-    pub fn target_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn target_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_target_speed(), "CPhysMotor::m_flTargetSpeed")
+    }
+
+    pub fn try_target_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_target_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_target_speed(value), "CPhysMotor::m_flTargetSpeed");
+    }
+
+    pub fn try_set_target_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysMotor::m_flSpeedWhenSpinUpOrSpinDownStarted`.
-    pub fn speed_when_spin_up_or_spin_down_started(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed_when_spin_up_or_spin_down_started(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed_when_spin_up_or_spin_down_started(), "CPhysMotor::m_flSpeedWhenSpinUpOrSpinDownStarted")
+    }
+
+    pub fn try_speed_when_spin_up_or_spin_down_started(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED_WHEN_SPIN_UP_OR_SPIN_DOWN_STARTED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed_when_spin_up_or_spin_down_started(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed_when_spin_up_or_spin_down_started(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed_when_spin_up_or_spin_down_started(value), "CPhysMotor::m_flSpeedWhenSpinUpOrSpinDownStarted");
+    }
+
+    pub fn try_set_speed_when_spin_up_or_spin_down_started(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED_WHEN_SPIN_UP_OR_SPIN_DOWN_STARTED;
         self.object().set_float(field.class, field.field, value, true)
     }

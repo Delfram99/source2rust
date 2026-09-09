@@ -29,12 +29,22 @@ impl CFilterMassGreater {
     }
 
     /// `CFilterMassGreater::m_fFilterMass`.
-    pub fn filter_mass(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_mass(&self) -> f32 {
+        crate::schema::expect_access(self.try_filter_mass(), "CFilterMassGreater::m_fFilterMass")
+    }
+
+    pub fn try_filter_mass(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_FILTER_MASS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_filter_mass(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_mass(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_filter_mass(value), "CFilterMassGreater::m_fFilterMass");
+    }
+
+    pub fn try_set_filter_mass(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_FILTER_MASS;
         self.object().set_float(field.class, field.field, value, true)
     }

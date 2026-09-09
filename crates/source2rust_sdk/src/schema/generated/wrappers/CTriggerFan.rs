@@ -29,56 +29,106 @@ impl CTriggerFan {
     }
 
     /// `CTriggerFan::m_vFanOriginOffset`.
-    pub fn fan_origin_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn fan_origin_offset(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_fan_origin_offset(), "CTriggerFan::m_vFanOriginOffset")
+    }
+
+    pub fn try_fan_origin_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_OFFSET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fan_origin_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fan_origin_offset(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_fan_origin_offset(value), "CTriggerFan::m_vFanOriginOffset");
+    }
+
+    pub fn try_set_fan_origin_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_OFFSET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerFan::m_vDirection`.
-    pub fn direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn direction(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_direction(), "CTriggerFan::m_vDirection")
+    }
+
+    pub fn try_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_direction(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_direction(value), "CTriggerFan::m_vDirection");
+    }
+
+    pub fn try_set_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerFan::m_bPushTowardsInfoTarget`.
-    pub fn push_towards_info_target(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn push_towards_info_target(&self) -> bool {
+        crate::schema::expect_access(self.try_push_towards_info_target(), "CTriggerFan::m_bPushTowardsInfoTarget")
+    }
+
+    pub fn try_push_towards_info_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PUSH_TOWARDS_INFO_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_push_towards_info_target(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_push_towards_info_target(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_push_towards_info_target(value), "CTriggerFan::m_bPushTowardsInfoTarget");
+    }
+
+    pub fn try_set_push_towards_info_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PUSH_TOWARDS_INFO_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_bPushAwayFromInfoTarget`.
-    pub fn push_away_from_info_target(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn push_away_from_info_target(&self) -> bool {
+        crate::schema::expect_access(self.try_push_away_from_info_target(), "CTriggerFan::m_bPushAwayFromInfoTarget")
+    }
+
+    pub fn try_push_away_from_info_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PUSH_AWAY_FROM_INFO_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_push_away_from_info_target(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_push_away_from_info_target(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_push_away_from_info_target(value), "CTriggerFan::m_bPushAwayFromInfoTarget");
+    }
+
+    pub fn try_set_push_away_from_info_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PUSH_AWAY_FROM_INFO_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_qNoiseDelta`.
-    pub fn q_noise_delta(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
+    #[track_caller]
+    pub fn q_noise_delta(&self) -> crate::schema::Quaternion {
+        crate::schema::expect_access(self.try_q_noise_delta(), "CTriggerFan::m_qNoiseDelta")
+    }
+
+    pub fn try_q_noise_delta(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_NOISE_DELTA;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_q_noise_delta(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_q_noise_delta(&self, value: crate::schema::Quaternion) {
+        crate::schema::expect_access(self.try_set_q_noise_delta(value), "CTriggerFan::m_qNoiseDelta");
+    }
+
+    pub fn try_set_q_noise_delta(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_NOISE_DELTA;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -89,29 +139,54 @@ impl CTriggerFan {
         super::CInfoFan::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_info_fan(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_info_fan(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_info_fan(value), "CTriggerFan::m_hInfoFan");
+    }
+
+    pub fn try_set_info_fan(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INFO_FAN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_flForce`.
-    pub fn force(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force(&self) -> f32 {
+        crate::schema::expect_access(self.try_force(), "CTriggerFan::m_flForce")
+    }
+
+    pub fn try_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force(value), "CTriggerFan::m_flForce");
+    }
+
+    pub fn try_set_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_bFalloff`.
-    pub fn falloff(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn falloff(&self) -> bool {
+        crate::schema::expect_access(self.try_falloff(), "CTriggerFan::m_bFalloff")
+    }
+
+    pub fn try_falloff(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FALLOFF;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_falloff(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_falloff(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_falloff(value), "CTriggerFan::m_bFalloff");
+    }
+
+    pub fn try_set_falloff(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FALLOFF;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -123,177 +198,337 @@ impl CTriggerFan {
     }
 
     /// `CTriggerFan::m_vFanOriginWS`.
-    pub fn fan_origin_ws(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn fan_origin_ws(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_fan_origin_ws(), "CTriggerFan::m_vFanOriginWS")
+    }
+
+    pub fn try_fan_origin_ws(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_WS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fan_origin_ws(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fan_origin_ws(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_fan_origin_ws(value), "CTriggerFan::m_vFanOriginWS");
+    }
+
+    pub fn try_set_fan_origin_ws(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_WS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerFan::m_vFanOriginLS`.
-    pub fn fan_origin_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn fan_origin_ls(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_fan_origin_ls(), "CTriggerFan::m_vFanOriginLS")
+    }
+
+    pub fn try_fan_origin_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_LS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fan_origin_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fan_origin_ls(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_fan_origin_ls(value), "CTriggerFan::m_vFanOriginLS");
+    }
+
+    pub fn try_set_fan_origin_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_LS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerFan::m_vFanEndLS`.
-    pub fn fan_end_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn fan_end_ls(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_fan_end_ls(), "CTriggerFan::m_vFanEndLS")
+    }
+
+    pub fn try_fan_end_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_END_LS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fan_end_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fan_end_ls(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_fan_end_ls(value), "CTriggerFan::m_vFanEndLS");
+    }
+
+    pub fn try_set_fan_end_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_END_LS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerFan::m_vNoiseDirectionTarget`.
-    pub fn noise_direction_target(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn noise_direction_target(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_noise_direction_target(), "CTriggerFan::m_vNoiseDirectionTarget")
+    }
+
+    pub fn try_noise_direction_target(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_NOISE_DIRECTION_TARGET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_noise_direction_target(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_noise_direction_target(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_noise_direction_target(value), "CTriggerFan::m_vNoiseDirectionTarget");
+    }
+
+    pub fn try_set_noise_direction_target(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_NOISE_DIRECTION_TARGET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CTriggerFan::m_iszInfoFan`.
-    pub fn info_fan_2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn info_fan_2(&self) -> String {
+        crate::schema::expect_access(self.try_info_fan_2(), "CTriggerFan::m_iszInfoFan")
+    }
+
+    pub fn try_info_fan_2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INFO_FAN;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_info_fan_2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_info_fan_2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_info_fan_2(value), "CTriggerFan::m_iszInfoFan");
+    }
+
+    pub fn try_set_info_fan_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INFO_FAN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerFan::m_flRopeForceScale`.
-    pub fn rope_force_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn rope_force_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_rope_force_scale(), "CTriggerFan::m_flRopeForceScale")
+    }
+
+    pub fn try_rope_force_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROPE_FORCE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_rope_force_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rope_force_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_rope_force_scale(value), "CTriggerFan::m_flRopeForceScale");
+    }
+
+    pub fn try_set_rope_force_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROPE_FORCE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_flParticleForceScale`.
-    pub fn particle_force_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn particle_force_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_particle_force_scale(), "CTriggerFan::m_flParticleForceScale")
+    }
+
+    pub fn try_particle_force_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PARTICLE_FORCE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_particle_force_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_particle_force_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_particle_force_scale(value), "CTriggerFan::m_flParticleForceScale");
+    }
+
+    pub fn try_set_particle_force_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PARTICLE_FORCE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_flPlayerForce`.
-    pub fn player_force(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn player_force(&self) -> f32 {
+        crate::schema::expect_access(self.try_player_force(), "CTriggerFan::m_flPlayerForce")
+    }
+
+    pub fn try_player_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAYER_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_player_force(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_force(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_player_force(value), "CTriggerFan::m_flPlayerForce");
+    }
+
+    pub fn try_set_player_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAYER_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_bPlayerWindblock`.
-    pub fn player_windblock(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn player_windblock(&self) -> bool {
+        crate::schema::expect_access(self.try_player_windblock(), "CTriggerFan::m_bPlayerWindblock")
+    }
+
+    pub fn try_player_windblock(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYER_WINDBLOCK;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_player_windblock(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_windblock(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_player_windblock(value), "CTriggerFan::m_bPlayerWindblock");
+    }
+
+    pub fn try_set_player_windblock(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYER_WINDBLOCK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_flNPCForce`.
-    pub fn npc_force(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn npc_force(&self) -> f32 {
+        crate::schema::expect_access(self.try_npc_force(), "CTriggerFan::m_flNPCForce")
+    }
+
+    pub fn try_npc_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NPC_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_npc_force(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_npc_force(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_npc_force(value), "CTriggerFan::m_flNPCForce");
+    }
+
+    pub fn try_set_npc_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NPC_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_flRampTime`.
-    pub fn ramp_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ramp_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_ramp_time(), "CTriggerFan::m_flRampTime")
+    }
+
+    pub fn try_ramp_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RAMP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ramp_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ramp_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ramp_time(value), "CTriggerFan::m_flRampTime");
+    }
+
+    pub fn try_set_ramp_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RAMP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_fNoiseDegrees`.
-    pub fn noise_degrees(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn noise_degrees(&self) -> f32 {
+        crate::schema::expect_access(self.try_noise_degrees(), "CTriggerFan::m_fNoiseDegrees")
+    }
+
+    pub fn try_noise_degrees(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NOISE_DEGREES;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_noise_degrees(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_noise_degrees(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_noise_degrees(value), "CTriggerFan::m_fNoiseDegrees");
+    }
+
+    pub fn try_set_noise_degrees(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NOISE_DEGREES;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_fNoiseSpeed`.
-    pub fn noise_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn noise_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_noise_speed(), "CTriggerFan::m_fNoiseSpeed")
+    }
+
+    pub fn try_noise_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NOISE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_noise_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_noise_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_noise_speed(value), "CTriggerFan::m_fNoiseSpeed");
+    }
+
+    pub fn try_set_noise_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NOISE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_bPushPlayer`.
-    pub fn push_player(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn push_player(&self) -> bool {
+        crate::schema::expect_access(self.try_push_player(), "CTriggerFan::m_bPushPlayer")
+    }
+
+    pub fn try_push_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PUSH_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_push_player(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_push_player(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_push_player(value), "CTriggerFan::m_bPushPlayer");
+    }
+
+    pub fn try_set_push_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PUSH_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_bRampDown`.
-    pub fn ramp_down(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ramp_down(&self) -> bool {
+        crate::schema::expect_access(self.try_ramp_down(), "CTriggerFan::m_bRampDown")
+    }
+
+    pub fn try_ramp_down(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RAMP_DOWN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ramp_down(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ramp_down(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ramp_down(value), "CTriggerFan::m_bRampDown");
+    }
+
+    pub fn try_set_ramp_down(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RAMP_DOWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTriggerFan::m_nManagerFanIdx`.
-    pub fn manager_fan_idx(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn manager_fan_idx(&self) -> i32 {
+        crate::schema::expect_access(self.try_manager_fan_idx(), "CTriggerFan::m_nManagerFanIdx")
+    }
+
+    pub fn try_manager_fan_idx(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MANAGER_FAN_IDX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_manager_fan_idx(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_manager_fan_idx(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_manager_fan_idx(value), "CTriggerFan::m_nManagerFanIdx");
+    }
+
+    pub fn try_set_manager_fan_idx(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MANAGER_FAN_IDX;
         self.object().set_int(field.class, field.field, value, true)
     }

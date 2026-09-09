@@ -29,12 +29,22 @@ impl CPhysPulley {
     }
 
     /// `CPhysPulley::m_position2`.
-    pub fn position2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn position2(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_position2(), "CPhysPulley::m_position2")
+    }
+
+    pub fn try_position2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::POSITION2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_position2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_position2(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_position2(value), "CPhysPulley::m_position2");
+    }
+
+    pub fn try_set_position2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::POSITION2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -46,23 +56,43 @@ impl CPhysPulley {
     }
 
     /// `CPhysPulley::m_addLength`.
-    pub fn add_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn add_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_add_length(), "CPhysPulley::m_addLength")
+    }
+
+    pub fn try_add_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ADD_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_add_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_add_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_add_length(value), "CPhysPulley::m_addLength");
+    }
+
+    pub fn try_set_add_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ADD_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysPulley::m_gearRatio`.
-    pub fn gear_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn gear_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_gear_ratio(), "CPhysPulley::m_gearRatio")
+    }
+
+    pub fn try_gear_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::GEAR_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_gear_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_gear_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_gear_ratio(value), "CPhysPulley::m_gearRatio");
+    }
+
+    pub fn try_set_gear_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::GEAR_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }

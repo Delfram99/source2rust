@@ -29,34 +29,64 @@ impl CPhysImpact {
     }
 
     /// `CPhysImpact::m_damage`.
-    pub fn damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_damage(), "CPhysImpact::m_damage")
+    }
+
+    pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_damage(value), "CPhysImpact::m_damage");
+    }
+
+    pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysImpact::m_distance`.
-    pub fn distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance(), "CPhysImpact::m_distance")
+    }
+
+    pub fn try_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance(value), "CPhysImpact::m_distance");
+    }
+
+    pub fn try_set_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysImpact::m_directionEntityName`.
-    pub fn direction_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn direction_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_direction_entity_name(), "CPhysImpact::m_directionEntityName")
+    }
+
+    pub fn try_direction_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DIRECTION_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_direction_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_direction_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_direction_entity_name(value), "CPhysImpact::m_directionEntityName");
+    }
+
+    pub fn try_set_direction_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DIRECTION_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -29,45 +29,85 @@ impl CLogicNPCCounterAABB {
     }
 
     /// `CLogicNPCCounterAABB::m_vDistanceOuterMins`.
-    pub fn distance_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_outer_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_outer_mins(), "CLogicNPCCounterAABB::m_vDistanceOuterMins")
+    }
+
+    pub fn try_distance_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_outer_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_outer_mins(value), "CLogicNPCCounterAABB::m_vDistanceOuterMins");
+    }
+
+    pub fn try_set_distance_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLogicNPCCounterAABB::m_vDistanceOuterMaxs`.
-    pub fn distance_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_outer_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_outer_maxs(), "CLogicNPCCounterAABB::m_vDistanceOuterMaxs")
+    }
+
+    pub fn try_distance_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_outer_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_outer_maxs(value), "CLogicNPCCounterAABB::m_vDistanceOuterMaxs");
+    }
+
+    pub fn try_set_distance_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLogicNPCCounterAABB::m_vOuterMins`.
-    pub fn outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn outer_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_outer_mins(), "CLogicNPCCounterAABB::m_vOuterMins")
+    }
+
+    pub fn try_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUTER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_outer_mins(value), "CLogicNPCCounterAABB::m_vOuterMins");
+    }
+
+    pub fn try_set_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUTER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CLogicNPCCounterAABB::m_vOuterMaxs`.
-    pub fn outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn outer_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_outer_maxs(), "CLogicNPCCounterAABB::m_vOuterMaxs")
+    }
+
+    pub fn try_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUTER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_outer_maxs(value), "CLogicNPCCounterAABB::m_vOuterMaxs");
+    }
+
+    pub fn try_set_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUTER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

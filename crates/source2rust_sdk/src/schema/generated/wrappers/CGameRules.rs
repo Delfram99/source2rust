@@ -30,78 +30,148 @@ impl CGameRules {
     }
 
     /// `CGameRules::m_szQuestName`.
-    pub fn quest_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn quest_name(&self) -> String {
+        crate::schema::expect_access(self.try_quest_name(), "CGameRules::m_szQuestName")
+    }
+
+    pub fn try_quest_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_QUEST_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_quest_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_quest_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_quest_name(value), "CGameRules::m_szQuestName");
+    }
+
+    pub fn try_set_quest_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_QUEST_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CGameRules::m_nQuestPhase`.
-    pub fn quest_phase(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn quest_phase(&self) -> i32 {
+        crate::schema::expect_access(self.try_quest_phase(), "CGameRules::m_nQuestPhase")
+    }
+
+    pub fn try_quest_phase(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_QUEST_PHASE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_quest_phase(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_quest_phase(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_quest_phase(value), "CGameRules::m_nQuestPhase");
+    }
+
+    pub fn try_set_quest_phase(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_QUEST_PHASE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CGameRules::m_nLastMatchTime`.
-    pub fn last_match_time(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_match_time(&self) -> u32 {
+        crate::schema::expect_access(self.try_last_match_time(), "CGameRules::m_nLastMatchTime")
+    }
+
+    pub fn try_last_match_time(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_match_time(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_match_time(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_last_match_time(value), "CGameRules::m_nLastMatchTime");
+    }
+
+    pub fn try_set_last_match_time(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameRules::m_nLastMatchTime_MatchID64`.
-    pub fn last_match_time_match_id64(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn last_match_time_match_id64(&self) -> u64 {
+        crate::schema::expect_access(self.try_last_match_time_match_id64(), "CGameRules::m_nLastMatchTime_MatchID64")
+    }
+
+    pub fn try_last_match_time_match_id64(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME_MATCH_ID64;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_match_time_match_id64(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_match_time_match_id64(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_last_match_time_match_id64(value), "CGameRules::m_nLastMatchTime_MatchID64");
+    }
+
+    pub fn try_set_last_match_time_match_id64(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME_MATCH_ID64;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameRules::m_nTotalPausedTicks`.
-    pub fn total_paused_ticks(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn total_paused_ticks(&self) -> i32 {
+        crate::schema::expect_access(self.try_total_paused_ticks(), "CGameRules::m_nTotalPausedTicks")
+    }
+
+    pub fn try_total_paused_ticks(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TOTAL_PAUSED_TICKS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_total_paused_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total_paused_ticks(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_total_paused_ticks(value), "CGameRules::m_nTotalPausedTicks");
+    }
+
+    pub fn try_set_total_paused_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TOTAL_PAUSED_TICKS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CGameRules::m_nPauseStartTick`.
-    pub fn pause_start_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn pause_start_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_pause_start_tick(), "CGameRules::m_nPauseStartTick")
+    }
+
+    pub fn try_pause_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PAUSE_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_pause_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pause_start_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pause_start_tick(value), "CGameRules::m_nPauseStartTick");
+    }
+
+    pub fn try_set_pause_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PAUSE_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CGameRules::m_bGamePaused`.
-    pub fn game_paused(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn game_paused(&self) -> bool {
+        crate::schema::expect_access(self.try_game_paused(), "CGameRules::m_bGamePaused")
+    }
+
+    pub fn try_game_paused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_game_paused(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_game_paused(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_game_paused(value), "CGameRules::m_bGamePaused");
+    }
+
+    pub fn try_set_game_paused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }

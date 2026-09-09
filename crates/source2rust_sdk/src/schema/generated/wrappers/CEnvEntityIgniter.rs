@@ -29,12 +29,22 @@ impl CEnvEntityIgniter {
     }
 
     /// `CEnvEntityIgniter::m_flLifetime`.
-    pub fn lifetime(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn lifetime(&self) -> f32 {
+        crate::schema::expect_access(self.try_lifetime(), "CEnvEntityIgniter::m_flLifetime")
+    }
+
+    pub fn try_lifetime(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIFETIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lifetime(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lifetime(value), "CEnvEntityIgniter::m_flLifetime");
+    }
+
+    pub fn try_set_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIFETIME;
         self.object().set_float(field.class, field.field, value, true)
     }

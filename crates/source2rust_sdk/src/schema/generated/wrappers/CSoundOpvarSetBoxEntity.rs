@@ -29,100 +29,190 @@ impl CSoundOpvarSetBoxEntity {
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vDistanceInnerMins`.
-    pub fn distance_inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_inner_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_inner_mins(), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMins")
+    }
+
+    pub fn try_distance_inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_inner_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_inner_mins(value), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMins");
+    }
+
+    pub fn try_set_distance_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vDistanceInnerMaxs`.
-    pub fn distance_inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_inner_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_inner_maxs(), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMaxs")
+    }
+
+    pub fn try_distance_inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_inner_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_inner_maxs(value), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMaxs");
+    }
+
+    pub fn try_set_distance_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vDistanceOuterMins`.
-    pub fn distance_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_outer_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_outer_mins(), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMins")
+    }
+
+    pub fn try_distance_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_outer_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_outer_mins(value), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMins");
+    }
+
+    pub fn try_set_distance_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vDistanceOuterMaxs`.
-    pub fn distance_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_outer_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_outer_maxs(), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMaxs")
+    }
+
+    pub fn try_distance_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_outer_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_outer_maxs(value), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMaxs");
+    }
+
+    pub fn try_set_distance_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetBoxEntity::m_nBoxDirection`.
-    pub fn box_direction(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn box_direction(&self) -> i32 {
+        crate::schema::expect_access(self.try_box_direction(), "CSoundOpvarSetBoxEntity::m_nBoxDirection")
+    }
+
+    pub fn try_box_direction(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOX_DIRECTION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_box_direction(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_direction(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_box_direction(value), "CSoundOpvarSetBoxEntity::m_nBoxDirection");
+    }
+
+    pub fn try_set_box_direction(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOX_DIRECTION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vInnerMins`.
-    pub fn inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_inner_mins(), "CSoundOpvarSetBoxEntity::m_vInnerMins")
+    }
+
+    pub fn try_inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_INNER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_inner_mins(value), "CSoundOpvarSetBoxEntity::m_vInnerMins");
+    }
+
+    pub fn try_set_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_INNER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vInnerMaxs`.
-    pub fn inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_inner_maxs(), "CSoundOpvarSetBoxEntity::m_vInnerMaxs")
+    }
+
+    pub fn try_inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_INNER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_inner_maxs(value), "CSoundOpvarSetBoxEntity::m_vInnerMaxs");
+    }
+
+    pub fn try_set_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_INNER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vOuterMins`.
-    pub fn outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn outer_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_outer_mins(), "CSoundOpvarSetBoxEntity::m_vOuterMins")
+    }
+
+    pub fn try_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUTER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_outer_mins(value), "CSoundOpvarSetBoxEntity::m_vOuterMins");
+    }
+
+    pub fn try_set_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUTER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetBoxEntity::m_vOuterMaxs`.
-    pub fn outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn outer_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_outer_maxs(), "CSoundOpvarSetBoxEntity::m_vOuterMaxs")
+    }
+
+    pub fn try_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUTER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_outer_maxs(value), "CSoundOpvarSetBoxEntity::m_vOuterMaxs");
+    }
+
+    pub fn try_set_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUTER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

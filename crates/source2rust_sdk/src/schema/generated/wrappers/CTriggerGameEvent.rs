@@ -29,34 +29,64 @@ impl CTriggerGameEvent {
     }
 
     /// `CTriggerGameEvent::m_strStartTouchEventName`.
-    pub fn start_touch_event_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn start_touch_event_name(&self) -> String {
+        crate::schema::expect_access(self.try_start_touch_event_name(), "CTriggerGameEvent::m_strStartTouchEventName")
+    }
+
+    pub fn try_start_touch_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_START_TOUCH_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_start_touch_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_touch_event_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_start_touch_event_name(value), "CTriggerGameEvent::m_strStartTouchEventName");
+    }
+
+    pub fn try_set_start_touch_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_START_TOUCH_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerGameEvent::m_strEndTouchEventName`.
-    pub fn end_touch_event_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn end_touch_event_name(&self) -> String {
+        crate::schema::expect_access(self.try_end_touch_event_name(), "CTriggerGameEvent::m_strEndTouchEventName")
+    }
+
+    pub fn try_end_touch_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_END_TOUCH_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_end_touch_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_touch_event_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_end_touch_event_name(value), "CTriggerGameEvent::m_strEndTouchEventName");
+    }
+
+    pub fn try_set_end_touch_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_END_TOUCH_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerGameEvent::m_strTriggerID`.
-    pub fn trigger_id(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn trigger_id(&self) -> String {
+        crate::schema::expect_access(self.try_trigger_id(), "CTriggerGameEvent::m_strTriggerID")
+    }
+
+    pub fn try_trigger_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_TRIGGER_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_trigger_id(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_trigger_id(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_trigger_id(value), "CTriggerGameEvent::m_strTriggerID");
+    }
+
+    pub fn try_set_trigger_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_TRIGGER_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

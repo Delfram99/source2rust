@@ -24,12 +24,22 @@ impl CGameSceneNode {
     }
 
     /// `CGameSceneNode::m_nodeToWorld`.
-    pub fn node_to_world(&self) -> Result<crate::schema::Transform, crate::ApiError> {
+    #[track_caller]
+    pub fn node_to_world(&self) -> crate::schema::Transform {
+        crate::schema::expect_access(self.try_node_to_world(), "CGameSceneNode::m_nodeToWorld")
+    }
+
+    pub fn try_node_to_world(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::NODE_TO_WORLD;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_node_to_world(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_node_to_world(&self, value: crate::schema::Transform) {
+        crate::schema::expect_access(self.try_set_node_to_world(value), "CGameSceneNode::m_nodeToWorld");
+    }
+
+    pub fn try_set_node_to_world(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::NODE_TO_WORLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -65,166 +75,316 @@ impl CGameSceneNode {
     }
 
     /// `CGameSceneNode::m_angRotation`.
-    pub fn rotation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn rotation(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_rotation(), "CGameSceneNode::m_angRotation")
+    }
+
+    pub fn try_rotation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rotation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rotation(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_rotation(value), "CGameSceneNode::m_angRotation");
+    }
+
+    pub fn try_set_rotation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_flScale`.
-    pub fn scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_scale(), "CGameSceneNode::m_flScale")
+    }
+
+    pub fn try_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_scale(value), "CGameSceneNode::m_flScale");
+    }
+
+    pub fn try_set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGameSceneNode::m_vecAbsOrigin`.
-    pub fn abs_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn abs_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_abs_origin(), "CGameSceneNode::m_vecAbsOrigin")
+    }
+
+    pub fn try_abs_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ABS_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_abs_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_abs_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_abs_origin(value), "CGameSceneNode::m_vecAbsOrigin");
+    }
+
+    pub fn try_set_abs_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ABS_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_angAbsRotation`.
-    pub fn abs_rotation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn abs_rotation(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_abs_rotation(), "CGameSceneNode::m_angAbsRotation")
+    }
+
+    pub fn try_abs_rotation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ABS_ROTATION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_abs_rotation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_abs_rotation(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_abs_rotation(value), "CGameSceneNode::m_angAbsRotation");
+    }
+
+    pub fn try_set_abs_rotation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ABS_ROTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_flAbsScale`.
-    pub fn abs_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn abs_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_abs_scale(), "CGameSceneNode::m_flAbsScale")
+    }
+
+    pub fn try_abs_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ABS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_abs_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_abs_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_abs_scale(value), "CGameSceneNode::m_flAbsScale");
+    }
+
+    pub fn try_set_abs_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ABS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGameSceneNode::m_nParentAttachmentOrBone`.
-    pub fn parent_attachment_or_bone(&self) -> Result<i16, crate::ApiError> {
+    #[track_caller]
+    pub fn parent_attachment_or_bone(&self) -> i16 {
+        crate::schema::expect_access(self.try_parent_attachment_or_bone(), "CGameSceneNode::m_nParentAttachmentOrBone")
+    }
+
+    pub fn try_parent_attachment_or_bone(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::N_PARENT_ATTACHMENT_OR_BONE;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_parent_attachment_or_bone(&self, value: i16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_attachment_or_bone(&self, value: i16) {
+        crate::schema::expect_access(self.try_set_parent_attachment_or_bone(value), "CGameSceneNode::m_nParentAttachmentOrBone");
+    }
+
+    pub fn try_set_parent_attachment_or_bone(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::N_PARENT_ATTACHMENT_OR_BONE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_bDebugAbsOriginChanges`.
-    pub fn debug_abs_origin_changes(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn debug_abs_origin_changes(&self) -> bool {
+        crate::schema::expect_access(self.try_debug_abs_origin_changes(), "CGameSceneNode::m_bDebugAbsOriginChanges")
+    }
+
+    pub fn try_debug_abs_origin_changes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DEBUG_ABS_ORIGIN_CHANGES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_debug_abs_origin_changes(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_debug_abs_origin_changes(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_debug_abs_origin_changes(value), "CGameSceneNode::m_bDebugAbsOriginChanges");
+    }
+
+    pub fn try_set_debug_abs_origin_changes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DEBUG_ABS_ORIGIN_CHANGES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGameSceneNode::m_bDormant`.
-    pub fn dormant(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn dormant(&self) -> bool {
+        crate::schema::expect_access(self.try_dormant(), "CGameSceneNode::m_bDormant")
+    }
+
+    pub fn try_dormant(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DORMANT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_dormant(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dormant(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_dormant(value), "CGameSceneNode::m_bDormant");
+    }
+
+    pub fn try_set_dormant(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DORMANT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGameSceneNode::m_bForceParentToBeNetworked`.
-    pub fn force_parent_to_be_networked(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_parent_to_be_networked(&self) -> bool {
+        crate::schema::expect_access(self.try_force_parent_to_be_networked(), "CGameSceneNode::m_bForceParentToBeNetworked")
+    }
+
+    pub fn try_force_parent_to_be_networked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_PARENT_TO_BE_NETWORKED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_parent_to_be_networked(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_parent_to_be_networked(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_parent_to_be_networked(value), "CGameSceneNode::m_bForceParentToBeNetworked");
+    }
+
+    pub fn try_set_force_parent_to_be_networked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_PARENT_TO_BE_NETWORKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGameSceneNode::m_nHierarchicalDepth`.
-    pub fn hierarchical_depth(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn hierarchical_depth(&self) -> u8 {
+        crate::schema::expect_access(self.try_hierarchical_depth(), "CGameSceneNode::m_nHierarchicalDepth")
+    }
+
+    pub fn try_hierarchical_depth(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_HIERARCHICAL_DEPTH;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hierarchical_depth(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hierarchical_depth(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_hierarchical_depth(value), "CGameSceneNode::m_nHierarchicalDepth");
+    }
+
+    pub fn try_set_hierarchical_depth(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIERARCHICAL_DEPTH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_nHierarchyType`.
-    pub fn hierarchy_type(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn hierarchy_type(&self) -> u8 {
+        crate::schema::expect_access(self.try_hierarchy_type(), "CGameSceneNode::m_nHierarchyType")
+    }
+
+    pub fn try_hierarchy_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_HIERARCHY_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hierarchy_type(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hierarchy_type(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_hierarchy_type(value), "CGameSceneNode::m_nHierarchyType");
+    }
+
+    pub fn try_set_hierarchy_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIERARCHY_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_nDoNotSetAnimTimeInInvalidatePhysicsCount`.
-    pub fn do_not_set_anim_time_in_invalidate_physics_count(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn do_not_set_anim_time_in_invalidate_physics_count(&self) -> u8 {
+        crate::schema::expect_access(self.try_do_not_set_anim_time_in_invalidate_physics_count(), "CGameSceneNode::m_nDoNotSetAnimTimeInInvalidatePhysicsCount")
+    }
+
+    pub fn try_do_not_set_anim_time_in_invalidate_physics_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_DO_NOT_SET_ANIM_TIME_IN_INVALIDATE_PHYSICS_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_do_not_set_anim_time_in_invalidate_physics_count(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_do_not_set_anim_time_in_invalidate_physics_count(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_do_not_set_anim_time_in_invalidate_physics_count(value), "CGameSceneNode::m_nDoNotSetAnimTimeInInvalidatePhysicsCount");
+    }
+
+    pub fn try_set_do_not_set_anim_time_in_invalidate_physics_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_DO_NOT_SET_ANIM_TIME_IN_INVALIDATE_PHYSICS_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_name`.
-    pub fn name(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn name(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_name(), "CGameSceneNode::m_name")
+    }
+
+    pub fn try_name(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::NAME;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_name(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_name(value), "CGameSceneNode::m_name");
+    }
+
+    pub fn try_set_name(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::NAME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_hierarchyAttachName`.
-    pub fn hierarchy_attach_name(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn hierarchy_attach_name(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_hierarchy_attach_name(), "CGameSceneNode::m_hierarchyAttachName")
+    }
+
+    pub fn try_hierarchy_attach_name(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::HIERARCHY_ATTACH_NAME;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hierarchy_attach_name(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hierarchy_attach_name(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_hierarchy_attach_name(value), "CGameSceneNode::m_hierarchyAttachName");
+    }
+
+    pub fn try_set_hierarchy_attach_name(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::HIERARCHY_ATTACH_NAME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGameSceneNode::m_flClientLocalScale`.
-    pub fn client_local_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn client_local_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_client_local_scale(), "CGameSceneNode::m_flClientLocalScale")
+    }
+
+    pub fn try_client_local_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLIENT_LOCAL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_client_local_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_client_local_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_client_local_scale(value), "CGameSceneNode::m_flClientLocalScale");
+    }
+
+    pub fn try_set_client_local_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLIENT_LOCAL_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }

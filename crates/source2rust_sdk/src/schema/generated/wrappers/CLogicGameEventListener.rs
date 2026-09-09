@@ -35,45 +35,85 @@ impl CLogicGameEventListener {
     }
 
     /// `CLogicGameEventListener::m_iszGameEventName`.
-    pub fn game_event_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn game_event_name(&self) -> String {
+        crate::schema::expect_access(self.try_game_event_name(), "CLogicGameEventListener::m_iszGameEventName")
+    }
+
+    pub fn try_game_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_game_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_game_event_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_game_event_name(value), "CLogicGameEventListener::m_iszGameEventName");
+    }
+
+    pub fn try_set_game_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicGameEventListener::m_iszGameEventItem`.
-    pub fn game_event_item(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn game_event_item(&self) -> String {
+        crate::schema::expect_access(self.try_game_event_item(), "CLogicGameEventListener::m_iszGameEventItem")
+    }
+
+    pub fn try_game_event_item(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_ITEM;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_game_event_item(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_game_event_item(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_game_event_item(value), "CLogicGameEventListener::m_iszGameEventItem");
+    }
+
+    pub fn try_set_game_event_item(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_ITEM;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicGameEventListener::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CLogicGameEventListener::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CLogicGameEventListener::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicGameEventListener::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CLogicGameEventListener::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CLogicGameEventListener::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

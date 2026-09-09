@@ -24,12 +24,22 @@ impl AutoTagVDataCondition_t {
     }
 
     /// `AutoTagVDataCondition_t::m_Expression`.
-    pub fn expression(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn expression(&self) -> String {
+        crate::schema::expect_access(self.try_expression(), "AutoTagVDataCondition_t::m_Expression")
+    }
+
+    pub fn try_expression(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPRESSION;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_expression(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_expression(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_expression(value), "AutoTagVDataCondition_t::m_Expression");
+    }
+
+    pub fn try_set_expression(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPRESSION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

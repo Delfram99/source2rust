@@ -29,56 +29,106 @@ impl CFuncMonitor {
     }
 
     /// `CFuncMonitor::m_targetCamera`.
-    pub fn target_camera(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target_camera(&self) -> String {
+        crate::schema::expect_access(self.try_target_camera(), "CFuncMonitor::m_targetCamera")
+    }
+
+    pub fn try_target_camera(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_CAMERA;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target_camera(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_camera(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target_camera(value), "CFuncMonitor::m_targetCamera");
+    }
+
+    pub fn try_set_target_camera(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_CAMERA;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncMonitor::m_nResolutionEnum`.
-    pub fn resolution_enum(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn resolution_enum(&self) -> i32 {
+        crate::schema::expect_access(self.try_resolution_enum(), "CFuncMonitor::m_nResolutionEnum")
+    }
+
+    pub fn try_resolution_enum(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RESOLUTION_ENUM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_resolution_enum(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_resolution_enum(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_resolution_enum(value), "CFuncMonitor::m_nResolutionEnum");
+    }
+
+    pub fn try_set_resolution_enum(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RESOLUTION_ENUM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFuncMonitor::m_bRenderShadows`.
-    pub fn render_shadows(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn render_shadows(&self) -> bool {
+        crate::schema::expect_access(self.try_render_shadows(), "CFuncMonitor::m_bRenderShadows")
+    }
+
+    pub fn try_render_shadows(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_SHADOWS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_render_shadows(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_shadows(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_render_shadows(value), "CFuncMonitor::m_bRenderShadows");
+    }
+
+    pub fn try_set_render_shadows(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_SHADOWS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncMonitor::m_bUseUniqueColorTarget`.
-    pub fn use_unique_color_target(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_unique_color_target(&self) -> bool {
+        crate::schema::expect_access(self.try_use_unique_color_target(), "CFuncMonitor::m_bUseUniqueColorTarget")
+    }
+
+    pub fn try_use_unique_color_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_UNIQUE_COLOR_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_unique_color_target(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_unique_color_target(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_unique_color_target(value), "CFuncMonitor::m_bUseUniqueColorTarget");
+    }
+
+    pub fn try_set_use_unique_color_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_UNIQUE_COLOR_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncMonitor::m_brushModelName`.
-    pub fn brush_model_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn brush_model_name(&self) -> String {
+        crate::schema::expect_access(self.try_brush_model_name(), "CFuncMonitor::m_brushModelName")
+    }
+
+    pub fn try_brush_model_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BRUSH_MODEL_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_brush_model_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brush_model_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_brush_model_name(value), "CFuncMonitor::m_brushModelName");
+    }
+
+    pub fn try_set_brush_model_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BRUSH_MODEL_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -89,40 +139,75 @@ impl CFuncMonitor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_camera_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_camera_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_camera_2(value), "CFuncMonitor::m_hTargetCamera");
+    }
+
+    pub fn try_set_target_camera_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_CAMERA;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFuncMonitor::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CFuncMonitor::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CFuncMonitor::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncMonitor::m_bDraw3DSkybox`.
-    pub fn draw3_d_skybox(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn draw3_d_skybox(&self) -> bool {
+        crate::schema::expect_access(self.try_draw3_d_skybox(), "CFuncMonitor::m_bDraw3DSkybox")
+    }
+
+    pub fn try_draw3_d_skybox(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DRAW3_D_SKYBOX;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_draw3_d_skybox(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_draw3_d_skybox(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_draw3_d_skybox(value), "CFuncMonitor::m_bDraw3DSkybox");
+    }
+
+    pub fn try_set_draw3_d_skybox(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DRAW3_D_SKYBOX;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncMonitor::m_bStartEnabled`.
-    pub fn start_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_enabled(), "CFuncMonitor::m_bStartEnabled")
+    }
+
+    pub fn try_start_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_enabled(value), "CFuncMonitor::m_bStartEnabled");
+    }
+
+    pub fn try_set_start_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

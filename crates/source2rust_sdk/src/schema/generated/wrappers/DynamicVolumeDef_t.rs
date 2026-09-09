@@ -29,9 +29,14 @@ impl DynamicVolumeDef_t {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_source(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_source(value), "DynamicVolumeDef_t::m_source");
+    }
+
+    pub fn try_set_source(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOURCE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `DynamicVolumeDef_t::m_target`.
@@ -40,73 +45,138 @@ impl DynamicVolumeDef_t {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target(value), "DynamicVolumeDef_t::m_target");
+    }
+
+    pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `DynamicVolumeDef_t::m_nHullIdx`.
-    pub fn hull_idx(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn hull_idx(&self) -> i32 {
+        crate::schema::expect_access(self.try_hull_idx(), "DynamicVolumeDef_t::m_nHullIdx")
+    }
+
+    pub fn try_hull_idx(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HULL_IDX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_hull_idx(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hull_idx(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_hull_idx(value), "DynamicVolumeDef_t::m_nHullIdx");
+    }
+
+    pub fn try_set_hull_idx(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HULL_IDX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `DynamicVolumeDef_t::m_vSourceAnchorPos`.
-    pub fn source_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn source_anchor_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_source_anchor_pos(), "DynamicVolumeDef_t::m_vSourceAnchorPos")
+    }
+
+    pub fn try_source_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SOURCE_ANCHOR_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_source_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_anchor_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_source_anchor_pos(value), "DynamicVolumeDef_t::m_vSourceAnchorPos");
+    }
+
+    pub fn try_set_source_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SOURCE_ANCHOR_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DynamicVolumeDef_t::m_vTargetAnchorPos`.
-    pub fn target_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn target_anchor_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_target_anchor_pos(), "DynamicVolumeDef_t::m_vTargetAnchorPos")
+    }
+
+    pub fn try_target_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_TARGET_ANCHOR_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_target_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_anchor_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_target_anchor_pos(value), "DynamicVolumeDef_t::m_vTargetAnchorPos");
+    }
+
+    pub fn try_set_target_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_TARGET_ANCHOR_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DynamicVolumeDef_t::m_nAreaSrc`.
-    pub fn area_src(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn area_src(&self) -> u32 {
+        crate::schema::expect_access(self.try_area_src(), "DynamicVolumeDef_t::m_nAreaSrc")
+    }
+
+    pub fn try_area_src(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_AREA_SRC;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_area_src(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_area_src(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_area_src(value), "DynamicVolumeDef_t::m_nAreaSrc");
+    }
+
+    pub fn try_set_area_src(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_AREA_SRC;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DynamicVolumeDef_t::m_nAreaDst`.
-    pub fn area_dst(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn area_dst(&self) -> u32 {
+        crate::schema::expect_access(self.try_area_dst(), "DynamicVolumeDef_t::m_nAreaDst")
+    }
+
+    pub fn try_area_dst(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_AREA_DST;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_area_dst(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_area_dst(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_area_dst(value), "DynamicVolumeDef_t::m_nAreaDst");
+    }
+
+    pub fn try_set_area_dst(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_AREA_DST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DynamicVolumeDef_t::m_bAttached`.
-    pub fn attached(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn attached(&self) -> bool {
+        crate::schema::expect_access(self.try_attached(), "DynamicVolumeDef_t::m_bAttached")
+    }
+
+    pub fn try_attached(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACHED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_attached(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attached(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_attached(value), "DynamicVolumeDef_t::m_bAttached");
+    }
+
+    pub fn try_set_attached(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACHED;
         self.object().set_bool(field.class, field.field, value, true)
     }

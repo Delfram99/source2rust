@@ -29,45 +29,85 @@ impl CLogicDistanceCheck {
     }
 
     /// `CLogicDistanceCheck::m_iszEntityA`.
-    pub fn entity_a(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_a(&self) -> String {
+        crate::schema::expect_access(self.try_entity_a(), "CLogicDistanceCheck::m_iszEntityA")
+    }
+
+    pub fn try_entity_a(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_A;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_entity_a(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_a(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_entity_a(value), "CLogicDistanceCheck::m_iszEntityA");
+    }
+
+    pub fn try_set_entity_a(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_A;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicDistanceCheck::m_iszEntityB`.
-    pub fn entity_b(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_b(&self) -> String {
+        crate::schema::expect_access(self.try_entity_b(), "CLogicDistanceCheck::m_iszEntityB")
+    }
+
+    pub fn try_entity_b(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_B;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_entity_b(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_b(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_entity_b(value), "CLogicDistanceCheck::m_iszEntityB");
+    }
+
+    pub fn try_set_entity_b(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_B;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicDistanceCheck::m_flZone1Distance`.
-    pub fn zone1_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn zone1_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_zone1_distance(), "CLogicDistanceCheck::m_flZone1Distance")
+    }
+
+    pub fn try_zone1_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ZONE1_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_zone1_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_zone1_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_zone1_distance(value), "CLogicDistanceCheck::m_flZone1Distance");
+    }
+
+    pub fn try_set_zone1_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ZONE1_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicDistanceCheck::m_flZone2Distance`.
-    pub fn zone2_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn zone2_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_zone2_distance(), "CLogicDistanceCheck::m_flZone2Distance")
+    }
+
+    pub fn try_zone2_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ZONE2_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_zone2_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_zone2_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_zone2_distance(value), "CLogicDistanceCheck::m_flZone2Distance");
+    }
+
+    pub fn try_set_zone2_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ZONE2_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }

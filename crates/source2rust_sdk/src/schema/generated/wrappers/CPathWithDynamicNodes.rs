@@ -35,12 +35,22 @@ impl CPathWithDynamicNodes {
     }
 
     /// `CPathWithDynamicNodes::m_xInitialPathWorldToLocal`.
-    pub fn x_initial_path_world_to_local(&self) -> Result<crate::schema::Transform, crate::ApiError> {
+    #[track_caller]
+    pub fn x_initial_path_world_to_local(&self) -> crate::schema::Transform {
+        crate::schema::expect_access(self.try_x_initial_path_world_to_local(), "CPathWithDynamicNodes::m_xInitialPathWorldToLocal")
+    }
+
+    pub fn try_x_initial_path_world_to_local(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::X_INITIAL_PATH_WORLD_TO_LOCAL;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_x_initial_path_world_to_local(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_x_initial_path_world_to_local(&self, value: crate::schema::Transform) {
+        crate::schema::expect_access(self.try_set_x_initial_path_world_to_local(value), "CPathWithDynamicNodes::m_xInitialPathWorldToLocal");
+    }
+
+    pub fn try_set_x_initial_path_world_to_local(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::X_INITIAL_PATH_WORLD_TO_LOCAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

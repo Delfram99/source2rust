@@ -24,56 +24,106 @@ impl sndopvarlatchdata_t {
     }
 
     /// `sndopvarlatchdata_t::m_iszStack`.
-    pub fn stack(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn stack(&self) -> String {
+        crate::schema::expect_access(self.try_stack(), "sndopvarlatchdata_t::m_iszStack")
+    }
+
+    pub fn try_stack(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STACK;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_stack(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stack(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_stack(value), "sndopvarlatchdata_t::m_iszStack");
+    }
+
+    pub fn try_set_stack(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STACK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `sndopvarlatchdata_t::m_iszOperator`.
-    pub fn operator(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn operator(&self) -> String {
+        crate::schema::expect_access(self.try_operator(), "sndopvarlatchdata_t::m_iszOperator")
+    }
+
+    pub fn try_operator(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPERATOR;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_operator(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_operator(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_operator(value), "sndopvarlatchdata_t::m_iszOperator");
+    }
+
+    pub fn try_set_operator(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPERATOR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `sndopvarlatchdata_t::m_iszOpvar`.
-    pub fn opvar(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn opvar(&self) -> String {
+        crate::schema::expect_access(self.try_opvar(), "sndopvarlatchdata_t::m_iszOpvar")
+    }
+
+    pub fn try_opvar(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPVAR;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_opvar(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opvar(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_opvar(value), "sndopvarlatchdata_t::m_iszOpvar");
+    }
+
+    pub fn try_set_opvar(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPVAR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `sndopvarlatchdata_t::m_flVal`.
-    pub fn val(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn val(&self) -> f32 {
+        crate::schema::expect_access(self.try_val(), "sndopvarlatchdata_t::m_flVal")
+    }
+
+    pub fn try_val(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VAL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_val(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_val(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_val(value), "sndopvarlatchdata_t::m_flVal");
+    }
+
+    pub fn try_set_val(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `sndopvarlatchdata_t::m_vPos`.
-    pub fn pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pos(), "sndopvarlatchdata_t::m_vPos")
+    }
+
+    pub fn try_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pos(value), "sndopvarlatchdata_t::m_vPos");
+    }
+
+    pub fn try_set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

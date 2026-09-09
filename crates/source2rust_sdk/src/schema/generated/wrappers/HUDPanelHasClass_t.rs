@@ -24,34 +24,64 @@ impl HUDPanelHasClass_t {
     }
 
     /// `HUDPanelHasClass_t::m_nPanelIdIndex`.
-    pub fn panel_id_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn panel_id_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_panel_id_index(), "HUDPanelHasClass_t::m_nPanelIdIndex")
+    }
+
+    pub fn try_panel_id_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_PANEL_ID_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_panel_id_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panel_id_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_panel_id_index(value), "HUDPanelHasClass_t::m_nPanelIdIndex");
+    }
+
+    pub fn try_set_panel_id_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_PANEL_ID_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `HUDPanelHasClass_t::m_nClassNameIndex`.
-    pub fn class_name_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn class_name_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_class_name_index(), "HUDPanelHasClass_t::m_nClassNameIndex")
+    }
+
+    pub fn try_class_name_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_CLASS_NAME_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_class_name_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_class_name_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_class_name_index(value), "HUDPanelHasClass_t::m_nClassNameIndex");
+    }
+
+    pub fn try_set_class_name_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_CLASS_NAME_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `HUDPanelHasClass_t::m_eClassStatus`.
-    pub fn class_status(&self) -> Result<crate::schema::enums::EHudPanelClassStatus_t, crate::ApiError> {
+    #[track_caller]
+    pub fn class_status(&self) -> crate::schema::enums::EHudPanelClassStatus_t {
+        crate::schema::expect_access(self.try_class_status(), "HUDPanelHasClass_t::m_eClassStatus")
+    }
+
+    pub fn try_class_status(&self) -> Result<crate::schema::enums::EHudPanelClassStatus_t, crate::ApiError> {
         let field = &fields::E_CLASS_STATUS;
         <crate::schema::enums::EHudPanelClassStatus_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_class_status(&self, value: crate::schema::enums::EHudPanelClassStatus_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_class_status(&self, value: crate::schema::enums::EHudPanelClassStatus_t) {
+        crate::schema::expect_access(self.try_set_class_status(value), "HUDPanelHasClass_t::m_eClassStatus");
+    }
+
+    pub fn try_set_class_status(&self, value: crate::schema::enums::EHudPanelClassStatus_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_CLASS_STATUS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -24,67 +24,127 @@ impl CCSPlayer_AimPunchServices {
     }
 
     /// `CCSPlayer_AimPunchServices::m_predictableBaseTick`.
-    pub fn predictable_base_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn predictable_base_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_predictable_base_tick(), "CCSPlayer_AimPunchServices::m_predictableBaseTick")
+    }
+
+    pub fn try_predictable_base_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_predictable_base_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_predictable_base_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_predictable_base_tick(value), "CCSPlayer_AimPunchServices::m_predictableBaseTick");
+    }
+
+    pub fn try_set_predictable_base_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_AimPunchServices::m_predictableBaseTickInterpAmount`.
-    pub fn predictable_base_tick_interp_amount(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn predictable_base_tick_interp_amount(&self) -> f32 {
+        crate::schema::expect_access(self.try_predictable_base_tick_interp_amount(), "CCSPlayer_AimPunchServices::m_predictableBaseTickInterpAmount")
+    }
+
+    pub fn try_predictable_base_tick_interp_amount(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK_INTERP_AMOUNT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_predictable_base_tick_interp_amount(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_predictable_base_tick_interp_amount(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_predictable_base_tick_interp_amount(value), "CCSPlayer_AimPunchServices::m_predictableBaseTickInterpAmount");
+    }
+
+    pub fn try_set_predictable_base_tick_interp_amount(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK_INTERP_AMOUNT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_AimPunchServices::m_predictableBaseAngle`.
-    pub fn predictable_base_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn predictable_base_angle(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_predictable_base_angle(), "CCSPlayer_AimPunchServices::m_predictableBaseAngle")
+    }
+
+    pub fn try_predictable_base_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_predictable_base_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_predictable_base_angle(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_predictable_base_angle(value), "CCSPlayer_AimPunchServices::m_predictableBaseAngle");
+    }
+
+    pub fn try_set_predictable_base_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_AimPunchServices::m_predictableBaseAngleVel`.
-    pub fn predictable_base_angle_vel(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn predictable_base_angle_vel(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_predictable_base_angle_vel(), "CCSPlayer_AimPunchServices::m_predictableBaseAngleVel")
+    }
+
+    pub fn try_predictable_base_angle_vel(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE_VEL;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_predictable_base_angle_vel(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_predictable_base_angle_vel(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_predictable_base_angle_vel(value), "CCSPlayer_AimPunchServices::m_predictableBaseAngleVel");
+    }
+
+    pub fn try_set_predictable_base_angle_vel(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE_VEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayer_AimPunchServices::m_unpredictableBaseTick`.
-    pub fn unpredictable_base_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn unpredictable_base_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_unpredictable_base_tick(), "CCSPlayer_AimPunchServices::m_unpredictableBaseTick")
+    }
+
+    pub fn try_unpredictable_base_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_unpredictable_base_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_unpredictable_base_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_unpredictable_base_tick(value), "CCSPlayer_AimPunchServices::m_unpredictableBaseTick");
+    }
+
+    pub fn try_set_unpredictable_base_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_AimPunchServices::m_unpredictableBaseAngle`.
-    pub fn unpredictable_base_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn unpredictable_base_angle(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_unpredictable_base_angle(), "CCSPlayer_AimPunchServices::m_unpredictableBaseAngle")
+    }
+
+    pub fn try_unpredictable_base_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_unpredictable_base_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_unpredictable_base_angle(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_unpredictable_base_angle(value), "CCSPlayer_AimPunchServices::m_unpredictableBaseAngle");
+    }
+
+    pub fn try_set_unpredictable_base_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

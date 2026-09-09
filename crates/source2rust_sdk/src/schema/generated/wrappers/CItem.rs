@@ -41,12 +41,22 @@ impl CItem {
     }
 
     /// `CItem::m_bActivateWhenAtRest`.
-    pub fn activate_when_at_rest(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn activate_when_at_rest(&self) -> bool {
+        crate::schema::expect_access(self.try_activate_when_at_rest(), "CItem::m_bActivateWhenAtRest")
+    }
+
+    pub fn try_activate_when_at_rest(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVATE_WHEN_AT_REST;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_activate_when_at_rest(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activate_when_at_rest(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_activate_when_at_rest(value), "CItem::m_bActivateWhenAtRest");
+    }
+
+    pub fn try_set_activate_when_at_rest(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVATE_WHEN_AT_REST;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -64,34 +74,64 @@ impl CItem {
     }
 
     /// `CItem::m_vOriginalSpawnOrigin`.
-    pub fn original_spawn_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn original_spawn_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_original_spawn_origin(), "CItem::m_vOriginalSpawnOrigin")
+    }
+
+    pub fn try_original_spawn_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_spawn_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_spawn_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_original_spawn_origin(value), "CItem::m_vOriginalSpawnOrigin");
+    }
+
+    pub fn try_set_original_spawn_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CItem::m_vOriginalSpawnAngles`.
-    pub fn original_spawn_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn original_spawn_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_original_spawn_angles(), "CItem::m_vOriginalSpawnAngles")
+    }
+
+    pub fn try_original_spawn_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_original_spawn_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_spawn_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_original_spawn_angles(value), "CItem::m_vOriginalSpawnAngles");
+    }
+
+    pub fn try_set_original_spawn_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CItem::m_bPhysStartAsleep`.
-    pub fn phys_start_asleep(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn phys_start_asleep(&self) -> bool {
+        crate::schema::expect_access(self.try_phys_start_asleep(), "CItem::m_bPhysStartAsleep")
+    }
+
+    pub fn try_phys_start_asleep(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PHYS_START_ASLEEP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_phys_start_asleep(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_phys_start_asleep(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_phys_start_asleep(value), "CItem::m_bPhysStartAsleep");
+    }
+
+    pub fn try_set_phys_start_asleep(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PHYS_START_ASLEEP;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -29,56 +29,106 @@ impl CMessageEntity {
     }
 
     /// `CMessageEntity::m_radius`.
-    pub fn radius(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> i32 {
+        crate::schema::expect_access(self.try_radius(), "CMessageEntity::m_radius")
+    }
+
+    pub fn try_radius(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CMessageEntity::m_radius");
+    }
+
+    pub fn try_set_radius(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CMessageEntity::m_messageText`.
-    pub fn message_text(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn message_text(&self) -> String {
+        crate::schema::expect_access(self.try_message_text(), "CMessageEntity::m_messageText")
+    }
+
+    pub fn try_message_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_message_text(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_message_text(value), "CMessageEntity::m_messageText");
+    }
+
+    pub fn try_set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CMessageEntity::m_drawText`.
-    pub fn draw_text(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn draw_text(&self) -> bool {
+        crate::schema::expect_access(self.try_draw_text(), "CMessageEntity::m_drawText")
+    }
+
+    pub fn try_draw_text(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::DRAW_TEXT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_draw_text(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_draw_text(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_draw_text(value), "CMessageEntity::m_drawText");
+    }
+
+    pub fn try_set_draw_text(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::DRAW_TEXT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMessageEntity::m_bDeveloperOnly`.
-    pub fn developer_only(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn developer_only(&self) -> bool {
+        crate::schema::expect_access(self.try_developer_only(), "CMessageEntity::m_bDeveloperOnly")
+    }
+
+    pub fn try_developer_only(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DEVELOPER_ONLY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_developer_only(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_developer_only(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_developer_only(value), "CMessageEntity::m_bDeveloperOnly");
+    }
+
+    pub fn try_set_developer_only(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DEVELOPER_ONLY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMessageEntity::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CMessageEntity::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CMessageEntity::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

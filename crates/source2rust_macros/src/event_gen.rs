@@ -13,9 +13,17 @@ impl Parse for EventInput {
     fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
         let event = input.parse()?;
         input.parse::<Token![,]>()?;
-        let mode = input.parse()?;
-        input.parse::<Token![,]>()?;
-        let handler = input.parse()?;
+        let first: Path = input.parse()?;
+        let has_separator = input.parse::<Option<Token![,]>>()?.is_some();
+        let (mode, handler) = if has_separator && !input.is_empty() {
+            let mode = first
+                .get_ident()
+                .cloned()
+                .ok_or_else(|| syn::Error::new_spanned(&first, "expected pre or post"))?;
+            (mode, input.parse()?)
+        } else {
+            (syn::parse_quote!(post), first)
+        };
         input.parse::<Option<Token![,]>>()?;
         Ok(Self { event, mode, handler })
     }
@@ -23,9 +31,9 @@ impl Parse for EventInput {
 
 pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
     let EventInput { event, mode, handler } = input;
-    let mode = match mode.to_string().as_str() {
-        "pre" | "Pre" => quote!(Pre),
-        "post" | "Post" => quote!(Post),
+    let mode = match mode.to_string().to_ascii_lowercase().as_str() {
+        "pre" => quote!(Pre),
+        "post" => quote!(Post),
         _ => return Err(syn::Error::new_spanned(mode, "expected pre or post")),
     };
 
@@ -37,6 +45,7 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
         ) -> i32 {
             ::source2rust_sdk::__runtime::panic_guard::catch_or_default("game_event", || {
                 unsafe { ::source2rust_sdk::__host::events::game_events::with_event(pointer, context, |event| {
+                    let event = ::source2rust_sdk::events::GameEvent::from(event);
                     let snapshot = match <#event as ::source2rust_sdk::events::EventSpec>::from_event(&event) {
                         Ok(snapshot) => snapshot,
                         Err(error) => {

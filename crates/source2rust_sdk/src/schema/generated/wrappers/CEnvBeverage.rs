@@ -29,23 +29,43 @@ impl CEnvBeverage {
     }
 
     /// `CEnvBeverage::m_CanInDispenser`.
-    pub fn can_in_dispenser(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn can_in_dispenser(&self) -> bool {
+        crate::schema::expect_access(self.try_can_in_dispenser(), "CEnvBeverage::m_CanInDispenser")
+    }
+
+    pub fn try_can_in_dispenser(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::CAN_IN_DISPENSER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_can_in_dispenser(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_can_in_dispenser(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_can_in_dispenser(value), "CEnvBeverage::m_CanInDispenser");
+    }
+
+    pub fn try_set_can_in_dispenser(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::CAN_IN_DISPENSER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvBeverage::m_nBeverageType`.
-    pub fn beverage_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn beverage_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_beverage_type(), "CEnvBeverage::m_nBeverageType")
+    }
+
+    pub fn try_beverage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BEVERAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_beverage_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_beverage_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_beverage_type(value), "CEnvBeverage::m_nBeverageType");
+    }
+
+    pub fn try_set_beverage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BEVERAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }

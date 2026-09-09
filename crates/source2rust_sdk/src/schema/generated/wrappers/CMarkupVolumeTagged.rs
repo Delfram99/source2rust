@@ -41,56 +41,106 @@ impl CMarkupVolumeTagged {
     }
 
     /// `CMarkupVolumeTagged::m_bIsGroup`.
-    pub fn is_group(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_group(&self) -> bool {
+        crate::schema::expect_access(self.try_is_group(), "CMarkupVolumeTagged::m_bIsGroup")
+    }
+
+    pub fn try_is_group(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_GROUP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_group(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_group(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_group(value), "CMarkupVolumeTagged::m_bIsGroup");
+    }
+
+    pub fn try_set_is_group(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_GROUP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMarkupVolumeTagged::m_bGroupByPrefab`.
-    pub fn group_by_prefab(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn group_by_prefab(&self) -> bool {
+        crate::schema::expect_access(self.try_group_by_prefab(), "CMarkupVolumeTagged::m_bGroupByPrefab")
+    }
+
+    pub fn try_group_by_prefab(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GROUP_BY_PREFAB;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_group_by_prefab(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_group_by_prefab(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_group_by_prefab(value), "CMarkupVolumeTagged::m_bGroupByPrefab");
+    }
+
+    pub fn try_set_group_by_prefab(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GROUP_BY_PREFAB;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMarkupVolumeTagged::m_bGroupByVolume`.
-    pub fn group_by_volume(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn group_by_volume(&self) -> bool {
+        crate::schema::expect_access(self.try_group_by_volume(), "CMarkupVolumeTagged::m_bGroupByVolume")
+    }
+
+    pub fn try_group_by_volume(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GROUP_BY_VOLUME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_group_by_volume(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_group_by_volume(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_group_by_volume(value), "CMarkupVolumeTagged::m_bGroupByVolume");
+    }
+
+    pub fn try_set_group_by_volume(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GROUP_BY_VOLUME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMarkupVolumeTagged::m_bGroupOtherGroups`.
-    pub fn group_other_groups(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn group_other_groups(&self) -> bool {
+        crate::schema::expect_access(self.try_group_other_groups(), "CMarkupVolumeTagged::m_bGroupOtherGroups")
+    }
+
+    pub fn try_group_other_groups(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GROUP_OTHER_GROUPS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_group_other_groups(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_group_other_groups(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_group_other_groups(value), "CMarkupVolumeTagged::m_bGroupOtherGroups");
+    }
+
+    pub fn try_set_group_other_groups(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GROUP_OTHER_GROUPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMarkupVolumeTagged::m_bIsInGroup`.
-    pub fn is_in_group(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_in_group(&self) -> bool {
+        crate::schema::expect_access(self.try_is_in_group(), "CMarkupVolumeTagged::m_bIsInGroup")
+    }
+
+    pub fn try_is_in_group(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_IN_GROUP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_in_group(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_in_group(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_in_group(value), "CMarkupVolumeTagged::m_bIsInGroup");
+    }
+
+    pub fn try_set_is_in_group(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_IN_GROUP;
         self.object().set_bool(field.class, field.field, value, true)
     }

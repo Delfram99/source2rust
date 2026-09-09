@@ -29,12 +29,22 @@ impl CEnvHudHint {
     }
 
     /// `CEnvHudHint::m_iszMessage`.
-    pub fn message(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn message(&self) -> String {
+        crate::schema::expect_access(self.try_message(), "CEnvHudHint::m_iszMessage")
+    }
+
+    pub fn try_message(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MESSAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_message(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_message(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_message(value), "CEnvHudHint::m_iszMessage");
+    }
+
+    pub fn try_set_message(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MESSAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

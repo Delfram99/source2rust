@@ -29,45 +29,85 @@ impl CEnvGlobal {
     }
 
     /// `CEnvGlobal::m_globalstate`.
-    pub fn globalstate(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn globalstate(&self) -> String {
+        crate::schema::expect_access(self.try_globalstate(), "CEnvGlobal::m_globalstate")
+    }
+
+    pub fn try_globalstate(&self) -> Result<String, crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_globalstate(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_globalstate(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_globalstate(value), "CEnvGlobal::m_globalstate");
+    }
+
+    pub fn try_set_globalstate(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvGlobal::m_triggermode`.
-    pub fn triggermode(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn triggermode(&self) -> i32 {
+        crate::schema::expect_access(self.try_triggermode(), "CEnvGlobal::m_triggermode")
+    }
+
+    pub fn try_triggermode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::TRIGGERMODE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_triggermode(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_triggermode(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_triggermode(value), "CEnvGlobal::m_triggermode");
+    }
+
+    pub fn try_set_triggermode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TRIGGERMODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvGlobal::m_initialstate`.
-    pub fn initialstate(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn initialstate(&self) -> i32 {
+        crate::schema::expect_access(self.try_initialstate(), "CEnvGlobal::m_initialstate")
+    }
+
+    pub fn try_initialstate(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::INITIALSTATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_initialstate(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initialstate(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_initialstate(value), "CEnvGlobal::m_initialstate");
+    }
+
+    pub fn try_set_initialstate(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::INITIALSTATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvGlobal::m_counter`.
-    pub fn counter(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn counter(&self) -> i32 {
+        crate::schema::expect_access(self.try_counter(), "CEnvGlobal::m_counter")
+    }
+
+    pub fn try_counter(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::COUNTER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_counter(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_counter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_counter(value), "CEnvGlobal::m_counter");
+    }
+
+    pub fn try_set_counter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::COUNTER;
         self.object().set_int(field.class, field.field, value, true)
     }

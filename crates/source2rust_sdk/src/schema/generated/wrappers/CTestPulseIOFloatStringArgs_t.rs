@@ -24,23 +24,43 @@ impl CTestPulseIOFloatStringArgs_t {
     }
 
     /// `CTestPulseIO::FloatStringArgs_t::flOutFloat`.
-    pub fn out_float(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn out_float(&self) -> f32 {
+        crate::schema::expect_access(self.try_out_float(), "CTestPulseIO::FloatStringArgs_t::flOutFloat")
+    }
+
+    pub fn try_out_float(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUT_FLOAT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_out_float(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_out_float(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_out_float(value), "CTestPulseIO::FloatStringArgs_t::flOutFloat");
+    }
+
+    pub fn try_set_out_float(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUT_FLOAT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTestPulseIO::FloatStringArgs_t::strOutString`.
-    pub fn out_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn out_string(&self) -> String {
+        crate::schema::expect_access(self.try_out_string(), "CTestPulseIO::FloatStringArgs_t::strOutString")
+    }
+
+    pub fn try_out_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_OUT_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_out_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_out_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_out_string(value), "CTestPulseIO::FloatStringArgs_t::strOutString");
+    }
+
+    pub fn try_set_out_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_OUT_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -29,23 +29,43 @@ impl CPulseGameBlackboard {
     }
 
     /// `CPulseGameBlackboard::m_strGraphName`.
-    pub fn graph_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn graph_name(&self) -> String {
+        crate::schema::expect_access(self.try_graph_name(), "CPulseGameBlackboard::m_strGraphName")
+    }
+
+    pub fn try_graph_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_GRAPH_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_graph_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_graph_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_graph_name(value), "CPulseGameBlackboard::m_strGraphName");
+    }
+
+    pub fn try_set_graph_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_GRAPH_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPulseGameBlackboard::m_strStateBlob`.
-    pub fn state_blob(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn state_blob(&self) -> String {
+        crate::schema::expect_access(self.try_state_blob(), "CPulseGameBlackboard::m_strStateBlob")
+    }
+
+    pub fn try_state_blob(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_STATE_BLOB;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_state_blob(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_state_blob(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_state_blob(value), "CPulseGameBlackboard::m_strStateBlob");
+    }
+
+    pub fn try_set_state_blob(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_STATE_BLOB;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

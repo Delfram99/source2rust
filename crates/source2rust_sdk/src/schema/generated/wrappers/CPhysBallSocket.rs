@@ -29,67 +29,127 @@ impl CPhysBallSocket {
     }
 
     /// `CPhysBallSocket::m_flJointFriction`.
-    pub fn joint_friction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn joint_friction(&self) -> f32 {
+        crate::schema::expect_access(self.try_joint_friction(), "CPhysBallSocket::m_flJointFriction")
+    }
+
+    pub fn try_joint_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_joint_friction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_joint_friction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_joint_friction(value), "CPhysBallSocket::m_flJointFriction");
+    }
+
+    pub fn try_set_joint_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysBallSocket::m_bEnableSwingLimit`.
-    pub fn enable_swing_limit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_swing_limit(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_swing_limit(), "CPhysBallSocket::m_bEnableSwingLimit")
+    }
+
+    pub fn try_enable_swing_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_SWING_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_swing_limit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_swing_limit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_swing_limit(value), "CPhysBallSocket::m_bEnableSwingLimit");
+    }
+
+    pub fn try_set_enable_swing_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_SWING_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysBallSocket::m_flSwingLimit`.
-    pub fn swing_limit(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn swing_limit(&self) -> f32 {
+        crate::schema::expect_access(self.try_swing_limit(), "CPhysBallSocket::m_flSwingLimit")
+    }
+
+    pub fn try_swing_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SWING_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_swing_limit(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_swing_limit(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_swing_limit(value), "CPhysBallSocket::m_flSwingLimit");
+    }
+
+    pub fn try_set_swing_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SWING_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysBallSocket::m_bEnableTwistLimit`.
-    pub fn enable_twist_limit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_twist_limit(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_twist_limit(), "CPhysBallSocket::m_bEnableTwistLimit")
+    }
+
+    pub fn try_enable_twist_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_TWIST_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_twist_limit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_twist_limit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_twist_limit(value), "CPhysBallSocket::m_bEnableTwistLimit");
+    }
+
+    pub fn try_set_enable_twist_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_TWIST_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysBallSocket::m_flMinTwistAngle`.
-    pub fn min_twist_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_twist_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_twist_angle(), "CPhysBallSocket::m_flMinTwistAngle")
+    }
+
+    pub fn try_min_twist_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_TWIST_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_twist_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_twist_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_twist_angle(value), "CPhysBallSocket::m_flMinTwistAngle");
+    }
+
+    pub fn try_set_min_twist_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_TWIST_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysBallSocket::m_flMaxTwistAngle`.
-    pub fn max_twist_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_twist_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_twist_angle(), "CPhysBallSocket::m_flMaxTwistAngle")
+    }
+
+    pub fn try_max_twist_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_TWIST_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_twist_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_twist_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_twist_angle(value), "CPhysBallSocket::m_flMaxTwistAngle");
+    }
+
+    pub fn try_set_max_twist_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_TWIST_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }

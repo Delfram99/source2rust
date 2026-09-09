@@ -29,12 +29,22 @@ impl CRuleEntity {
     }
 
     /// `CRuleEntity::m_iszMaster`.
-    pub fn master(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn master(&self) -> String {
+        crate::schema::expect_access(self.try_master(), "CRuleEntity::m_iszMaster")
+    }
+
+    pub fn try_master(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MASTER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_master(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_master(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_master(value), "CRuleEntity::m_iszMaster");
+    }
+
+    pub fn try_set_master(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MASTER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -35,12 +35,22 @@ impl CTriggerBuoyancy {
     }
 
     /// `CTriggerBuoyancy::m_flFluidDensity`.
-    pub fn fluid_density(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fluid_density(&self) -> f32 {
+        crate::schema::expect_access(self.try_fluid_density(), "CTriggerBuoyancy::m_flFluidDensity")
+    }
+
+    pub fn try_fluid_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLUID_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fluid_density(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fluid_density(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fluid_density(value), "CTriggerBuoyancy::m_flFluidDensity");
+    }
+
+    pub fn try_set_fluid_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLUID_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }

@@ -4,11 +4,12 @@ use proc_macro::TokenStream;
 use quote::quote;
 use syn::parse_macro_input;
 
+mod command_gen;
 mod event_gen;
 mod listener_gen;
 mod plugin_macro;
 
-/// Registers a typed game event handler: `register_event!(PlayerDeathEvent, pre, handler)`.
+/// Registers a typed game event handler. Defaults to Post: `register_event!(PlayerDeathEvent, handler)`.
 #[proc_macro]
 pub fn register_event(input: TokenStream) -> TokenStream {
     event_gen::expand(parse_macro_input!(input as event_gen::EventInput))
@@ -59,6 +60,57 @@ pub fn warn(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn error(input: TokenStream) -> TokenStream {
     log(input, quote!(LOG_ERROR))
+}
+
+#[proc_macro_attribute]
+pub fn console_command(attr: TokenStream, item: TokenStream) -> TokenStream {
+    command_gen::console_command(attr.into(), parse_macro_input!(item as syn::ItemFn))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
+
+#[proc_macro_attribute]
+pub fn command_helper(_: TokenStream, item: TokenStream) -> TokenStream {
+    syn::Error::new_spanned(
+        proc_macro2::TokenStream::from(item),
+        "place #[command_helper] below #[console_command]",
+    )
+    .to_compile_error()
+    .into()
+}
+
+#[proc_macro_attribute]
+pub fn command_listener(attr: TokenStream, item: TokenStream) -> TokenStream {
+    command_gen::command_listener(attr.into(), parse_macro_input!(item as syn::ItemFn))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
+
+#[proc_macro]
+pub fn on_command(input: TokenStream) -> TokenStream {
+    let handler = parse_macro_input!(input as syn::Expr);
+    command_gen::callback(quote!(#handler), false, quote!(info.arguments().full()), false, quote!()).into()
+}
+
+#[proc_macro]
+pub fn on_command_listener(input: TokenStream) -> TokenStream {
+    let handler = parse_macro_input!(input as syn::Expr);
+    command_gen::callback(quote!(#handler), true, quote!(&info), false, quote!()).into()
+}
+
+#[proc_macro]
+pub fn register_command(input: TokenStream) -> TokenStream {
+    command_gen::register(parse_macro_input!(input as command_gen::Registration)).into()
+}
+
+#[proc_macro]
+pub fn hook_command(input: TokenStream) -> TokenStream {
+    register_command(input)
+}
+
+#[proc_macro]
+pub fn hook_command_listener(input: TokenStream) -> TokenStream {
+    command_gen::register_listener(parse_macro_input!(input as command_gen::ListenerRegistration)).into()
 }
 
 fn log(input: TokenStream, level: proc_macro2::TokenStream) -> TokenStream {

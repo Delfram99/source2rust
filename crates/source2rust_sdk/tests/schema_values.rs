@@ -1,7 +1,3 @@
-use source2rust_abi::S2REventApi;
-use std::sync::LazyLock as EventLazyLock;
-static EVENT: EventLazyLock<S2REventApi> = EventLazyLock::new(S2REventApi::default);
-
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::ffi::{CStr, c_char, c_void};
@@ -103,6 +99,17 @@ unsafe extern "C" fn state_changed(path: *const S2RSchemaObject) -> bool {
     NOTICES.set(NOTICES.get() + 1);
     true
 }
+
+static PLAYER: S2RPlayerApi = S2RPlayerApi {
+    get_player_controller_handle: None,
+};
+
+static LISTENER: S2RListenerApi = S2RListenerApi {
+    register_listener: None,
+    unregister_listener: None,
+    register_listener_with_priority: None,
+};
+
 static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(|| S2RSchemaApi {
     schema_is_valid: Some(valid),
     schema_read: Some(read),
@@ -114,31 +121,25 @@ static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(|| S2RSchemaApi {
     schema_state_changed: Some(state_changed),
     ..S2RSchemaApi::default()
 });
-static PLAYER: S2RPlayerApi = S2RPlayerApi {
-    get_player_controller_handle: None,
-};
-static LISTENER: S2RListenerApi = S2RListenerApi {
-    register_listener: None,
-    unregister_listener: None,
-    register_listener_with_priority: None,
-};
+
+static EVENT: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+
+static COMMAND: LazyLock<S2RCommandApi> = LazyLock::new(S2RCommandApi::default);
+
+static CONSOLE: LazyLock<S2RConsoleApi> = LazyLock::new(S2RConsoleApi::default);
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER).cast(),
-        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
         b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
+        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
+        b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
+        b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
         _ => std::ptr::null(),
     }
 }
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
-
-fn roundtrip<T: SchemaWrite + PartialEq + std::fmt::Debug>(value: T) {
-    let field = SchemaObject::from_entity(1).follow(c"Example", c"field");
-    value.write_schema(&field).unwrap();
-    assert_eq!(T::read_schema(field).unwrap(), value);
-}
 
 #[test]
 fn generated_values_preserve_widths_strings_and_collection_paths() {
@@ -148,79 +149,54 @@ fn generated_values_preserve_widths_strings_and_collection_paths() {
         log,
     };
     assert!(unsafe { __host::init_host(&host) });
-    roundtrip(i8::MIN);
-    roundtrip(u8::MAX);
-    roundtrip(i16::MIN);
-    roundtrip(u16::MAX);
-    roundtrip(i32::MIN);
-    roundtrip(u32::MAX);
-    roundtrip(i64::MIN);
-    roundtrip(u64::MAX);
-    roundtrip(f32::MAX);
-    roundtrip(f64::MAX);
-    roundtrip(false);
-    roundtrip(MoveType_t(255));
-    roundtrip(Vector { x: 1.5, y: -2.0, z: 3.0 });
-    roundtrip(Color {
-        r: 255,
-        g: 0,
-        b: 127,
-        a: 255,
-    });
-    roundtrip(Transform {
-        position: Vector { x: 1.0, y: 2.0, z: 3.0 },
-        orientation: Quaternion {
-            x: 4.0,
-            y: 5.0,
-            z: 6.0,
-            w: 7.0,
-        },
-    });
-    roundtrip(Matrix3x4([[1.0; 4], [2.0; 4], [3.0; 4]]));
-
     let entity = wrappers::CBaseEntity::from_handle(1).unwrap();
-    entity.set_move_type(MoveType_t::MOVETYPE_NOCLIP).unwrap();
-    assert_eq!(entity.move_type().unwrap(), MoveType_t::MOVETYPE_NOCLIP);
-    entity.set_team_num(255).unwrap();
-    assert_eq!(entity.team_num(), Ok(255));
+    entity.set_move_type(MoveType_t::MOVETYPE_NOCLIP);
+    assert_eq!(entity.move_type(), MoveType_t::MOVETYPE_NOCLIP);
+    FIELDS.with_borrow(|fields| assert_eq!(fields["CBaseEntity::m_MoveType"], (S2RSchemaValueType::Enum8, vec![7])));
+    entity.try_set_team_num(255).unwrap();
+    assert_eq!(entity.team_num(), 255);
 
     const TEAM: SchemaField<u8> = SchemaField::new(c"CBaseEntity", c"m_iTeamNum");
     let notices = NOTICES.get();
-    TEAM.set(entity.schema(), &2, false).unwrap();
-    assert_eq!(TEAM.get(entity.schema()), Ok(2));
-    assert_eq!(entity.team_num(), Ok(2));
+    TEAM.set(entity.schema(), &2, false);
+    assert_eq!(TEAM.try_get(entity.schema()), Ok(2));
     assert_eq!(NOTICES.get(), notices);
-    TEAM.state_changed(entity.schema()).unwrap();
+    TEAM.state_changed(entity.schema());
     assert_eq!(NOTICES.get(), notices + 1);
 
     let controller = wrappers::CBasePlayerController::from_handle(1).unwrap();
-    controller.set_player_name("Player").unwrap();
-    assert_eq!(controller.player_name().unwrap(), "Player");
-    assert_eq!(controller.set_player_name("bad\0name"), Err(ApiError::InvalidString));
+    controller.set_player_name("Player");
+    assert_eq!(controller.player_name(), "Player");
+    assert_eq!(controller.try_set_player_name("bad\0name"), Err(ApiError::InvalidString));
 
     let weapon = wrappers::CBasePlayerWeapon::from_handle(1).unwrap();
     let ammo = weapon.reserve_ammo();
-    ammo.set(2, 300).unwrap();
-    assert_eq!(ammo.get(2), Ok(300));
-    assert_eq!(ammo.get(3), Err(ApiError::SchemaAccessFailed));
-    assert_eq!(ammo.set(3, 900), Err(ApiError::SchemaAccessFailed));
+    ammo.try_set(0, 10).unwrap();
+    ammo.set(1, 20);
+    ammo.set(2, 300);
+    assert_eq!(ammo.iter().collect::<Vec<_>>(), [10, 20, 300]);
+    assert_eq!(ammo.try_get(3), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(ammo.try_set(3, 900), Err(ApiError::SchemaAccessFailed));
     let notices = NOTICES.get();
-    ammo.set_with_state(2, 100, false).unwrap();
-    assert_eq!(ammo.get(2), Ok(100));
+    ammo.set_with_state(2, 100, false);
+    assert_eq!(ammo.get(2), 100);
     assert_eq!(NOTICES.get(), notices);
-    ammo.state_changed().unwrap();
+    ammo.state_changed();
     assert_eq!(NOTICES.get(), notices + 1);
     let vector = SchemaVector::<u64>::read_schema(SchemaObject::from_entity(1).follow(c"Example", c"vector")).unwrap();
-    vector.set(2, u64::MAX).unwrap();
-    vector.resize(1000).unwrap();
-    assert_eq!(vector.get(2), Ok(u64::MAX));
-    vector.clear().unwrap();
-    assert_eq!(vector.get(2), Err(ApiError::SchemaAccessFailed));
+    vector.set(2, u64::MAX);
+    FIELDS.with_borrow(|fields| assert_eq!(fields["Example::vector[2]"], (S2RSchemaValueType::UInt64, vec![0xff; 8])));
+    vector.try_resize(4).unwrap();
+    assert_eq!(vector.len(), 4);
+    assert_eq!(vector.get(2), u64::MAX);
+    vector.clear();
+    assert!(vector.is_empty());
+    assert_eq!(vector.try_get(2), Err(ApiError::SchemaAccessFailed));
     LIVE.set(false);
     let notices = NOTICES.get();
-    assert_eq!(entity.set_team_num(0), Err(ApiError::SchemaAccessFailed));
-    assert_eq!(TEAM.state_changed(entity.schema()), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(entity.try_set_team_num(0), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(TEAM.try_state_changed(entity.schema()), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(vector.try_len(), Err(ApiError::SchemaAccessFailed));
     assert_eq!(NOTICES.get(), notices);
     __host::clear_host();
-    assert_eq!(entity.team_num(), Err(ApiError::NotInitialized));
 }

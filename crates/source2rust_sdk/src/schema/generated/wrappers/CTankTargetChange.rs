@@ -29,12 +29,22 @@ impl CTankTargetChange {
     }
 
     /// `CTankTargetChange::m_newTargetName`.
-    pub fn new_target_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn new_target_name(&self) -> String {
+        crate::schema::expect_access(self.try_new_target_name(), "CTankTargetChange::m_newTargetName")
+    }
+
+    pub fn try_new_target_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NEW_TARGET_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_new_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_target_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_new_target_name(value), "CTankTargetChange::m_newTargetName");
+    }
+
+    pub fn try_set_new_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NEW_TARGET_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

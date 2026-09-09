@@ -29,45 +29,85 @@ impl CBaseProp {
     }
 
     /// `CBaseProp::m_bModelOverrodeBlockLOS`.
-    pub fn model_overrode_block_los(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn model_overrode_block_los(&self) -> bool {
+        crate::schema::expect_access(self.try_model_overrode_block_los(), "CBaseProp::m_bModelOverrodeBlockLOS")
+    }
+
+    pub fn try_model_overrode_block_los(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MODEL_OVERRODE_BLOCK_LOS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_model_overrode_block_los(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_model_overrode_block_los(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_model_overrode_block_los(value), "CBaseProp::m_bModelOverrodeBlockLOS");
+    }
+
+    pub fn try_set_model_overrode_block_los(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MODEL_OVERRODE_BLOCK_LOS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseProp::m_iShapeType`.
-    pub fn shape_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shape_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_shape_type(), "CBaseProp::m_iShapeType")
+    }
+
+    pub fn try_shape_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SHAPE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shape_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shape_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shape_type(value), "CBaseProp::m_iShapeType");
+    }
+
+    pub fn try_set_shape_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SHAPE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseProp::m_bConformToCollisionBounds`.
-    pub fn conform_to_collision_bounds(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn conform_to_collision_bounds(&self) -> bool {
+        crate::schema::expect_access(self.try_conform_to_collision_bounds(), "CBaseProp::m_bConformToCollisionBounds")
+    }
+
+    pub fn try_conform_to_collision_bounds(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONFORM_TO_COLLISION_BOUNDS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_conform_to_collision_bounds(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_conform_to_collision_bounds(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_conform_to_collision_bounds(value), "CBaseProp::m_bConformToCollisionBounds");
+    }
+
+    pub fn try_set_conform_to_collision_bounds(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONFORM_TO_COLLISION_BOUNDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseProp::m_mPreferredCatchTransform`.
-    pub fn m_preferred_catch_transform(&self) -> Result<crate::schema::Transform, crate::ApiError> {
+    #[track_caller]
+    pub fn m_preferred_catch_transform(&self) -> crate::schema::Transform {
+        crate::schema::expect_access(self.try_m_preferred_catch_transform(), "CBaseProp::m_mPreferredCatchTransform")
+    }
+
+    pub fn try_m_preferred_catch_transform(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::M_PREFERRED_CATCH_TRANSFORM;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_m_preferred_catch_transform(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_m_preferred_catch_transform(&self, value: crate::schema::Transform) {
+        crate::schema::expect_access(self.try_set_m_preferred_catch_transform(value), "CBaseProp::m_mPreferredCatchTransform");
+    }
+
+    pub fn try_set_m_preferred_catch_transform(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::M_PREFERRED_CATCH_TRANSFORM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

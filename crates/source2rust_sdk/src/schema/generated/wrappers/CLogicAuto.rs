@@ -89,12 +89,22 @@ impl CLogicAuto {
     }
 
     /// `CLogicAuto::m_globalstate`.
-    pub fn globalstate(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn globalstate(&self) -> String {
+        crate::schema::expect_access(self.try_globalstate(), "CLogicAuto::m_globalstate")
+    }
+
+    pub fn try_globalstate(&self) -> Result<String, crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_globalstate(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_globalstate(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_globalstate(value), "CLogicAuto::m_globalstate");
+    }
+
+    pub fn try_set_globalstate(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

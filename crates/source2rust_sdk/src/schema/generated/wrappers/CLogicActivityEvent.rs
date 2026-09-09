@@ -29,45 +29,85 @@ impl CLogicActivityEvent {
     }
 
     /// `CLogicActivityEvent::m_nEventType`.
-    pub fn event_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn event_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_event_type(), "CLogicActivityEvent::m_nEventType")
+    }
+
+    pub fn try_event_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EVENT_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_event_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_event_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_event_type(value), "CLogicActivityEvent::m_nEventType");
+    }
+
+    pub fn try_set_event_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EVENT_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CLogicActivityEvent::m_flDuration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "CLogicActivityEvent::m_flDuration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "CLogicActivityEvent::m_flDuration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicActivityEvent::m_iszSourceEntityName`.
-    pub fn source_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn source_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_source_entity_name(), "CLogicActivityEvent::m_iszSourceEntityName")
+    }
+
+    pub fn try_source_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_source_entity_name(value), "CLogicActivityEvent::m_iszSourceEntityName");
+    }
+
+    pub fn try_set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicActivityEvent::m_hSource`.
-    pub fn source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn source(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_source(), "CLogicActivityEvent::m_hSource")
+    }
+
+    pub fn try_source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_SOURCE;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_source(value), "CLogicActivityEvent::m_hSource");
+    }
+
+    pub fn try_set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOURCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -34,40 +34,75 @@ impl CTriggerProximity {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_measure_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_measure_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_measure_target(value), "CTriggerProximity::m_hMeasureTarget");
+    }
+
+    pub fn try_set_measure_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MEASURE_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CTriggerProximity::m_iszMeasureTarget`.
-    pub fn measure_target_2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn measure_target_2(&self) -> String {
+        crate::schema::expect_access(self.try_measure_target_2(), "CTriggerProximity::m_iszMeasureTarget")
+    }
+
+    pub fn try_measure_target_2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MEASURE_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_measure_target_2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_measure_target_2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_measure_target_2(value), "CTriggerProximity::m_iszMeasureTarget");
+    }
+
+    pub fn try_set_measure_target_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MEASURE_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTriggerProximity::m_fRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CTriggerProximity::m_fRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CTriggerProximity::m_fRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTriggerProximity::m_nTouchers`.
-    pub fn touchers(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn touchers(&self) -> i32 {
+        crate::schema::expect_access(self.try_touchers(), "CTriggerProximity::m_nTouchers")
+    }
+
+    pub fn try_touchers(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TOUCHERS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_touchers(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_touchers(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_touchers(value), "CTriggerProximity::m_nTouchers");
+    }
+
+    pub fn try_set_touchers(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TOUCHERS;
         self.object().set_int(field.class, field.field, value, true)
     }

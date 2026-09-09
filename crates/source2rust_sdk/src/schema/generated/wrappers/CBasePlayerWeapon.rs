@@ -29,67 +29,127 @@ impl CBasePlayerWeapon {
     }
 
     /// `CBasePlayerWeapon::m_nNextPrimaryAttackTick`.
-    pub fn next_primary_attack_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_primary_attack_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_next_primary_attack_tick(), "CBasePlayerWeapon::m_nNextPrimaryAttackTick")
+    }
+
+    pub fn try_next_primary_attack_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_PRIMARY_ATTACK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_next_primary_attack_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_primary_attack_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_next_primary_attack_tick(value), "CBasePlayerWeapon::m_nNextPrimaryAttackTick");
+    }
+
+    pub fn try_set_next_primary_attack_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_PRIMARY_ATTACK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeapon::m_flNextPrimaryAttackTickRatio`.
-    pub fn next_primary_attack_tick_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_primary_attack_tick_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_primary_attack_tick_ratio(), "CBasePlayerWeapon::m_flNextPrimaryAttackTickRatio")
+    }
+
+    pub fn try_next_primary_attack_tick_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_PRIMARY_ATTACK_TICK_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_primary_attack_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_primary_attack_tick_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_primary_attack_tick_ratio(value), "CBasePlayerWeapon::m_flNextPrimaryAttackTickRatio");
+    }
+
+    pub fn try_set_next_primary_attack_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_PRIMARY_ATTACK_TICK_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeapon::m_nNextSecondaryAttackTick`.
-    pub fn next_secondary_attack_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_secondary_attack_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_next_secondary_attack_tick(), "CBasePlayerWeapon::m_nNextSecondaryAttackTick")
+    }
+
+    pub fn try_next_secondary_attack_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_SECONDARY_ATTACK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_next_secondary_attack_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_secondary_attack_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_next_secondary_attack_tick(value), "CBasePlayerWeapon::m_nNextSecondaryAttackTick");
+    }
+
+    pub fn try_set_next_secondary_attack_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_SECONDARY_ATTACK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeapon::m_flNextSecondaryAttackTickRatio`.
-    pub fn next_secondary_attack_tick_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_secondary_attack_tick_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_secondary_attack_tick_ratio(), "CBasePlayerWeapon::m_flNextSecondaryAttackTickRatio")
+    }
+
+    pub fn try_next_secondary_attack_tick_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_SECONDARY_ATTACK_TICK_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_secondary_attack_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_secondary_attack_tick_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_secondary_attack_tick_ratio(value), "CBasePlayerWeapon::m_flNextSecondaryAttackTickRatio");
+    }
+
+    pub fn try_set_next_secondary_attack_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_SECONDARY_ATTACK_TICK_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeapon::m_iClip1`.
-    pub fn clip1(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn clip1(&self) -> i32 {
+        crate::schema::expect_access(self.try_clip1(), "CBasePlayerWeapon::m_iClip1")
+    }
+
+    pub fn try_clip1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CLIP1;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clip1(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_clip1(value), "CBasePlayerWeapon::m_iClip1");
+    }
+
+    pub fn try_set_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLIP1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerWeapon::m_iClip2`.
-    pub fn clip2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn clip2(&self) -> i32 {
+        crate::schema::expect_access(self.try_clip2(), "CBasePlayerWeapon::m_iClip2")
+    }
+
+    pub fn try_clip2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CLIP2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clip2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_clip2(value), "CBasePlayerWeapon::m_iClip2");
+    }
+
+    pub fn try_set_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLIP2;
         self.object().set_int(field.class, field.field, value, true)
     }

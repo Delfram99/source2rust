@@ -24,67 +24,127 @@ impl CNmTarget {
     }
 
     /// `CNmTarget::m_transform`.
-    pub fn transform(&self) -> Result<crate::schema::Transform, crate::ApiError> {
+    #[track_caller]
+    pub fn transform(&self) -> crate::schema::Transform {
+        crate::schema::expect_access(self.try_transform(), "CNmTarget::m_transform")
+    }
+
+    pub fn try_transform(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::TRANSFORM;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_transform(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transform(&self, value: crate::schema::Transform) {
+        crate::schema::expect_access(self.try_set_transform(value), "CNmTarget::m_transform");
+    }
+
+    pub fn try_set_transform(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::TRANSFORM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CNmTarget::m_boneID`.
-    pub fn bone_id(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn bone_id(&self) -> String {
+        crate::schema::expect_access(self.try_bone_id(), "CNmTarget::m_boneID")
+    }
+
+    pub fn try_bone_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BONE_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_bone_id(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bone_id(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_bone_id(value), "CNmTarget::m_boneID");
+    }
+
+    pub fn try_set_bone_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BONE_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CNmTarget::m_bIsBoneTarget`.
-    pub fn is_bone_target(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_bone_target(&self) -> bool {
+        crate::schema::expect_access(self.try_is_bone_target(), "CNmTarget::m_bIsBoneTarget")
+    }
+
+    pub fn try_is_bone_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_BONE_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_bone_target(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_bone_target(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_bone_target(value), "CNmTarget::m_bIsBoneTarget");
+    }
+
+    pub fn try_set_is_bone_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_BONE_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CNmTarget::m_bIsUsingBoneSpaceOffsets`.
-    pub fn is_using_bone_space_offsets(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_using_bone_space_offsets(&self) -> bool {
+        crate::schema::expect_access(self.try_is_using_bone_space_offsets(), "CNmTarget::m_bIsUsingBoneSpaceOffsets")
+    }
+
+    pub fn try_is_using_bone_space_offsets(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_USING_BONE_SPACE_OFFSETS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_using_bone_space_offsets(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_using_bone_space_offsets(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_using_bone_space_offsets(value), "CNmTarget::m_bIsUsingBoneSpaceOffsets");
+    }
+
+    pub fn try_set_is_using_bone_space_offsets(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_USING_BONE_SPACE_OFFSETS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CNmTarget::m_bHasOffsets`.
-    pub fn has_offsets(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_offsets(&self) -> bool {
+        crate::schema::expect_access(self.try_has_offsets(), "CNmTarget::m_bHasOffsets")
+    }
+
+    pub fn try_has_offsets(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_OFFSETS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_offsets(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_offsets(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_offsets(value), "CNmTarget::m_bHasOffsets");
+    }
+
+    pub fn try_set_has_offsets(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_OFFSETS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CNmTarget::m_bIsSet`.
-    pub fn is_set(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_set(&self) -> bool {
+        crate::schema::expect_access(self.try_is_set(), "CNmTarget::m_bIsSet")
+    }
+
+    pub fn try_is_set(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_SET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_set(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_set(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_set(value), "CNmTarget::m_bIsSet");
+    }
+
+    pub fn try_set_is_set(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_SET;
         self.object().set_bool(field.class, field.field, value, true)
     }

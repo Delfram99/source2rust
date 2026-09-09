@@ -35,18 +35,33 @@ impl PhysicsRagdollPose_t {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owner(value), "PhysicsRagdollPose_t::m_hOwner");
+    }
+
+    pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `PhysicsRagdollPose_t::m_bSetFromDebugHistory`.
-    pub fn set_from_debug_history(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn set_from_debug_history(&self) -> bool {
+        crate::schema::expect_access(self.try_set_from_debug_history(), "PhysicsRagdollPose_t::m_bSetFromDebugHistory")
+    }
+
+    pub fn try_set_from_debug_history(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_FROM_DEBUG_HISTORY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_set_from_debug_history(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_set_from_debug_history(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_set_from_debug_history(value), "PhysicsRagdollPose_t::m_bSetFromDebugHistory");
+    }
+
+    pub fn try_set_set_from_debug_history(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_FROM_DEBUG_HISTORY;
         self.object().set_bool(field.class, field.field, value, true)
     }

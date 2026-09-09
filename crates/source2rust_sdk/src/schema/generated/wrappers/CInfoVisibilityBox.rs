@@ -29,34 +29,64 @@ impl CInfoVisibilityBox {
     }
 
     /// `CInfoVisibilityBox::m_nMode`.
-    pub fn mode(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn mode(&self) -> i32 {
+        crate::schema::expect_access(self.try_mode(), "CInfoVisibilityBox::m_nMode")
+    }
+
+    pub fn try_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MODE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_mode(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mode(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_mode(value), "CInfoVisibilityBox::m_nMode");
+    }
+
+    pub fn try_set_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInfoVisibilityBox::m_vBoxSize`.
-    pub fn box_size(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn box_size(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_box_size(), "CInfoVisibilityBox::m_vBoxSize")
+    }
+
+    pub fn try_box_size(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_SIZE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_box_size(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_size(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_box_size(value), "CInfoVisibilityBox::m_vBoxSize");
+    }
+
+    pub fn try_set_box_size(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_SIZE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CInfoVisibilityBox::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CInfoVisibilityBox::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CInfoVisibilityBox::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

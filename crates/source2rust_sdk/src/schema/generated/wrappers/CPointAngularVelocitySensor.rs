@@ -34,106 +34,201 @@ impl CPointAngularVelocitySensor {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_entity(value), "CPointAngularVelocitySensor::m_hTargetEntity");
+    }
+
+    pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPointAngularVelocitySensor::m_flThreshold`.
-    pub fn threshold(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn threshold(&self) -> f32 {
+        crate::schema::expect_access(self.try_threshold(), "CPointAngularVelocitySensor::m_flThreshold")
+    }
+
+    pub fn try_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_threshold(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_threshold(value), "CPointAngularVelocitySensor::m_flThreshold");
+    }
+
+    pub fn try_set_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointAngularVelocitySensor::m_nLastCompareResult`.
-    pub fn last_compare_result(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_compare_result(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_compare_result(), "CPointAngularVelocitySensor::m_nLastCompareResult")
+    }
+
+    pub fn try_last_compare_result(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_COMPARE_RESULT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_compare_result(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_compare_result(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_compare_result(value), "CPointAngularVelocitySensor::m_nLastCompareResult");
+    }
+
+    pub fn try_set_last_compare_result(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_COMPARE_RESULT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPointAngularVelocitySensor::m_nLastFireResult`.
-    pub fn last_fire_result(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_fire_result(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_fire_result(), "CPointAngularVelocitySensor::m_nLastFireResult")
+    }
+
+    pub fn try_last_fire_result(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_FIRE_RESULT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_fire_result(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_fire_result(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_fire_result(value), "CPointAngularVelocitySensor::m_nLastFireResult");
+    }
+
+    pub fn try_set_last_fire_result(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_FIRE_RESULT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPointAngularVelocitySensor::m_flFireTime`.
-    pub fn fire_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_fire_time(), "CPointAngularVelocitySensor::m_flFireTime")
+    }
+
+    pub fn try_fire_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FIRE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fire_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fire_time(value), "CPointAngularVelocitySensor::m_flFireTime");
+    }
+
+    pub fn try_set_fire_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FIRE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointAngularVelocitySensor::m_flFireInterval`.
-    pub fn fire_interval(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_interval(&self) -> f32 {
+        crate::schema::expect_access(self.try_fire_interval(), "CPointAngularVelocitySensor::m_flFireInterval")
+    }
+
+    pub fn try_fire_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FIRE_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fire_interval(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_interval(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fire_interval(value), "CPointAngularVelocitySensor::m_flFireInterval");
+    }
+
+    pub fn try_set_fire_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FIRE_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointAngularVelocitySensor::m_flLastAngVelocity`.
-    pub fn last_ang_velocity(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_ang_velocity(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_ang_velocity(), "CPointAngularVelocitySensor::m_flLastAngVelocity")
+    }
+
+    pub fn try_last_ang_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ANG_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_ang_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_ang_velocity(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_ang_velocity(value), "CPointAngularVelocitySensor::m_flLastAngVelocity");
+    }
+
+    pub fn try_set_last_ang_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ANG_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointAngularVelocitySensor::m_lastOrientation`.
-    pub fn last_orientation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn last_orientation(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_last_orientation(), "CPointAngularVelocitySensor::m_lastOrientation")
+    }
+
+    pub fn try_last_orientation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::LAST_ORIENTATION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_last_orientation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_orientation(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_last_orientation(value), "CPointAngularVelocitySensor::m_lastOrientation");
+    }
+
+    pub fn try_set_last_orientation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ORIENTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointAngularVelocitySensor::m_vecAxis`.
-    pub fn axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_axis(), "CPointAngularVelocitySensor::m_vecAxis")
+    }
+
+    pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_axis(value), "CPointAngularVelocitySensor::m_vecAxis");
+    }
+
+    pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointAngularVelocitySensor::m_bUseHelper`.
-    pub fn use_helper(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_helper(&self) -> bool {
+        crate::schema::expect_access(self.try_use_helper(), "CPointAngularVelocitySensor::m_bUseHelper")
+    }
+
+    pub fn try_use_helper(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_HELPER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_helper(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_helper(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_helper(value), "CPointAngularVelocitySensor::m_bUseHelper");
+    }
+
+    pub fn try_set_use_helper(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_HELPER;
         self.object().set_bool(field.class, field.field, value, true)
     }

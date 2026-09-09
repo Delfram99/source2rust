@@ -29,12 +29,22 @@ impl CPhysicsWire {
     }
 
     /// `CPhysicsWire::m_nDensity`.
-    pub fn density(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn density(&self) -> i32 {
+        crate::schema::expect_access(self.try_density(), "CPhysicsWire::m_nDensity")
+    }
+
+    pub fn try_density(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DENSITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_density(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_density(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_density(value), "CPhysicsWire::m_nDensity");
+    }
+
+    pub fn try_set_density(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DENSITY;
         self.object().set_int(field.class, field.field, value, true)
     }

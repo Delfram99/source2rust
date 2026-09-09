@@ -24,276 +24,526 @@ impl fogparams_t {
     }
 
     /// `fogparams_t::dirPrimary`.
-    pub fn dir_primary(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn dir_primary(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_dir_primary(), "fogparams_t::dirPrimary")
+    }
+
+    pub fn try_dir_primary(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::DIR_PRIMARY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dir_primary(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dir_primary(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_dir_primary(value), "fogparams_t::dirPrimary");
+    }
+
+    pub fn try_set_dir_primary(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::DIR_PRIMARY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `fogparams_t::colorPrimary`.
-    pub fn color_primary(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color_primary(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color_primary(), "fogparams_t::colorPrimary")
+    }
+
+    pub fn try_color_primary(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_PRIMARY;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color_primary(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_primary(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color_primary(value), "fogparams_t::colorPrimary");
+    }
+
+    pub fn try_set_color_primary(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_PRIMARY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `fogparams_t::colorSecondary`.
-    pub fn color_secondary(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color_secondary(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color_secondary(), "fogparams_t::colorSecondary")
+    }
+
+    pub fn try_color_secondary(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_SECONDARY;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color_secondary(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_secondary(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color_secondary(value), "fogparams_t::colorSecondary");
+    }
+
+    pub fn try_set_color_secondary(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_SECONDARY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `fogparams_t::colorPrimaryLerpTo`.
-    pub fn color_primary_lerp_to(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color_primary_lerp_to(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color_primary_lerp_to(), "fogparams_t::colorPrimaryLerpTo")
+    }
+
+    pub fn try_color_primary_lerp_to(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_PRIMARY_LERP_TO;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color_primary_lerp_to(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_primary_lerp_to(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color_primary_lerp_to(value), "fogparams_t::colorPrimaryLerpTo");
+    }
+
+    pub fn try_set_color_primary_lerp_to(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_PRIMARY_LERP_TO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `fogparams_t::colorSecondaryLerpTo`.
-    pub fn color_secondary_lerp_to(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color_secondary_lerp_to(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color_secondary_lerp_to(), "fogparams_t::colorSecondaryLerpTo")
+    }
+
+    pub fn try_color_secondary_lerp_to(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_SECONDARY_LERP_TO;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color_secondary_lerp_to(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_secondary_lerp_to(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color_secondary_lerp_to(value), "fogparams_t::colorSecondaryLerpTo");
+    }
+
+    pub fn try_set_color_secondary_lerp_to(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_SECONDARY_LERP_TO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `fogparams_t::start`.
-    pub fn start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start(&self) -> f32 {
+        crate::schema::expect_access(self.try_start(), "fogparams_t::start")
+    }
+
+    pub fn try_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start(value), "fogparams_t::start");
+    }
+
+    pub fn try_set_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::end`.
-    pub fn end(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn end(&self) -> f32 {
+        crate::schema::expect_access(self.try_end(), "fogparams_t::end")
+    }
+
+    pub fn try_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::END;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_end(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_end(value), "fogparams_t::end");
+    }
+
+    pub fn try_set_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::farz`.
-    pub fn farz(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn farz(&self) -> f32 {
+        crate::schema::expect_access(self.try_farz(), "fogparams_t::farz")
+    }
+
+    pub fn try_farz(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FARZ;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_farz(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_farz(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_farz(value), "fogparams_t::farz");
+    }
+
+    pub fn try_set_farz(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FARZ;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::maxdensity`.
-    pub fn maxdensity(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn maxdensity(&self) -> f32 {
+        crate::schema::expect_access(self.try_maxdensity(), "fogparams_t::maxdensity")
+    }
+
+    pub fn try_maxdensity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAXDENSITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_maxdensity(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_maxdensity(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_maxdensity(value), "fogparams_t::maxdensity");
+    }
+
+    pub fn try_set_maxdensity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAXDENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::exponent`.
-    pub fn exponent(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn exponent(&self) -> f32 {
+        crate::schema::expect_access(self.try_exponent(), "fogparams_t::exponent")
+    }
+
+    pub fn try_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_exponent(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_exponent(value), "fogparams_t::exponent");
+    }
+
+    pub fn try_set_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::HDRColorScale`.
-    pub fn hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hdr_color_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_hdr_color_scale(), "fogparams_t::HDRColorScale")
+    }
+
+    pub fn try_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hdr_color_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hdr_color_scale(value), "fogparams_t::HDRColorScale");
+    }
+
+    pub fn try_set_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::skyboxFogFactor`.
-    pub fn skybox_fog_factor(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn skybox_fog_factor(&self) -> f32 {
+        crate::schema::expect_access(self.try_skybox_fog_factor(), "fogparams_t::skyboxFogFactor")
+    }
+
+    pub fn try_skybox_fog_factor(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_skybox_fog_factor(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skybox_fog_factor(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_skybox_fog_factor(value), "fogparams_t::skyboxFogFactor");
+    }
+
+    pub fn try_set_skybox_fog_factor(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::skyboxFogFactorLerpTo`.
-    pub fn skybox_fog_factor_lerp_to(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn skybox_fog_factor_lerp_to(&self) -> f32 {
+        crate::schema::expect_access(self.try_skybox_fog_factor_lerp_to(), "fogparams_t::skyboxFogFactorLerpTo")
+    }
+
+    pub fn try_skybox_fog_factor_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_skybox_fog_factor_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skybox_fog_factor_lerp_to(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_skybox_fog_factor_lerp_to(value), "fogparams_t::skyboxFogFactorLerpTo");
+    }
+
+    pub fn try_set_skybox_fog_factor_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::startLerpTo`.
-    pub fn start_lerp_to(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_lerp_to(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_lerp_to(), "fogparams_t::startLerpTo")
+    }
+
+    pub fn try_start_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_lerp_to(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_lerp_to(value), "fogparams_t::startLerpTo");
+    }
+
+    pub fn try_set_start_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::endLerpTo`.
-    pub fn end_lerp_to(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn end_lerp_to(&self) -> f32 {
+        crate::schema::expect_access(self.try_end_lerp_to(), "fogparams_t::endLerpTo")
+    }
+
+    pub fn try_end_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::END_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_end_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_lerp_to(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_end_lerp_to(value), "fogparams_t::endLerpTo");
+    }
+
+    pub fn try_set_end_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::END_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::maxdensityLerpTo`.
-    pub fn maxdensity_lerp_to(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn maxdensity_lerp_to(&self) -> f32 {
+        crate::schema::expect_access(self.try_maxdensity_lerp_to(), "fogparams_t::maxdensityLerpTo")
+    }
+
+    pub fn try_maxdensity_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAXDENSITY_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_maxdensity_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_maxdensity_lerp_to(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_maxdensity_lerp_to(value), "fogparams_t::maxdensityLerpTo");
+    }
+
+    pub fn try_set_maxdensity_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAXDENSITY_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::lerptime`.
-    pub fn lerptime(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn lerptime(&self) -> f32 {
+        crate::schema::expect_access(self.try_lerptime(), "fogparams_t::lerptime")
+    }
+
+    pub fn try_lerptime(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LERPTIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_lerptime(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lerptime(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lerptime(value), "fogparams_t::lerptime");
+    }
+
+    pub fn try_set_lerptime(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LERPTIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::duration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "fogparams_t::duration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "fogparams_t::duration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::blendtobackground`.
-    pub fn blendtobackground(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn blendtobackground(&self) -> f32 {
+        crate::schema::expect_access(self.try_blendtobackground(), "fogparams_t::blendtobackground")
+    }
+
+    pub fn try_blendtobackground(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BLENDTOBACKGROUND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_blendtobackground(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blendtobackground(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_blendtobackground(value), "fogparams_t::blendtobackground");
+    }
+
+    pub fn try_set_blendtobackground(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BLENDTOBACKGROUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::scattering`.
-    pub fn scattering(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn scattering(&self) -> f32 {
+        crate::schema::expect_access(self.try_scattering(), "fogparams_t::scattering")
+    }
+
+    pub fn try_scattering(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SCATTERING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_scattering(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scattering(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_scattering(value), "fogparams_t::scattering");
+    }
+
+    pub fn try_set_scattering(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SCATTERING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::locallightscale`.
-    pub fn locallightscale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn locallightscale(&self) -> f32 {
+        crate::schema::expect_access(self.try_locallightscale(), "fogparams_t::locallightscale")
+    }
+
+    pub fn try_locallightscale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOCALLIGHTSCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_locallightscale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_locallightscale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_locallightscale(value), "fogparams_t::locallightscale");
+    }
+
+    pub fn try_set_locallightscale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOCALLIGHTSCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::enable`.
-    pub fn enable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable(&self) -> bool {
+        crate::schema::expect_access(self.try_enable(), "fogparams_t::enable")
+    }
+
+    pub fn try_enable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable(value), "fogparams_t::enable");
+    }
+
+    pub fn try_set_enable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::blend`.
-    pub fn blend(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn blend(&self) -> bool {
+        crate::schema::expect_access(self.try_blend(), "fogparams_t::blend")
+    }
+
+    pub fn try_blend(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::BLEND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_blend(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blend(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_blend(value), "fogparams_t::blend");
+    }
+
+    pub fn try_set_blend(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::BLEND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::m_bPadding2`.
-    pub fn padding2(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn padding2(&self) -> bool {
+        crate::schema::expect_access(self.try_padding2(), "fogparams_t::m_bPadding2")
+    }
+
+    pub fn try_padding2(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PADDING2;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_padding2(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_padding2(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_padding2(value), "fogparams_t::m_bPadding2");
+    }
+
+    pub fn try_set_padding2(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PADDING2;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `fogparams_t::m_bPadding`.
-    pub fn padding(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn padding(&self) -> bool {
+        crate::schema::expect_access(self.try_padding(), "fogparams_t::m_bPadding")
+    }
+
+    pub fn try_padding(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PADDING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_padding(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_padding(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_padding(value), "fogparams_t::m_bPadding");
+    }
+
+    pub fn try_set_padding(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PADDING;
         self.object().set_bool(field.class, field.field, value, true)
     }

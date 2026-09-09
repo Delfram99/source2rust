@@ -29,34 +29,64 @@ impl CBaseButton {
     }
 
     /// `CBaseButton::m_angMoveEntitySpace`.
-    pub fn move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn move_entity_space(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_move_entity_space(), "CBaseButton::m_angMoveEntitySpace")
+    }
+
+    pub fn try_move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_entity_space(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_move_entity_space(value), "CBaseButton::m_angMoveEntitySpace");
+    }
+
+    pub fn try_set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseButton::m_fStayPushed`.
-    pub fn stay_pushed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn stay_pushed(&self) -> bool {
+        crate::schema::expect_access(self.try_stay_pushed(), "CBaseButton::m_fStayPushed")
+    }
+
+    pub fn try_stay_pushed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_STAY_PUSHED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_stay_pushed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stay_pushed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_stay_pushed(value), "CBaseButton::m_fStayPushed");
+    }
+
+    pub fn try_set_stay_pushed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_STAY_PUSHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_fRotating`.
-    pub fn rotating(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn rotating(&self) -> bool {
+        crate::schema::expect_access(self.try_rotating(), "CBaseButton::m_fRotating")
+    }
+
+    pub fn try_rotating(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_ROTATING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_rotating(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rotating(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_rotating(value), "CBaseButton::m_fRotating");
+    }
+
+    pub fn try_set_rotating(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_ROTATING;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -68,100 +98,190 @@ impl CBaseButton {
     }
 
     /// `CBaseButton::m_sUseSound`.
-    pub fn s_use_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_use_sound(&self) -> String {
+        crate::schema::expect_access(self.try_s_use_sound(), "CBaseButton::m_sUseSound")
+    }
+
+    pub fn try_s_use_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_USE_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_use_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_use_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_use_sound(value), "CBaseButton::m_sUseSound");
+    }
+
+    pub fn try_set_s_use_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_USE_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseButton::m_sLockedSound`.
-    pub fn s_locked_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_locked_sound(&self) -> String {
+        crate::schema::expect_access(self.try_s_locked_sound(), "CBaseButton::m_sLockedSound")
+    }
+
+    pub fn try_s_locked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_locked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_locked_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_locked_sound(value), "CBaseButton::m_sLockedSound");
+    }
+
+    pub fn try_set_s_locked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseButton::m_sUnlockedSound`.
-    pub fn s_unlocked_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_unlocked_sound(&self) -> String {
+        crate::schema::expect_access(self.try_s_unlocked_sound(), "CBaseButton::m_sUnlockedSound")
+    }
+
+    pub fn try_s_unlocked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_unlocked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_unlocked_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_unlocked_sound(value), "CBaseButton::m_sUnlockedSound");
+    }
+
+    pub fn try_set_s_unlocked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseButton::m_sOverrideAnticipationName`.
-    pub fn s_override_anticipation_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_override_anticipation_name(&self) -> String {
+        crate::schema::expect_access(self.try_s_override_anticipation_name(), "CBaseButton::m_sOverrideAnticipationName")
+    }
+
+    pub fn try_s_override_anticipation_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_OVERRIDE_ANTICIPATION_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_override_anticipation_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_override_anticipation_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_override_anticipation_name(value), "CBaseButton::m_sOverrideAnticipationName");
+    }
+
+    pub fn try_set_s_override_anticipation_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_OVERRIDE_ANTICIPATION_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseButton::m_bLocked`.
-    pub fn locked(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn locked(&self) -> bool {
+        crate::schema::expect_access(self.try_locked(), "CBaseButton::m_bLocked")
+    }
+
+    pub fn try_locked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_locked(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_locked(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_locked(value), "CBaseButton::m_bLocked");
+    }
+
+    pub fn try_set_locked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CBaseButton::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CBaseButton::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CBaseButton::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CBaseButton::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_flUseLockedTime`.
-    pub fn use_locked_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_locked_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_use_locked_time(), "CBaseButton::m_flUseLockedTime")
+    }
+
+    pub fn try_use_locked_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USE_LOCKED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_use_locked_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_locked_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_use_locked_time(value), "CBaseButton::m_flUseLockedTime");
+    }
+
+    pub fn try_set_use_locked_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USE_LOCKED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_bSolidBsp`.
-    pub fn solid_bsp(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn solid_bsp(&self) -> bool {
+        crate::schema::expect_access(self.try_solid_bsp(), "CBaseButton::m_bSolidBsp")
+    }
+
+    pub fn try_solid_bsp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_solid_bsp(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_solid_bsp(value), "CBaseButton::m_bSolidBsp");
+    }
+
+    pub fn try_set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -197,56 +317,106 @@ impl CBaseButton {
     }
 
     /// `CBaseButton::m_nState`.
-    pub fn state(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn state(&self) -> i32 {
+        crate::schema::expect_access(self.try_state(), "CBaseButton::m_nState")
+    }
+
+    pub fn try_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STATE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_state(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_state(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_state(value), "CBaseButton::m_nState");
+    }
+
+    pub fn try_set_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_hConstraint`.
-    pub fn constraint(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn constraint(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_constraint(), "CBaseButton::m_hConstraint")
+    }
+
+    pub fn try_constraint(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_CONSTRAINT;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_constraint(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_constraint(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_constraint(value), "CBaseButton::m_hConstraint");
+    }
+
+    pub fn try_set_constraint(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_CONSTRAINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseButton::m_hConstraintParent`.
-    pub fn constraint_parent(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn constraint_parent(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_constraint_parent(), "CBaseButton::m_hConstraintParent")
+    }
+
+    pub fn try_constraint_parent(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_CONSTRAINT_PARENT;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_constraint_parent(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_constraint_parent(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_constraint_parent(value), "CBaseButton::m_hConstraintParent");
+    }
+
+    pub fn try_set_constraint_parent(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_CONSTRAINT_PARENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseButton::m_bForceNpcExclude`.
-    pub fn force_npc_exclude(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_npc_exclude(&self) -> bool {
+        crate::schema::expect_access(self.try_force_npc_exclude(), "CBaseButton::m_bForceNpcExclude")
+    }
+
+    pub fn try_force_npc_exclude(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_npc_exclude(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_npc_exclude(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_npc_exclude(value), "CBaseButton::m_bForceNpcExclude");
+    }
+
+    pub fn try_set_force_npc_exclude(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_sGlowEntity`.
-    pub fn s_glow_entity(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_glow_entity(&self) -> String {
+        crate::schema::expect_access(self.try_s_glow_entity(), "CBaseButton::m_sGlowEntity")
+    }
+
+    pub fn try_s_glow_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_GLOW_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_glow_entity(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_glow_entity(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_glow_entity(value), "CBaseButton::m_sGlowEntity");
+    }
+
+    pub fn try_set_s_glow_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_GLOW_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -257,29 +427,54 @@ impl CBaseButton {
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_glow_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glow_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_glow_entity(value), "CBaseButton::m_glowEntity");
+    }
+
+    pub fn try_set_glow_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::GLOW_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_usable`.
-    pub fn usable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn usable(&self) -> bool {
+        crate::schema::expect_access(self.try_usable(), "CBaseButton::m_usable")
+    }
+
+    pub fn try_usable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::USABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_usable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_usable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_usable(value), "CBaseButton::m_usable");
+    }
+
+    pub fn try_set_usable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::USABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseButton::m_szDisplayText`.
-    pub fn display_text(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn display_text(&self) -> String {
+        crate::schema::expect_access(self.try_display_text(), "CBaseButton::m_szDisplayText")
+    }
+
+    pub fn try_display_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DISPLAY_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_display_text(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_display_text(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_display_text(value), "CBaseButton::m_szDisplayText");
+    }
+
+    pub fn try_set_display_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DISPLAY_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

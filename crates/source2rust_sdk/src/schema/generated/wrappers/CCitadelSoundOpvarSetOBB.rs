@@ -29,89 +29,169 @@ impl CCitadelSoundOpvarSetOBB {
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_iszStackName`.
-    pub fn stack_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn stack_name(&self) -> String {
+        crate::schema::expect_access(self.try_stack_name(), "CCitadelSoundOpvarSetOBB::m_iszStackName")
+    }
+
+    pub fn try_stack_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_stack_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stack_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_stack_name(value), "CCitadelSoundOpvarSetOBB::m_iszStackName");
+    }
+
+    pub fn try_set_stack_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_iszOperatorName`.
-    pub fn operator_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn operator_name(&self) -> String {
+        crate::schema::expect_access(self.try_operator_name(), "CCitadelSoundOpvarSetOBB::m_iszOperatorName")
+    }
+
+    pub fn try_operator_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_operator_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_operator_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_operator_name(value), "CCitadelSoundOpvarSetOBB::m_iszOperatorName");
+    }
+
+    pub fn try_set_operator_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_iszOpvarName`.
-    pub fn opvar_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn opvar_name(&self) -> String {
+        crate::schema::expect_access(self.try_opvar_name(), "CCitadelSoundOpvarSetOBB::m_iszOpvarName")
+    }
+
+    pub fn try_opvar_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_opvar_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opvar_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_opvar_name(value), "CCitadelSoundOpvarSetOBB::m_iszOpvarName");
+    }
+
+    pub fn try_set_opvar_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_vDistanceInnerMins`.
-    pub fn distance_inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_inner_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_inner_mins(), "CCitadelSoundOpvarSetOBB::m_vDistanceInnerMins")
+    }
+
+    pub fn try_distance_inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_inner_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_inner_mins(value), "CCitadelSoundOpvarSetOBB::m_vDistanceInnerMins");
+    }
+
+    pub fn try_set_distance_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_vDistanceInnerMaxs`.
-    pub fn distance_inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_inner_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_inner_maxs(), "CCitadelSoundOpvarSetOBB::m_vDistanceInnerMaxs")
+    }
+
+    pub fn try_distance_inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_inner_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_inner_maxs(value), "CCitadelSoundOpvarSetOBB::m_vDistanceInnerMaxs");
+    }
+
+    pub fn try_set_distance_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_vDistanceOuterMins`.
-    pub fn distance_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_outer_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_outer_mins(), "CCitadelSoundOpvarSetOBB::m_vDistanceOuterMins")
+    }
+
+    pub fn try_distance_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_outer_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_outer_mins(value), "CCitadelSoundOpvarSetOBB::m_vDistanceOuterMins");
+    }
+
+    pub fn try_set_distance_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_vDistanceOuterMaxs`.
-    pub fn distance_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_outer_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_distance_outer_maxs(), "CCitadelSoundOpvarSetOBB::m_vDistanceOuterMaxs")
+    }
+
+    pub fn try_distance_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_distance_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_outer_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_distance_outer_maxs(value), "CCitadelSoundOpvarSetOBB::m_vDistanceOuterMaxs");
+    }
+
+    pub fn try_set_distance_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCitadelSoundOpvarSetOBB::m_nAABBDirection`.
-    pub fn aabb_direction(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn aabb_direction(&self) -> i32 {
+        crate::schema::expect_access(self.try_aabb_direction(), "CCitadelSoundOpvarSetOBB::m_nAABBDirection")
+    }
+
+    pub fn try_aabb_direction(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_AABB_DIRECTION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_aabb_direction(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_aabb_direction(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_aabb_direction(value), "CCitadelSoundOpvarSetOBB::m_nAABBDirection");
+    }
+
+    pub fn try_set_aabb_direction(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_AABB_DIRECTION;
         self.object().set_int(field.class, field.field, value, true)
     }

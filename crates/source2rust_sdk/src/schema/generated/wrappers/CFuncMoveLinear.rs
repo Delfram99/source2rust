@@ -29,89 +29,169 @@ impl CFuncMoveLinear {
     }
 
     /// `CFuncMoveLinear::m_authoredPosition`.
-    pub fn authored_position(&self) -> Result<crate::schema::enums::MoveLinearAuthoredPos_t, crate::ApiError> {
+    #[track_caller]
+    pub fn authored_position(&self) -> crate::schema::enums::MoveLinearAuthoredPos_t {
+        crate::schema::expect_access(self.try_authored_position(), "CFuncMoveLinear::m_authoredPosition")
+    }
+
+    pub fn try_authored_position(&self) -> Result<crate::schema::enums::MoveLinearAuthoredPos_t, crate::ApiError> {
         let field = &fields::AUTHORED_POSITION;
         <crate::schema::enums::MoveLinearAuthoredPos_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_authored_position(&self, value: crate::schema::enums::MoveLinearAuthoredPos_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_authored_position(&self, value: crate::schema::enums::MoveLinearAuthoredPos_t) {
+        crate::schema::expect_access(self.try_set_authored_position(value), "CFuncMoveLinear::m_authoredPosition");
+    }
+
+    pub fn try_set_authored_position(&self, value: crate::schema::enums::MoveLinearAuthoredPos_t) -> Result<(), crate::ApiError> {
         let field = &fields::AUTHORED_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncMoveLinear::m_angMoveEntitySpace`.
-    pub fn move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn move_entity_space(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_move_entity_space(), "CFuncMoveLinear::m_angMoveEntitySpace")
+    }
+
+    pub fn try_move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_entity_space(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_move_entity_space(value), "CFuncMoveLinear::m_angMoveEntitySpace");
+    }
+
+    pub fn try_set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncMoveLinear::m_vecMoveDirParentSpace`.
-    pub fn move_dir_parent_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn move_dir_parent_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_move_dir_parent_space(), "CFuncMoveLinear::m_vecMoveDirParentSpace")
+    }
+
+    pub fn try_move_dir_parent_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_PARENT_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_dir_parent_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_dir_parent_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_move_dir_parent_space(value), "CFuncMoveLinear::m_vecMoveDirParentSpace");
+    }
+
+    pub fn try_set_move_dir_parent_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_PARENT_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncMoveLinear::m_soundStart`.
-    pub fn sound_start(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_start(&self) -> String {
+        crate::schema::expect_access(self.try_sound_start(), "CFuncMoveLinear::m_soundStart")
+    }
+
+    pub fn try_sound_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_start(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_start(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_start(value), "CFuncMoveLinear::m_soundStart");
+    }
+
+    pub fn try_set_sound_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncMoveLinear::m_soundStop`.
-    pub fn sound_stop(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_stop(&self) -> String {
+        crate::schema::expect_access(self.try_sound_stop(), "CFuncMoveLinear::m_soundStop")
+    }
+
+    pub fn try_sound_stop(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_STOP;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_stop(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_stop(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_stop(value), "CFuncMoveLinear::m_soundStop");
+    }
+
+    pub fn try_set_sound_stop(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_STOP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncMoveLinear::m_currentSound`.
-    pub fn current_sound(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn current_sound(&self) -> String {
+        crate::schema::expect_access(self.try_current_sound(), "CFuncMoveLinear::m_currentSound")
+    }
+
+    pub fn try_current_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::CURRENT_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_current_sound(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_sound(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_current_sound(value), "CFuncMoveLinear::m_currentSound");
+    }
+
+    pub fn try_set_current_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncMoveLinear::m_flBlockDamage`.
-    pub fn block_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn block_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_block_damage(), "CFuncMoveLinear::m_flBlockDamage")
+    }
+
+    pub fn try_block_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_block_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_block_damage(value), "CFuncMoveLinear::m_flBlockDamage");
+    }
+
+    pub fn try_set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncMoveLinear::m_flStartPosition`.
-    pub fn start_position(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_position(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_position(), "CFuncMoveLinear::m_flStartPosition")
+    }
+
+    pub fn try_start_position(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_POSITION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_position(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_position(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_position(value), "CFuncMoveLinear::m_flStartPosition");
+    }
+
+    pub fn try_set_start_position(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_POSITION;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -129,45 +209,85 @@ impl CFuncMoveLinear {
     }
 
     /// `CFuncMoveLinear::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CFuncMoveLinear::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CFuncMoveLinear::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncMoveLinear::m_bCreateMovableNavMesh`.
-    pub fn create_movable_nav_mesh(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn create_movable_nav_mesh(&self) -> bool {
+        crate::schema::expect_access(self.try_create_movable_nav_mesh(), "CFuncMoveLinear::m_bCreateMovableNavMesh")
+    }
+
+    pub fn try_create_movable_nav_mesh(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_NAV_MESH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_create_movable_nav_mesh(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_create_movable_nav_mesh(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_create_movable_nav_mesh(value), "CFuncMoveLinear::m_bCreateMovableNavMesh");
+    }
+
+    pub fn try_set_create_movable_nav_mesh(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_NAV_MESH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncMoveLinear::m_bAllowMovableNavMeshDockingOnEntireEntity`.
-    pub fn allow_movable_nav_mesh_docking_on_entire_entity(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_movable_nav_mesh_docking_on_entire_entity(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_movable_nav_mesh_docking_on_entire_entity(), "CFuncMoveLinear::m_bAllowMovableNavMeshDockingOnEntireEntity")
+    }
+
+    pub fn try_allow_movable_nav_mesh_docking_on_entire_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_MOVABLE_NAV_MESH_DOCKING_ON_ENTIRE_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_movable_nav_mesh_docking_on_entire_entity(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_movable_nav_mesh_docking_on_entire_entity(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_movable_nav_mesh_docking_on_entire_entity(value), "CFuncMoveLinear::m_bAllowMovableNavMeshDockingOnEntireEntity");
+    }
+
+    pub fn try_set_allow_movable_nav_mesh_docking_on_entire_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_MOVABLE_NAV_MESH_DOCKING_ON_ENTIRE_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncMoveLinear::m_bCreateNavObstacle`.
-    pub fn create_nav_obstacle(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn create_nav_obstacle(&self) -> bool {
+        crate::schema::expect_access(self.try_create_nav_obstacle(), "CFuncMoveLinear::m_bCreateNavObstacle")
+    }
+
+    pub fn try_create_nav_obstacle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_create_nav_obstacle(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_create_nav_obstacle(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_create_nav_obstacle(value), "CFuncMoveLinear::m_bCreateNavObstacle");
+    }
+
+    pub fn try_set_create_nav_obstacle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().set_bool(field.class, field.field, value, true)
     }

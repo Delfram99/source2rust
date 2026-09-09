@@ -24,12 +24,22 @@ impl CExampleSchemaVData_PolymorphicBase {
     }
 
     /// `CExampleSchemaVData_PolymorphicBase::m_nBase`.
-    pub fn base(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn base(&self) -> i32 {
+        crate::schema::expect_access(self.try_base(), "CExampleSchemaVData_PolymorphicBase::m_nBase")
+    }
+
+    pub fn try_base(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BASE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_base(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_base(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_base(value), "CExampleSchemaVData_PolymorphicBase::m_nBase");
+    }
+
+    pub fn try_set_base(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BASE;
         self.object().set_int(field.class, field.field, value, true)
     }

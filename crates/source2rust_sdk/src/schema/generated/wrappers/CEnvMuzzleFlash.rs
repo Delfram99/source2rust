@@ -29,23 +29,43 @@ impl CEnvMuzzleFlash {
     }
 
     /// `CEnvMuzzleFlash::m_flScale`.
-    pub fn scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_scale(), "CEnvMuzzleFlash::m_flScale")
+    }
+
+    pub fn try_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_scale(value), "CEnvMuzzleFlash::m_flScale");
+    }
+
+    pub fn try_set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvMuzzleFlash::m_iszParentAttachment`.
-    pub fn parent_attachment(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn parent_attachment(&self) -> String {
+        crate::schema::expect_access(self.try_parent_attachment(), "CEnvMuzzleFlash::m_iszParentAttachment")
+    }
+
+    pub fn try_parent_attachment(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PARENT_ATTACHMENT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_parent_attachment(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_parent_attachment(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_parent_attachment(value), "CEnvMuzzleFlash::m_iszParentAttachment");
+    }
+
+    pub fn try_set_parent_attachment(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PARENT_ATTACHMENT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

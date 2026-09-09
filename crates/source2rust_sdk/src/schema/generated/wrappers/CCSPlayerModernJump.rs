@@ -24,100 +24,190 @@ impl CCSPlayerModernJump {
     }
 
     /// `CCSPlayerModernJump::m_nLastActualJumpPressTick`.
-    pub fn last_actual_jump_press_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_actual_jump_press_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_actual_jump_press_tick(), "CCSPlayerModernJump::m_nLastActualJumpPressTick")
+    }
+
+    pub fn try_last_actual_jump_press_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_ACTUAL_JUMP_PRESS_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_actual_jump_press_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_actual_jump_press_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_actual_jump_press_tick(value), "CCSPlayerModernJump::m_nLastActualJumpPressTick");
+    }
+
+    pub fn try_set_last_actual_jump_press_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_ACTUAL_JUMP_PRESS_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_flLastActualJumpPressFrac`.
-    pub fn last_actual_jump_press_frac(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_actual_jump_press_frac(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_actual_jump_press_frac(), "CCSPlayerModernJump::m_flLastActualJumpPressFrac")
+    }
+
+    pub fn try_last_actual_jump_press_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ACTUAL_JUMP_PRESS_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_actual_jump_press_frac(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_actual_jump_press_frac(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_actual_jump_press_frac(value), "CCSPlayerModernJump::m_flLastActualJumpPressFrac");
+    }
+
+    pub fn try_set_last_actual_jump_press_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ACTUAL_JUMP_PRESS_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_nLastUsableJumpPressTick`.
-    pub fn last_usable_jump_press_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_usable_jump_press_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_usable_jump_press_tick(), "CCSPlayerModernJump::m_nLastUsableJumpPressTick")
+    }
+
+    pub fn try_last_usable_jump_press_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_USABLE_JUMP_PRESS_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_usable_jump_press_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_usable_jump_press_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_usable_jump_press_tick(value), "CCSPlayerModernJump::m_nLastUsableJumpPressTick");
+    }
+
+    pub fn try_set_last_usable_jump_press_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_USABLE_JUMP_PRESS_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_flLastUsableJumpPressFrac`.
-    pub fn last_usable_jump_press_frac(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_usable_jump_press_frac(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_usable_jump_press_frac(), "CCSPlayerModernJump::m_flLastUsableJumpPressFrac")
+    }
+
+    pub fn try_last_usable_jump_press_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_USABLE_JUMP_PRESS_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_usable_jump_press_frac(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_usable_jump_press_frac(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_usable_jump_press_frac(value), "CCSPlayerModernJump::m_flLastUsableJumpPressFrac");
+    }
+
+    pub fn try_set_last_usable_jump_press_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_USABLE_JUMP_PRESS_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_nLastLandedTick`.
-    pub fn last_landed_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_landed_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_landed_tick(), "CCSPlayerModernJump::m_nLastLandedTick")
+    }
+
+    pub fn try_last_landed_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_LANDED_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_landed_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_landed_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_landed_tick(value), "CCSPlayerModernJump::m_nLastLandedTick");
+    }
+
+    pub fn try_set_last_landed_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_LANDED_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_flLastLandedFrac`.
-    pub fn last_landed_frac(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_landed_frac(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_landed_frac(), "CCSPlayerModernJump::m_flLastLandedFrac")
+    }
+
+    pub fn try_last_landed_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_landed_frac(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_landed_frac(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_landed_frac(value), "CCSPlayerModernJump::m_flLastLandedFrac");
+    }
+
+    pub fn try_set_last_landed_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_flLastLandedVelocityX`.
-    pub fn last_landed_velocity_x(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_landed_velocity_x(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_landed_velocity_x(), "CCSPlayerModernJump::m_flLastLandedVelocityX")
+    }
+
+    pub fn try_last_landed_velocity_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_X;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_landed_velocity_x(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_landed_velocity_x(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_landed_velocity_x(value), "CCSPlayerModernJump::m_flLastLandedVelocityX");
+    }
+
+    pub fn try_set_last_landed_velocity_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_flLastLandedVelocityY`.
-    pub fn last_landed_velocity_y(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_landed_velocity_y(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_landed_velocity_y(), "CCSPlayerModernJump::m_flLastLandedVelocityY")
+    }
+
+    pub fn try_last_landed_velocity_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Y;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_landed_velocity_y(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_landed_velocity_y(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_landed_velocity_y(value), "CCSPlayerModernJump::m_flLastLandedVelocityY");
+    }
+
+    pub fn try_set_last_landed_velocity_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerModernJump::m_flLastLandedVelocityZ`.
-    pub fn last_landed_velocity_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_landed_velocity_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_landed_velocity_z(), "CCSPlayerModernJump::m_flLastLandedVelocityZ")
+    }
+
+    pub fn try_last_landed_velocity_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_landed_velocity_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_landed_velocity_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_landed_velocity_z(value), "CCSPlayerModernJump::m_flLastLandedVelocityZ");
+    }
+
+    pub fn try_set_last_landed_velocity_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Z;
         self.object().set_float(field.class, field.field, value, true)
     }

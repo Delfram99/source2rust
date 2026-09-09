@@ -29,584 +29,1114 @@ impl CScriptedSequence {
     }
 
     /// `CScriptedSequence::m_iszEntry`.
-    pub fn entry(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn entry(&self) -> String {
+        crate::schema::expect_access(self.try_entry(), "CScriptedSequence::m_iszEntry")
+    }
+
+    pub fn try_entry(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTRY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_entry(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entry(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_entry(value), "CScriptedSequence::m_iszEntry");
+    }
+
+    pub fn try_set_entry(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTRY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_iszPreIdle`.
-    pub fn pre_idle(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn pre_idle(&self) -> String {
+        crate::schema::expect_access(self.try_pre_idle(), "CScriptedSequence::m_iszPreIdle")
+    }
+
+    pub fn try_pre_idle(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PRE_IDLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_pre_idle(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pre_idle(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_pre_idle(value), "CScriptedSequence::m_iszPreIdle");
+    }
+
+    pub fn try_set_pre_idle(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PRE_IDLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_iszPlay`.
-    pub fn play(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn play(&self) -> String {
+        crate::schema::expect_access(self.try_play(), "CScriptedSequence::m_iszPlay")
+    }
+
+    pub fn try_play(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PLAY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_play(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_play(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_play(value), "CScriptedSequence::m_iszPlay");
+    }
+
+    pub fn try_set_play(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PLAY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_iszPostIdle`.
-    pub fn post_idle(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn post_idle(&self) -> String {
+        crate::schema::expect_access(self.try_post_idle(), "CScriptedSequence::m_iszPostIdle")
+    }
+
+    pub fn try_post_idle(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_POST_IDLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_post_idle(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_idle(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_post_idle(value), "CScriptedSequence::m_iszPostIdle");
+    }
+
+    pub fn try_set_post_idle(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_POST_IDLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_iszModifierToAddOnPlay`.
-    pub fn modifier_to_add_on_play(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn modifier_to_add_on_play(&self) -> String {
+        crate::schema::expect_access(self.try_modifier_to_add_on_play(), "CScriptedSequence::m_iszModifierToAddOnPlay")
+    }
+
+    pub fn try_modifier_to_add_on_play(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MODIFIER_TO_ADD_ON_PLAY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_modifier_to_add_on_play(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_modifier_to_add_on_play(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_modifier_to_add_on_play(value), "CScriptedSequence::m_iszModifierToAddOnPlay");
+    }
+
+    pub fn try_set_modifier_to_add_on_play(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MODIFIER_TO_ADD_ON_PLAY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_iszNextScript`.
-    pub fn next_script(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn next_script(&self) -> String {
+        crate::schema::expect_access(self.try_next_script(), "CScriptedSequence::m_iszNextScript")
+    }
+
+    pub fn try_next_script(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NEXT_SCRIPT;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_next_script(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_script(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_next_script(value), "CScriptedSequence::m_iszNextScript");
+    }
+
+    pub fn try_set_next_script(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NEXT_SCRIPT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_iszEntity`.
-    pub fn entity(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn entity(&self) -> String {
+        crate::schema::expect_access(self.try_entity(), "CScriptedSequence::m_iszEntity")
+    }
+
+    pub fn try_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_entity(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_entity(value), "CScriptedSequence::m_iszEntity");
+    }
+
+    pub fn try_set_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_iszSyncGroup`.
-    pub fn sync_group(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sync_group(&self) -> String {
+        crate::schema::expect_access(self.try_sync_group(), "CScriptedSequence::m_iszSyncGroup")
+    }
+
+    pub fn try_sync_group(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SYNC_GROUP;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sync_group(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sync_group(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sync_group(value), "CScriptedSequence::m_iszSyncGroup");
+    }
+
+    pub fn try_set_sync_group(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SYNC_GROUP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CScriptedSequence::m_nMoveTo`.
-    pub fn move_to(&self) -> Result<crate::schema::enums::ScriptedMoveTo_t, crate::ApiError> {
+    #[track_caller]
+    pub fn move_to(&self) -> crate::schema::enums::ScriptedMoveTo_t {
+        crate::schema::expect_access(self.try_move_to(), "CScriptedSequence::m_nMoveTo")
+    }
+
+    pub fn try_move_to(&self) -> Result<crate::schema::enums::ScriptedMoveTo_t, crate::ApiError> {
         let field = &fields::N_MOVE_TO;
         <crate::schema::enums::ScriptedMoveTo_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_to(&self, value: crate::schema::enums::ScriptedMoveTo_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_to(&self, value: crate::schema::enums::ScriptedMoveTo_t) {
+        crate::schema::expect_access(self.try_set_move_to(value), "CScriptedSequence::m_nMoveTo");
+    }
+
+    pub fn try_set_move_to(&self, value: crate::schema::enums::ScriptedMoveTo_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOVE_TO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CScriptedSequence::m_nMoveToGait`.
-    pub fn move_to_gait(&self) -> Result<crate::schema::enums::SharedMovementGait_t, crate::ApiError> {
+    #[track_caller]
+    pub fn move_to_gait(&self) -> crate::schema::enums::SharedMovementGait_t {
+        crate::schema::expect_access(self.try_move_to_gait(), "CScriptedSequence::m_nMoveToGait")
+    }
+
+    pub fn try_move_to_gait(&self) -> Result<crate::schema::enums::SharedMovementGait_t, crate::ApiError> {
         let field = &fields::N_MOVE_TO_GAIT;
         <crate::schema::enums::SharedMovementGait_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_to_gait(&self, value: crate::schema::enums::SharedMovementGait_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_to_gait(&self, value: crate::schema::enums::SharedMovementGait_t) {
+        crate::schema::expect_access(self.try_set_move_to_gait(value), "CScriptedSequence::m_nMoveToGait");
+    }
+
+    pub fn try_set_move_to_gait(&self, value: crate::schema::enums::SharedMovementGait_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOVE_TO_GAIT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CScriptedSequence::m_nHeldWeaponBehavior`.
-    pub fn held_weapon_behavior(&self) -> Result<crate::schema::enums::ScriptedHeldWeaponBehavior_t, crate::ApiError> {
+    #[track_caller]
+    pub fn held_weapon_behavior(&self) -> crate::schema::enums::ScriptedHeldWeaponBehavior_t {
+        crate::schema::expect_access(self.try_held_weapon_behavior(), "CScriptedSequence::m_nHeldWeaponBehavior")
+    }
+
+    pub fn try_held_weapon_behavior(&self) -> Result<crate::schema::enums::ScriptedHeldWeaponBehavior_t, crate::ApiError> {
         let field = &fields::N_HELD_WEAPON_BEHAVIOR;
         <crate::schema::enums::ScriptedHeldWeaponBehavior_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_held_weapon_behavior(&self, value: crate::schema::enums::ScriptedHeldWeaponBehavior_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_held_weapon_behavior(&self, value: crate::schema::enums::ScriptedHeldWeaponBehavior_t) {
+        crate::schema::expect_access(self.try_set_held_weapon_behavior(value), "CScriptedSequence::m_nHeldWeaponBehavior");
+    }
+
+    pub fn try_set_held_weapon_behavior(&self, value: crate::schema::enums::ScriptedHeldWeaponBehavior_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HELD_WEAPON_BEHAVIOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CScriptedSequence::m_nForcedCrouchState`.
-    pub fn forced_crouch_state(&self) -> Result<crate::schema::enums::ForcedCrouchState_t, crate::ApiError> {
+    #[track_caller]
+    pub fn forced_crouch_state(&self) -> crate::schema::enums::ForcedCrouchState_t {
+        crate::schema::expect_access(self.try_forced_crouch_state(), "CScriptedSequence::m_nForcedCrouchState")
+    }
+
+    pub fn try_forced_crouch_state(&self) -> Result<crate::schema::enums::ForcedCrouchState_t, crate::ApiError> {
         let field = &fields::N_FORCED_CROUCH_STATE;
         <crate::schema::enums::ForcedCrouchState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_forced_crouch_state(&self, value: crate::schema::enums::ForcedCrouchState_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forced_crouch_state(&self, value: crate::schema::enums::ForcedCrouchState_t) {
+        crate::schema::expect_access(self.try_set_forced_crouch_state(value), "CScriptedSequence::m_nForcedCrouchState");
+    }
+
+    pub fn try_set_forced_crouch_state(&self, value: crate::schema::enums::ForcedCrouchState_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCED_CROUCH_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CScriptedSequence::m_bIsPlayingPreIdle`.
-    pub fn is_playing_pre_idle(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_playing_pre_idle(&self) -> bool {
+        crate::schema::expect_access(self.try_is_playing_pre_idle(), "CScriptedSequence::m_bIsPlayingPreIdle")
+    }
+
+    pub fn try_is_playing_pre_idle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_PRE_IDLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_playing_pre_idle(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_playing_pre_idle(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_playing_pre_idle(value), "CScriptedSequence::m_bIsPlayingPreIdle");
+    }
+
+    pub fn try_set_is_playing_pre_idle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_PRE_IDLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIsPlayingEntry`.
-    pub fn is_playing_entry(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_playing_entry(&self) -> bool {
+        crate::schema::expect_access(self.try_is_playing_entry(), "CScriptedSequence::m_bIsPlayingEntry")
+    }
+
+    pub fn try_is_playing_entry(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ENTRY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_playing_entry(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_playing_entry(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_playing_entry(value), "CScriptedSequence::m_bIsPlayingEntry");
+    }
+
+    pub fn try_set_is_playing_entry(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ENTRY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIsPlayingAction`.
-    pub fn is_playing_action(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_playing_action(&self) -> bool {
+        crate::schema::expect_access(self.try_is_playing_action(), "CScriptedSequence::m_bIsPlayingAction")
+    }
+
+    pub fn try_is_playing_action(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ACTION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_playing_action(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_playing_action(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_playing_action(value), "CScriptedSequence::m_bIsPlayingAction");
+    }
+
+    pub fn try_set_is_playing_action(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ACTION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIsPlayingPostIdle`.
-    pub fn is_playing_post_idle(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_playing_post_idle(&self) -> bool {
+        crate::schema::expect_access(self.try_is_playing_post_idle(), "CScriptedSequence::m_bIsPlayingPostIdle")
+    }
+
+    pub fn try_is_playing_post_idle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_POST_IDLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_playing_post_idle(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_playing_post_idle(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_playing_post_idle(value), "CScriptedSequence::m_bIsPlayingPostIdle");
+    }
+
+    pub fn try_set_is_playing_post_idle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_POST_IDLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bDontRotateOther`.
-    pub fn dont_rotate_other(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn dont_rotate_other(&self) -> bool {
+        crate::schema::expect_access(self.try_dont_rotate_other(), "CScriptedSequence::m_bDontRotateOther")
+    }
+
+    pub fn try_dont_rotate_other(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_ROTATE_OTHER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_dont_rotate_other(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dont_rotate_other(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_dont_rotate_other(value), "CScriptedSequence::m_bDontRotateOther");
+    }
+
+    pub fn try_set_dont_rotate_other(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_ROTATE_OTHER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIsRepeatable`.
-    pub fn is_repeatable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_repeatable(&self) -> bool {
+        crate::schema::expect_access(self.try_is_repeatable(), "CScriptedSequence::m_bIsRepeatable")
+    }
+
+    pub fn try_is_repeatable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_REPEATABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_repeatable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_repeatable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_repeatable(value), "CScriptedSequence::m_bIsRepeatable");
+    }
+
+    pub fn try_set_is_repeatable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_REPEATABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bShouldLeaveCorpse`.
-    pub fn should_leave_corpse(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn should_leave_corpse(&self) -> bool {
+        crate::schema::expect_access(self.try_should_leave_corpse(), "CScriptedSequence::m_bShouldLeaveCorpse")
+    }
+
+    pub fn try_should_leave_corpse(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_LEAVE_CORPSE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_should_leave_corpse(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_should_leave_corpse(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_leave_corpse(value), "CScriptedSequence::m_bShouldLeaveCorpse");
+    }
+
+    pub fn try_set_should_leave_corpse(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_LEAVE_CORPSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bStartOnSpawn`.
-    pub fn start_on_spawn(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_on_spawn(&self) -> bool {
+        crate::schema::expect_access(self.try_start_on_spawn(), "CScriptedSequence::m_bStartOnSpawn")
+    }
+
+    pub fn try_start_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_on_spawn(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_on_spawn(value), "CScriptedSequence::m_bStartOnSpawn");
+    }
+
+    pub fn try_set_start_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bDisallowInterrupts`.
-    pub fn disallow_interrupts(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disallow_interrupts(&self) -> bool {
+        crate::schema::expect_access(self.try_disallow_interrupts(), "CScriptedSequence::m_bDisallowInterrupts")
+    }
+
+    pub fn try_disallow_interrupts(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISALLOW_INTERRUPTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disallow_interrupts(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disallow_interrupts(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disallow_interrupts(value), "CScriptedSequence::m_bDisallowInterrupts");
+    }
+
+    pub fn try_set_disallow_interrupts(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISALLOW_INTERRUPTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bCanOverrideNPCState`.
-    pub fn can_override_npc_state(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn can_override_npc_state(&self) -> bool {
+        crate::schema::expect_access(self.try_can_override_npc_state(), "CScriptedSequence::m_bCanOverrideNPCState")
+    }
+
+    pub fn try_can_override_npc_state(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_OVERRIDE_NPC_STATE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_can_override_npc_state(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_can_override_npc_state(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_can_override_npc_state(value), "CScriptedSequence::m_bCanOverrideNPCState");
+    }
+
+    pub fn try_set_can_override_npc_state(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_OVERRIDE_NPC_STATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bDontTeleportAtEnd`.
-    pub fn dont_teleport_at_end(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn dont_teleport_at_end(&self) -> bool {
+        crate::schema::expect_access(self.try_dont_teleport_at_end(), "CScriptedSequence::m_bDontTeleportAtEnd")
+    }
+
+    pub fn try_dont_teleport_at_end(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_TELEPORT_AT_END;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_dont_teleport_at_end(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dont_teleport_at_end(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_dont_teleport_at_end(value), "CScriptedSequence::m_bDontTeleportAtEnd");
+    }
+
+    pub fn try_set_dont_teleport_at_end(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_TELEPORT_AT_END;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bHighPriority`.
-    pub fn high_priority(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn high_priority(&self) -> bool {
+        crate::schema::expect_access(self.try_high_priority(), "CScriptedSequence::m_bHighPriority")
+    }
+
+    pub fn try_high_priority(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIGH_PRIORITY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_high_priority(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_high_priority(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_high_priority(value), "CScriptedSequence::m_bHighPriority");
+    }
+
+    pub fn try_set_high_priority(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIGH_PRIORITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bHideDebugComplaints`.
-    pub fn hide_debug_complaints(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn hide_debug_complaints(&self) -> bool {
+        crate::schema::expect_access(self.try_hide_debug_complaints(), "CScriptedSequence::m_bHideDebugComplaints")
+    }
+
+    pub fn try_hide_debug_complaints(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIDE_DEBUG_COMPLAINTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_hide_debug_complaints(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hide_debug_complaints(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_hide_debug_complaints(value), "CScriptedSequence::m_bHideDebugComplaints");
+    }
+
+    pub fn try_set_hide_debug_complaints(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIDE_DEBUG_COMPLAINTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bContinueOnDeath`.
-    pub fn continue_on_death(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn continue_on_death(&self) -> bool {
+        crate::schema::expect_access(self.try_continue_on_death(), "CScriptedSequence::m_bContinueOnDeath")
+    }
+
+    pub fn try_continue_on_death(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONTINUE_ON_DEATH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_continue_on_death(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_continue_on_death(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_continue_on_death(value), "CScriptedSequence::m_bContinueOnDeath");
+    }
+
+    pub fn try_set_continue_on_death(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONTINUE_ON_DEATH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bLoopPreIdleSequence`.
-    pub fn loop_pre_idle_sequence(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn loop_pre_idle_sequence(&self) -> bool {
+        crate::schema::expect_access(self.try_loop_pre_idle_sequence(), "CScriptedSequence::m_bLoopPreIdleSequence")
+    }
+
+    pub fn try_loop_pre_idle_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP_PRE_IDLE_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_loop_pre_idle_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_loop_pre_idle_sequence(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_loop_pre_idle_sequence(value), "CScriptedSequence::m_bLoopPreIdleSequence");
+    }
+
+    pub fn try_set_loop_pre_idle_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP_PRE_IDLE_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bLoopActionSequence`.
-    pub fn loop_action_sequence(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn loop_action_sequence(&self) -> bool {
+        crate::schema::expect_access(self.try_loop_action_sequence(), "CScriptedSequence::m_bLoopActionSequence")
+    }
+
+    pub fn try_loop_action_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP_ACTION_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_loop_action_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_loop_action_sequence(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_loop_action_sequence(value), "CScriptedSequence::m_bLoopActionSequence");
+    }
+
+    pub fn try_set_loop_action_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP_ACTION_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bLoopPostIdleSequence`.
-    pub fn loop_post_idle_sequence(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn loop_post_idle_sequence(&self) -> bool {
+        crate::schema::expect_access(self.try_loop_post_idle_sequence(), "CScriptedSequence::m_bLoopPostIdleSequence")
+    }
+
+    pub fn try_loop_post_idle_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP_POST_IDLE_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_loop_post_idle_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_loop_post_idle_sequence(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_loop_post_idle_sequence(value), "CScriptedSequence::m_bLoopPostIdleSequence");
+    }
+
+    pub fn try_set_loop_post_idle_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP_POST_IDLE_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bSynchPostIdles`.
-    pub fn synch_post_idles(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn synch_post_idles(&self) -> bool {
+        crate::schema::expect_access(self.try_synch_post_idles(), "CScriptedSequence::m_bSynchPostIdles")
+    }
+
+    pub fn try_synch_post_idles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SYNCH_POST_IDLES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_synch_post_idles(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_synch_post_idles(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_synch_post_idles(value), "CScriptedSequence::m_bSynchPostIdles");
+    }
+
+    pub fn try_set_synch_post_idles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SYNCH_POST_IDLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIgnoreLookAt`.
-    pub fn ignore_look_at(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ignore_look_at(&self) -> bool {
+        crate::schema::expect_access(self.try_ignore_look_at(), "CScriptedSequence::m_bIgnoreLookAt")
+    }
+
+    pub fn try_ignore_look_at(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_LOOK_AT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ignore_look_at(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ignore_look_at(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ignore_look_at(value), "CScriptedSequence::m_bIgnoreLookAt");
+    }
+
+    pub fn try_set_ignore_look_at(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_LOOK_AT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIgnoreGravity`.
-    pub fn ignore_gravity(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ignore_gravity(&self) -> bool {
+        crate::schema::expect_access(self.try_ignore_gravity(), "CScriptedSequence::m_bIgnoreGravity")
+    }
+
+    pub fn try_ignore_gravity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_GRAVITY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ignore_gravity(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ignore_gravity(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ignore_gravity(value), "CScriptedSequence::m_bIgnoreGravity");
+    }
+
+    pub fn try_set_ignore_gravity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_GRAVITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bDisableNPCCollisions`.
-    pub fn disable_npc_collisions(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disable_npc_collisions(&self) -> bool {
+        crate::schema::expect_access(self.try_disable_npc_collisions(), "CScriptedSequence::m_bDisableNPCCollisions")
+    }
+
+    pub fn try_disable_npc_collisions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_NPC_COLLISIONS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disable_npc_collisions(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disable_npc_collisions(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disable_npc_collisions(value), "CScriptedSequence::m_bDisableNPCCollisions");
+    }
+
+    pub fn try_set_disable_npc_collisions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_NPC_COLLISIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bKeepAnimgraphLockedPost`.
-    pub fn keep_animgraph_locked_post(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn keep_animgraph_locked_post(&self) -> bool {
+        crate::schema::expect_access(self.try_keep_animgraph_locked_post(), "CScriptedSequence::m_bKeepAnimgraphLockedPost")
+    }
+
+    pub fn try_keep_animgraph_locked_post(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_KEEP_ANIMGRAPH_LOCKED_POST;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_keep_animgraph_locked_post(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_keep_animgraph_locked_post(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_keep_animgraph_locked_post(value), "CScriptedSequence::m_bKeepAnimgraphLockedPost");
+    }
+
+    pub fn try_set_keep_animgraph_locked_post(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_KEEP_ANIMGRAPH_LOCKED_POST;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bDontAddModifiers`.
-    pub fn dont_add_modifiers(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn dont_add_modifiers(&self) -> bool {
+        crate::schema::expect_access(self.try_dont_add_modifiers(), "CScriptedSequence::m_bDontAddModifiers")
+    }
+
+    pub fn try_dont_add_modifiers(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_ADD_MODIFIERS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_dont_add_modifiers(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dont_add_modifiers(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_dont_add_modifiers(value), "CScriptedSequence::m_bDontAddModifiers");
+    }
+
+    pub fn try_set_dont_add_modifiers(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_ADD_MODIFIERS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bDisableAimingWhileMoving`.
-    pub fn disable_aiming_while_moving(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disable_aiming_while_moving(&self) -> bool {
+        crate::schema::expect_access(self.try_disable_aiming_while_moving(), "CScriptedSequence::m_bDisableAimingWhileMoving")
+    }
+
+    pub fn try_disable_aiming_while_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_AIMING_WHILE_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disable_aiming_while_moving(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disable_aiming_while_moving(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disable_aiming_while_moving(value), "CScriptedSequence::m_bDisableAimingWhileMoving");
+    }
+
+    pub fn try_set_disable_aiming_while_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_AIMING_WHILE_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIgnoreRotation`.
-    pub fn ignore_rotation(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ignore_rotation(&self) -> bool {
+        crate::schema::expect_access(self.try_ignore_rotation(), "CScriptedSequence::m_bIgnoreRotation")
+    }
+
+    pub fn try_ignore_rotation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_ROTATION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ignore_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ignore_rotation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ignore_rotation(value), "CScriptedSequence::m_bIgnoreRotation");
+    }
+
+    pub fn try_set_ignore_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_ROTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CScriptedSequence::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CScriptedSequence::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_flRepeat`.
-    pub fn repeat(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn repeat(&self) -> f32 {
+        crate::schema::expect_access(self.try_repeat(), "CScriptedSequence::m_flRepeat")
+    }
+
+    pub fn try_repeat(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REPEAT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_repeat(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_repeat(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_repeat(value), "CScriptedSequence::m_flRepeat");
+    }
+
+    pub fn try_set_repeat(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REPEAT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_flPlayAnimFadeInTime`.
-    pub fn play_anim_fade_in_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn play_anim_fade_in_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_play_anim_fade_in_time(), "CScriptedSequence::m_flPlayAnimFadeInTime")
+    }
+
+    pub fn try_play_anim_fade_in_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAY_ANIM_FADE_IN_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_play_anim_fade_in_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_play_anim_fade_in_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_play_anim_fade_in_time(value), "CScriptedSequence::m_flPlayAnimFadeInTime");
+    }
+
+    pub fn try_set_play_anim_fade_in_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAY_ANIM_FADE_IN_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_flMoveInterpTime`.
-    pub fn move_interp_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn move_interp_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_move_interp_time(), "CScriptedSequence::m_flMoveInterpTime")
+    }
+
+    pub fn try_move_interp_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_INTERP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_move_interp_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_interp_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_move_interp_time(value), "CScriptedSequence::m_flMoveInterpTime");
+    }
+
+    pub fn try_set_move_interp_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_INTERP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_flAngRate`.
-    pub fn ang_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ang_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_ang_rate(), "CScriptedSequence::m_flAngRate")
+    }
+
+    pub fn try_ang_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANG_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ang_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ang_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ang_rate(value), "CScriptedSequence::m_flAngRate");
+    }
+
+    pub fn try_set_ang_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANG_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_flMoveSpeed`.
-    pub fn move_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn move_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_move_speed(), "CScriptedSequence::m_flMoveSpeed")
+    }
+
+    pub fn try_move_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_move_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_move_speed(value), "CScriptedSequence::m_flMoveSpeed");
+    }
+
+    pub fn try_set_move_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bWaitUntilMoveCompletesToStartAnimation`.
-    pub fn wait_until_move_completes_to_start_animation(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn wait_until_move_completes_to_start_animation(&self) -> bool {
+        crate::schema::expect_access(self.try_wait_until_move_completes_to_start_animation(), "CScriptedSequence::m_bWaitUntilMoveCompletesToStartAnimation")
+    }
+
+    pub fn try_wait_until_move_completes_to_start_animation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAIT_UNTIL_MOVE_COMPLETES_TO_START_ANIMATION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_wait_until_move_completes_to_start_animation(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wait_until_move_completes_to_start_animation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_wait_until_move_completes_to_start_animation(value), "CScriptedSequence::m_bWaitUntilMoveCompletesToStartAnimation");
+    }
+
+    pub fn try_set_wait_until_move_completes_to_start_animation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAIT_UNTIL_MOVE_COMPLETES_TO_START_ANIMATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_nNotReadySequenceCount`.
-    pub fn not_ready_sequence_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn not_ready_sequence_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_not_ready_sequence_count(), "CScriptedSequence::m_nNotReadySequenceCount")
+    }
+
+    pub fn try_not_ready_sequence_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NOT_READY_SEQUENCE_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_not_ready_sequence_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_not_ready_sequence_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_not_ready_sequence_count(value), "CScriptedSequence::m_nNotReadySequenceCount");
+    }
+
+    pub fn try_set_not_ready_sequence_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NOT_READY_SEQUENCE_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_startTime`.
-    pub fn start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time(), "CScriptedSequence::m_startTime")
+    }
+
+    pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time(value), "CScriptedSequence::m_startTime");
+    }
+
+    pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bWaitForBeginSequence`.
-    pub fn wait_for_begin_sequence(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn wait_for_begin_sequence(&self) -> bool {
+        crate::schema::expect_access(self.try_wait_for_begin_sequence(), "CScriptedSequence::m_bWaitForBeginSequence")
+    }
+
+    pub fn try_wait_for_begin_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAIT_FOR_BEGIN_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_wait_for_begin_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wait_for_begin_sequence(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_wait_for_begin_sequence(value), "CScriptedSequence::m_bWaitForBeginSequence");
+    }
+
+    pub fn try_set_wait_for_begin_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAIT_FOR_BEGIN_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_saved_effects`.
-    pub fn saved_effects(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn saved_effects(&self) -> i32 {
+        crate::schema::expect_access(self.try_saved_effects(), "CScriptedSequence::m_saved_effects")
+    }
+
+    pub fn try_saved_effects(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SAVED_EFFECTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_saved_effects(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_saved_effects(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_saved_effects(value), "CScriptedSequence::m_saved_effects");
+    }
+
+    pub fn try_set_saved_effects(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SAVED_EFFECTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_savedFlags`.
-    pub fn saved_flags(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn saved_flags(&self) -> i32 {
+        crate::schema::expect_access(self.try_saved_flags(), "CScriptedSequence::m_savedFlags")
+    }
+
+    pub fn try_saved_flags(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SAVED_FLAGS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_saved_flags(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_saved_flags(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_saved_flags(value), "CScriptedSequence::m_savedFlags");
+    }
+
+    pub fn try_set_saved_flags(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SAVED_FLAGS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_savedCollisionGroup`.
-    pub fn saved_collision_group(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn saved_collision_group(&self) -> i32 {
+        crate::schema::expect_access(self.try_saved_collision_group(), "CScriptedSequence::m_savedCollisionGroup")
+    }
+
+    pub fn try_saved_collision_group(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SAVED_COLLISION_GROUP;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_saved_collision_group(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_saved_collision_group(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_saved_collision_group(value), "CScriptedSequence::m_savedCollisionGroup");
+    }
+
+    pub fn try_set_saved_collision_group(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SAVED_COLLISION_GROUP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bInterruptable`.
-    pub fn interruptable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn interruptable(&self) -> bool {
+        crate::schema::expect_access(self.try_interruptable(), "CScriptedSequence::m_bInterruptable")
+    }
+
+    pub fn try_interruptable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INTERRUPTABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_interruptable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interruptable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_interruptable(value), "CScriptedSequence::m_bInterruptable");
+    }
+
+    pub fn try_set_interruptable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INTERRUPTABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_sequenceStarted`.
-    pub fn sequence_started(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn sequence_started(&self) -> bool {
+        crate::schema::expect_access(self.try_sequence_started(), "CScriptedSequence::m_sequenceStarted")
+    }
+
+    pub fn try_sequence_started(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::SEQUENCE_STARTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_sequence_started(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sequence_started(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_sequence_started(value), "CScriptedSequence::m_sequenceStarted");
+    }
+
+    pub fn try_set_sequence_started(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::SEQUENCE_STARTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bPositionRelativeToOtherEntity`.
-    pub fn position_relative_to_other_entity(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn position_relative_to_other_entity(&self) -> bool {
+        crate::schema::expect_access(self.try_position_relative_to_other_entity(), "CScriptedSequence::m_bPositionRelativeToOtherEntity")
+    }
+
+    pub fn try_position_relative_to_other_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_POSITION_RELATIVE_TO_OTHER_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_position_relative_to_other_entity(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_position_relative_to_other_entity(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_position_relative_to_other_entity(value), "CScriptedSequence::m_bPositionRelativeToOtherEntity");
+    }
+
+    pub fn try_set_position_relative_to_other_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_POSITION_RELATIVE_TO_OTHER_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -617,9 +1147,14 @@ impl CScriptedSequence {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_ent(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_ent(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_ent(value), "CScriptedSequence::m_hTargetEnt");
+    }
+
+    pub fn try_set_target_ent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_hNextCine`.
@@ -628,51 +1163,96 @@ impl CScriptedSequence {
         super::CScriptedSequence::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_next_cine(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_cine(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_next_cine(value), "CScriptedSequence::m_hNextCine");
+    }
+
+    pub fn try_set_next_cine(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_NEXT_CINE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bThinking`.
-    pub fn thinking(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn thinking(&self) -> bool {
+        crate::schema::expect_access(self.try_thinking(), "CScriptedSequence::m_bThinking")
+    }
+
+    pub fn try_thinking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_THINKING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_thinking(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_thinking(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_thinking(value), "CScriptedSequence::m_bThinking");
+    }
+
+    pub fn try_set_thinking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_THINKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bInitiatedSelfDelete`.
-    pub fn initiated_self_delete(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn initiated_self_delete(&self) -> bool {
+        crate::schema::expect_access(self.try_initiated_self_delete(), "CScriptedSequence::m_bInitiatedSelfDelete")
+    }
+
+    pub fn try_initiated_self_delete(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INITIATED_SELF_DELETE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_initiated_self_delete(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initiated_self_delete(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_initiated_self_delete(value), "CScriptedSequence::m_bInitiatedSelfDelete");
+    }
+
+    pub fn try_set_initiated_self_delete(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INITIATED_SELF_DELETE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bIsTeleportingDueToMoveTo`.
-    pub fn is_teleporting_due_to_move_to(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_teleporting_due_to_move_to(&self) -> bool {
+        crate::schema::expect_access(self.try_is_teleporting_due_to_move_to(), "CScriptedSequence::m_bIsTeleportingDueToMoveTo")
+    }
+
+    pub fn try_is_teleporting_due_to_move_to(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_TELEPORTING_DUE_TO_MOVE_TO;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_teleporting_due_to_move_to(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_teleporting_due_to_move_to(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_teleporting_due_to_move_to(value), "CScriptedSequence::m_bIsTeleportingDueToMoveTo");
+    }
+
+    pub fn try_set_is_teleporting_due_to_move_to(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_TELEPORTING_DUE_TO_MOVE_TO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bAllowCustomInterruptConditions`.
-    pub fn allow_custom_interrupt_conditions(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_custom_interrupt_conditions(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_custom_interrupt_conditions(), "CScriptedSequence::m_bAllowCustomInterruptConditions")
+    }
+
+    pub fn try_allow_custom_interrupt_conditions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_CUSTOM_INTERRUPT_CONDITIONS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_custom_interrupt_conditions(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_custom_interrupt_conditions(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_custom_interrupt_conditions(value), "CScriptedSequence::m_bAllowCustomInterruptConditions");
+    }
+
+    pub fn try_set_allow_custom_interrupt_conditions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_CUSTOM_INTERRUPT_CONDITIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -683,73 +1263,138 @@ impl CScriptedSequence {
         super::CBaseAnimGraph::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_forced_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forced_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_forced_target(value), "CScriptedSequence::m_hForcedTarget");
+    }
+
+    pub fn try_set_forced_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FORCED_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bDontCancelOtherSequences`.
-    pub fn dont_cancel_other_sequences(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn dont_cancel_other_sequences(&self) -> bool {
+        crate::schema::expect_access(self.try_dont_cancel_other_sequences(), "CScriptedSequence::m_bDontCancelOtherSequences")
+    }
+
+    pub fn try_dont_cancel_other_sequences(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_CANCEL_OTHER_SEQUENCES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_dont_cancel_other_sequences(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dont_cancel_other_sequences(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_dont_cancel_other_sequences(value), "CScriptedSequence::m_bDontCancelOtherSequences");
+    }
+
+    pub fn try_set_dont_cancel_other_sequences(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_CANCEL_OTHER_SEQUENCES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bForceSynch`.
-    pub fn force_synch(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_synch(&self) -> bool {
+        crate::schema::expect_access(self.try_force_synch(), "CScriptedSequence::m_bForceSynch")
+    }
+
+    pub fn try_force_synch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_SYNCH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_synch(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_synch(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_synch(value), "CScriptedSequence::m_bForceSynch");
+    }
+
+    pub fn try_set_force_synch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_SYNCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bPreventUpdateYawOnFinish`.
-    pub fn prevent_update_yaw_on_finish(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn prevent_update_yaw_on_finish(&self) -> bool {
+        crate::schema::expect_access(self.try_prevent_update_yaw_on_finish(), "CScriptedSequence::m_bPreventUpdateYawOnFinish")
+    }
+
+    pub fn try_prevent_update_yaw_on_finish(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_UPDATE_YAW_ON_FINISH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_prevent_update_yaw_on_finish(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prevent_update_yaw_on_finish(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_prevent_update_yaw_on_finish(value), "CScriptedSequence::m_bPreventUpdateYawOnFinish");
+    }
+
+    pub fn try_set_prevent_update_yaw_on_finish(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_UPDATE_YAW_ON_FINISH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bEnsureOnNavmeshOnFinish`.
-    pub fn ensure_on_navmesh_on_finish(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ensure_on_navmesh_on_finish(&self) -> bool {
+        crate::schema::expect_access(self.try_ensure_on_navmesh_on_finish(), "CScriptedSequence::m_bEnsureOnNavmeshOnFinish")
+    }
+
+    pub fn try_ensure_on_navmesh_on_finish(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENSURE_ON_NAVMESH_ON_FINISH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ensure_on_navmesh_on_finish(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ensure_on_navmesh_on_finish(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ensure_on_navmesh_on_finish(value), "CScriptedSequence::m_bEnsureOnNavmeshOnFinish");
+    }
+
+    pub fn try_set_ensure_on_navmesh_on_finish(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENSURE_ON_NAVMESH_ON_FINISH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_onDeathBehavior`.
-    pub fn on_death_behavior(&self) -> Result<crate::schema::enums::ScriptedOnDeath_t, crate::ApiError> {
+    #[track_caller]
+    pub fn on_death_behavior(&self) -> crate::schema::enums::ScriptedOnDeath_t {
+        crate::schema::expect_access(self.try_on_death_behavior(), "CScriptedSequence::m_onDeathBehavior")
+    }
+
+    pub fn try_on_death_behavior(&self) -> Result<crate::schema::enums::ScriptedOnDeath_t, crate::ApiError> {
         let field = &fields::ON_DEATH_BEHAVIOR;
         <crate::schema::enums::ScriptedOnDeath_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_on_death_behavior(&self, value: crate::schema::enums::ScriptedOnDeath_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_on_death_behavior(&self, value: crate::schema::enums::ScriptedOnDeath_t) {
+        crate::schema::expect_access(self.try_set_on_death_behavior(value), "CScriptedSequence::m_onDeathBehavior");
+    }
+
+    pub fn try_set_on_death_behavior(&self, value: crate::schema::enums::ScriptedOnDeath_t) -> Result<(), crate::ApiError> {
         let field = &fields::ON_DEATH_BEHAVIOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CScriptedSequence::m_ConflictResponse`.
-    pub fn conflict_response(&self) -> Result<crate::schema::enums::ScriptedConflictResponse_t, crate::ApiError> {
+    #[track_caller]
+    pub fn conflict_response(&self) -> crate::schema::enums::ScriptedConflictResponse_t {
+        crate::schema::expect_access(self.try_conflict_response(), "CScriptedSequence::m_ConflictResponse")
+    }
+
+    pub fn try_conflict_response(&self) -> Result<crate::schema::enums::ScriptedConflictResponse_t, crate::ApiError> {
         let field = &fields::CONFLICT_RESPONSE;
         <crate::schema::enums::ScriptedConflictResponse_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_conflict_response(&self, value: crate::schema::enums::ScriptedConflictResponse_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_conflict_response(&self, value: crate::schema::enums::ScriptedConflictResponse_t) {
+        crate::schema::expect_access(self.try_set_conflict_response(value), "CScriptedSequence::m_ConflictResponse");
+    }
+
+    pub fn try_set_conflict_response(&self, value: crate::schema::enums::ScriptedConflictResponse_t) -> Result<(), crate::ApiError> {
         let field = &fields::CONFLICT_RESPONSE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -797,12 +1442,22 @@ impl CScriptedSequence {
     }
 
     /// `CScriptedSequence::m_matOtherToMain`.
-    pub fn mat_other_to_main(&self) -> Result<crate::schema::Transform, crate::ApiError> {
+    #[track_caller]
+    pub fn mat_other_to_main(&self) -> crate::schema::Transform {
+        crate::schema::expect_access(self.try_mat_other_to_main(), "CScriptedSequence::m_matOtherToMain")
+    }
+
+    pub fn try_mat_other_to_main(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::MAT_OTHER_TO_MAIN;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_mat_other_to_main(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mat_other_to_main(&self, value: crate::schema::Transform) {
+        crate::schema::expect_access(self.try_set_mat_other_to_main(value), "CScriptedSequence::m_matOtherToMain");
+    }
+
+    pub fn try_set_mat_other_to_main(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::MAT_OTHER_TO_MAIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -813,29 +1468,54 @@ impl CScriptedSequence {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_interaction_main_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interaction_main_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_interaction_main_entity(value), "CScriptedSequence::m_hInteractionMainEntity");
+    }
+
+    pub fn try_set_interaction_main_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INTERACTION_MAIN_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_iPlayerDeathBehavior`.
-    pub fn player_death_behavior(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn player_death_behavior(&self) -> i32 {
+        crate::schema::expect_access(self.try_player_death_behavior(), "CScriptedSequence::m_iPlayerDeathBehavior")
+    }
+
+    pub fn try_player_death_behavior(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PLAYER_DEATH_BEHAVIOR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_player_death_behavior(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_death_behavior(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_player_death_behavior(value), "CScriptedSequence::m_iPlayerDeathBehavior");
+    }
+
+    pub fn try_set_player_death_behavior(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PLAYER_DEATH_BEHAVIOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CScriptedSequence::m_bSkipFadeIn`.
-    pub fn skip_fade_in(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn skip_fade_in(&self) -> bool {
+        crate::schema::expect_access(self.try_skip_fade_in(), "CScriptedSequence::m_bSkipFadeIn")
+    }
+
+    pub fn try_skip_fade_in(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKIP_FADE_IN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_skip_fade_in(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skip_fade_in(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_skip_fade_in(value), "CScriptedSequence::m_bSkipFadeIn");
+    }
+
+    pub fn try_set_skip_fade_in(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKIP_FADE_IN;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -29,45 +29,85 @@ impl CAI_ChangeHintGroup {
     }
 
     /// `CAI_ChangeHintGroup::m_iSearchType`.
-    pub fn search_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn search_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_search_type(), "CAI_ChangeHintGroup::m_iSearchType")
+    }
+
+    pub fn try_search_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SEARCH_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_search_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_search_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_search_type(value), "CAI_ChangeHintGroup::m_iSearchType");
+    }
+
+    pub fn try_set_search_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SEARCH_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CAI_ChangeHintGroup::m_strSearchName`.
-    pub fn search_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn search_name(&self) -> String {
+        crate::schema::expect_access(self.try_search_name(), "CAI_ChangeHintGroup::m_strSearchName")
+    }
+
+    pub fn try_search_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_SEARCH_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_search_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_search_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_search_name(value), "CAI_ChangeHintGroup::m_strSearchName");
+    }
+
+    pub fn try_set_search_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_SEARCH_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CAI_ChangeHintGroup::m_strNewHintGroup`.
-    pub fn new_hint_group(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn new_hint_group(&self) -> String {
+        crate::schema::expect_access(self.try_new_hint_group(), "CAI_ChangeHintGroup::m_strNewHintGroup")
+    }
+
+    pub fn try_new_hint_group(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_NEW_HINT_GROUP;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_new_hint_group(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_hint_group(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_new_hint_group(value), "CAI_ChangeHintGroup::m_strNewHintGroup");
+    }
+
+    pub fn try_set_new_hint_group(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_NEW_HINT_GROUP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CAI_ChangeHintGroup::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CAI_ChangeHintGroup::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CAI_ChangeHintGroup::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }

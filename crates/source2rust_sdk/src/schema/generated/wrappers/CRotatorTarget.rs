@@ -35,12 +35,22 @@ impl CRotatorTarget {
     }
 
     /// `CRotatorTarget::m_eSpace`.
-    pub fn space(&self) -> Result<crate::schema::enums::RotatorTargetSpace_t, crate::ApiError> {
+    #[track_caller]
+    pub fn space(&self) -> crate::schema::enums::RotatorTargetSpace_t {
+        crate::schema::expect_access(self.try_space(), "CRotatorTarget::m_eSpace")
+    }
+
+    pub fn try_space(&self) -> Result<crate::schema::enums::RotatorTargetSpace_t, crate::ApiError> {
         let field = &fields::E_SPACE;
         <crate::schema::enums::RotatorTargetSpace_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_space(&self, value: crate::schema::enums::RotatorTargetSpace_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_space(&self, value: crate::schema::enums::RotatorTargetSpace_t) {
+        crate::schema::expect_access(self.try_set_space(value), "CRotatorTarget::m_eSpace");
+    }
+
+    pub fn try_set_space(&self, value: crate::schema::enums::RotatorTargetSpace_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

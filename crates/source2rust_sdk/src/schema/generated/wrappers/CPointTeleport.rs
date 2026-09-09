@@ -29,45 +29,85 @@ impl CPointTeleport {
     }
 
     /// `CPointTeleport::m_vSaveOrigin`.
-    pub fn save_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn save_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_save_origin(), "CPointTeleport::m_vSaveOrigin")
+    }
+
+    pub fn try_save_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SAVE_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_save_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_save_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_save_origin(value), "CPointTeleport::m_vSaveOrigin");
+    }
+
+    pub fn try_set_save_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SAVE_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointTeleport::m_vSaveAngles`.
-    pub fn save_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn save_angles(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_save_angles(), "CPointTeleport::m_vSaveAngles")
+    }
+
+    pub fn try_save_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_SAVE_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_save_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_save_angles(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_save_angles(value), "CPointTeleport::m_vSaveAngles");
+    }
+
+    pub fn try_set_save_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_SAVE_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointTeleport::m_bTeleportParentedEntities`.
-    pub fn teleport_parented_entities(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn teleport_parented_entities(&self) -> bool {
+        crate::schema::expect_access(self.try_teleport_parented_entities(), "CPointTeleport::m_bTeleportParentedEntities")
+    }
+
+    pub fn try_teleport_parented_entities(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TELEPORT_PARENTED_ENTITIES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_teleport_parented_entities(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_teleport_parented_entities(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_teleport_parented_entities(value), "CPointTeleport::m_bTeleportParentedEntities");
+    }
+
+    pub fn try_set_teleport_parented_entities(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TELEPORT_PARENTED_ENTITIES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointTeleport::m_bTeleportUseCurrentAngle`.
-    pub fn teleport_use_current_angle(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn teleport_use_current_angle(&self) -> bool {
+        crate::schema::expect_access(self.try_teleport_use_current_angle(), "CPointTeleport::m_bTeleportUseCurrentAngle")
+    }
+
+    pub fn try_teleport_use_current_angle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TELEPORT_USE_CURRENT_ANGLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_teleport_use_current_angle(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_teleport_use_current_angle(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_teleport_use_current_angle(value), "CPointTeleport::m_bTeleportUseCurrentAngle");
+    }
+
+    pub fn try_set_teleport_use_current_angle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TELEPORT_USE_CURRENT_ANGLE;
         self.object().set_bool(field.class, field.field, value, true)
     }

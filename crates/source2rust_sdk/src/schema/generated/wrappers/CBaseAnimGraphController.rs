@@ -24,12 +24,22 @@ impl CBaseAnimGraphController {
     }
 
     /// `CBaseAnimGraphController::m_nAnimationAlgorithm`.
-    pub fn animation_algorithm(&self) -> Result<crate::schema::enums::AnimationAlgorithm_t, crate::ApiError> {
+    #[track_caller]
+    pub fn animation_algorithm(&self) -> crate::schema::enums::AnimationAlgorithm_t {
+        crate::schema::expect_access(self.try_animation_algorithm(), "CBaseAnimGraphController::m_nAnimationAlgorithm")
+    }
+
+    pub fn try_animation_algorithm(&self) -> Result<crate::schema::enums::AnimationAlgorithm_t, crate::ApiError> {
         let field = &fields::N_ANIMATION_ALGORITHM;
         <crate::schema::enums::AnimationAlgorithm_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_animation_algorithm(&self, value: crate::schema::enums::AnimationAlgorithm_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_animation_algorithm(&self, value: crate::schema::enums::AnimationAlgorithm_t) {
+        crate::schema::expect_access(self.try_set_animation_algorithm(value), "CBaseAnimGraphController::m_nAnimationAlgorithm");
+    }
+
+    pub fn try_set_animation_algorithm(&self, value: crate::schema::enums::AnimationAlgorithm_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANIMATION_ALGORITHM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -53,161 +63,306 @@ impl CBaseAnimGraphController {
     }
 
     /// `CBaseAnimGraphController::m_nSecondarySkeletonMasterCount`.
-    pub fn secondary_skeleton_master_count(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn secondary_skeleton_master_count(&self) -> i32 {
+        crate::schema::expect_access(self.try_secondary_skeleton_master_count(), "CBaseAnimGraphController::m_nSecondarySkeletonMasterCount")
+    }
+
+    pub fn try_secondary_skeleton_master_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SECONDARY_SKELETON_MASTER_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_secondary_skeleton_master_count(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_secondary_skeleton_master_count(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_secondary_skeleton_master_count(value), "CBaseAnimGraphController::m_nSecondarySkeletonMasterCount");
+    }
+
+    pub fn try_set_secondary_skeleton_master_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SECONDARY_SKELETON_MASTER_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_flSoundSyncTime`.
-    pub fn sound_sync_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_sync_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_sound_sync_time(), "CBaseAnimGraphController::m_flSoundSyncTime")
+    }
+
+    pub fn try_sound_sync_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SOUND_SYNC_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_sound_sync_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_sync_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_sound_sync_time(value), "CBaseAnimGraphController::m_flSoundSyncTime");
+    }
+
+    pub fn try_set_sound_sync_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SOUND_SYNC_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_nActiveIKChainMask`.
-    pub fn active_ik_chain_mask(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn active_ik_chain_mask(&self) -> u32 {
+        crate::schema::expect_access(self.try_active_ik_chain_mask(), "CBaseAnimGraphController::m_nActiveIKChainMask")
+    }
+
+    pub fn try_active_ik_chain_mask(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_ACTIVE_IK_CHAIN_MASK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_active_ik_chain_mask(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active_ik_chain_mask(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_active_ik_chain_mask(value), "CBaseAnimGraphController::m_nActiveIKChainMask");
+    }
+
+    pub fn try_set_active_ik_chain_mask(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ACTIVE_IK_CHAIN_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseAnimGraphController::m_hSequence`.
-    pub fn sequence(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn sequence(&self) -> i32 {
+        crate::schema::expect_access(self.try_sequence(), "CBaseAnimGraphController::m_hSequence")
+    }
+
+    pub fn try_sequence(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::H_SEQUENCE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_sequence(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sequence(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_sequence(value), "CBaseAnimGraphController::m_hSequence");
+    }
+
+    pub fn try_set_sequence(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SEQUENCE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_flSeqStartTime`.
-    pub fn seq_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn seq_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_seq_start_time(), "CBaseAnimGraphController::m_flSeqStartTime")
+    }
+
+    pub fn try_seq_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SEQ_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_seq_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_seq_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_seq_start_time(value), "CBaseAnimGraphController::m_flSeqStartTime");
+    }
+
+    pub fn try_set_seq_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SEQ_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_flSeqFixedCycle`.
-    pub fn seq_fixed_cycle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn seq_fixed_cycle(&self) -> f32 {
+        crate::schema::expect_access(self.try_seq_fixed_cycle(), "CBaseAnimGraphController::m_flSeqFixedCycle")
+    }
+
+    pub fn try_seq_fixed_cycle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SEQ_FIXED_CYCLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_seq_fixed_cycle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_seq_fixed_cycle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_seq_fixed_cycle(value), "CBaseAnimGraphController::m_flSeqFixedCycle");
+    }
+
+    pub fn try_set_seq_fixed_cycle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SEQ_FIXED_CYCLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_nAnimLoopMode`.
-    pub fn anim_loop_mode(&self) -> Result<crate::schema::enums::AnimLoopMode_t, crate::ApiError> {
+    #[track_caller]
+    pub fn anim_loop_mode(&self) -> crate::schema::enums::AnimLoopMode_t {
+        crate::schema::expect_access(self.try_anim_loop_mode(), "CBaseAnimGraphController::m_nAnimLoopMode")
+    }
+
+    pub fn try_anim_loop_mode(&self) -> Result<crate::schema::enums::AnimLoopMode_t, crate::ApiError> {
         let field = &fields::N_ANIM_LOOP_MODE;
         <crate::schema::enums::AnimLoopMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) {
+        crate::schema::expect_access(self.try_set_anim_loop_mode(value), "CBaseAnimGraphController::m_nAnimLoopMode");
+    }
+
+    pub fn try_set_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANIM_LOOP_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseAnimGraphController::m_flPlaybackRate`.
-    pub fn playback_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn playback_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_playback_rate(), "CBaseAnimGraphController::m_flPlaybackRate")
+    }
+
+    pub fn try_playback_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAYBACK_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_playback_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_playback_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_playback_rate(value), "CBaseAnimGraphController::m_flPlaybackRate");
+    }
+
+    pub fn try_set_playback_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAYBACK_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_nNotifyState`.
-    pub fn notify_state(&self) -> Result<crate::schema::enums::SequenceFinishNotifyState_t, crate::ApiError> {
+    #[track_caller]
+    pub fn notify_state(&self) -> crate::schema::enums::SequenceFinishNotifyState_t {
+        crate::schema::expect_access(self.try_notify_state(), "CBaseAnimGraphController::m_nNotifyState")
+    }
+
+    pub fn try_notify_state(&self) -> Result<crate::schema::enums::SequenceFinishNotifyState_t, crate::ApiError> {
         let field = &fields::N_NOTIFY_STATE;
         <crate::schema::enums::SequenceFinishNotifyState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_notify_state(&self, value: crate::schema::enums::SequenceFinishNotifyState_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_notify_state(&self, value: crate::schema::enums::SequenceFinishNotifyState_t) {
+        crate::schema::expect_access(self.try_set_notify_state(value), "CBaseAnimGraphController::m_nNotifyState");
+    }
+
+    pub fn try_set_notify_state(&self, value: crate::schema::enums::SequenceFinishNotifyState_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_NOTIFY_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseAnimGraphController::m_bNetworkedAnimationInputsChanged`.
-    pub fn networked_animation_inputs_changed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn networked_animation_inputs_changed(&self) -> bool {
+        crate::schema::expect_access(self.try_networked_animation_inputs_changed(), "CBaseAnimGraphController::m_bNetworkedAnimationInputsChanged")
+    }
+
+    pub fn try_networked_animation_inputs_changed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NETWORKED_ANIMATION_INPUTS_CHANGED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_networked_animation_inputs_changed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_networked_animation_inputs_changed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_networked_animation_inputs_changed(value), "CBaseAnimGraphController::m_bNetworkedAnimationInputsChanged");
+    }
+
+    pub fn try_set_networked_animation_inputs_changed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NETWORKED_ANIMATION_INPUTS_CHANGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_bNetworkedSequenceChanged`.
-    pub fn networked_sequence_changed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn networked_sequence_changed(&self) -> bool {
+        crate::schema::expect_access(self.try_networked_sequence_changed(), "CBaseAnimGraphController::m_bNetworkedSequenceChanged")
+    }
+
+    pub fn try_networked_sequence_changed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NETWORKED_SEQUENCE_CHANGED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_networked_sequence_changed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_networked_sequence_changed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_networked_sequence_changed(value), "CBaseAnimGraphController::m_bNetworkedSequenceChanged");
+    }
+
+    pub fn try_set_networked_sequence_changed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NETWORKED_SEQUENCE_CHANGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_bLastUpdateSkipped`.
-    pub fn last_update_skipped(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn last_update_skipped(&self) -> bool {
+        crate::schema::expect_access(self.try_last_update_skipped(), "CBaseAnimGraphController::m_bLastUpdateSkipped")
+    }
+
+    pub fn try_last_update_skipped(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LAST_UPDATE_SKIPPED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_last_update_skipped(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_update_skipped(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_last_update_skipped(value), "CBaseAnimGraphController::m_bLastUpdateSkipped");
+    }
+
+    pub fn try_set_last_update_skipped(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LAST_UPDATE_SKIPPED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_bSequenceFinished`.
-    pub fn sequence_finished(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn sequence_finished(&self) -> bool {
+        crate::schema::expect_access(self.try_sequence_finished(), "CBaseAnimGraphController::m_bSequenceFinished")
+    }
+
+    pub fn try_sequence_finished(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SEQUENCE_FINISHED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_sequence_finished(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sequence_finished(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_sequence_finished(value), "CBaseAnimGraphController::m_bSequenceFinished");
+    }
+
+    pub fn try_set_sequence_finished(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SEQUENCE_FINISHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_nPrevAnimUpdateTick`.
-    pub fn prev_anim_update_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn prev_anim_update_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_prev_anim_update_tick(), "CBaseAnimGraphController::m_nPrevAnimUpdateTick")
+    }
+
+    pub fn try_prev_anim_update_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PREV_ANIM_UPDATE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_prev_anim_update_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev_anim_update_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_prev_anim_update_tick(value), "CBaseAnimGraphController::m_nPrevAnimUpdateTick");
+    }
+
+    pub fn try_set_prev_anim_update_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREV_ANIM_UPDATE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_hGraphDefinitionAG2`.
-    pub fn graph_definition_ag2(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn graph_definition_ag2(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_graph_definition_ag2(), "CBaseAnimGraphController::m_hGraphDefinitionAG2")
+    }
+
+    pub fn try_graph_definition_ag2(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_GRAPH_DEFINITION_AG2;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
@@ -225,45 +380,85 @@ impl CBaseAnimGraphController {
     }
 
     /// `CBaseAnimGraphController::m_nSerializePoseRecipeAG2ActiveSlot`.
-    pub fn serialize_pose_recipe_ag2_active_slot(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn serialize_pose_recipe_ag2_active_slot(&self) -> u32 {
+        crate::schema::expect_access(self.try_serialize_pose_recipe_ag2_active_slot(), "CBaseAnimGraphController::m_nSerializePoseRecipeAG2ActiveSlot")
+    }
+
+    pub fn try_serialize_pose_recipe_ag2_active_slot(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_AG2_ACTIVE_SLOT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_serialize_pose_recipe_ag2_active_slot(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_serialize_pose_recipe_ag2_active_slot(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_serialize_pose_recipe_ag2_active_slot(value), "CBaseAnimGraphController::m_nSerializePoseRecipeAG2ActiveSlot");
+    }
+
+    pub fn try_set_serialize_pose_recipe_ag2_active_slot(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_AG2_ACTIVE_SLOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseAnimGraphController::m_nSerializePoseRecipeVersionAG2`.
-    pub fn serialize_pose_recipe_version_ag2(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn serialize_pose_recipe_version_ag2(&self) -> i32 {
+        crate::schema::expect_access(self.try_serialize_pose_recipe_version_ag2(), "CBaseAnimGraphController::m_nSerializePoseRecipeVersionAG2")
+    }
+
+    pub fn try_serialize_pose_recipe_version_ag2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_VERSION_AG2;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_serialize_pose_recipe_version_ag2(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_serialize_pose_recipe_version_ag2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_serialize_pose_recipe_version_ag2(value), "CBaseAnimGraphController::m_nSerializePoseRecipeVersionAG2");
+    }
+
+    pub fn try_set_serialize_pose_recipe_version_ag2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_VERSION_AG2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_nServerGraphInstanceIteration`.
-    pub fn server_graph_instance_iteration(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn server_graph_instance_iteration(&self) -> i32 {
+        crate::schema::expect_access(self.try_server_graph_instance_iteration(), "CBaseAnimGraphController::m_nServerGraphInstanceIteration")
+    }
+
+    pub fn try_server_graph_instance_iteration(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SERVER_GRAPH_INSTANCE_ITERATION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_server_graph_instance_iteration(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_server_graph_instance_iteration(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_server_graph_instance_iteration(value), "CBaseAnimGraphController::m_nServerGraphInstanceIteration");
+    }
+
+    pub fn try_set_server_graph_instance_iteration(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERVER_GRAPH_INSTANCE_ITERATION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraphController::m_nServerSerializationContextIteration`.
-    pub fn server_serialization_context_iteration(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn server_serialization_context_iteration(&self) -> i32 {
+        crate::schema::expect_access(self.try_server_serialization_context_iteration(), "CBaseAnimGraphController::m_nServerSerializationContextIteration")
+    }
+
+    pub fn try_server_serialization_context_iteration(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SERVER_SERIALIZATION_CONTEXT_ITERATION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_server_serialization_context_iteration(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_server_serialization_context_iteration(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_server_serialization_context_iteration(value), "CBaseAnimGraphController::m_nServerSerializationContextIteration");
+    }
+
+    pub fn try_set_server_serialization_context_iteration(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERVER_SERIALIZATION_CONTEXT_ITERATION;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -287,12 +482,22 @@ impl CBaseAnimGraphController {
     }
 
     /// `CBaseAnimGraphController::m_sAnimGraph2Identifier`.
-    pub fn s_anim_graph2_identifier(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_anim_graph2_identifier(&self) -> String {
+        crate::schema::expect_access(self.try_s_anim_graph2_identifier(), "CBaseAnimGraphController::m_sAnimGraph2Identifier")
+    }
+
+    pub fn try_s_anim_graph2_identifier(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ANIM_GRAPH2_IDENTIFIER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_anim_graph2_identifier(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_anim_graph2_identifier(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_anim_graph2_identifier(value), "CBaseAnimGraphController::m_sAnimGraph2Identifier");
+    }
+
+    pub fn try_set_s_anim_graph2_identifier(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ANIM_GRAPH2_IDENTIFIER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

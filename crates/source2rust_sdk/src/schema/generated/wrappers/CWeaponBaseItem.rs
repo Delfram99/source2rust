@@ -29,23 +29,43 @@ impl CWeaponBaseItem {
     }
 
     /// `CWeaponBaseItem::m_bSequenceInProgress`.
-    pub fn sequence_in_progress(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn sequence_in_progress(&self) -> bool {
+        crate::schema::expect_access(self.try_sequence_in_progress(), "CWeaponBaseItem::m_bSequenceInProgress")
+    }
+
+    pub fn try_sequence_in_progress(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SEQUENCE_IN_PROGRESS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_sequence_in_progress(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sequence_in_progress(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_sequence_in_progress(value), "CWeaponBaseItem::m_bSequenceInProgress");
+    }
+
+    pub fn try_set_sequence_in_progress(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SEQUENCE_IN_PROGRESS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CWeaponBaseItem::m_bRedraw`.
-    pub fn redraw(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn redraw(&self) -> bool {
+        crate::schema::expect_access(self.try_redraw(), "CWeaponBaseItem::m_bRedraw")
+    }
+
+    pub fn try_redraw(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REDRAW;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_redraw(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_redraw(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_redraw(value), "CWeaponBaseItem::m_bRedraw");
+    }
+
+    pub fn try_set_redraw(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REDRAW;
         self.object().set_bool(field.class, field.field, value, true)
     }

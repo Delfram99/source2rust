@@ -24,23 +24,43 @@ impl Relationship_t {
     }
 
     /// `Relationship_t::disposition`.
-    pub fn disposition(&self) -> Result<crate::schema::enums::Disposition_t, crate::ApiError> {
+    #[track_caller]
+    pub fn disposition(&self) -> crate::schema::enums::Disposition_t {
+        crate::schema::expect_access(self.try_disposition(), "Relationship_t::disposition")
+    }
+
+    pub fn try_disposition(&self) -> Result<crate::schema::enums::Disposition_t, crate::ApiError> {
         let field = &fields::DISPOSITION;
         <crate::schema::enums::Disposition_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_disposition(&self, value: crate::schema::enums::Disposition_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disposition(&self, value: crate::schema::enums::Disposition_t) {
+        crate::schema::expect_access(self.try_set_disposition(value), "Relationship_t::disposition");
+    }
+
+    pub fn try_set_disposition(&self, value: crate::schema::enums::Disposition_t) -> Result<(), crate::ApiError> {
         let field = &fields::DISPOSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `Relationship_t::priority`.
-    pub fn priority(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn priority(&self) -> i32 {
+        crate::schema::expect_access(self.try_priority(), "Relationship_t::priority")
+    }
+
+    pub fn try_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_priority(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_priority(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_priority(value), "Relationship_t::priority");
+    }
+
+    pub fn try_set_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }

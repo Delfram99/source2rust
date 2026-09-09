@@ -29,12 +29,22 @@ impl CRectLight {
     }
 
     /// `CRectLight::m_bShowLight`.
-    pub fn show_light(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn show_light(&self) -> bool {
+        crate::schema::expect_access(self.try_show_light(), "CRectLight::m_bShowLight")
+    }
+
+    pub fn try_show_light(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOW_LIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_show_light(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_show_light(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_show_light(value), "CRectLight::m_bShowLight");
+    }
+
+    pub fn try_set_show_light(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOW_LIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }

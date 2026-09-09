@@ -36,34 +36,64 @@ impl CCSPlayerController_ActionTrackingServices {
     }
 
     /// `CCSPlayerController_ActionTrackingServices::m_iNumRoundKills`.
-    pub fn num_round_kills(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_round_kills(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_round_kills(), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKills")
+    }
+
+    pub fn try_num_round_kills(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_round_kills(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_round_kills(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_round_kills(value), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKills");
+    }
+
+    pub fn try_set_num_round_kills(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_ActionTrackingServices::m_iNumRoundKillsHeadshots`.
-    pub fn num_round_kills_headshots(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_round_kills_headshots(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_round_kills_headshots(), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKillsHeadshots")
+    }
+
+    pub fn try_num_round_kills_headshots(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS_HEADSHOTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_round_kills_headshots(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_round_kills_headshots(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_round_kills_headshots(value), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKillsHeadshots");
+    }
+
+    pub fn try_set_num_round_kills_headshots(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS_HEADSHOTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController_ActionTrackingServices::m_flTotalRoundDamageDealt`.
-    pub fn total_round_damage_dealt(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn total_round_damage_dealt(&self) -> f32 {
+        crate::schema::expect_access(self.try_total_round_damage_dealt(), "CCSPlayerController_ActionTrackingServices::m_flTotalRoundDamageDealt")
+    }
+
+    pub fn try_total_round_damage_dealt(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTAL_ROUND_DAMAGE_DEALT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_total_round_damage_dealt(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total_round_damage_dealt(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_total_round_damage_dealt(value), "CCSPlayerController_ActionTrackingServices::m_flTotalRoundDamageDealt");
+    }
+
+    pub fn try_set_total_round_damage_dealt(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTAL_ROUND_DAMAGE_DEALT;
         self.object().set_float(field.class, field.field, value, true)
     }

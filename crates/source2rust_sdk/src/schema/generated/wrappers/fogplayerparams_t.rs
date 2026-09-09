@@ -29,150 +29,285 @@ impl fogplayerparams_t {
         super::CFogController::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_ctrl(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ctrl(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ctrl(value), "fogplayerparams_t::m_hCtrl");
+    }
+
+    pub fn try_set_ctrl(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CTRL;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flTransitionTime`.
-    pub fn transition_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn transition_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_transition_time(), "fogplayerparams_t::m_flTransitionTime")
+    }
+
+    pub fn try_transition_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_transition_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_transition_time(value), "fogplayerparams_t::m_flTransitionTime");
+    }
+
+    pub fn try_set_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_OldColor`.
-    pub fn old_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn old_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_old_color(), "fogplayerparams_t::m_OldColor")
+    }
+
+    pub fn try_old_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::OLD_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_old_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_old_color(value), "fogplayerparams_t::m_OldColor");
+    }
+
+    pub fn try_set_old_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::OLD_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `fogplayerparams_t::m_flOldStart`.
-    pub fn old_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_start(), "fogplayerparams_t::m_flOldStart")
+    }
+
+    pub fn try_old_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_start(value), "fogplayerparams_t::m_flOldStart");
+    }
+
+    pub fn try_set_old_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flOldEnd`.
-    pub fn old_end(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_end(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_end(), "fogplayerparams_t::m_flOldEnd")
+    }
+
+    pub fn try_old_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_END;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_end(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_end(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_end(value), "fogplayerparams_t::m_flOldEnd");
+    }
+
+    pub fn try_set_old_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flOldMaxDensity`.
-    pub fn old_max_density(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_max_density(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_max_density(), "fogplayerparams_t::m_flOldMaxDensity")
+    }
+
+    pub fn try_old_max_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_MAX_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_max_density(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_max_density(value), "fogplayerparams_t::m_flOldMaxDensity");
+    }
+
+    pub fn try_set_old_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_MAX_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flOldHDRColorScale`.
-    pub fn old_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_hdr_color_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_hdr_color_scale(), "fogplayerparams_t::m_flOldHDRColorScale")
+    }
+
+    pub fn try_old_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_hdr_color_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_hdr_color_scale(value), "fogplayerparams_t::m_flOldHDRColorScale");
+    }
+
+    pub fn try_set_old_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flOldFarZ`.
-    pub fn old_far_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn old_far_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_old_far_z(), "fogplayerparams_t::m_flOldFarZ")
+    }
+
+    pub fn try_old_far_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_FAR_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_old_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_old_far_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_old_far_z(value), "fogplayerparams_t::m_flOldFarZ");
+    }
+
+    pub fn try_set_old_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_FAR_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_NewColor`.
-    pub fn new_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn new_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_new_color(), "fogplayerparams_t::m_NewColor")
+    }
+
+    pub fn try_new_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::NEW_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_new_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_new_color(value), "fogplayerparams_t::m_NewColor");
+    }
+
+    pub fn try_set_new_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::NEW_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `fogplayerparams_t::m_flNewStart`.
-    pub fn new_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn new_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_new_start(), "fogplayerparams_t::m_flNewStart")
+    }
+
+    pub fn try_new_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_new_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_new_start(value), "fogplayerparams_t::m_flNewStart");
+    }
+
+    pub fn try_set_new_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flNewEnd`.
-    pub fn new_end(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn new_end(&self) -> f32 {
+        crate::schema::expect_access(self.try_new_end(), "fogplayerparams_t::m_flNewEnd")
+    }
+
+    pub fn try_new_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_END;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_new_end(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_end(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_new_end(value), "fogplayerparams_t::m_flNewEnd");
+    }
+
+    pub fn try_set_new_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flNewMaxDensity`.
-    pub fn new_max_density(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn new_max_density(&self) -> f32 {
+        crate::schema::expect_access(self.try_new_max_density(), "fogplayerparams_t::m_flNewMaxDensity")
+    }
+
+    pub fn try_new_max_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_MAX_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_new_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_max_density(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_new_max_density(value), "fogplayerparams_t::m_flNewMaxDensity");
+    }
+
+    pub fn try_set_new_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_MAX_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flNewHDRColorScale`.
-    pub fn new_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn new_hdr_color_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_new_hdr_color_scale(), "fogplayerparams_t::m_flNewHDRColorScale")
+    }
+
+    pub fn try_new_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_new_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_hdr_color_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_new_hdr_color_scale(value), "fogplayerparams_t::m_flNewHDRColorScale");
+    }
+
+    pub fn try_set_new_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `fogplayerparams_t::m_flNewFarZ`.
-    pub fn new_far_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn new_far_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_new_far_z(), "fogplayerparams_t::m_flNewFarZ")
+    }
+
+    pub fn try_new_far_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_FAR_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_new_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_new_far_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_new_far_z(value), "fogplayerparams_t::m_flNewFarZ");
+    }
+
+    pub fn try_set_new_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_FAR_Z;
         self.object().set_float(field.class, field.field, value, true)
     }

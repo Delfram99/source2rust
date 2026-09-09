@@ -47,166 +47,316 @@ impl CBaseModelEntity {
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0`.
-    pub fn destructible_part_initial_state_destructed0(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed0(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed0(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed0(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_destructible_part_initial_state_destructed0(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed0(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed0(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed0(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1`.
-    pub fn destructible_part_initial_state_destructed1(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed1(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed1(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed1(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_destructible_part_initial_state_destructed1(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed1(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed1(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed1(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2`.
-    pub fn destructible_part_initial_state_destructed2(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed2(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed2(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed2(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_destructible_part_initial_state_destructed2(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed2(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed2(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed2(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3`.
-    pub fn destructible_part_initial_state_destructed3(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed3(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed3(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed3(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_destructible_part_initial_state_destructed3(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed3(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed3(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed3(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4`.
-    pub fn destructible_part_initial_state_destructed4(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed4(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed4(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed4(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_destructible_part_initial_state_destructed4(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed4(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed4(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed4(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0_PartIndex`.
-    pub fn destructible_part_initial_state_destructed0_part_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed0_part_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed0_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0_PartIndex")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed0_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed0_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed0_part_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed0_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0_PartIndex");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed0_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1_PartIndex`.
-    pub fn destructible_part_initial_state_destructed1_part_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed1_part_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed1_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1_PartIndex")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed1_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed1_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed1_part_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed1_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1_PartIndex");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed1_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2_PartIndex`.
-    pub fn destructible_part_initial_state_destructed2_part_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed2_part_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed2_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2_PartIndex")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed2_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed2_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed2_part_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed2_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2_PartIndex");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed2_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3_PartIndex`.
-    pub fn destructible_part_initial_state_destructed3_part_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed3_part_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed3_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3_PartIndex")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed3_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed3_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed3_part_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed3_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3_PartIndex");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed3_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4_PartIndex`.
-    pub fn destructible_part_initial_state_destructed4_part_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed4_part_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed4_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4_PartIndex")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed4_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed4_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed4_part_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed4_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4_PartIndex");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed4_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces`.
-    pub fn destructible_part_initial_state_destructed0_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed0_generate_breakpieces(&self) -> bool {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed0_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed0_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed0_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed0_generate_breakpieces(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed0_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed0_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces`.
-    pub fn destructible_part_initial_state_destructed1_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed1_generate_breakpieces(&self) -> bool {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed1_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed1_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed1_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed1_generate_breakpieces(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed1_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed1_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces`.
-    pub fn destructible_part_initial_state_destructed2_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed2_generate_breakpieces(&self) -> bool {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed2_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed2_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed2_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed2_generate_breakpieces(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed2_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed2_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces`.
-    pub fn destructible_part_initial_state_destructed3_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed3_generate_breakpieces(&self) -> bool {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed3_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed3_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed3_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed3_generate_breakpieces(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed3_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed3_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces`.
-    pub fn destructible_part_initial_state_destructed4_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn destructible_part_initial_state_destructed4_generate_breakpieces(&self) -> bool {
+        crate::schema::expect_access(self.try_destructible_part_initial_state_destructed4_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces")
+    }
+
+    pub fn try_destructible_part_initial_state_destructed4_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_destructible_part_initial_state_destructed4_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destructible_part_initial_state_destructed4_generate_breakpieces(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed4_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces");
+    }
+
+    pub fn try_set_destructible_part_initial_state_destructed4_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -218,12 +368,22 @@ impl CBaseModelEntity {
     }
 
     /// `CBaseModelEntity::m_flDissolveStartTime`.
-    pub fn dissolve_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dissolve_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_dissolve_start_time(), "CBaseModelEntity::m_flDissolveStartTime")
+    }
+
+    pub fn try_dissolve_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISSOLVE_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dissolve_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dissolve_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dissolve_start_time(value), "CBaseModelEntity::m_flDissolveStartTime");
+    }
+
+    pub fn try_set_dissolve_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISSOLVE_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -235,45 +395,85 @@ impl CBaseModelEntity {
     }
 
     /// `CBaseModelEntity::m_nRenderMode`.
-    pub fn render_mode(&self) -> Result<crate::schema::enums::RenderMode_t, crate::ApiError> {
+    #[track_caller]
+    pub fn render_mode(&self) -> crate::schema::enums::RenderMode_t {
+        crate::schema::expect_access(self.try_render_mode(), "CBaseModelEntity::m_nRenderMode")
+    }
+
+    pub fn try_render_mode(&self) -> Result<crate::schema::enums::RenderMode_t, crate::ApiError> {
         let field = &fields::N_RENDER_MODE;
         <crate::schema::enums::RenderMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_render_mode(&self, value: crate::schema::enums::RenderMode_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_mode(&self, value: crate::schema::enums::RenderMode_t) {
+        crate::schema::expect_access(self.try_set_render_mode(value), "CBaseModelEntity::m_nRenderMode");
+    }
+
+    pub fn try_set_render_mode(&self, value: crate::schema::enums::RenderMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_nRenderFX`.
-    pub fn render_fx(&self) -> Result<crate::schema::enums::RenderFx_t, crate::ApiError> {
+    #[track_caller]
+    pub fn render_fx(&self) -> crate::schema::enums::RenderFx_t {
+        crate::schema::expect_access(self.try_render_fx(), "CBaseModelEntity::m_nRenderFX")
+    }
+
+    pub fn try_render_fx(&self) -> Result<crate::schema::enums::RenderFx_t, crate::ApiError> {
         let field = &fields::N_RENDER_FX;
         <crate::schema::enums::RenderFx_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_render_fx(&self, value: crate::schema::enums::RenderFx_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_fx(&self, value: crate::schema::enums::RenderFx_t) {
+        crate::schema::expect_access(self.try_set_render_fx(value), "CBaseModelEntity::m_nRenderFX");
+    }
+
+    pub fn try_set_render_fx(&self, value: crate::schema::enums::RenderFx_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_FX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_bAllowFadeInView`.
-    pub fn allow_fade_in_view(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_fade_in_view(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_fade_in_view(), "CBaseModelEntity::m_bAllowFadeInView")
+    }
+
+    pub fn try_allow_fade_in_view(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_FADE_IN_VIEW;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_fade_in_view(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_fade_in_view(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_fade_in_view(value), "CBaseModelEntity::m_bAllowFadeInView");
+    }
+
+    pub fn try_set_allow_fade_in_view(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_FADE_IN_VIEW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_clrRender`.
-    pub fn clr_render(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn clr_render(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_clr_render(), "CBaseModelEntity::m_clrRender")
+    }
+
+    pub fn try_clr_render(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::CLR_RENDER;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_clr_render(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clr_render(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_clr_render(value), "CBaseModelEntity::m_clrRender");
+    }
+
+    pub fn try_set_clr_render(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::CLR_RENDER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -285,23 +485,43 @@ impl CBaseModelEntity {
     }
 
     /// `CBaseModelEntity::m_bRenderToCubemaps`.
-    pub fn render_to_cubemaps(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn render_to_cubemaps(&self) -> bool {
+        crate::schema::expect_access(self.try_render_to_cubemaps(), "CBaseModelEntity::m_bRenderToCubemaps")
+    }
+
+    pub fn try_render_to_cubemaps(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_render_to_cubemaps(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_to_cubemaps(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_render_to_cubemaps(value), "CBaseModelEntity::m_bRenderToCubemaps");
+    }
+
+    pub fn try_set_render_to_cubemaps(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_bNoInterpolate`.
-    pub fn no_interpolate(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_interpolate(&self) -> bool {
+        crate::schema::expect_access(self.try_no_interpolate(), "CBaseModelEntity::m_bNoInterpolate")
+    }
+
+    pub fn try_no_interpolate(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_INTERPOLATE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_interpolate(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_interpolate(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_interpolate(value), "CBaseModelEntity::m_bNoInterpolate");
+    }
+
+    pub fn try_set_no_interpolate(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_INTERPOLATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -319,67 +539,127 @@ impl CBaseModelEntity {
     }
 
     /// `CBaseModelEntity::m_flGlowBackfaceMult`.
-    pub fn glow_backface_mult(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn glow_backface_mult(&self) -> f32 {
+        crate::schema::expect_access(self.try_glow_backface_mult(), "CBaseModelEntity::m_flGlowBackfaceMult")
+    }
+
+    pub fn try_glow_backface_mult(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLOW_BACKFACE_MULT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_glow_backface_mult(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_glow_backface_mult(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_glow_backface_mult(value), "CBaseModelEntity::m_flGlowBackfaceMult");
+    }
+
+    pub fn try_set_glow_backface_mult(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLOW_BACKFACE_MULT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_fadeMinDist`.
-    pub fn fade_min_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_min_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_min_dist(), "CBaseModelEntity::m_fadeMinDist")
+    }
+
+    pub fn try_fade_min_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FADE_MIN_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_min_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_min_dist(value), "CBaseModelEntity::m_fadeMinDist");
+    }
+
+    pub fn try_set_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_MIN_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_fadeMaxDist`.
-    pub fn fade_max_dist(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_max_dist(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_max_dist(), "CBaseModelEntity::m_fadeMaxDist")
+    }
+
+    pub fn try_fade_max_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FADE_MAX_DIST;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_max_dist(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_max_dist(value), "CBaseModelEntity::m_fadeMaxDist");
+    }
+
+    pub fn try_set_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_MAX_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_flFadeScale`.
-    pub fn fade_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_scale(), "CBaseModelEntity::m_flFadeScale")
+    }
+
+    pub fn try_fade_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_scale(value), "CBaseModelEntity::m_flFadeScale");
+    }
+
+    pub fn try_set_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_flShadowStrength`.
-    pub fn shadow_strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn shadow_strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_shadow_strength(), "CBaseModelEntity::m_flShadowStrength")
+    }
+
+    pub fn try_shadow_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_shadow_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shadow_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_shadow_strength(value), "CBaseModelEntity::m_flShadowStrength");
+    }
+
+    pub fn try_set_shadow_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseModelEntity::m_nObjectCulling`.
-    pub fn object_culling(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn object_culling(&self) -> u8 {
+        crate::schema::expect_access(self.try_object_culling(), "CBaseModelEntity::m_nObjectCulling")
+    }
+
+    pub fn try_object_culling(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_OBJECT_CULLING;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_object_culling(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_object_culling(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_object_culling(value), "CBaseModelEntity::m_nObjectCulling");
+    }
+
+    pub fn try_set_object_culling(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_OBJECT_CULLING;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

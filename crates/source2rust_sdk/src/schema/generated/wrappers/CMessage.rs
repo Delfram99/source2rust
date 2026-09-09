@@ -29,56 +29,106 @@ impl CMessage {
     }
 
     /// `CMessage::m_iszMessage`.
-    pub fn message(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn message(&self) -> String {
+        crate::schema::expect_access(self.try_message(), "CMessage::m_iszMessage")
+    }
+
+    pub fn try_message(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MESSAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_message(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_message(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_message(value), "CMessage::m_iszMessage");
+    }
+
+    pub fn try_set_message(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MESSAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CMessage::m_MessageVolume`.
-    pub fn message_volume(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn message_volume(&self) -> f32 {
+        crate::schema::expect_access(self.try_message_volume(), "CMessage::m_MessageVolume")
+    }
+
+    pub fn try_message_volume(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MESSAGE_VOLUME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_message_volume(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_message_volume(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_message_volume(value), "CMessage::m_MessageVolume");
+    }
+
+    pub fn try_set_message_volume(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_VOLUME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMessage::m_MessageAttenuation`.
-    pub fn message_attenuation(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn message_attenuation(&self) -> i32 {
+        crate::schema::expect_access(self.try_message_attenuation(), "CMessage::m_MessageAttenuation")
+    }
+
+    pub fn try_message_attenuation(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MESSAGE_ATTENUATION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_message_attenuation(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_message_attenuation(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_message_attenuation(value), "CMessage::m_MessageAttenuation");
+    }
+
+    pub fn try_set_message_attenuation(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_ATTENUATION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CMessage::m_Radius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CMessage::m_Radius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CMessage::m_Radius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMessage::m_sNoise`.
-    pub fn s_noise(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_noise(&self) -> String {
+        crate::schema::expect_access(self.try_s_noise(), "CMessage::m_sNoise")
+    }
+
+    pub fn try_s_noise(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_noise(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_noise(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_noise(value), "CMessage::m_sNoise");
+    }
+
+    pub fn try_set_s_noise(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

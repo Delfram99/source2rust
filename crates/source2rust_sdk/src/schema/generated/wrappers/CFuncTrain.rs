@@ -34,18 +34,33 @@ impl CFuncTrain {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_current_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_current_target(value), "CFuncTrain::m_hCurrentTarget");
+    }
+
+    pub fn try_set_current_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CURRENT_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFuncTrain::m_activated`.
-    pub fn activated(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn activated(&self) -> bool {
+        crate::schema::expect_access(self.try_activated(), "CFuncTrain::m_activated")
+    }
+
+    pub fn try_activated(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ACTIVATED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_activated(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activated(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_activated(value), "CFuncTrain::m_activated");
+    }
+
+    pub fn try_set_activated(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ACTIVATED;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -56,51 +71,96 @@ impl CFuncTrain {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_enemy(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enemy(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_enemy(value), "CFuncTrain::m_hEnemy");
+    }
+
+    pub fn try_set_enemy(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENEMY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CFuncTrain::m_flBlockDamage`.
-    pub fn block_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn block_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_block_damage(), "CFuncTrain::m_flBlockDamage")
+    }
+
+    pub fn try_block_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_block_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_block_damage(value), "CFuncTrain::m_flBlockDamage");
+    }
+
+    pub fn try_set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrain::m_flNextBlockTime`.
-    pub fn next_block_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_block_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_block_time(), "CFuncTrain::m_flNextBlockTime")
+    }
+
+    pub fn try_next_block_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_BLOCK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_block_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_block_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_block_time(value), "CFuncTrain::m_flNextBlockTime");
+    }
+
+    pub fn try_set_next_block_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_BLOCK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTrain::m_iszLastTarget`.
-    pub fn last_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn last_target(&self) -> String {
+        crate::schema::expect_access(self.try_last_target(), "CFuncTrain::m_iszLastTarget")
+    }
+
+    pub fn try_last_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LAST_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_last_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_last_target(value), "CFuncTrain::m_iszLastTarget");
+    }
+
+    pub fn try_set_last_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LAST_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncTrain::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CFuncTrain::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CFuncTrain::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }

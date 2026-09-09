@@ -29,56 +29,106 @@ impl CFogVolume {
     }
 
     /// `CFogVolume::m_fogName`.
-    pub fn fog_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_name(&self) -> String {
+        crate::schema::expect_access(self.try_fog_name(), "CFogVolume::m_fogName")
+    }
+
+    pub fn try_fog_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::FOG_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_fog_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_fog_name(value), "CFogVolume::m_fogName");
+    }
+
+    pub fn try_set_fog_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::FOG_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFogVolume::m_postProcessName`.
-    pub fn post_process_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn post_process_name(&self) -> String {
+        crate::schema::expect_access(self.try_post_process_name(), "CFogVolume::m_postProcessName")
+    }
+
+    pub fn try_post_process_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::POST_PROCESS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_post_process_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_process_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_post_process_name(value), "CFogVolume::m_postProcessName");
+    }
+
+    pub fn try_set_post_process_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::POST_PROCESS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFogVolume::m_colorCorrectionName`.
-    pub fn color_correction_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn color_correction_name(&self) -> String {
+        crate::schema::expect_access(self.try_color_correction_name(), "CFogVolume::m_colorCorrectionName")
+    }
+
+    pub fn try_color_correction_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::COLOR_CORRECTION_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_color_correction_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color_correction_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_color_correction_name(value), "CFogVolume::m_colorCorrectionName");
+    }
+
+    pub fn try_set_color_correction_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_CORRECTION_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFogVolume::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CFogVolume::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CFogVolume::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFogVolume::m_bInFogVolumesList`.
-    pub fn in_fog_volumes_list(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn in_fog_volumes_list(&self) -> bool {
+        crate::schema::expect_access(self.try_in_fog_volumes_list(), "CFogVolume::m_bInFogVolumesList")
+    }
+
+    pub fn try_in_fog_volumes_list(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_FOG_VOLUMES_LIST;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_in_fog_volumes_list(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_fog_volumes_list(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_fog_volumes_list(value), "CFogVolume::m_bInFogVolumesList");
+    }
+
+    pub fn try_set_in_fog_volumes_list(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_FOG_VOLUMES_LIST;
         self.object().set_bool(field.class, field.field, value, true)
     }

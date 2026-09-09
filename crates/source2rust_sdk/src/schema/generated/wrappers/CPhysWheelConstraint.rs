@@ -29,122 +29,232 @@ impl CPhysWheelConstraint {
     }
 
     /// `CPhysWheelConstraint::m_flSuspensionFrequency`.
-    pub fn suspension_frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn suspension_frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_suspension_frequency(), "CPhysWheelConstraint::m_flSuspensionFrequency")
+    }
+
+    pub fn try_suspension_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SUSPENSION_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_suspension_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_suspension_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_suspension_frequency(value), "CPhysWheelConstraint::m_flSuspensionFrequency");
+    }
+
+    pub fn try_set_suspension_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SUSPENSION_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flSuspensionDampingRatio`.
-    pub fn suspension_damping_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn suspension_damping_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_suspension_damping_ratio(), "CPhysWheelConstraint::m_flSuspensionDampingRatio")
+    }
+
+    pub fn try_suspension_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SUSPENSION_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_suspension_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_suspension_damping_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_suspension_damping_ratio(value), "CPhysWheelConstraint::m_flSuspensionDampingRatio");
+    }
+
+    pub fn try_set_suspension_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SUSPENSION_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flSuspensionHeightOffset`.
-    pub fn suspension_height_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn suspension_height_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_suspension_height_offset(), "CPhysWheelConstraint::m_flSuspensionHeightOffset")
+    }
+
+    pub fn try_suspension_height_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SUSPENSION_HEIGHT_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_suspension_height_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_suspension_height_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_suspension_height_offset(value), "CPhysWheelConstraint::m_flSuspensionHeightOffset");
+    }
+
+    pub fn try_set_suspension_height_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SUSPENSION_HEIGHT_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_bEnableSuspensionLimit`.
-    pub fn enable_suspension_limit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_suspension_limit(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_suspension_limit(), "CPhysWheelConstraint::m_bEnableSuspensionLimit")
+    }
+
+    pub fn try_enable_suspension_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_SUSPENSION_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_suspension_limit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_suspension_limit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_suspension_limit(value), "CPhysWheelConstraint::m_bEnableSuspensionLimit");
+    }
+
+    pub fn try_set_enable_suspension_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_SUSPENSION_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flMinSuspensionOffset`.
-    pub fn min_suspension_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_suspension_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_suspension_offset(), "CPhysWheelConstraint::m_flMinSuspensionOffset")
+    }
+
+    pub fn try_min_suspension_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_SUSPENSION_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_suspension_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_suspension_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_suspension_offset(value), "CPhysWheelConstraint::m_flMinSuspensionOffset");
+    }
+
+    pub fn try_set_min_suspension_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_SUSPENSION_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flMaxSuspensionOffset`.
-    pub fn max_suspension_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_suspension_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_suspension_offset(), "CPhysWheelConstraint::m_flMaxSuspensionOffset")
+    }
+
+    pub fn try_max_suspension_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_SUSPENSION_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_suspension_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_suspension_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_suspension_offset(value), "CPhysWheelConstraint::m_flMaxSuspensionOffset");
+    }
+
+    pub fn try_set_max_suspension_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_SUSPENSION_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_bEnableSteeringLimit`.
-    pub fn enable_steering_limit(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_steering_limit(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_steering_limit(), "CPhysWheelConstraint::m_bEnableSteeringLimit")
+    }
+
+    pub fn try_enable_steering_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_STEERING_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_steering_limit(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_steering_limit(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_steering_limit(value), "CPhysWheelConstraint::m_bEnableSteeringLimit");
+    }
+
+    pub fn try_set_enable_steering_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_STEERING_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flMinSteeringAngle`.
-    pub fn min_steering_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_steering_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_steering_angle(), "CPhysWheelConstraint::m_flMinSteeringAngle")
+    }
+
+    pub fn try_min_steering_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_STEERING_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_steering_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_steering_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_steering_angle(value), "CPhysWheelConstraint::m_flMinSteeringAngle");
+    }
+
+    pub fn try_set_min_steering_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_STEERING_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flMaxSteeringAngle`.
-    pub fn max_steering_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_steering_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_steering_angle(), "CPhysWheelConstraint::m_flMaxSteeringAngle")
+    }
+
+    pub fn try_max_steering_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_STEERING_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_steering_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_steering_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_steering_angle(value), "CPhysWheelConstraint::m_flMaxSteeringAngle");
+    }
+
+    pub fn try_set_max_steering_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_STEERING_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flSteeringAxisFriction`.
-    pub fn steering_axis_friction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn steering_axis_friction(&self) -> f32 {
+        crate::schema::expect_access(self.try_steering_axis_friction(), "CPhysWheelConstraint::m_flSteeringAxisFriction")
+    }
+
+    pub fn try_steering_axis_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STEERING_AXIS_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_steering_axis_friction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_steering_axis_friction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_steering_axis_friction(value), "CPhysWheelConstraint::m_flSteeringAxisFriction");
+    }
+
+    pub fn try_set_steering_axis_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STEERING_AXIS_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysWheelConstraint::m_flSpinAxisFriction`.
-    pub fn spin_axis_friction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn spin_axis_friction(&self) -> f32 {
+        crate::schema::expect_access(self.try_spin_axis_friction(), "CPhysWheelConstraint::m_flSpinAxisFriction")
+    }
+
+    pub fn try_spin_axis_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPIN_AXIS_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_spin_axis_friction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spin_axis_friction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_spin_axis_friction(value), "CPhysWheelConstraint::m_flSpinAxisFriction");
+    }
+
+    pub fn try_set_spin_axis_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPIN_AXIS_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -155,9 +265,14 @@ impl CPhysWheelConstraint {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_steering_mimics_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_steering_mimics_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_steering_mimics_entity(value), "CPhysWheelConstraint::m_hSteeringMimicsEntity");
+    }
+
+    pub fn try_set_steering_mimics_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_STEERING_MIMICS_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPhysConstraint {

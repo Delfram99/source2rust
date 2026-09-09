@@ -29,78 +29,148 @@ impl CPointTemplate {
     }
 
     /// `CPointTemplate::m_iszWorldName`.
-    pub fn world_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn world_name(&self) -> String {
+        crate::schema::expect_access(self.try_world_name(), "CPointTemplate::m_iszWorldName")
+    }
+
+    pub fn try_world_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_WORLD_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_world_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_world_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_world_name(value), "CPointTemplate::m_iszWorldName");
+    }
+
+    pub fn try_set_world_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_WORLD_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointTemplate::m_iszSource2EntityLumpName`.
-    pub fn source2_entity_lump_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn source2_entity_lump_name(&self) -> String {
+        crate::schema::expect_access(self.try_source2_entity_lump_name(), "CPointTemplate::m_iszSource2EntityLumpName")
+    }
+
+    pub fn try_source2_entity_lump_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE2_ENTITY_LUMP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_source2_entity_lump_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source2_entity_lump_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_source2_entity_lump_name(value), "CPointTemplate::m_iszSource2EntityLumpName");
+    }
+
+    pub fn try_set_source2_entity_lump_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE2_ENTITY_LUMP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointTemplate::m_iszEntityFilterName`.
-    pub fn entity_filter_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_filter_name(&self) -> String {
+        crate::schema::expect_access(self.try_entity_filter_name(), "CPointTemplate::m_iszEntityFilterName")
+    }
+
+    pub fn try_entity_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_entity_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_filter_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_entity_filter_name(value), "CPointTemplate::m_iszEntityFilterName");
+    }
+
+    pub fn try_set_entity_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPointTemplate::m_flTimeoutInterval`.
-    pub fn timeout_interval(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn timeout_interval(&self) -> f32 {
+        crate::schema::expect_access(self.try_timeout_interval(), "CPointTemplate::m_flTimeoutInterval")
+    }
+
+    pub fn try_timeout_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_timeout_interval(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timeout_interval(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_timeout_interval(value), "CPointTemplate::m_flTimeoutInterval");
+    }
+
+    pub fn try_set_timeout_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointTemplate::m_bAsynchronouslySpawnEntities`.
-    pub fn asynchronously_spawn_entities(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn asynchronously_spawn_entities(&self) -> bool {
+        crate::schema::expect_access(self.try_asynchronously_spawn_entities(), "CPointTemplate::m_bAsynchronouslySpawnEntities")
+    }
+
+    pub fn try_asynchronously_spawn_entities(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ASYNCHRONOUSLY_SPAWN_ENTITIES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_asynchronously_spawn_entities(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_asynchronously_spawn_entities(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_asynchronously_spawn_entities(value), "CPointTemplate::m_bAsynchronouslySpawnEntities");
+    }
+
+    pub fn try_set_asynchronously_spawn_entities(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ASYNCHRONOUSLY_SPAWN_ENTITIES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPointTemplate::m_clientOnlyEntityBehavior`.
-    pub fn client_only_entity_behavior(&self) -> Result<crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t, crate::ApiError> {
+    #[track_caller]
+    pub fn client_only_entity_behavior(&self) -> crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t {
+        crate::schema::expect_access(self.try_client_only_entity_behavior(), "CPointTemplate::m_clientOnlyEntityBehavior")
+    }
+
+    pub fn try_client_only_entity_behavior(&self) -> Result<crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t, crate::ApiError> {
         let field = &fields::CLIENT_ONLY_ENTITY_BEHAVIOR;
         <crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_client_only_entity_behavior(&self, value: crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_client_only_entity_behavior(&self, value: crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t) {
+        crate::schema::expect_access(self.try_set_client_only_entity_behavior(value), "CPointTemplate::m_clientOnlyEntityBehavior");
+    }
+
+    pub fn try_set_client_only_entity_behavior(&self, value: crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t) -> Result<(), crate::ApiError> {
         let field = &fields::CLIENT_ONLY_ENTITY_BEHAVIOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointTemplate::m_ownerSpawnGroupType`.
-    pub fn owner_spawn_group_type(&self) -> Result<crate::schema::enums::PointTemplateOwnerSpawnGroupType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn owner_spawn_group_type(&self) -> crate::schema::enums::PointTemplateOwnerSpawnGroupType_t {
+        crate::schema::expect_access(self.try_owner_spawn_group_type(), "CPointTemplate::m_ownerSpawnGroupType")
+    }
+
+    pub fn try_owner_spawn_group_type(&self) -> Result<crate::schema::enums::PointTemplateOwnerSpawnGroupType_t, crate::ApiError> {
         let field = &fields::OWNER_SPAWN_GROUP_TYPE;
         <crate::schema::enums::PointTemplateOwnerSpawnGroupType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_owner_spawn_group_type(&self, value: crate::schema::enums::PointTemplateOwnerSpawnGroupType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_owner_spawn_group_type(&self, value: crate::schema::enums::PointTemplateOwnerSpawnGroupType_t) {
+        crate::schema::expect_access(self.try_set_owner_spawn_group_type(value), "CPointTemplate::m_ownerSpawnGroupType");
+    }
+
+    pub fn try_set_owner_spawn_group_type(&self, value: crate::schema::enums::PointTemplateOwnerSpawnGroupType_t) -> Result<(), crate::ApiError> {
         let field = &fields::OWNER_SPAWN_GROUP_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

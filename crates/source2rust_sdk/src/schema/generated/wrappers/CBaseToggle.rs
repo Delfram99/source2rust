@@ -29,122 +29,232 @@ impl CBaseToggle {
     }
 
     /// `CBaseToggle::m_toggle_state`.
-    pub fn toggle_state(&self) -> Result<crate::schema::enums::TOGGLE_STATE, crate::ApiError> {
+    #[track_caller]
+    pub fn toggle_state(&self) -> crate::schema::enums::TOGGLE_STATE {
+        crate::schema::expect_access(self.try_toggle_state(), "CBaseToggle::m_toggle_state")
+    }
+
+    pub fn try_toggle_state(&self) -> Result<crate::schema::enums::TOGGLE_STATE, crate::ApiError> {
         let field = &fields::TOGGLE_STATE;
         <crate::schema::enums::TOGGLE_STATE as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_toggle_state(&self, value: crate::schema::enums::TOGGLE_STATE) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_toggle_state(&self, value: crate::schema::enums::TOGGLE_STATE) {
+        crate::schema::expect_access(self.try_set_toggle_state(value), "CBaseToggle::m_toggle_state");
+    }
+
+    pub fn try_set_toggle_state(&self, value: crate::schema::enums::TOGGLE_STATE) -> Result<(), crate::ApiError> {
         let field = &fields::TOGGLE_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_flMoveDistance`.
-    pub fn move_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn move_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_move_distance(), "CBaseToggle::m_flMoveDistance")
+    }
+
+    pub fn try_move_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_move_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_move_distance(value), "CBaseToggle::m_flMoveDistance");
+    }
+
+    pub fn try_set_move_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseToggle::m_flWait`.
-    pub fn wait(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wait(&self) -> f32 {
+        crate::schema::expect_access(self.try_wait(), "CBaseToggle::m_flWait")
+    }
+
+    pub fn try_wait(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WAIT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wait(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wait(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wait(value), "CBaseToggle::m_flWait");
+    }
+
+    pub fn try_set_wait(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WAIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseToggle::m_flLip`.
-    pub fn lip(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn lip(&self) -> f32 {
+        crate::schema::expect_access(self.try_lip(), "CBaseToggle::m_flLip")
+    }
+
+    pub fn try_lip(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_lip(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lip(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lip(value), "CBaseToggle::m_flLip");
+    }
+
+    pub fn try_set_lip(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseToggle::m_bAlwaysFireBlockedOutputs`.
-    pub fn always_fire_blocked_outputs(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn always_fire_blocked_outputs(&self) -> bool {
+        crate::schema::expect_access(self.try_always_fire_blocked_outputs(), "CBaseToggle::m_bAlwaysFireBlockedOutputs")
+    }
+
+    pub fn try_always_fire_blocked_outputs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALWAYS_FIRE_BLOCKED_OUTPUTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_always_fire_blocked_outputs(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_always_fire_blocked_outputs(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_always_fire_blocked_outputs(value), "CBaseToggle::m_bAlwaysFireBlockedOutputs");
+    }
+
+    pub fn try_set_always_fire_blocked_outputs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALWAYS_FIRE_BLOCKED_OUTPUTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseToggle::m_vecPosition1`.
-    pub fn position1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn position1(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_position1(), "CBaseToggle::m_vecPosition1")
+    }
+
+    pub fn try_position1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_POSITION1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_position1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_position1(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_position1(value), "CBaseToggle::m_vecPosition1");
+    }
+
+    pub fn try_set_position1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_POSITION1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_vecPosition2`.
-    pub fn position2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn position2(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_position2(), "CBaseToggle::m_vecPosition2")
+    }
+
+    pub fn try_position2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_POSITION2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_position2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_position2(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_position2(value), "CBaseToggle::m_vecPosition2");
+    }
+
+    pub fn try_set_position2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_POSITION2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_vecMoveAng`.
-    pub fn move_ang(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn move_ang(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_move_ang(), "CBaseToggle::m_vecMoveAng")
+    }
+
+    pub fn try_move_ang(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_MOVE_ANG;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_ang(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_ang(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_move_ang(value), "CBaseToggle::m_vecMoveAng");
+    }
+
+    pub fn try_set_move_ang(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MOVE_ANG;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_vecAngle1`.
-    pub fn angle1(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn angle1(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_angle1(), "CBaseToggle::m_vecAngle1")
+    }
+
+    pub fn try_angle1(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_ANGLE1;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_angle1(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angle1(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_angle1(value), "CBaseToggle::m_vecAngle1");
+    }
+
+    pub fn try_set_angle1(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ANGLE1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_vecAngle2`.
-    pub fn angle2(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn angle2(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_angle2(), "CBaseToggle::m_vecAngle2")
+    }
+
+    pub fn try_angle2(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_ANGLE2;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_angle2(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angle2(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_angle2(value), "CBaseToggle::m_vecAngle2");
+    }
+
+    pub fn try_set_angle2(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ANGLE2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_flHeight`.
-    pub fn height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height(&self) -> f32 {
+        crate::schema::expect_access(self.try_height(), "CBaseToggle::m_flHeight")
+    }
+
+    pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height(value), "CBaseToggle::m_flHeight");
+    }
+
+    pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -155,51 +265,96 @@ impl CBaseToggle {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_activator(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activator(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_activator(value), "CBaseToggle::m_hActivator");
+    }
+
+    pub fn try_set_activator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ACTIVATOR;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseToggle::m_vecFinalDest`.
-    pub fn final_dest(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn final_dest(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_final_dest(), "CBaseToggle::m_vecFinalDest")
+    }
+
+    pub fn try_final_dest(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FINAL_DEST;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_final_dest(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_final_dest(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_final_dest(value), "CBaseToggle::m_vecFinalDest");
+    }
+
+    pub fn try_set_final_dest(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINAL_DEST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_vecFinalAngle`.
-    pub fn final_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn final_angle(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_final_angle(), "CBaseToggle::m_vecFinalAngle")
+    }
+
+    pub fn try_final_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_FINAL_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_final_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_final_angle(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_final_angle(value), "CBaseToggle::m_vecFinalAngle");
+    }
+
+    pub fn try_set_final_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINAL_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseToggle::m_movementType`.
-    pub fn movement_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn movement_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_movement_type(), "CBaseToggle::m_movementType")
+    }
+
+    pub fn try_movement_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MOVEMENT_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_movement_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_movement_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_movement_type(value), "CBaseToggle::m_movementType");
+    }
+
+    pub fn try_set_movement_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MOVEMENT_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseToggle::m_sMaster`.
-    pub fn s_master(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_master(&self) -> String {
+        crate::schema::expect_access(self.try_s_master(), "CBaseToggle::m_sMaster")
+    }
+
+    pub fn try_s_master(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_MASTER;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_master(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_master(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_master(value), "CBaseToggle::m_sMaster");
+    }
+
+    pub fn try_set_s_master(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_MASTER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -29,23 +29,43 @@ impl CTonemapTrigger {
     }
 
     /// `CTonemapTrigger::m_tonemapControllerName`.
-    pub fn tonemap_controller_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn tonemap_controller_name(&self) -> String {
+        crate::schema::expect_access(self.try_tonemap_controller_name(), "CTonemapTrigger::m_tonemapControllerName")
+    }
+
+    pub fn try_tonemap_controller_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TONEMAP_CONTROLLER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_tonemap_controller_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tonemap_controller_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_tonemap_controller_name(value), "CTonemapTrigger::m_tonemapControllerName");
+    }
+
+    pub fn try_set_tonemap_controller_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TONEMAP_CONTROLLER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CTonemapTrigger::m_hTonemapController`.
-    pub fn tonemap_controller(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn tonemap_controller(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_tonemap_controller(), "CTonemapTrigger::m_hTonemapController")
+    }
+
+    pub fn try_tonemap_controller(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_TONEMAP_CONTROLLER;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_tonemap_controller(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tonemap_controller(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_tonemap_controller(value), "CTonemapTrigger::m_hTonemapController");
+    }
+
+    pub fn try_set_tonemap_controller(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_TONEMAP_CONTROLLER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

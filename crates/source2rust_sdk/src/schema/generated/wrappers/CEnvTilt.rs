@@ -29,45 +29,85 @@ impl CEnvTilt {
     }
 
     /// `CEnvTilt::m_Duration`.
-    pub fn duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_duration(), "CEnvTilt::m_Duration")
+    }
+
+    pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_duration(value), "CEnvTilt::m_Duration");
+    }
+
+    pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvTilt::m_Radius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CEnvTilt::m_Radius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CEnvTilt::m_Radius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvTilt::m_TiltTime`.
-    pub fn tilt_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn tilt_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_tilt_time(), "CEnvTilt::m_TiltTime")
+    }
+
+    pub fn try_tilt_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TILT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_tilt_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tilt_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_tilt_time(value), "CEnvTilt::m_TiltTime");
+    }
+
+    pub fn try_set_tilt_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TILT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvTilt::m_stopTime`.
-    pub fn stop_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn stop_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_stop_time(), "CEnvTilt::m_stopTime")
+    }
+
+    pub fn try_stop_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_stop_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stop_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stop_time(value), "CEnvTilt::m_stopTime");
+    }
+
+    pub fn try_set_stop_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

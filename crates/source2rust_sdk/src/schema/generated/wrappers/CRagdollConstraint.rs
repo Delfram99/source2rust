@@ -29,100 +29,190 @@ impl CRagdollConstraint {
     }
 
     /// `CRagdollConstraint::m_xmin`.
-    pub fn xmin(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn xmin(&self) -> f32 {
+        crate::schema::expect_access(self.try_xmin(), "CRagdollConstraint::m_xmin")
+    }
+
+    pub fn try_xmin(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::XMIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_xmin(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_xmin(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_xmin(value), "CRagdollConstraint::m_xmin");
+    }
+
+    pub fn try_set_xmin(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::XMIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_xmax`.
-    pub fn xmax(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn xmax(&self) -> f32 {
+        crate::schema::expect_access(self.try_xmax(), "CRagdollConstraint::m_xmax")
+    }
+
+    pub fn try_xmax(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::XMAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_xmax(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_xmax(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_xmax(value), "CRagdollConstraint::m_xmax");
+    }
+
+    pub fn try_set_xmax(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::XMAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_ymin`.
-    pub fn ymin(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ymin(&self) -> f32 {
+        crate::schema::expect_access(self.try_ymin(), "CRagdollConstraint::m_ymin")
+    }
+
+    pub fn try_ymin(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::YMIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ymin(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ymin(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ymin(value), "CRagdollConstraint::m_ymin");
+    }
+
+    pub fn try_set_ymin(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::YMIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_ymax`.
-    pub fn ymax(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ymax(&self) -> f32 {
+        crate::schema::expect_access(self.try_ymax(), "CRagdollConstraint::m_ymax")
+    }
+
+    pub fn try_ymax(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::YMAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ymax(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ymax(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ymax(value), "CRagdollConstraint::m_ymax");
+    }
+
+    pub fn try_set_ymax(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::YMAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_zmin`.
-    pub fn zmin(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn zmin(&self) -> f32 {
+        crate::schema::expect_access(self.try_zmin(), "CRagdollConstraint::m_zmin")
+    }
+
+    pub fn try_zmin(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ZMIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_zmin(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_zmin(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_zmin(value), "CRagdollConstraint::m_zmin");
+    }
+
+    pub fn try_set_zmin(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ZMIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_zmax`.
-    pub fn zmax(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn zmax(&self) -> f32 {
+        crate::schema::expect_access(self.try_zmax(), "CRagdollConstraint::m_zmax")
+    }
+
+    pub fn try_zmax(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ZMAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_zmax(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_zmax(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_zmax(value), "CRagdollConstraint::m_zmax");
+    }
+
+    pub fn try_set_zmax(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ZMAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_xfriction`.
-    pub fn xfriction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn xfriction(&self) -> f32 {
+        crate::schema::expect_access(self.try_xfriction(), "CRagdollConstraint::m_xfriction")
+    }
+
+    pub fn try_xfriction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::XFRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_xfriction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_xfriction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_xfriction(value), "CRagdollConstraint::m_xfriction");
+    }
+
+    pub fn try_set_xfriction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::XFRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_yfriction`.
-    pub fn yfriction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn yfriction(&self) -> f32 {
+        crate::schema::expect_access(self.try_yfriction(), "CRagdollConstraint::m_yfriction")
+    }
+
+    pub fn try_yfriction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::YFRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_yfriction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_yfriction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_yfriction(value), "CRagdollConstraint::m_yfriction");
+    }
+
+    pub fn try_set_yfriction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::YFRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CRagdollConstraint::m_zfriction`.
-    pub fn zfriction(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn zfriction(&self) -> f32 {
+        crate::schema::expect_access(self.try_zfriction(), "CRagdollConstraint::m_zfriction")
+    }
+
+    pub fn try_zfriction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ZFRICTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_zfriction(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_zfriction(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_zfriction(value), "CRagdollConstraint::m_zfriction");
+    }
+
+    pub fn try_set_zfriction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ZFRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }

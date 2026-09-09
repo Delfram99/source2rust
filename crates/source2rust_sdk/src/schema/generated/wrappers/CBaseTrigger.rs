@@ -83,12 +83,22 @@ impl CBaseTrigger {
     }
 
     /// `CBaseTrigger::m_iFilterName`.
-    pub fn filter_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn filter_name(&self) -> String {
+        crate::schema::expect_access(self.try_filter_name(), "CBaseTrigger::m_iFilterName")
+    }
+
+    pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_filter_name(value), "CBaseTrigger::m_iFilterName");
+    }
+
+    pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -99,29 +109,54 @@ impl CBaseTrigger {
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_filter(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_filter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_filter(value), "CBaseTrigger::m_hFilter");
+    }
+
+    pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseTrigger::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CBaseTrigger::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CBaseTrigger::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseTrigger::m_bUseAsyncQueries`.
-    pub fn use_async_queries(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_async_queries(&self) -> bool {
+        crate::schema::expect_access(self.try_use_async_queries(), "CBaseTrigger::m_bUseAsyncQueries")
+    }
+
+    pub fn try_use_async_queries(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ASYNC_QUERIES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_async_queries(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_async_queries(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_async_queries(value), "CBaseTrigger::m_bUseAsyncQueries");
+    }
+
+    pub fn try_set_use_async_queries(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ASYNC_QUERIES;
         self.object().set_bool(field.class, field.field, value, true)
     }

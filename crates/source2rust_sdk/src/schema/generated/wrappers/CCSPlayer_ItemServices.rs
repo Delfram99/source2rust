@@ -24,23 +24,43 @@ impl CCSPlayer_ItemServices {
     }
 
     /// `CCSPlayer_ItemServices::m_bHasDefuser`.
-    pub fn has_defuser(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_defuser(&self) -> bool {
+        crate::schema::expect_access(self.try_has_defuser(), "CCSPlayer_ItemServices::m_bHasDefuser")
+    }
+
+    pub fn try_has_defuser(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_DEFUSER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_defuser(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_defuser(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_defuser(value), "CCSPlayer_ItemServices::m_bHasDefuser");
+    }
+
+    pub fn try_set_has_defuser(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_DEFUSER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayer_ItemServices::m_bHasHelmet`.
-    pub fn has_helmet(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_helmet(&self) -> bool {
+        crate::schema::expect_access(self.try_has_helmet(), "CCSPlayer_ItemServices::m_bHasHelmet")
+    }
+
+    pub fn try_has_helmet(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_HELMET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_helmet(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_helmet(value), "CCSPlayer_ItemServices::m_bHasHelmet");
+    }
+
+    pub fn try_set_has_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_HELMET;
         self.object().set_bool(field.class, field.field, value, true)
     }

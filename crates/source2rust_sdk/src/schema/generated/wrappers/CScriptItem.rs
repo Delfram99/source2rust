@@ -29,12 +29,22 @@ impl CScriptItem {
     }
 
     /// `CScriptItem::m_MoveTypeOverride`.
-    pub fn move_type_override(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn move_type_override(&self) -> crate::schema::enums::MoveType_t {
+        crate::schema::expect_access(self.try_move_type_override(), "CScriptItem::m_MoveTypeOverride")
+    }
+
+    pub fn try_move_type_override(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
         let field = &fields::MOVE_TYPE_OVERRIDE;
         <crate::schema::enums::MoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_move_type_override(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_move_type_override(&self, value: crate::schema::enums::MoveType_t) {
+        crate::schema::expect_access(self.try_set_move_type_override(value), "CScriptItem::m_MoveTypeOverride");
+    }
+
+    pub fn try_set_move_type_override(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::MOVE_TYPE_OVERRIDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

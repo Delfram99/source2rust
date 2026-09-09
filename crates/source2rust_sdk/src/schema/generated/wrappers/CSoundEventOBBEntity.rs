@@ -29,23 +29,43 @@ impl CSoundEventOBBEntity {
     }
 
     /// `CSoundEventOBBEntity::m_vMins`.
-    pub fn mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_mins(), "CSoundEventOBBEntity::m_vMins")
+    }
+
+    pub fn try_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_mins(value), "CSoundEventOBBEntity::m_vMins");
+    }
+
+    pub fn try_set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundEventOBBEntity::m_vMaxs`.
-    pub fn maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_maxs(), "CSoundEventOBBEntity::m_vMaxs")
+    }
+
+    pub fn try_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_maxs(value), "CSoundEventOBBEntity::m_vMaxs");
+    }
+
+    pub fn try_set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

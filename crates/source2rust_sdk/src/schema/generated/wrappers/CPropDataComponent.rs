@@ -24,111 +24,211 @@ impl CPropDataComponent {
     }
 
     /// `CPropDataComponent::m_flDmgModBullet`.
-    pub fn dmg_mod_bullet(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dmg_mod_bullet(&self) -> f32 {
+        crate::schema::expect_access(self.try_dmg_mod_bullet(), "CPropDataComponent::m_flDmgModBullet")
+    }
+
+    pub fn try_dmg_mod_bullet(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_BULLET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dmg_mod_bullet(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dmg_mod_bullet(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dmg_mod_bullet(value), "CPropDataComponent::m_flDmgModBullet");
+    }
+
+    pub fn try_set_dmg_mod_bullet(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_BULLET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPropDataComponent::m_flDmgModClub`.
-    pub fn dmg_mod_club(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dmg_mod_club(&self) -> f32 {
+        crate::schema::expect_access(self.try_dmg_mod_club(), "CPropDataComponent::m_flDmgModClub")
+    }
+
+    pub fn try_dmg_mod_club(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_CLUB;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dmg_mod_club(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dmg_mod_club(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dmg_mod_club(value), "CPropDataComponent::m_flDmgModClub");
+    }
+
+    pub fn try_set_dmg_mod_club(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_CLUB;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPropDataComponent::m_flDmgModExplosive`.
-    pub fn dmg_mod_explosive(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dmg_mod_explosive(&self) -> f32 {
+        crate::schema::expect_access(self.try_dmg_mod_explosive(), "CPropDataComponent::m_flDmgModExplosive")
+    }
+
+    pub fn try_dmg_mod_explosive(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_EXPLOSIVE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dmg_mod_explosive(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dmg_mod_explosive(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dmg_mod_explosive(value), "CPropDataComponent::m_flDmgModExplosive");
+    }
+
+    pub fn try_set_dmg_mod_explosive(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_EXPLOSIVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPropDataComponent::m_flDmgModFire`.
-    pub fn dmg_mod_fire(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dmg_mod_fire(&self) -> f32 {
+        crate::schema::expect_access(self.try_dmg_mod_fire(), "CPropDataComponent::m_flDmgModFire")
+    }
+
+    pub fn try_dmg_mod_fire(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_FIRE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dmg_mod_fire(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dmg_mod_fire(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dmg_mod_fire(value), "CPropDataComponent::m_flDmgModFire");
+    }
+
+    pub fn try_set_dmg_mod_fire(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_FIRE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPropDataComponent::m_iszPhysicsDamageTableName`.
-    pub fn physics_damage_table_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn physics_damage_table_name(&self) -> String {
+        crate::schema::expect_access(self.try_physics_damage_table_name(), "CPropDataComponent::m_iszPhysicsDamageTableName")
+    }
+
+    pub fn try_physics_damage_table_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PHYSICS_DAMAGE_TABLE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_physics_damage_table_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_physics_damage_table_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_physics_damage_table_name(value), "CPropDataComponent::m_iszPhysicsDamageTableName");
+    }
+
+    pub fn try_set_physics_damage_table_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PHYSICS_DAMAGE_TABLE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPropDataComponent::m_iszBasePropData`.
-    pub fn base_prop_data(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn base_prop_data(&self) -> String {
+        crate::schema::expect_access(self.try_base_prop_data(), "CPropDataComponent::m_iszBasePropData")
+    }
+
+    pub fn try_base_prop_data(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_BASE_PROP_DATA;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_base_prop_data(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_base_prop_data(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_base_prop_data(value), "CPropDataComponent::m_iszBasePropData");
+    }
+
+    pub fn try_set_base_prop_data(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_BASE_PROP_DATA;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPropDataComponent::m_nInteractions`.
-    pub fn interactions(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn interactions(&self) -> i32 {
+        crate::schema::expect_access(self.try_interactions(), "CPropDataComponent::m_nInteractions")
+    }
+
+    pub fn try_interactions(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_INTERACTIONS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_interactions(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interactions(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_interactions(value), "CPropDataComponent::m_nInteractions");
+    }
+
+    pub fn try_set_interactions(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTIONS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPropDataComponent::m_bSpawnMotionDisabled`.
-    pub fn spawn_motion_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_motion_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_spawn_motion_disabled(), "CPropDataComponent::m_bSpawnMotionDisabled")
+    }
+
+    pub fn try_spawn_motion_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPAWN_MOTION_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_spawn_motion_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_motion_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_spawn_motion_disabled(value), "CPropDataComponent::m_bSpawnMotionDisabled");
+    }
+
+    pub fn try_set_spawn_motion_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPAWN_MOTION_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPropDataComponent::m_nDisableTakePhysicsDamageSpawnFlag`.
-    pub fn disable_take_physics_damage_spawn_flag(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn disable_take_physics_damage_spawn_flag(&self) -> i32 {
+        crate::schema::expect_access(self.try_disable_take_physics_damage_spawn_flag(), "CPropDataComponent::m_nDisableTakePhysicsDamageSpawnFlag")
+    }
+
+    pub fn try_disable_take_physics_damage_spawn_flag(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DISABLE_TAKE_PHYSICS_DAMAGE_SPAWN_FLAG;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_disable_take_physics_damage_spawn_flag(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disable_take_physics_damage_spawn_flag(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_disable_take_physics_damage_spawn_flag(value), "CPropDataComponent::m_nDisableTakePhysicsDamageSpawnFlag");
+    }
+
+    pub fn try_set_disable_take_physics_damage_spawn_flag(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DISABLE_TAKE_PHYSICS_DAMAGE_SPAWN_FLAG;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPropDataComponent::m_nMotionDisabledSpawnFlag`.
-    pub fn motion_disabled_spawn_flag(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn motion_disabled_spawn_flag(&self) -> i32 {
+        crate::schema::expect_access(self.try_motion_disabled_spawn_flag(), "CPropDataComponent::m_nMotionDisabledSpawnFlag")
+    }
+
+    pub fn try_motion_disabled_spawn_flag(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MOTION_DISABLED_SPAWN_FLAG;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_motion_disabled_spawn_flag(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_motion_disabled_spawn_flag(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_motion_disabled_spawn_flag(value), "CPropDataComponent::m_nMotionDisabledSpawnFlag");
+    }
+
+    pub fn try_set_motion_disabled_spawn_flag(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOTION_DISABLED_SPAWN_FLAG;
         self.object().set_int(field.class, field.field, value, true)
     }

@@ -24,12 +24,22 @@ impl CScriptComponent {
     }
 
     /// `CScriptComponent::m_scriptClassName`.
-    pub fn script_class_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn script_class_name(&self) -> String {
+        crate::schema::expect_access(self.try_script_class_name(), "CScriptComponent::m_scriptClassName")
+    }
+
+    pub fn try_script_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SCRIPT_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_script_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_script_class_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_script_class_name(value), "CScriptComponent::m_scriptClassName");
+    }
+
+    pub fn try_set_script_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SCRIPT_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

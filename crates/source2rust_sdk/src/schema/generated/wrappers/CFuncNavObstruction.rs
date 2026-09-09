@@ -29,23 +29,43 @@ impl CFuncNavObstruction {
     }
 
     /// `CFuncNavObstruction::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CFuncNavObstruction::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CFuncNavObstruction::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncNavObstruction::m_bUseAsyncObstacleUpdate`.
-    pub fn use_async_obstacle_update(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_async_obstacle_update(&self) -> bool {
+        crate::schema::expect_access(self.try_use_async_obstacle_update(), "CFuncNavObstruction::m_bUseAsyncObstacleUpdate")
+    }
+
+    pub fn try_use_async_obstacle_update(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ASYNC_OBSTACLE_UPDATE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_async_obstacle_update(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_async_obstacle_update(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_async_obstacle_update(value), "CFuncNavObstruction::m_bUseAsyncObstacleUpdate");
+    }
+
+    pub fn try_set_use_async_obstacle_update(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ASYNC_OBSTACLE_UPDATE;
         self.object().set_bool(field.class, field.field, value, true)
     }

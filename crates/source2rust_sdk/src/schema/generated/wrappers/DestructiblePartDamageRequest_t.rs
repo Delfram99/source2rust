@@ -24,78 +24,148 @@ impl DestructiblePartDamageRequest_t {
     }
 
     /// `DestructiblePartDamageRequest_t::m_nHitGroup`.
-    pub fn hit_group(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
+    #[track_caller]
+    pub fn hit_group(&self) -> crate::schema::enums::HitGroup_t {
+        crate::schema::expect_access(self.try_hit_group(), "DestructiblePartDamageRequest_t::m_nHitGroup")
+    }
+
+    pub fn try_hit_group(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hit_group(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hit_group(&self, value: crate::schema::enums::HitGroup_t) {
+        crate::schema::expect_access(self.try_set_hit_group(value), "DestructiblePartDamageRequest_t::m_nHitGroup");
+    }
+
+    pub fn try_set_hit_group(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DestructiblePartDamageRequest_t::m_nDamageLevel`.
-    pub fn damage_level(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_level(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_level(), "DestructiblePartDamageRequest_t::m_nDamageLevel")
+    }
+
+    pub fn try_damage_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_level(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_level(value), "DestructiblePartDamageRequest_t::m_nDamageLevel");
+    }
+
+    pub fn try_set_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `DestructiblePartDamageRequest_t::m_nDesiredHealth`.
-    pub fn desired_health(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_health(&self) -> u16 {
+        crate::schema::expect_access(self.try_desired_health(), "DestructiblePartDamageRequest_t::m_nDesiredHealth")
+    }
+
+    pub fn try_desired_health(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_DESIRED_HEALTH;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_desired_health(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_health(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_desired_health(value), "DestructiblePartDamageRequest_t::m_nDesiredHealth");
+    }
+
+    pub fn try_set_desired_health(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESIRED_HEALTH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DestructiblePartDamageRequest_t::m_nDestroyFlags`.
-    pub fn destroy_flags(&self) -> Result<crate::schema::enums::EDestructibleParts_DestroyParameterFlags, crate::ApiError> {
+    #[track_caller]
+    pub fn destroy_flags(&self) -> crate::schema::enums::EDestructibleParts_DestroyParameterFlags {
+        crate::schema::expect_access(self.try_destroy_flags(), "DestructiblePartDamageRequest_t::m_nDestroyFlags")
+    }
+
+    pub fn try_destroy_flags(&self) -> Result<crate::schema::enums::EDestructibleParts_DestroyParameterFlags, crate::ApiError> {
         let field = &fields::N_DESTROY_FLAGS;
         <crate::schema::enums::EDestructibleParts_DestroyParameterFlags as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_destroy_flags(&self, value: crate::schema::enums::EDestructibleParts_DestroyParameterFlags) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destroy_flags(&self, value: crate::schema::enums::EDestructibleParts_DestroyParameterFlags) {
+        crate::schema::expect_access(self.try_set_destroy_flags(value), "DestructiblePartDamageRequest_t::m_nDestroyFlags");
+    }
+
+    pub fn try_set_destroy_flags(&self, value: crate::schema::enums::EDestructibleParts_DestroyParameterFlags) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTROY_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DestructiblePartDamageRequest_t::m_nDamageType`.
-    pub fn damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_type(&self) -> crate::schema::enums::DamageTypes_t {
+        crate::schema::expect_access(self.try_damage_type(), "DestructiblePartDamageRequest_t::m_nDamageType")
+    }
+
+    pub fn try_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::N_DAMAGE_TYPE;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_type(&self, value: crate::schema::enums::DamageTypes_t) {
+        crate::schema::expect_access(self.try_set_damage_type(value), "DestructiblePartDamageRequest_t::m_nDamageType");
+    }
+
+    pub fn try_set_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DestructiblePartDamageRequest_t::m_flBreakDamage`.
-    pub fn break_damage(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_damage(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_damage(), "DestructiblePartDamageRequest_t::m_flBreakDamage")
+    }
+
+    pub fn try_break_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_damage(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_damage(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_damage(value), "DestructiblePartDamageRequest_t::m_flBreakDamage");
+    }
+
+    pub fn try_set_break_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `DestructiblePartDamageRequest_t::m_flBreakDamageRadius`.
-    pub fn break_damage_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn break_damage_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_break_damage_radius(), "DestructiblePartDamageRequest_t::m_flBreakDamageRadius")
+    }
+
+    pub fn try_break_damage_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_break_damage_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_break_damage_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_break_damage_radius(value), "DestructiblePartDamageRequest_t::m_flBreakDamageRadius");
+    }
+
+    pub fn try_set_break_damage_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -106,29 +176,54 @@ impl DestructiblePartDamageRequest_t {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_attacker(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attacker(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_attacker(value), "DestructiblePartDamageRequest_t::m_hAttacker");
+    }
+
+    pub fn try_set_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACKER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `DestructiblePartDamageRequest_t::m_vWsBreakDamageOrigin`.
-    pub fn ws_break_damage_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn ws_break_damage_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_ws_break_damage_origin(), "DestructiblePartDamageRequest_t::m_vWsBreakDamageOrigin")
+    }
+
+    pub fn try_ws_break_damage_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ws_break_damage_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ws_break_damage_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_ws_break_damage_origin(value), "DestructiblePartDamageRequest_t::m_vWsBreakDamageOrigin");
+    }
+
+    pub fn try_set_ws_break_damage_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `DestructiblePartDamageRequest_t::m_vWsBreakDamageForce`.
-    pub fn ws_break_damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn ws_break_damage_force(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_ws_break_damage_force(), "DestructiblePartDamageRequest_t::m_vWsBreakDamageForce")
+    }
+
+    pub fn try_ws_break_damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ws_break_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ws_break_damage_force(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_ws_break_damage_force(value), "DestructiblePartDamageRequest_t::m_vWsBreakDamageForce");
+    }
+
+    pub fn try_set_ws_break_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

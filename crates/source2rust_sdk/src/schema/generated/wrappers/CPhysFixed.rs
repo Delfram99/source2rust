@@ -29,89 +29,169 @@ impl CPhysFixed {
     }
 
     /// `CPhysFixed::m_flLinearFrequency`.
-    pub fn linear_frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_frequency(), "CPhysFixed::m_flLinearFrequency")
+    }
+
+    pub fn try_linear_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_frequency(value), "CPhysFixed::m_flLinearFrequency");
+    }
+
+    pub fn try_set_linear_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysFixed::m_flLinearDampingRatio`.
-    pub fn linear_damping_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn linear_damping_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_linear_damping_ratio(), "CPhysFixed::m_flLinearDampingRatio")
+    }
+
+    pub fn try_linear_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_linear_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_linear_damping_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_linear_damping_ratio(value), "CPhysFixed::m_flLinearDampingRatio");
+    }
+
+    pub fn try_set_linear_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysFixed::m_flAngularFrequency`.
-    pub fn angular_frequency(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_frequency(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_frequency(), "CPhysFixed::m_flAngularFrequency")
+    }
+
+    pub fn try_angular_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_frequency(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_frequency(value), "CPhysFixed::m_flAngularFrequency");
+    }
+
+    pub fn try_set_angular_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysFixed::m_flAngularDampingRatio`.
-    pub fn angular_damping_ratio(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn angular_damping_ratio(&self) -> f32 {
+        crate::schema::expect_access(self.try_angular_damping_ratio(), "CPhysFixed::m_flAngularDampingRatio")
+    }
+
+    pub fn try_angular_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_angular_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_angular_damping_ratio(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_angular_damping_ratio(value), "CPhysFixed::m_flAngularDampingRatio");
+    }
+
+    pub fn try_set_angular_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPhysFixed::m_bEnableLinearConstraint`.
-    pub fn enable_linear_constraint(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_linear_constraint(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_linear_constraint(), "CPhysFixed::m_bEnableLinearConstraint")
+    }
+
+    pub fn try_enable_linear_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_LINEAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_linear_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_linear_constraint(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_linear_constraint(value), "CPhysFixed::m_bEnableLinearConstraint");
+    }
+
+    pub fn try_set_enable_linear_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_LINEAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysFixed::m_bEnableAngularConstraint`.
-    pub fn enable_angular_constraint(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enable_angular_constraint(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_angular_constraint(), "CPhysFixed::m_bEnableAngularConstraint")
+    }
+
+    pub fn try_enable_angular_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enable_angular_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enable_angular_constraint(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_angular_constraint(value), "CPhysFixed::m_bEnableAngularConstraint");
+    }
+
+    pub fn try_set_enable_angular_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPhysFixed::m_sBoneName1`.
-    pub fn s_bone_name1(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_bone_name1(&self) -> String {
+        crate::schema::expect_access(self.try_s_bone_name1(), "CPhysFixed::m_sBoneName1")
+    }
+
+    pub fn try_s_bone_name1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_BONE_NAME1;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_bone_name1(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_bone_name1(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_bone_name1(value), "CPhysFixed::m_sBoneName1");
+    }
+
+    pub fn try_set_s_bone_name1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_BONE_NAME1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPhysFixed::m_sBoneName2`.
-    pub fn s_bone_name2(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_bone_name2(&self) -> String {
+        crate::schema::expect_access(self.try_s_bone_name2(), "CPhysFixed::m_sBoneName2")
+    }
+
+    pub fn try_s_bone_name2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_BONE_NAME2;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_bone_name2(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_bone_name2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_bone_name2(value), "CPhysFixed::m_sBoneName2");
+    }
+
+    pub fn try_set_s_bone_name2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_BONE_NAME2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

@@ -29,34 +29,64 @@ impl CFuncInteractionLayerClip {
     }
 
     /// `CFuncInteractionLayerClip::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CFuncInteractionLayerClip::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CFuncInteractionLayerClip::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncInteractionLayerClip::m_iszInteractsAs`.
-    pub fn interacts_as(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_as(&self) -> String {
+        crate::schema::expect_access(self.try_interacts_as(), "CFuncInteractionLayerClip::m_iszInteractsAs")
+    }
+
+    pub fn try_interacts_as(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_interacts_as(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_as(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_interacts_as(value), "CFuncInteractionLayerClip::m_iszInteractsAs");
+    }
+
+    pub fn try_set_interacts_as(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CFuncInteractionLayerClip::m_iszInteractsWith`.
-    pub fn interacts_with(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn interacts_with(&self) -> String {
+        crate::schema::expect_access(self.try_interacts_with(), "CFuncInteractionLayerClip::m_iszInteractsWith")
+    }
+
+    pub fn try_interacts_with(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_interacts_with(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_interacts_with(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_interacts_with(value), "CFuncInteractionLayerClip::m_iszInteractsWith");
+    }
+
+    pub fn try_set_interacts_with(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

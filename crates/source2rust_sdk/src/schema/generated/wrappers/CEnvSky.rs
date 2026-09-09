@@ -29,123 +29,233 @@ impl CEnvSky {
     }
 
     /// `CEnvSky::m_hSkyMaterial`.
-    pub fn sky_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn sky_material(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_sky_material(), "CEnvSky::m_hSkyMaterial")
+    }
+
+    pub fn try_sky_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SKY_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvSky::m_hSkyMaterialLightingOnly`.
-    pub fn sky_material_lighting_only(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn sky_material_lighting_only(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_sky_material_lighting_only(), "CEnvSky::m_hSkyMaterialLightingOnly")
+    }
+
+    pub fn try_sky_material_lighting_only(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SKY_MATERIAL_LIGHTING_ONLY;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvSky::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CEnvSky::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CEnvSky::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvSky::m_vTintColor`.
-    pub fn tint_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn tint_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_tint_color(), "CEnvSky::m_vTintColor")
+    }
+
+    pub fn try_tint_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::V_TINT_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_tint_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tint_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_tint_color(value), "CEnvSky::m_vTintColor");
+    }
+
+    pub fn try_set_tint_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::V_TINT_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvSky::m_vTintColorLightingOnly`.
-    pub fn tint_color_lighting_only(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn tint_color_lighting_only(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_tint_color_lighting_only(), "CEnvSky::m_vTintColorLightingOnly")
+    }
+
+    pub fn try_tint_color_lighting_only(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::V_TINT_COLOR_LIGHTING_ONLY;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_tint_color_lighting_only(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tint_color_lighting_only(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_tint_color_lighting_only(value), "CEnvSky::m_vTintColorLightingOnly");
+    }
+
+    pub fn try_set_tint_color_lighting_only(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::V_TINT_COLOR_LIGHTING_ONLY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvSky::m_flBrightnessScale`.
-    pub fn brightness_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn brightness_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_brightness_scale(), "CEnvSky::m_flBrightnessScale")
+    }
+
+    pub fn try_brightness_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_brightness_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_brightness_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_brightness_scale(value), "CEnvSky::m_flBrightnessScale");
+    }
+
+    pub fn try_set_brightness_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvSky::m_nFogType`.
-    pub fn fog_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_fog_type(), "CEnvSky::m_nFogType")
+    }
+
+    pub fn try_fog_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_fog_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_fog_type(value), "CEnvSky::m_nFogType");
+    }
+
+    pub fn try_set_fog_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvSky::m_flFogMinStart`.
-    pub fn fog_min_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_min_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_min_start(), "CEnvSky::m_flFogMinStart")
+    }
+
+    pub fn try_fog_min_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MIN_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_min_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_min_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_min_start(value), "CEnvSky::m_flFogMinStart");
+    }
+
+    pub fn try_set_fog_min_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MIN_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvSky::m_flFogMinEnd`.
-    pub fn fog_min_end(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_min_end(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_min_end(), "CEnvSky::m_flFogMinEnd")
+    }
+
+    pub fn try_fog_min_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MIN_END;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_min_end(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_min_end(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_min_end(value), "CEnvSky::m_flFogMinEnd");
+    }
+
+    pub fn try_set_fog_min_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MIN_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvSky::m_flFogMaxStart`.
-    pub fn fog_max_start(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_max_start(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_max_start(), "CEnvSky::m_flFogMaxStart")
+    }
+
+    pub fn try_fog_max_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_START;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_max_start(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_max_start(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_max_start(value), "CEnvSky::m_flFogMaxStart");
+    }
+
+    pub fn try_set_fog_max_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvSky::m_flFogMaxEnd`.
-    pub fn fog_max_end(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_max_end(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_max_end(), "CEnvSky::m_flFogMaxEnd")
+    }
+
+    pub fn try_fog_max_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_END;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_max_end(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_max_end(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_max_end(value), "CEnvSky::m_flFogMaxEnd");
+    }
+
+    pub fn try_set_fog_max_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvSky::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CEnvSky::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CEnvSky::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -36,89 +36,169 @@ impl ConstraintSoundInfo {
     }
 
     /// `ConstraintSoundInfo::m_forwardAxis`.
-    pub fn forward_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn forward_axis(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_forward_axis(), "ConstraintSoundInfo::m_forwardAxis")
+    }
+
+    pub fn try_forward_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FORWARD_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_forward_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_forward_axis(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_forward_axis(value), "ConstraintSoundInfo::m_forwardAxis");
+    }
+
+    pub fn try_set_forward_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FORWARD_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `ConstraintSoundInfo::m_iszTravelSoundFwd`.
-    pub fn travel_sound_fwd(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn travel_sound_fwd(&self) -> String {
+        crate::schema::expect_access(self.try_travel_sound_fwd(), "ConstraintSoundInfo::m_iszTravelSoundFwd")
+    }
+
+    pub fn try_travel_sound_fwd(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_FWD;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_travel_sound_fwd(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_travel_sound_fwd(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_travel_sound_fwd(value), "ConstraintSoundInfo::m_iszTravelSoundFwd");
+    }
+
+    pub fn try_set_travel_sound_fwd(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_FWD;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `ConstraintSoundInfo::m_iszTravelSoundBack`.
-    pub fn travel_sound_back(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn travel_sound_back(&self) -> String {
+        crate::schema::expect_access(self.try_travel_sound_back(), "ConstraintSoundInfo::m_iszTravelSoundBack")
+    }
+
+    pub fn try_travel_sound_back(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_BACK;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_travel_sound_back(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_travel_sound_back(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_travel_sound_back(value), "ConstraintSoundInfo::m_iszTravelSoundBack");
+    }
+
+    pub fn try_set_travel_sound_back(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_BACK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `ConstraintSoundInfo::m_iszReversalSoundSmall`.
-    pub fn reversal_sound_small(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn reversal_sound_small(&self) -> String {
+        crate::schema::expect_access(self.try_reversal_sound_small(), "ConstraintSoundInfo::m_iszReversalSoundSmall")
+    }
+
+    pub fn try_reversal_sound_small(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_SMALL;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_reversal_sound_small(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reversal_sound_small(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_reversal_sound_small(value), "ConstraintSoundInfo::m_iszReversalSoundSmall");
+    }
+
+    pub fn try_set_reversal_sound_small(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_SMALL;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `ConstraintSoundInfo::m_iszReversalSoundMedium`.
-    pub fn reversal_sound_medium(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn reversal_sound_medium(&self) -> String {
+        crate::schema::expect_access(self.try_reversal_sound_medium(), "ConstraintSoundInfo::m_iszReversalSoundMedium")
+    }
+
+    pub fn try_reversal_sound_medium(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_MEDIUM;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_reversal_sound_medium(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reversal_sound_medium(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_reversal_sound_medium(value), "ConstraintSoundInfo::m_iszReversalSoundMedium");
+    }
+
+    pub fn try_set_reversal_sound_medium(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_MEDIUM;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `ConstraintSoundInfo::m_iszReversalSoundLarge`.
-    pub fn reversal_sound_large(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn reversal_sound_large(&self) -> String {
+        crate::schema::expect_access(self.try_reversal_sound_large(), "ConstraintSoundInfo::m_iszReversalSoundLarge")
+    }
+
+    pub fn try_reversal_sound_large(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_LARGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_reversal_sound_large(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reversal_sound_large(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_reversal_sound_large(value), "ConstraintSoundInfo::m_iszReversalSoundLarge");
+    }
+
+    pub fn try_set_reversal_sound_large(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_LARGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `ConstraintSoundInfo::m_bPlayTravelSound`.
-    pub fn play_travel_sound(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn play_travel_sound(&self) -> bool {
+        crate::schema::expect_access(self.try_play_travel_sound(), "ConstraintSoundInfo::m_bPlayTravelSound")
+    }
+
+    pub fn try_play_travel_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAY_TRAVEL_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_play_travel_sound(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_play_travel_sound(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_play_travel_sound(value), "ConstraintSoundInfo::m_bPlayTravelSound");
+    }
+
+    pub fn try_set_play_travel_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAY_TRAVEL_SOUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `ConstraintSoundInfo::m_bPlayReversalSound`.
-    pub fn play_reversal_sound(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn play_reversal_sound(&self) -> bool {
+        crate::schema::expect_access(self.try_play_reversal_sound(), "ConstraintSoundInfo::m_bPlayReversalSound")
+    }
+
+    pub fn try_play_reversal_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAY_REVERSAL_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_play_reversal_sound(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_play_reversal_sound(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_play_reversal_sound(value), "ConstraintSoundInfo::m_bPlayReversalSound");
+    }
+
+    pub fn try_set_play_reversal_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAY_REVERSAL_SOUND;
         self.object().set_bool(field.class, field.field, value, true)
     }

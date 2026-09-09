@@ -29,172 +29,327 @@ impl CGradientFog {
     }
 
     /// `CGradientFog::m_hGradientFogTexture`.
-    pub fn gradient_fog_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn gradient_fog_texture(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_gradient_fog_texture(), "CGradientFog::m_hGradientFogTexture")
+    }
+
+    pub fn try_gradient_fog_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_GRADIENT_FOG_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CGradientFog::m_flFogStartDistance`.
-    pub fn fog_start_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_start_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_start_distance(), "CGradientFog::m_flFogStartDistance")
+    }
+
+    pub fn try_fog_start_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_START_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_start_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_start_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_start_distance(value), "CGradientFog::m_flFogStartDistance");
+    }
+
+    pub fn try_set_fog_start_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_START_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFogEndDistance`.
-    pub fn fog_end_distance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_end_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_end_distance(), "CGradientFog::m_flFogEndDistance")
+    }
+
+    pub fn try_fog_end_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_END_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_end_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_end_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_end_distance(value), "CGradientFog::m_flFogEndDistance");
+    }
+
+    pub fn try_set_fog_end_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_END_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_bHeightFogEnabled`.
-    pub fn height_fog_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn height_fog_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_height_fog_enabled(), "CGradientFog::m_bHeightFogEnabled")
+    }
+
+    pub fn try_height_fog_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HEIGHT_FOG_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_height_fog_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height_fog_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_height_fog_enabled(value), "CGradientFog::m_bHeightFogEnabled");
+    }
+
+    pub fn try_set_height_fog_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HEIGHT_FOG_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFogStartHeight`.
-    pub fn fog_start_height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_start_height(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_start_height(), "CGradientFog::m_flFogStartHeight")
+    }
+
+    pub fn try_fog_start_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_START_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_start_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_start_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_start_height(value), "CGradientFog::m_flFogStartHeight");
+    }
+
+    pub fn try_set_fog_start_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_START_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFogEndHeight`.
-    pub fn fog_end_height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_end_height(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_end_height(), "CGradientFog::m_flFogEndHeight")
+    }
+
+    pub fn try_fog_end_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_END_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_end_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_end_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_end_height(value), "CGradientFog::m_flFogEndHeight");
+    }
+
+    pub fn try_set_fog_end_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_END_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFarZ`.
-    pub fn far_z(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn far_z(&self) -> f32 {
+        crate::schema::expect_access(self.try_far_z(), "CGradientFog::m_flFarZ")
+    }
+
+    pub fn try_far_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FAR_Z;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_far_z(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_far_z(value), "CGradientFog::m_flFarZ");
+    }
+
+    pub fn try_set_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FAR_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFogMaxOpacity`.
-    pub fn fog_max_opacity(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_max_opacity(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_max_opacity(), "CGradientFog::m_flFogMaxOpacity")
+    }
+
+    pub fn try_fog_max_opacity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_OPACITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_max_opacity(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_max_opacity(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_max_opacity(value), "CGradientFog::m_flFogMaxOpacity");
+    }
+
+    pub fn try_set_fog_max_opacity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_OPACITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFogFalloffExponent`.
-    pub fn fog_falloff_exponent(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_falloff_exponent(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_falloff_exponent(), "CGradientFog::m_flFogFalloffExponent")
+    }
+
+    pub fn try_fog_falloff_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_FALLOFF_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_falloff_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_falloff_exponent(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_falloff_exponent(value), "CGradientFog::m_flFogFalloffExponent");
+    }
+
+    pub fn try_set_fog_falloff_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_FALLOFF_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFogVerticalExponent`.
-    pub fn fog_vertical_exponent(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_vertical_exponent(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_vertical_exponent(), "CGradientFog::m_flFogVerticalExponent")
+    }
+
+    pub fn try_fog_vertical_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_VERTICAL_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_vertical_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_vertical_exponent(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_vertical_exponent(value), "CGradientFog::m_flFogVerticalExponent");
+    }
+
+    pub fn try_set_fog_vertical_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_VERTICAL_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_fogColor`.
-    pub fn fog_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_fog_color(), "CGradientFog::m_fogColor")
+    }
+
+    pub fn try_fog_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::FOG_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_fog_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_fog_color(value), "CGradientFog::m_fogColor");
+    }
+
+    pub fn try_set_fog_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::FOG_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CGradientFog::m_flFogStrength`.
-    pub fn fog_strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_strength(), "CGradientFog::m_flFogStrength")
+    }
+
+    pub fn try_fog_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_strength(value), "CGradientFog::m_flFogStrength");
+    }
+
+    pub fn try_set_fog_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_flFadeTime`.
-    pub fn fade_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_time(), "CGradientFog::m_flFadeTime")
+    }
+
+    pub fn try_fade_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_time(value), "CGradientFog::m_flFadeTime");
+    }
+
+    pub fn try_set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CGradientFog::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CGradientFog::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_bIsEnabled`.
-    pub fn is_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_is_enabled(), "CGradientFog::m_bIsEnabled")
+    }
+
+    pub fn try_is_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_enabled(value), "CGradientFog::m_bIsEnabled");
+    }
+
+    pub fn try_set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CGradientFog::m_bGradientFogNeedsTextures`.
-    pub fn gradient_fog_needs_textures(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn gradient_fog_needs_textures(&self) -> bool {
+        crate::schema::expect_access(self.try_gradient_fog_needs_textures(), "CGradientFog::m_bGradientFogNeedsTextures")
+    }
+
+    pub fn try_gradient_fog_needs_textures(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRADIENT_FOG_NEEDS_TEXTURES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_gradient_fog_needs_textures(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_gradient_fog_needs_textures(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_gradient_fog_needs_textures(value), "CGradientFog::m_bGradientFogNeedsTextures");
+    }
+
+    pub fn try_set_gradient_fog_needs_textures(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRADIENT_FOG_NEEDS_TEXTURES;
         self.object().set_bool(field.class, field.field, value, true)
     }

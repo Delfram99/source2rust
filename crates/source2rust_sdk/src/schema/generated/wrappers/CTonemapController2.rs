@@ -29,56 +29,106 @@ impl CTonemapController2 {
     }
 
     /// `CTonemapController2::m_flAutoExposureMin`.
-    pub fn auto_exposure_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_exposure_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_auto_exposure_min(), "CTonemapController2::m_flAutoExposureMin")
+    }
+
+    pub fn try_auto_exposure_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_auto_exposure_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_exposure_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_auto_exposure_min(value), "CTonemapController2::m_flAutoExposureMin");
+    }
+
+    pub fn try_set_auto_exposure_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTonemapController2::m_flAutoExposureMax`.
-    pub fn auto_exposure_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_exposure_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_auto_exposure_max(), "CTonemapController2::m_flAutoExposureMax")
+    }
+
+    pub fn try_auto_exposure_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_auto_exposure_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_exposure_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_auto_exposure_max(value), "CTonemapController2::m_flAutoExposureMax");
+    }
+
+    pub fn try_set_auto_exposure_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTonemapController2::m_flExposureAdaptationSpeedUp`.
-    pub fn exposure_adaptation_speed_up(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn exposure_adaptation_speed_up(&self) -> f32 {
+        crate::schema::expect_access(self.try_exposure_adaptation_speed_up(), "CTonemapController2::m_flExposureAdaptationSpeedUp")
+    }
+
+    pub fn try_exposure_adaptation_speed_up(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_UP;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_exposure_adaptation_speed_up(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_exposure_adaptation_speed_up(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_exposure_adaptation_speed_up(value), "CTonemapController2::m_flExposureAdaptationSpeedUp");
+    }
+
+    pub fn try_set_exposure_adaptation_speed_up(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_UP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTonemapController2::m_flExposureAdaptationSpeedDown`.
-    pub fn exposure_adaptation_speed_down(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn exposure_adaptation_speed_down(&self) -> f32 {
+        crate::schema::expect_access(self.try_exposure_adaptation_speed_down(), "CTonemapController2::m_flExposureAdaptationSpeedDown")
+    }
+
+    pub fn try_exposure_adaptation_speed_down(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_DOWN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_exposure_adaptation_speed_down(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_exposure_adaptation_speed_down(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_exposure_adaptation_speed_down(value), "CTonemapController2::m_flExposureAdaptationSpeedDown");
+    }
+
+    pub fn try_set_exposure_adaptation_speed_down(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_DOWN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTonemapController2::m_flTonemapEVSmoothingRange`.
-    pub fn tonemap_ev_smoothing_range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn tonemap_ev_smoothing_range(&self) -> f32 {
+        crate::schema::expect_access(self.try_tonemap_ev_smoothing_range(), "CTonemapController2::m_flTonemapEVSmoothingRange")
+    }
+
+    pub fn try_tonemap_ev_smoothing_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TONEMAP_EV_SMOOTHING_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_tonemap_ev_smoothing_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_tonemap_ev_smoothing_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_tonemap_ev_smoothing_range(value), "CTonemapController2::m_flTonemapEVSmoothingRange");
+    }
+
+    pub fn try_set_tonemap_ev_smoothing_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TONEMAP_EV_SMOOTHING_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }

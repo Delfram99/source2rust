@@ -24,12 +24,22 @@ impl CHitboxComponent {
     }
 
     /// `CHitboxComponent::m_flBoundsExpandRadius`.
-    pub fn bounds_expand_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn bounds_expand_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_bounds_expand_radius(), "CHitboxComponent::m_flBoundsExpandRadius")
+    }
+
+    pub fn try_bounds_expand_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BOUNDS_EXPAND_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_bounds_expand_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bounds_expand_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_bounds_expand_radius(value), "CHitboxComponent::m_flBoundsExpandRadius");
+    }
+
+    pub fn try_set_bounds_expand_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BOUNDS_EXPAND_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }

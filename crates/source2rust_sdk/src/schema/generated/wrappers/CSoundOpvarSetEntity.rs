@@ -29,89 +29,169 @@ impl CSoundOpvarSetEntity {
     }
 
     /// `CSoundOpvarSetEntity::m_iszStackName`.
-    pub fn stack_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn stack_name(&self) -> String {
+        crate::schema::expect_access(self.try_stack_name(), "CSoundOpvarSetEntity::m_iszStackName")
+    }
+
+    pub fn try_stack_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_stack_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stack_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_stack_name(value), "CSoundOpvarSetEntity::m_iszStackName");
+    }
+
+    pub fn try_set_stack_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundOpvarSetEntity::m_iszOperatorName`.
-    pub fn operator_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn operator_name(&self) -> String {
+        crate::schema::expect_access(self.try_operator_name(), "CSoundOpvarSetEntity::m_iszOperatorName")
+    }
+
+    pub fn try_operator_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_operator_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_operator_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_operator_name(value), "CSoundOpvarSetEntity::m_iszOperatorName");
+    }
+
+    pub fn try_set_operator_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundOpvarSetEntity::m_iszOpvarName`.
-    pub fn opvar_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn opvar_name(&self) -> String {
+        crate::schema::expect_access(self.try_opvar_name(), "CSoundOpvarSetEntity::m_iszOpvarName")
+    }
+
+    pub fn try_opvar_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_opvar_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opvar_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_opvar_name(value), "CSoundOpvarSetEntity::m_iszOpvarName");
+    }
+
+    pub fn try_set_opvar_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundOpvarSetEntity::m_nOpvarType`.
-    pub fn opvar_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn opvar_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_opvar_type(), "CSoundOpvarSetEntity::m_nOpvarType")
+    }
+
+    pub fn try_opvar_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_OPVAR_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_opvar_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opvar_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_opvar_type(value), "CSoundOpvarSetEntity::m_nOpvarType");
+    }
+
+    pub fn try_set_opvar_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OPVAR_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetEntity::m_nOpvarIndex`.
-    pub fn opvar_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn opvar_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_opvar_index(), "CSoundOpvarSetEntity::m_nOpvarIndex")
+    }
+
+    pub fn try_opvar_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_OPVAR_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_opvar_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opvar_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_opvar_index(value), "CSoundOpvarSetEntity::m_nOpvarIndex");
+    }
+
+    pub fn try_set_opvar_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OPVAR_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetEntity::m_flOpvarValue`.
-    pub fn opvar_value(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn opvar_value(&self) -> f32 {
+        crate::schema::expect_access(self.try_opvar_value(), "CSoundOpvarSetEntity::m_flOpvarValue")
+    }
+
+    pub fn try_opvar_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OPVAR_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_opvar_value(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opvar_value(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_opvar_value(value), "CSoundOpvarSetEntity::m_flOpvarValue");
+    }
+
+    pub fn try_set_opvar_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OPVAR_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetEntity::m_OpvarValueString`.
-    pub fn opvar_value_string(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn opvar_value_string(&self) -> String {
+        crate::schema::expect_access(self.try_opvar_value_string(), "CSoundOpvarSetEntity::m_OpvarValueString")
+    }
+
+    pub fn try_opvar_value_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::OPVAR_VALUE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_opvar_value_string(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_opvar_value_string(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_opvar_value_string(value), "CSoundOpvarSetEntity::m_OpvarValueString");
+    }
+
+    pub fn try_set_opvar_value_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::OPVAR_VALUE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundOpvarSetEntity::m_bSetOnSpawn`.
-    pub fn set_on_spawn(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn set_on_spawn(&self) -> bool {
+        crate::schema::expect_access(self.try_set_on_spawn(), "CSoundOpvarSetEntity::m_bSetOnSpawn")
+    }
+
+    pub fn try_set_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_set_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_set_on_spawn(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_set_on_spawn(value), "CSoundOpvarSetEntity::m_bSetOnSpawn");
+    }
+
+    pub fn try_set_set_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }

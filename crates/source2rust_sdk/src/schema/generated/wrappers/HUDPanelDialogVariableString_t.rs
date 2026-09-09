@@ -24,45 +24,85 @@ impl HUDPanelDialogVariableString_t {
     }
 
     /// `HUDPanelDialogVariableString_t::m_nPanelIdIndex`.
-    pub fn panel_id_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn panel_id_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_panel_id_index(), "HUDPanelDialogVariableString_t::m_nPanelIdIndex")
+    }
+
+    pub fn try_panel_id_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_PANEL_ID_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_panel_id_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panel_id_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_panel_id_index(value), "HUDPanelDialogVariableString_t::m_nPanelIdIndex");
+    }
+
+    pub fn try_set_panel_id_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_PANEL_ID_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `HUDPanelDialogVariableString_t::m_nDialogVariableIndex`.
-    pub fn dialog_variable_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn dialog_variable_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_dialog_variable_index(), "HUDPanelDialogVariableString_t::m_nDialogVariableIndex")
+    }
+
+    pub fn try_dialog_variable_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_DIALOG_VARIABLE_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dialog_variable_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dialog_variable_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_dialog_variable_index(value), "HUDPanelDialogVariableString_t::m_nDialogVariableIndex");
+    }
+
+    pub fn try_set_dialog_variable_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_DIALOG_VARIABLE_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `HUDPanelDialogVariableString_t::m_sValue`.
-    pub fn s_value(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn s_value(&self) -> String {
+        crate::schema::expect_access(self.try_s_value(), "HUDPanelDialogVariableString_t::m_sValue")
+    }
+
+    pub fn try_s_value(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_VALUE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_s_value(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_s_value(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_s_value(value), "HUDPanelDialogVariableString_t::m_sValue");
+    }
+
+    pub fn try_set_s_value(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_VALUE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `HUDPanelDialogVariableString_t::m_bIsSet`.
-    pub fn is_set(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_set(&self) -> bool {
+        crate::schema::expect_access(self.try_is_set(), "HUDPanelDialogVariableString_t::m_bIsSet")
+    }
+
+    pub fn try_is_set(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_SET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_set(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_set(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_set(value), "HUDPanelDialogVariableString_t::m_bIsSet");
+    }
+
+    pub fn try_set_is_set(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_SET;
         self.object().set_bool(field.class, field.field, value, true)
     }

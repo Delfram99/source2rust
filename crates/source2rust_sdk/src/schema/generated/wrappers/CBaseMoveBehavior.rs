@@ -29,56 +29,106 @@ impl CBaseMoveBehavior {
     }
 
     /// `CBaseMoveBehavior::m_iPositionInterpolator`.
-    pub fn position_interpolator(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn position_interpolator(&self) -> i32 {
+        crate::schema::expect_access(self.try_position_interpolator(), "CBaseMoveBehavior::m_iPositionInterpolator")
+    }
+
+    pub fn try_position_interpolator(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_POSITION_INTERPOLATOR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_position_interpolator(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_position_interpolator(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_position_interpolator(value), "CBaseMoveBehavior::m_iPositionInterpolator");
+    }
+
+    pub fn try_set_position_interpolator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_POSITION_INTERPOLATOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_iRotationInterpolator`.
-    pub fn rotation_interpolator(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn rotation_interpolator(&self) -> i32 {
+        crate::schema::expect_access(self.try_rotation_interpolator(), "CBaseMoveBehavior::m_iRotationInterpolator")
+    }
+
+    pub fn try_rotation_interpolator(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROTATION_INTERPOLATOR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_rotation_interpolator(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rotation_interpolator(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_rotation_interpolator(value), "CBaseMoveBehavior::m_iRotationInterpolator");
+    }
+
+    pub fn try_set_rotation_interpolator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROTATION_INTERPOLATOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_flAnimStartTime`.
-    pub fn anim_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn anim_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_anim_start_time(), "CBaseMoveBehavior::m_flAnimStartTime")
+    }
+
+    pub fn try_anim_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANIM_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_anim_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_anim_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_anim_start_time(value), "CBaseMoveBehavior::m_flAnimStartTime");
+    }
+
+    pub fn try_set_anim_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANIM_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_flAnimEndTime`.
-    pub fn anim_end_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn anim_end_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_anim_end_time(), "CBaseMoveBehavior::m_flAnimEndTime")
+    }
+
+    pub fn try_anim_end_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANIM_END_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_anim_end_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_anim_end_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_anim_end_time(value), "CBaseMoveBehavior::m_flAnimEndTime");
+    }
+
+    pub fn try_set_anim_end_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANIM_END_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_flAverageSpeedAcrossFrame`.
-    pub fn average_speed_across_frame(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn average_speed_across_frame(&self) -> f32 {
+        crate::schema::expect_access(self.try_average_speed_across_frame(), "CBaseMoveBehavior::m_flAverageSpeedAcrossFrame")
+    }
+
+    pub fn try_average_speed_across_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AVERAGE_SPEED_ACROSS_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_average_speed_across_frame(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_average_speed_across_frame(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_average_speed_across_frame(value), "CBaseMoveBehavior::m_flAverageSpeedAcrossFrame");
+    }
+
+    pub fn try_set_average_speed_across_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AVERAGE_SPEED_ACROSS_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -89,9 +139,14 @@ impl CBaseMoveBehavior {
         super::CPathKeyFrame::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_current_key_frame(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_current_key_frame(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_current_key_frame(value), "CBaseMoveBehavior::m_pCurrentKeyFrame");
+    }
+
+    pub fn try_set_current_key_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_CURRENT_KEY_FRAME;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_pTargetKeyFrame`.
@@ -100,9 +155,14 @@ impl CBaseMoveBehavior {
         super::CPathKeyFrame::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_key_frame(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_key_frame(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_key_frame(value), "CBaseMoveBehavior::m_pTargetKeyFrame");
+    }
+
+    pub fn try_set_target_key_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_TARGET_KEY_FRAME;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_pPreKeyFrame`.
@@ -111,9 +171,14 @@ impl CBaseMoveBehavior {
         super::CPathKeyFrame::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_pre_key_frame(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pre_key_frame(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pre_key_frame(value), "CBaseMoveBehavior::m_pPreKeyFrame");
+    }
+
+    pub fn try_set_pre_key_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_PRE_KEY_FRAME;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_pPostKeyFrame`.
@@ -122,29 +187,54 @@ impl CBaseMoveBehavior {
         super::CPathKeyFrame::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_post_key_frame(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_post_key_frame(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_post_key_frame(value), "CBaseMoveBehavior::m_pPostKeyFrame");
+    }
+
+    pub fn try_set_post_key_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_POST_KEY_FRAME;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_flTimeIntoFrame`.
-    pub fn time_into_frame(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn time_into_frame(&self) -> f32 {
+        crate::schema::expect_access(self.try_time_into_frame(), "CBaseMoveBehavior::m_flTimeIntoFrame")
+    }
+
+    pub fn try_time_into_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_INTO_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_time_into_frame(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_time_into_frame(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_time_into_frame(value), "CBaseMoveBehavior::m_flTimeIntoFrame");
+    }
+
+    pub fn try_set_time_into_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_INTO_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBaseMoveBehavior::m_iDirection`.
-    pub fn direction(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn direction(&self) -> i32 {
+        crate::schema::expect_access(self.try_direction(), "CBaseMoveBehavior::m_iDirection")
+    }
+
+    pub fn try_direction(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DIRECTION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_direction(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_direction(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_direction(value), "CBaseMoveBehavior::m_iDirection");
+    }
+
+    pub fn try_set_direction(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DIRECTION;
         self.object().set_int(field.class, field.field, value, true)
     }

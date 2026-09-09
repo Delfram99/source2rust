@@ -24,34 +24,64 @@ impl ViewAngleServerChange_t {
     }
 
     /// `ViewAngleServerChange_t::nType`.
-    pub fn type_(&self) -> Result<crate::schema::enums::FixAngleSet_t, crate::ApiError> {
+    #[track_caller]
+    pub fn type_(&self) -> crate::schema::enums::FixAngleSet_t {
+        crate::schema::expect_access(self.try_type_(), "ViewAngleServerChange_t::nType")
+    }
+
+    pub fn try_type_(&self) -> Result<crate::schema::enums::FixAngleSet_t, crate::ApiError> {
         let field = &fields::N_TYPE;
         <crate::schema::enums::FixAngleSet_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_type_(&self, value: crate::schema::enums::FixAngleSet_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_type_(&self, value: crate::schema::enums::FixAngleSet_t) {
+        crate::schema::expect_access(self.try_set_type_(value), "ViewAngleServerChange_t::nType");
+    }
+
+    pub fn try_set_type_(&self, value: crate::schema::enums::FixAngleSet_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `ViewAngleServerChange_t::qAngle`.
-    pub fn q_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn q_angle(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_q_angle(), "ViewAngleServerChange_t::qAngle")
+    }
+
+    pub fn try_q_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::Q_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_q_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_q_angle(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_q_angle(value), "ViewAngleServerChange_t::qAngle");
+    }
+
+    pub fn try_set_q_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::Q_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `ViewAngleServerChange_t::nIndex`.
-    pub fn index(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn index(&self) -> u32 {
+        crate::schema::expect_access(self.try_index(), "ViewAngleServerChange_t::nIndex")
+    }
+
+    pub fn try_index(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_INDEX;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_index(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_index(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_index(value), "ViewAngleServerChange_t::nIndex");
+    }
+
+    pub fn try_set_index(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

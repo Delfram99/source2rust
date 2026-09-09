@@ -29,23 +29,43 @@ impl CLogicNavigation {
     }
 
     /// `CLogicNavigation::m_isOn`.
-    pub fn is_on(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_on(&self) -> bool {
+        crate::schema::expect_access(self.try_is_on(), "CLogicNavigation::m_isOn")
+    }
+
+    pub fn try_is_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ON;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_on(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_on(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_on(value), "CLogicNavigation::m_isOn");
+    }
+
+    pub fn try_set_is_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicNavigation::m_navProperty`.
-    pub fn nav_property(&self) -> Result<crate::schema::enums::navproperties_t, crate::ApiError> {
+    #[track_caller]
+    pub fn nav_property(&self) -> crate::schema::enums::navproperties_t {
+        crate::schema::expect_access(self.try_nav_property(), "CLogicNavigation::m_navProperty")
+    }
+
+    pub fn try_nav_property(&self) -> Result<crate::schema::enums::navproperties_t, crate::ApiError> {
         let field = &fields::NAV_PROPERTY;
         <crate::schema::enums::navproperties_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_nav_property(&self, value: crate::schema::enums::navproperties_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_nav_property(&self, value: crate::schema::enums::navproperties_t) {
+        crate::schema::expect_access(self.try_set_nav_property(value), "CLogicNavigation::m_navProperty");
+    }
+
+    pub fn try_set_nav_property(&self, value: crate::schema::enums::navproperties_t) -> Result<(), crate::ApiError> {
         let field = &fields::NAV_PROPERTY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

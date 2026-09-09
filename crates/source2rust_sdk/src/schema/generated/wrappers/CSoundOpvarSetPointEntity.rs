@@ -41,243 +41,463 @@ impl CSoundOpvarSetPointEntity {
     }
 
     /// `CSoundOpvarSetPointEntity::m_bAutoDisable`.
-    pub fn auto_disable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_disable(&self) -> bool {
+        crate::schema::expect_access(self.try_auto_disable(), "CSoundOpvarSetPointEntity::m_bAutoDisable")
+    }
+
+    pub fn try_auto_disable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_DISABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_auto_disable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_disable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_auto_disable(value), "CSoundOpvarSetPointEntity::m_bAutoDisable");
+    }
+
+    pub fn try_set_auto_disable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_DISABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flDistanceMin`.
-    pub fn distance_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance_min(), "CSoundOpvarSetPointEntity::m_flDistanceMin")
+    }
+
+    pub fn try_distance_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance_min(value), "CSoundOpvarSetPointEntity::m_flDistanceMin");
+    }
+
+    pub fn try_set_distance_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flDistanceMax`.
-    pub fn distance_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance_max(), "CSoundOpvarSetPointEntity::m_flDistanceMax")
+    }
+
+    pub fn try_distance_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance_max(value), "CSoundOpvarSetPointEntity::m_flDistanceMax");
+    }
+
+    pub fn try_set_distance_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flDistanceMapMin`.
-    pub fn distance_map_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_map_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance_map_min(), "CSoundOpvarSetPointEntity::m_flDistanceMapMin")
+    }
+
+    pub fn try_distance_map_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance_map_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_map_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance_map_min(value), "CSoundOpvarSetPointEntity::m_flDistanceMapMin");
+    }
+
+    pub fn try_set_distance_map_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flDistanceMapMax`.
-    pub fn distance_map_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn distance_map_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_distance_map_max(), "CSoundOpvarSetPointEntity::m_flDistanceMapMax")
+    }
+
+    pub fn try_distance_map_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_distance_map_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_distance_map_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_distance_map_max(value), "CSoundOpvarSetPointEntity::m_flDistanceMapMax");
+    }
+
+    pub fn try_set_distance_map_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flOcclusionRadius`.
-    pub fn occlusion_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn occlusion_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_occlusion_radius(), "CSoundOpvarSetPointEntity::m_flOcclusionRadius")
+    }
+
+    pub fn try_occlusion_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OCCLUSION_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_occlusion_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_occlusion_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_occlusion_radius(value), "CSoundOpvarSetPointEntity::m_flOcclusionRadius");
+    }
+
+    pub fn try_set_occlusion_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OCCLUSION_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flOcclusionMin`.
-    pub fn occlusion_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn occlusion_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_occlusion_min(), "CSoundOpvarSetPointEntity::m_flOcclusionMin")
+    }
+
+    pub fn try_occlusion_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_occlusion_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_occlusion_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_occlusion_min(value), "CSoundOpvarSetPointEntity::m_flOcclusionMin");
+    }
+
+    pub fn try_set_occlusion_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flOcclusionMax`.
-    pub fn occlusion_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn occlusion_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_occlusion_max(), "CSoundOpvarSetPointEntity::m_flOcclusionMax")
+    }
+
+    pub fn try_occlusion_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_occlusion_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_occlusion_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_occlusion_max(value), "CSoundOpvarSetPointEntity::m_flOcclusionMax");
+    }
+
+    pub fn try_set_occlusion_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flValSetOnDisable`.
-    pub fn val_set_on_disable(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn val_set_on_disable(&self) -> f32 {
+        crate::schema::expect_access(self.try_val_set_on_disable(), "CSoundOpvarSetPointEntity::m_flValSetOnDisable")
+    }
+
+    pub fn try_val_set_on_disable(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VAL_SET_ON_DISABLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_val_set_on_disable(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_val_set_on_disable(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_val_set_on_disable(value), "CSoundOpvarSetPointEntity::m_flValSetOnDisable");
+    }
+
+    pub fn try_set_val_set_on_disable(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VAL_SET_ON_DISABLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_bSetValueOnDisable`.
-    pub fn set_value_on_disable(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn set_value_on_disable(&self) -> bool {
+        crate::schema::expect_access(self.try_set_value_on_disable(), "CSoundOpvarSetPointEntity::m_bSetValueOnDisable")
+    }
+
+    pub fn try_set_value_on_disable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_VALUE_ON_DISABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_set_value_on_disable(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_set_value_on_disable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_set_value_on_disable(value), "CSoundOpvarSetPointEntity::m_bSetValueOnDisable");
+    }
+
+    pub fn try_set_set_value_on_disable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_VALUE_ON_DISABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_bReloading`.
-    pub fn reloading(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn reloading(&self) -> bool {
+        crate::schema::expect_access(self.try_reloading(), "CSoundOpvarSetPointEntity::m_bReloading")
+    }
+
+    pub fn try_reloading(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RELOADING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_reloading(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_reloading(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_reloading(value), "CSoundOpvarSetPointEntity::m_bReloading");
+    }
+
+    pub fn try_set_reloading(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RELOADING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_nSimulationMode`.
-    pub fn simulation_mode(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn simulation_mode(&self) -> i32 {
+        crate::schema::expect_access(self.try_simulation_mode(), "CSoundOpvarSetPointEntity::m_nSimulationMode")
+    }
+
+    pub fn try_simulation_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SIMULATION_MODE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_simulation_mode(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_simulation_mode(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_simulation_mode(value), "CSoundOpvarSetPointEntity::m_nSimulationMode");
+    }
+
+    pub fn try_set_simulation_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SIMULATION_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_nVisibilitySamples`.
-    pub fn visibility_samples(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn visibility_samples(&self) -> i32 {
+        crate::schema::expect_access(self.try_visibility_samples(), "CSoundOpvarSetPointEntity::m_nVisibilitySamples")
+    }
+
+    pub fn try_visibility_samples(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VISIBILITY_SAMPLES;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_visibility_samples(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_visibility_samples(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_visibility_samples(value), "CSoundOpvarSetPointEntity::m_nVisibilitySamples");
+    }
+
+    pub fn try_set_visibility_samples(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VISIBILITY_SAMPLES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_vDynamicProxyPoint`.
-    pub fn dynamic_proxy_point(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn dynamic_proxy_point(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_dynamic_proxy_point(), "CSoundOpvarSetPointEntity::m_vDynamicProxyPoint")
+    }
+
+    pub fn try_dynamic_proxy_point(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DYNAMIC_PROXY_POINT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dynamic_proxy_point(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dynamic_proxy_point(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_dynamic_proxy_point(value), "CSoundOpvarSetPointEntity::m_vDynamicProxyPoint");
+    }
+
+    pub fn try_set_dynamic_proxy_point(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DYNAMIC_PROXY_POINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetPointEntity::m_flDynamicMaximumOcclusion`.
-    pub fn dynamic_maximum_occlusion(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dynamic_maximum_occlusion(&self) -> f32 {
+        crate::schema::expect_access(self.try_dynamic_maximum_occlusion(), "CSoundOpvarSetPointEntity::m_flDynamicMaximumOcclusion")
+    }
+
+    pub fn try_dynamic_maximum_occlusion(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DYNAMIC_MAXIMUM_OCCLUSION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dynamic_maximum_occlusion(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dynamic_maximum_occlusion(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dynamic_maximum_occlusion(value), "CSoundOpvarSetPointEntity::m_flDynamicMaximumOcclusion");
+    }
+
+    pub fn try_set_dynamic_maximum_occlusion(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DYNAMIC_MAXIMUM_OCCLUSION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_hDynamicEntity`.
-    pub fn dynamic_entity(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn dynamic_entity(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_dynamic_entity(), "CSoundOpvarSetPointEntity::m_hDynamicEntity")
+    }
+
+    pub fn try_dynamic_entity(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_DYNAMIC_ENTITY;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dynamic_entity(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dynamic_entity(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_dynamic_entity(value), "CSoundOpvarSetPointEntity::m_hDynamicEntity");
+    }
+
+    pub fn try_set_dynamic_entity(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_DYNAMIC_ENTITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetPointEntity::m_iszDynamicEntityName`.
-    pub fn dynamic_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn dynamic_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_dynamic_entity_name(), "CSoundOpvarSetPointEntity::m_iszDynamicEntityName")
+    }
+
+    pub fn try_dynamic_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_DYNAMIC_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_dynamic_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dynamic_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_dynamic_entity_name(value), "CSoundOpvarSetPointEntity::m_iszDynamicEntityName");
+    }
+
+    pub fn try_set_dynamic_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_DYNAMIC_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_flPathingDistanceNormFactor`.
-    pub fn pathing_distance_norm_factor(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn pathing_distance_norm_factor(&self) -> f32 {
+        crate::schema::expect_access(self.try_pathing_distance_norm_factor(), "CSoundOpvarSetPointEntity::m_flPathingDistanceNormFactor")
+    }
+
+    pub fn try_pathing_distance_norm_factor(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PATHING_DISTANCE_NORM_FACTOR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_pathing_distance_norm_factor(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pathing_distance_norm_factor(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_pathing_distance_norm_factor(value), "CSoundOpvarSetPointEntity::m_flPathingDistanceNormFactor");
+    }
+
+    pub fn try_set_pathing_distance_norm_factor(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PATHING_DISTANCE_NORM_FACTOR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPointEntity::m_vPathingSourcePos`.
-    pub fn pathing_source_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pathing_source_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pathing_source_pos(), "CSoundOpvarSetPointEntity::m_vPathingSourcePos")
+    }
+
+    pub fn try_pathing_source_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PATHING_SOURCE_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pathing_source_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pathing_source_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pathing_source_pos(value), "CSoundOpvarSetPointEntity::m_vPathingSourcePos");
+    }
+
+    pub fn try_set_pathing_source_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PATHING_SOURCE_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetPointEntity::m_vPathingListenerPos`.
-    pub fn pathing_listener_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pathing_listener_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pathing_listener_pos(), "CSoundOpvarSetPointEntity::m_vPathingListenerPos")
+    }
+
+    pub fn try_pathing_listener_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PATHING_LISTENER_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pathing_listener_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pathing_listener_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pathing_listener_pos(value), "CSoundOpvarSetPointEntity::m_vPathingListenerPos");
+    }
+
+    pub fn try_set_pathing_listener_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PATHING_LISTENER_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetPointEntity::m_vPathingDirection`.
-    pub fn pathing_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn pathing_direction(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_pathing_direction(), "CSoundOpvarSetPointEntity::m_vPathingDirection")
+    }
+
+    pub fn try_pathing_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PATHING_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pathing_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pathing_direction(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_pathing_direction(value), "CSoundOpvarSetPointEntity::m_vPathingDirection");
+    }
+
+    pub fn try_set_pathing_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PATHING_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundOpvarSetPointEntity::m_nPathingSourceIndex`.
-    pub fn pathing_source_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn pathing_source_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_pathing_source_index(), "CSoundOpvarSetPointEntity::m_nPathingSourceIndex")
+    }
+
+    pub fn try_pathing_source_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PATHING_SOURCE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_pathing_source_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pathing_source_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pathing_source_index(value), "CSoundOpvarSetPointEntity::m_nPathingSourceIndex");
+    }
+
+    pub fn try_set_pathing_source_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PATHING_SOURCE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }

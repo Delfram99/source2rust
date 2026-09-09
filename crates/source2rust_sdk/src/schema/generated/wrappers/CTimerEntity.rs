@@ -47,111 +47,211 @@ impl CTimerEntity {
     }
 
     /// `CTimerEntity::m_iDisabled`.
-    pub fn disabled(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> i32 {
+        crate::schema::expect_access(self.try_disabled(), "CTimerEntity::m_iDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CTimerEntity::m_iDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_flInitialDelay`.
-    pub fn initial_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_initial_delay(), "CTimerEntity::m_flInitialDelay")
+    }
+
+    pub fn try_initial_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_initial_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_initial_delay(value), "CTimerEntity::m_flInitialDelay");
+    }
+
+    pub fn try_set_initial_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_flRefireTime`.
-    pub fn refire_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn refire_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_refire_time(), "CTimerEntity::m_flRefireTime")
+    }
+
+    pub fn try_refire_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REFIRE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_refire_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_refire_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_refire_time(value), "CTimerEntity::m_flRefireTime");
+    }
+
+    pub fn try_set_refire_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REFIRE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_bUpDownState`.
-    pub fn up_down_state(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn up_down_state(&self) -> bool {
+        crate::schema::expect_access(self.try_up_down_state(), "CTimerEntity::m_bUpDownState")
+    }
+
+    pub fn try_up_down_state(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UP_DOWN_STATE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_up_down_state(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_up_down_state(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_up_down_state(value), "CTimerEntity::m_bUpDownState");
+    }
+
+    pub fn try_set_up_down_state(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UP_DOWN_STATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_iUseRandomTime`.
-    pub fn use_random_time(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_random_time(&self) -> i32 {
+        crate::schema::expect_access(self.try_use_random_time(), "CTimerEntity::m_iUseRandomTime")
+    }
+
+    pub fn try_use_random_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_USE_RANDOM_TIME;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_use_random_time(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_random_time(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_use_random_time(value), "CTimerEntity::m_iUseRandomTime");
+    }
+
+    pub fn try_set_use_random_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_USE_RANDOM_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_bPauseAfterFiring`.
-    pub fn pause_after_firing(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn pause_after_firing(&self) -> bool {
+        crate::schema::expect_access(self.try_pause_after_firing(), "CTimerEntity::m_bPauseAfterFiring")
+    }
+
+    pub fn try_pause_after_firing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PAUSE_AFTER_FIRING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_pause_after_firing(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pause_after_firing(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_pause_after_firing(value), "CTimerEntity::m_bPauseAfterFiring");
+    }
+
+    pub fn try_set_pause_after_firing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PAUSE_AFTER_FIRING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_flLowerRandomBound`.
-    pub fn lower_random_bound(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn lower_random_bound(&self) -> f32 {
+        crate::schema::expect_access(self.try_lower_random_bound(), "CTimerEntity::m_flLowerRandomBound")
+    }
+
+    pub fn try_lower_random_bound(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOWER_RANDOM_BOUND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_lower_random_bound(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lower_random_bound(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lower_random_bound(value), "CTimerEntity::m_flLowerRandomBound");
+    }
+
+    pub fn try_set_lower_random_bound(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOWER_RANDOM_BOUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_flUpperRandomBound`.
-    pub fn upper_random_bound(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn upper_random_bound(&self) -> f32 {
+        crate::schema::expect_access(self.try_upper_random_bound(), "CTimerEntity::m_flUpperRandomBound")
+    }
+
+    pub fn try_upper_random_bound(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_UPPER_RANDOM_BOUND;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_upper_random_bound(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_upper_random_bound(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_upper_random_bound(value), "CTimerEntity::m_flUpperRandomBound");
+    }
+
+    pub fn try_set_upper_random_bound(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_UPPER_RANDOM_BOUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_flRemainingTime`.
-    pub fn remaining_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn remaining_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_remaining_time(), "CTimerEntity::m_flRemainingTime")
+    }
+
+    pub fn try_remaining_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REMAINING_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_remaining_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remaining_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_remaining_time(value), "CTimerEntity::m_flRemainingTime");
+    }
+
+    pub fn try_set_remaining_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REMAINING_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CTimerEntity::m_bPaused`.
-    pub fn paused(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn paused(&self) -> bool {
+        crate::schema::expect_access(self.try_paused(), "CTimerEntity::m_bPaused")
+    }
+
+    pub fn try_paused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PAUSED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_paused(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_paused(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_paused(value), "CTimerEntity::m_bPaused");
+    }
+
+    pub fn try_set_paused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PAUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }

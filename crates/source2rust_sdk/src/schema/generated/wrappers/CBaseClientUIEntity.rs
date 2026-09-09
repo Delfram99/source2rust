@@ -29,45 +29,85 @@ impl CBaseClientUIEntity {
     }
 
     /// `CBaseClientUIEntity::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CBaseClientUIEntity::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CBaseClientUIEntity::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseClientUIEntity::m_DialogXMLName`.
-    pub fn dialog_xml_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn dialog_xml_name(&self) -> String {
+        crate::schema::expect_access(self.try_dialog_xml_name(), "CBaseClientUIEntity::m_DialogXMLName")
+    }
+
+    pub fn try_dialog_xml_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DIALOG_XML_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_dialog_xml_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dialog_xml_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_dialog_xml_name(value), "CBaseClientUIEntity::m_DialogXMLName");
+    }
+
+    pub fn try_set_dialog_xml_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DIALOG_XML_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseClientUIEntity::m_PanelClassName`.
-    pub fn panel_class_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn panel_class_name(&self) -> String {
+        crate::schema::expect_access(self.try_panel_class_name(), "CBaseClientUIEntity::m_PanelClassName")
+    }
+
+    pub fn try_panel_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::PANEL_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_panel_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panel_class_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_panel_class_name(value), "CBaseClientUIEntity::m_PanelClassName");
+    }
+
+    pub fn try_set_panel_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::PANEL_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CBaseClientUIEntity::m_PanelID`.
-    pub fn panel_id(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn panel_id(&self) -> String {
+        crate::schema::expect_access(self.try_panel_id(), "CBaseClientUIEntity::m_PanelID")
+    }
+
+    pub fn try_panel_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::PANEL_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_panel_id(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_panel_id(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_panel_id(value), "CBaseClientUIEntity::m_PanelID");
+    }
+
+    pub fn try_set_panel_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::PANEL_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

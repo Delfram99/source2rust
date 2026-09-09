@@ -29,34 +29,64 @@ impl COmniLight {
     }
 
     /// `COmniLight::m_flInnerAngle`.
-    pub fn inner_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn inner_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_inner_angle(), "COmniLight::m_flInnerAngle")
+    }
+
+    pub fn try_inner_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_inner_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_inner_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_inner_angle(value), "COmniLight::m_flInnerAngle");
+    }
+
+    pub fn try_set_inner_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `COmniLight::m_flOuterAngle`.
-    pub fn outer_angle(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn outer_angle(&self) -> f32 {
+        crate::schema::expect_access(self.try_outer_angle(), "COmniLight::m_flOuterAngle")
+    }
+
+    pub fn try_outer_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUTER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_outer_angle(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_outer_angle(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_outer_angle(value), "COmniLight::m_flOuterAngle");
+    }
+
+    pub fn try_set_outer_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUTER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `COmniLight::m_bShowLight`.
-    pub fn show_light(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn show_light(&self) -> bool {
+        crate::schema::expect_access(self.try_show_light(), "COmniLight::m_bShowLight")
+    }
+
+    pub fn try_show_light(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOW_LIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_show_light(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_show_light(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_show_light(value), "COmniLight::m_bShowLight");
+    }
+
+    pub fn try_set_show_light(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOW_LIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }

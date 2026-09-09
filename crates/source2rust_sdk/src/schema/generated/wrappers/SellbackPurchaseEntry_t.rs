@@ -24,56 +24,106 @@ impl SellbackPurchaseEntry_t {
     }
 
     /// `SellbackPurchaseEntry_t::m_unDefIdx`.
-    pub fn def_idx(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn def_idx(&self) -> u16 {
+        crate::schema::expect_access(self.try_def_idx(), "SellbackPurchaseEntry_t::m_unDefIdx")
+    }
+
+    pub fn try_def_idx(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_DEF_IDX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_def_idx(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_def_idx(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_def_idx(value), "SellbackPurchaseEntry_t::m_unDefIdx");
+    }
+
+    pub fn try_set_def_idx(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_DEF_IDX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `SellbackPurchaseEntry_t::m_nCost`.
-    pub fn cost(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cost(&self) -> i32 {
+        crate::schema::expect_access(self.try_cost(), "SellbackPurchaseEntry_t::m_nCost")
+    }
+
+    pub fn try_cost(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_COST;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cost(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cost(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cost(value), "SellbackPurchaseEntry_t::m_nCost");
+    }
+
+    pub fn try_set_cost(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_COST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `SellbackPurchaseEntry_t::m_nPrevArmor`.
-    pub fn prev_armor(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn prev_armor(&self) -> i32 {
+        crate::schema::expect_access(self.try_prev_armor(), "SellbackPurchaseEntry_t::m_nPrevArmor")
+    }
+
+    pub fn try_prev_armor(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PREV_ARMOR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_prev_armor(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev_armor(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_prev_armor(value), "SellbackPurchaseEntry_t::m_nPrevArmor");
+    }
+
+    pub fn try_set_prev_armor(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREV_ARMOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `SellbackPurchaseEntry_t::m_bPrevHelmet`.
-    pub fn prev_helmet(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn prev_helmet(&self) -> bool {
+        crate::schema::expect_access(self.try_prev_helmet(), "SellbackPurchaseEntry_t::m_bPrevHelmet")
+    }
+
+    pub fn try_prev_helmet(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREV_HELMET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_prev_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev_helmet(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_prev_helmet(value), "SellbackPurchaseEntry_t::m_bPrevHelmet");
+    }
+
+    pub fn try_set_prev_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREV_HELMET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `SellbackPurchaseEntry_t::m_hItem`.
-    pub fn item(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn item(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_item(), "SellbackPurchaseEntry_t::m_hItem")
+    }
+
+    pub fn try_item(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_ITEM;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_item(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_item(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_item(value), "SellbackPurchaseEntry_t::m_hItem");
+    }
+
+    pub fn try_set_item(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_ITEM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

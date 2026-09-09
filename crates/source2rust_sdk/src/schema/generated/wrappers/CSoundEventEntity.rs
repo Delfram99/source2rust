@@ -29,89 +29,169 @@ impl CSoundEventEntity {
     }
 
     /// `CSoundEventEntity::m_bStartOnSpawn`.
-    pub fn start_on_spawn(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_on_spawn(&self) -> bool {
+        crate::schema::expect_access(self.try_start_on_spawn(), "CSoundEventEntity::m_bStartOnSpawn")
+    }
+
+    pub fn try_start_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_on_spawn(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_on_spawn(value), "CSoundEventEntity::m_bStartOnSpawn");
+    }
+
+    pub fn try_set_start_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundEventEntity::m_bToLocalPlayer`.
-    pub fn to_local_player(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn to_local_player(&self) -> bool {
+        crate::schema::expect_access(self.try_to_local_player(), "CSoundEventEntity::m_bToLocalPlayer")
+    }
+
+    pub fn try_to_local_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TO_LOCAL_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_to_local_player(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_to_local_player(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_to_local_player(value), "CSoundEventEntity::m_bToLocalPlayer");
+    }
+
+    pub fn try_set_to_local_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TO_LOCAL_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundEventEntity::m_bStopOnNew`.
-    pub fn stop_on_new(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn stop_on_new(&self) -> bool {
+        crate::schema::expect_access(self.try_stop_on_new(), "CSoundEventEntity::m_bStopOnNew")
+    }
+
+    pub fn try_stop_on_new(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STOP_ON_NEW;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_stop_on_new(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stop_on_new(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_stop_on_new(value), "CSoundEventEntity::m_bStopOnNew");
+    }
+
+    pub fn try_set_stop_on_new(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STOP_ON_NEW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundEventEntity::m_bSaveRestore`.
-    pub fn save_restore(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn save_restore(&self) -> bool {
+        crate::schema::expect_access(self.try_save_restore(), "CSoundEventEntity::m_bSaveRestore")
+    }
+
+    pub fn try_save_restore(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SAVE_RESTORE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_save_restore(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_save_restore(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_save_restore(value), "CSoundEventEntity::m_bSaveRestore");
+    }
+
+    pub fn try_set_save_restore(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SAVE_RESTORE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundEventEntity::m_bSavedIsPlaying`.
-    pub fn saved_is_playing(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn saved_is_playing(&self) -> bool {
+        crate::schema::expect_access(self.try_saved_is_playing(), "CSoundEventEntity::m_bSavedIsPlaying")
+    }
+
+    pub fn try_saved_is_playing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SAVED_IS_PLAYING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_saved_is_playing(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_saved_is_playing(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_saved_is_playing(value), "CSoundEventEntity::m_bSavedIsPlaying");
+    }
+
+    pub fn try_set_saved_is_playing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SAVED_IS_PLAYING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundEventEntity::m_flSavedElapsedTime`.
-    pub fn saved_elapsed_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn saved_elapsed_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_saved_elapsed_time(), "CSoundEventEntity::m_flSavedElapsedTime")
+    }
+
+    pub fn try_saved_elapsed_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SAVED_ELAPSED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_saved_elapsed_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_saved_elapsed_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_saved_elapsed_time(value), "CSoundEventEntity::m_flSavedElapsedTime");
+    }
+
+    pub fn try_set_saved_elapsed_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SAVED_ELAPSED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundEventEntity::m_iszSourceEntityName`.
-    pub fn source_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn source_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_source_entity_name(), "CSoundEventEntity::m_iszSourceEntityName")
+    }
+
+    pub fn try_source_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_source_entity_name(value), "CSoundEventEntity::m_iszSourceEntityName");
+    }
+
+    pub fn try_set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundEventEntity::m_iszAttachmentName`.
-    pub fn attachment_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn attachment_name(&self) -> String {
+        crate::schema::expect_access(self.try_attachment_name(), "CSoundEventEntity::m_iszAttachmentName")
+    }
+
+    pub fn try_attachment_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ATTACHMENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_attachment_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attachment_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_attachment_name(value), "CSoundEventEntity::m_iszAttachmentName");
+    }
+
+    pub fn try_set_attachment_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ATTACHMENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -123,45 +203,85 @@ impl CSoundEventEntity {
     }
 
     /// `CSoundEventEntity::m_flClientCullRadius`.
-    pub fn client_cull_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn client_cull_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_client_cull_radius(), "CSoundEventEntity::m_flClientCullRadius")
+    }
+
+    pub fn try_client_cull_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLIENT_CULL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_client_cull_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_client_cull_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_client_cull_radius(value), "CSoundEventEntity::m_flClientCullRadius");
+    }
+
+    pub fn try_set_client_cull_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLIENT_CULL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundEventEntity::m_iszSoundName`.
-    pub fn sound_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_name(&self) -> String {
+        crate::schema::expect_access(self.try_sound_name(), "CSoundEventEntity::m_iszSoundName")
+    }
+
+    pub fn try_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_sound_name(value), "CSoundEventEntity::m_iszSoundName");
+    }
+
+    pub fn try_set_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSoundEventEntity::m_hSource`.
-    pub fn source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn source(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_source(), "CSoundEventEntity::m_hSource")
+    }
+
+    pub fn try_source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_SOURCE;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_source(value), "CSoundEventEntity::m_hSource");
+    }
+
+    pub fn try_set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOURCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSoundEventEntity::m_nEntityIndexSelection`.
-    pub fn entity_index_selection(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn entity_index_selection(&self) -> i32 {
+        crate::schema::expect_access(self.try_entity_index_selection(), "CSoundEventEntity::m_nEntityIndexSelection")
+    }
+
+    pub fn try_entity_index_selection(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ENTITY_INDEX_SELECTION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_entity_index_selection(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_entity_index_selection(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_entity_index_selection(value), "CSoundEventEntity::m_nEntityIndexSelection");
+    }
+
+    pub fn try_set_entity_index_selection(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ENTITY_INDEX_SELECTION;
         self.object().set_int(field.class, field.field, value, true)
     }

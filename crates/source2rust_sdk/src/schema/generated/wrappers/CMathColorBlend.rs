@@ -29,45 +29,85 @@ impl CMathColorBlend {
     }
 
     /// `CMathColorBlend::m_flInMin`.
-    pub fn in_min(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn in_min(&self) -> f32 {
+        crate::schema::expect_access(self.try_in_min(), "CMathColorBlend::m_flInMin")
+    }
+
+    pub fn try_in_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_in_min(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_min(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_in_min(value), "CMathColorBlend::m_flInMin");
+    }
+
+    pub fn try_set_in_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathColorBlend::m_flInMax`.
-    pub fn in_max(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn in_max(&self) -> f32 {
+        crate::schema::expect_access(self.try_in_max(), "CMathColorBlend::m_flInMax")
+    }
+
+    pub fn try_in_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_in_max(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_max(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_in_max(value), "CMathColorBlend::m_flInMax");
+    }
+
+    pub fn try_set_in_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CMathColorBlend::m_OutColor1`.
-    pub fn out_color1(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn out_color1(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_out_color1(), "CMathColorBlend::m_OutColor1")
+    }
+
+    pub fn try_out_color1(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::OUT_COLOR1;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_out_color1(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_out_color1(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_out_color1(value), "CMathColorBlend::m_OutColor1");
+    }
+
+    pub fn try_set_out_color1(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::OUT_COLOR1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CMathColorBlend::m_OutColor2`.
-    pub fn out_color2(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn out_color2(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_out_color2(), "CMathColorBlend::m_OutColor2")
+    }
+
+    pub fn try_out_color2(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::OUT_COLOR2;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_out_color2(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_out_color2(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_out_color2(value), "CMathColorBlend::m_OutColor2");
+    }
+
+    pub fn try_set_out_color2(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::OUT_COLOR2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

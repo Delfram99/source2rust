@@ -29,12 +29,22 @@ impl CPointChildModifier {
     }
 
     /// `CPointChildModifier::m_bOrphanInsteadOfDeletingChildrenOnRemove`.
-    pub fn orphan_instead_of_deleting_children_on_remove(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn orphan_instead_of_deleting_children_on_remove(&self) -> bool {
+        crate::schema::expect_access(self.try_orphan_instead_of_deleting_children_on_remove(), "CPointChildModifier::m_bOrphanInsteadOfDeletingChildrenOnRemove")
+    }
+
+    pub fn try_orphan_instead_of_deleting_children_on_remove(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ORPHAN_INSTEAD_OF_DELETING_CHILDREN_ON_REMOVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_orphan_instead_of_deleting_children_on_remove(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_orphan_instead_of_deleting_children_on_remove(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_orphan_instead_of_deleting_children_on_remove(value), "CPointChildModifier::m_bOrphanInsteadOfDeletingChildrenOnRemove");
+    }
+
+    pub fn try_set_orphan_instead_of_deleting_children_on_remove(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ORPHAN_INSTEAD_OF_DELETING_CHILDREN_ON_REMOVE;
         self.object().set_bool(field.class, field.field, value, true)
     }

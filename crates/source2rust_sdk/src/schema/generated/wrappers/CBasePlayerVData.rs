@@ -54,89 +54,169 @@ impl CBasePlayerVData {
     }
 
     /// `CBasePlayerVData::m_flHoldBreathTime`.
-    pub fn hold_breath_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hold_breath_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_hold_breath_time(), "CBasePlayerVData::m_flHoldBreathTime")
+    }
+
+    pub fn try_hold_breath_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HOLD_BREATH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hold_breath_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hold_breath_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hold_breath_time(value), "CBasePlayerVData::m_flHoldBreathTime");
+    }
+
+    pub fn try_set_hold_breath_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HOLD_BREATH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerVData::m_flDrowningDamageInterval`.
-    pub fn drowning_damage_interval(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn drowning_damage_interval(&self) -> f32 {
+        crate::schema::expect_access(self.try_drowning_damage_interval(), "CBasePlayerVData::m_flDrowningDamageInterval")
+    }
+
+    pub fn try_drowning_damage_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DROWNING_DAMAGE_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_drowning_damage_interval(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_drowning_damage_interval(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_drowning_damage_interval(value), "CBasePlayerVData::m_flDrowningDamageInterval");
+    }
+
+    pub fn try_set_drowning_damage_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DROWNING_DAMAGE_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerVData::m_nDrowningDamageInitial`.
-    pub fn drowning_damage_initial(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn drowning_damage_initial(&self) -> i32 {
+        crate::schema::expect_access(self.try_drowning_damage_initial(), "CBasePlayerVData::m_nDrowningDamageInitial")
+    }
+
+    pub fn try_drowning_damage_initial(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_INITIAL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_drowning_damage_initial(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_drowning_damage_initial(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_drowning_damage_initial(value), "CBasePlayerVData::m_nDrowningDamageInitial");
+    }
+
+    pub fn try_set_drowning_damage_initial(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_INITIAL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerVData::m_nDrowningDamageMax`.
-    pub fn drowning_damage_max(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn drowning_damage_max(&self) -> i32 {
+        crate::schema::expect_access(self.try_drowning_damage_max(), "CBasePlayerVData::m_nDrowningDamageMax")
+    }
+
+    pub fn try_drowning_damage_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_MAX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_drowning_damage_max(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_drowning_damage_max(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_drowning_damage_max(value), "CBasePlayerVData::m_nDrowningDamageMax");
+    }
+
+    pub fn try_set_drowning_damage_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerVData::m_nWaterSpeed`.
-    pub fn water_speed(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn water_speed(&self) -> i32 {
+        crate::schema::expect_access(self.try_water_speed(), "CBasePlayerVData::m_nWaterSpeed")
+    }
+
+    pub fn try_water_speed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_WATER_SPEED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_water_speed(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_water_speed(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_water_speed(value), "CBasePlayerVData::m_nWaterSpeed");
+    }
+
+    pub fn try_set_water_speed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_WATER_SPEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerVData::m_flUseRange`.
-    pub fn use_range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_range(&self) -> f32 {
+        crate::schema::expect_access(self.try_use_range(), "CBasePlayerVData::m_flUseRange")
+    }
+
+    pub fn try_use_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USE_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_use_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_use_range(value), "CBasePlayerVData::m_flUseRange");
+    }
+
+    pub fn try_set_use_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USE_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerVData::m_flUseAngleTolerance`.
-    pub fn use_angle_tolerance(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn use_angle_tolerance(&self) -> f32 {
+        crate::schema::expect_access(self.try_use_angle_tolerance(), "CBasePlayerVData::m_flUseAngleTolerance")
+    }
+
+    pub fn try_use_angle_tolerance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USE_ANGLE_TOLERANCE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_use_angle_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_angle_tolerance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_use_angle_tolerance(value), "CBasePlayerVData::m_flUseAngleTolerance");
+    }
+
+    pub fn try_set_use_angle_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USE_ANGLE_TOLERANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerVData::m_flCrouchTime`.
-    pub fn crouch_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn crouch_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_crouch_time(), "CBasePlayerVData::m_flCrouchTime")
+    }
+
+    pub fn try_crouch_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CROUCH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_crouch_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_crouch_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_crouch_time(value), "CBasePlayerVData::m_flCrouchTime");
+    }
+
+    pub fn try_set_crouch_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CROUCH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }

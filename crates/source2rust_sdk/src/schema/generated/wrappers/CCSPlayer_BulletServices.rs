@@ -24,12 +24,22 @@ impl CCSPlayer_BulletServices {
     }
 
     /// `CCSPlayer_BulletServices::m_totalHitsOnServer`.
-    pub fn total_hits_on_server(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn total_hits_on_server(&self) -> i32 {
+        crate::schema::expect_access(self.try_total_hits_on_server(), "CCSPlayer_BulletServices::m_totalHitsOnServer")
+    }
+
+    pub fn try_total_hits_on_server(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::TOTAL_HITS_ON_SERVER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_total_hits_on_server(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total_hits_on_server(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_total_hits_on_server(value), "CCSPlayer_BulletServices::m_totalHitsOnServer");
+    }
+
+    pub fn try_set_total_hits_on_server(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TOTAL_HITS_ON_SERVER;
         self.object().set_int(field.class, field.field, value, true)
     }

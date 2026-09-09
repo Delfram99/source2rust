@@ -138,18 +138,41 @@ fn snake_case(name: &str) -> String {
     out
 }
 
-fn unique(base: String, names: &mut BTreeSet<String>, setter: bool) -> String {
+fn unique(base: String, names: &mut BTreeSet<String>, prefixes: &[&str]) -> String {
     let mut candidate = base.clone();
     let mut index = 2;
-    while names.contains(&candidate) || (setter && names.contains(&format!("set_{candidate}"))) {
+    while prefixes.iter().any(|prefix| names.contains(&format!("{prefix}{candidate}"))) {
         candidate = format!("{base}_{index}");
         index += 1;
     }
-    names.insert(candidate.clone());
-    if setter {
-        names.insert(format!("set_{candidate}"));
+    for prefix in prefixes {
+        names.insert(format!("{prefix}{candidate}"));
     }
     candidate
+}
+
+fn getter(out: &mut String, method: &str, ty: &str, body: &str, context: &str) -> Result<()> {
+    writeln!(
+        out,
+        "    #[track_caller]\n    pub fn {method}(&self) -> {ty} {{\n        crate::schema::expect_access(self.try_{method}(), {context})\n    }}"
+    )?;
+    writeln!(
+        out,
+        "\n    pub fn try_{method}(&self) -> Result<{ty}, crate::ApiError> {{\n        {body}\n    }}"
+    )?;
+    Ok(())
+}
+
+fn setter(out: &mut String, method: &str, ty: &str, body: &str, context: &str) -> Result<()> {
+    writeln!(
+        out,
+        "\n    #[track_caller]\n    pub fn set_{method}(&self, value: {ty}) {{\n        crate::schema::expect_access(self.try_set_{method}(value), {context});\n    }}"
+    )?;
+    writeln!(
+        out,
+        "\n    pub fn try_set_{method}(&self, value: {ty}) -> Result<(), crate::ApiError> {{\n        {body}\n    }}"
+    )?;
+    Ok(())
 }
 
 fn is_entity(name: &str, schema: &Schema) -> bool {
@@ -223,12 +246,17 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
         let mut descriptors = String::new();
         for field in &class.fields {
             let access = access(field, schema)?;
-            let has_setter = !matches!(access, Some(Access::Object(_) | Access::Collection(_, _) | Access::Value(_, false)));
-            let method = unique(identifier(&method_name(&field.name))?, &mut methods, has_setter);
+            let prefixes: &[&str] = match &access {
+                Some(Access::Scalar(_, _) | Access::Value(_, true) | Access::String(true)) => &["", "try_", "set_", "try_set_"],
+                Some(Access::Value(_, false) | Access::String(false)) => &["", "try_"],
+                Some(Access::Handle(_)) => &["", "set_", "try_set_"],
+                _ => &[""],
+            };
+            let method = unique(identifier(&method_name(&field.name))?, &mut methods, prefixes);
             let constant = unique(
                 identifier(&snake_case(field.name.strip_prefix("m_").unwrap_or(&field.name)).to_uppercase())?,
                 &mut constants,
-                false,
+                &[""],
             );
             let Some(access) = access else {
                 eprintln!("Warning: no accessor for {}::{} ({})", name, field.name, field.ty.name);
@@ -242,39 +270,62 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                 literal(&field.name)
             )?;
             let member = format!("let field = &fields::{constant};");
+            let context = literal(&format!("{name}::{}", field.name));
             writeln!(out, "\n    /// `{}::{}`.", name, field.name)?;
             match access {
                 Access::Scalar(ty, api) => {
-                    writeln!(
-                        out,
-                        "    pub fn {method}(&self) -> Result<{ty}, crate::ApiError> {{\n        {member}\n        self.object().get_{api}(field.class, field.field)\n    }}"
+                    getter(
+                        &mut out,
+                        &method,
+                        ty,
+                        &format!("{member}\n        self.object().get_{api}(field.class, field.field)"),
+                        &context,
                     )?;
-                    writeln!(
-                        out,
-                        "\n    pub fn set_{method}(&self, value: {ty}) -> Result<(), crate::ApiError> {{\n        {member}\n        self.object().set_{api}(field.class, field.field, value, true)\n    }}"
+                    setter(
+                        &mut out,
+                        &method,
+                        ty,
+                        &format!("{member}\n        self.object().set_{api}(field.class, field.field, value, true)"),
+                        &context,
                     )?;
                 }
                 Access::Value(ty, writable) => {
-                    writeln!(
-                        out,
-                        "    pub fn {method}(&self) -> Result<{ty}, crate::ApiError> {{\n        {member}\n        <{ty} as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))\n    }}"
+                    getter(
+                        &mut out,
+                        &method,
+                        &ty,
+                        &format!(
+                            "{member}\n        <{ty} as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))"
+                        ),
+                        &context,
                     )?;
                     if writable {
-                        writeln!(
-                            out,
-                            "\n    pub fn set_{method}(&self, value: {ty}) -> Result<(), crate::ApiError> {{\n        {member}\n        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))\n    }}"
+                        setter(
+                            &mut out,
+                            &method,
+                            &ty,
+                            &format!(
+                                "{member}\n        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))"
+                            ),
+                            &context,
                         )?;
                     }
                 }
                 Access::String(writable) => {
-                    writeln!(
-                        out,
-                        "    pub fn {method}(&self) -> Result<String, crate::ApiError> {{\n        {member}\n        self.object().follow(field.class, field.field).read_string()\n    }}"
+                    getter(
+                        &mut out,
+                        &method,
+                        "String",
+                        &format!("{member}\n        self.object().follow(field.class, field.field).read_string()"),
+                        &context,
                     )?;
                     if writable {
-                        writeln!(
-                            out,
-                            "\n    pub fn set_{method}(&self, value: &str) -> Result<(), crate::ApiError> {{\n        {member}\n        self.object().follow(field.class, field.field).write_string(value, true)\n    }}"
+                        setter(
+                            &mut out,
+                            &method,
+                            "&str",
+                            &format!("{member}\n        self.object().follow(field.class, field.field).write_string(value, true)"),
+                            &context,
                         )?;
                     }
                 }
@@ -295,9 +346,12 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                         out,
                         "    pub fn {method}(&self) -> super::{target} {{\n        {member}\n        super::{target}::new(self.object().entity(field.class, field.field))\n    }}"
                     )?;
-                    writeln!(
-                        out,
-                        "\n    pub fn set_{method}(&self, entity_handle: i32) -> Result<(), crate::ApiError> {{\n        {member}\n        self.object().set_handle(field.class, field.field, entity_handle, true)\n    }}"
+                    setter(
+                        &mut out,
+                        &method,
+                        "i32",
+                        &format!("{member}\n        self.object().set_handle(field.class, field.field, value, true)"),
+                        &context,
                     )?;
                 }
             }

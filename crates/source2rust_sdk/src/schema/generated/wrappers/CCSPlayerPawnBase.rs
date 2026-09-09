@@ -41,133 +41,253 @@ impl CCSPlayerPawnBase {
     }
 
     /// `CCSPlayerPawnBase::m_blindUntilTime`.
-    pub fn blind_until_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn blind_until_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_blind_until_time(), "CCSPlayerPawnBase::m_blindUntilTime")
+    }
+
+    pub fn try_blind_until_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BLIND_UNTIL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_blind_until_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blind_until_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_blind_until_time(value), "CCSPlayerPawnBase::m_blindUntilTime");
+    }
+
+    pub fn try_set_blind_until_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BLIND_UNTIL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_blindStartTime`.
-    pub fn blind_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn blind_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_blind_start_time(), "CCSPlayerPawnBase::m_blindStartTime")
+    }
+
+    pub fn try_blind_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BLIND_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_blind_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blind_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_blind_start_time(value), "CCSPlayerPawnBase::m_blindStartTime");
+    }
+
+    pub fn try_set_blind_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BLIND_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_iPlayerState`.
-    pub fn player_state(&self) -> Result<crate::schema::enums::CSPlayerState, crate::ApiError> {
+    #[track_caller]
+    pub fn player_state(&self) -> crate::schema::enums::CSPlayerState {
+        crate::schema::expect_access(self.try_player_state(), "CCSPlayerPawnBase::m_iPlayerState")
+    }
+
+    pub fn try_player_state(&self) -> Result<crate::schema::enums::CSPlayerState, crate::ApiError> {
         let field = &fields::I_PLAYER_STATE;
         <crate::schema::enums::CSPlayerState as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_player_state(&self, value: crate::schema::enums::CSPlayerState) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_state(&self, value: crate::schema::enums::CSPlayerState) {
+        crate::schema::expect_access(self.try_set_player_state(value), "CCSPlayerPawnBase::m_iPlayerState");
+    }
+
+    pub fn try_set_player_state(&self, value: crate::schema::enums::CSPlayerState) -> Result<(), crate::ApiError> {
         let field = &fields::I_PLAYER_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerPawnBase::m_bRespawning`.
-    pub fn respawning(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn respawning(&self) -> bool {
+        crate::schema::expect_access(self.try_respawning(), "CCSPlayerPawnBase::m_bRespawning")
+    }
+
+    pub fn try_respawning(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RESPAWNING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_respawning(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_respawning(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_respawning(value), "CCSPlayerPawnBase::m_bRespawning");
+    }
+
+    pub fn try_set_respawning(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RESPAWNING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_bHasMovedSinceSpawn`.
-    pub fn has_moved_since_spawn(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_moved_since_spawn(&self) -> bool {
+        crate::schema::expect_access(self.try_has_moved_since_spawn(), "CCSPlayerPawnBase::m_bHasMovedSinceSpawn")
+    }
+
+    pub fn try_has_moved_since_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_MOVED_SINCE_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_moved_since_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_moved_since_spawn(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_moved_since_spawn(value), "CCSPlayerPawnBase::m_bHasMovedSinceSpawn");
+    }
+
+    pub fn try_set_has_moved_since_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_MOVED_SINCE_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_iNumSpawns`.
-    pub fn num_spawns(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn num_spawns(&self) -> i32 {
+        crate::schema::expect_access(self.try_num_spawns(), "CCSPlayerPawnBase::m_iNumSpawns")
+    }
+
+    pub fn try_num_spawns(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_SPAWNS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_num_spawns(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_num_spawns(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_num_spawns(value), "CCSPlayerPawnBase::m_iNumSpawns");
+    }
+
+    pub fn try_set_num_spawns(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_SPAWNS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_flIdleTimeSinceLastAction`.
-    pub fn idle_time_since_last_action(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn idle_time_since_last_action(&self) -> f32 {
+        crate::schema::expect_access(self.try_idle_time_since_last_action(), "CCSPlayerPawnBase::m_flIdleTimeSinceLastAction")
+    }
+
+    pub fn try_idle_time_since_last_action(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IDLE_TIME_SINCE_LAST_ACTION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_idle_time_since_last_action(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_idle_time_since_last_action(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_idle_time_since_last_action(value), "CCSPlayerPawnBase::m_flIdleTimeSinceLastAction");
+    }
+
+    pub fn try_set_idle_time_since_last_action(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IDLE_TIME_SINCE_LAST_ACTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_fNextRadarUpdateTime`.
-    pub fn next_radar_update_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_radar_update_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_radar_update_time(), "CCSPlayerPawnBase::m_fNextRadarUpdateTime")
+    }
+
+    pub fn try_next_radar_update_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NEXT_RADAR_UPDATE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_radar_update_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_radar_update_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_radar_update_time(value), "CCSPlayerPawnBase::m_fNextRadarUpdateTime");
+    }
+
+    pub fn try_set_next_radar_update_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NEXT_RADAR_UPDATE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_flFlashDuration`.
-    pub fn flash_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn flash_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_flash_duration(), "CCSPlayerPawnBase::m_flFlashDuration")
+    }
+
+    pub fn try_flash_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLASH_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_flash_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flash_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_flash_duration(value), "CCSPlayerPawnBase::m_flFlashDuration");
+    }
+
+    pub fn try_set_flash_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLASH_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_flFlashMaxAlpha`.
-    pub fn flash_max_alpha(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn flash_max_alpha(&self) -> f32 {
+        crate::schema::expect_access(self.try_flash_max_alpha(), "CCSPlayerPawnBase::m_flFlashMaxAlpha")
+    }
+
+    pub fn try_flash_max_alpha(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLASH_MAX_ALPHA;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_flash_max_alpha(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_flash_max_alpha(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_flash_max_alpha(value), "CCSPlayerPawnBase::m_flFlashMaxAlpha");
+    }
+
+    pub fn try_set_flash_max_alpha(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLASH_MAX_ALPHA;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_flProgressBarStartTime`.
-    pub fn progress_bar_start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn progress_bar_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_progress_bar_start_time(), "CCSPlayerPawnBase::m_flProgressBarStartTime")
+    }
+
+    pub fn try_progress_bar_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PROGRESS_BAR_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_progress_bar_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_progress_bar_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_progress_bar_start_time(value), "CCSPlayerPawnBase::m_flProgressBarStartTime");
+    }
+
+    pub fn try_set_progress_bar_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PROGRESS_BAR_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerPawnBase::m_iProgressBarDuration`.
-    pub fn progress_bar_duration(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn progress_bar_duration(&self) -> i32 {
+        crate::schema::expect_access(self.try_progress_bar_duration(), "CCSPlayerPawnBase::m_iProgressBarDuration")
+    }
+
+    pub fn try_progress_bar_duration(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_DURATION;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_progress_bar_duration(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_progress_bar_duration(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_progress_bar_duration(value), "CCSPlayerPawnBase::m_iProgressBarDuration");
+    }
+
+    pub fn try_set_progress_bar_duration(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_DURATION;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -178,9 +298,14 @@ impl CCSPlayerPawnBase {
         super::CCSPlayerController::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_original_controller(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_controller(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_original_controller(value), "CCSPlayerPawnBase::m_hOriginalController");
+    }
+
+    pub fn try_set_original_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ORIGINAL_CONTROLLER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBasePlayerPawn {

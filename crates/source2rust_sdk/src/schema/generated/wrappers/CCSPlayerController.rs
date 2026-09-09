@@ -53,518 +53,988 @@ impl CCSPlayerController {
     }
 
     /// `CCSPlayerController::m_iPing`.
-    pub fn ping(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn ping(&self) -> u32 {
+        crate::schema::expect_access(self.try_ping(), "CCSPlayerController::m_iPing")
+    }
+
+    pub fn try_ping(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_PING;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ping(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ping(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_ping(value), "CCSPlayerController::m_iPing");
+    }
+
+    pub fn try_set_ping(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PING;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_bHasCommunicationAbuseMute`.
-    pub fn has_communication_abuse_mute(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_communication_abuse_mute(&self) -> bool {
+        crate::schema::expect_access(self.try_has_communication_abuse_mute(), "CCSPlayerController::m_bHasCommunicationAbuseMute")
+    }
+
+    pub fn try_has_communication_abuse_mute(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_COMMUNICATION_ABUSE_MUTE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_communication_abuse_mute(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_communication_abuse_mute(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_communication_abuse_mute(value), "CCSPlayerController::m_bHasCommunicationAbuseMute");
+    }
+
+    pub fn try_set_has_communication_abuse_mute(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_COMMUNICATION_ABUSE_MUTE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_uiCommunicationMuteFlags`.
-    pub fn communication_mute_flags(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn communication_mute_flags(&self) -> u32 {
+        crate::schema::expect_access(self.try_communication_mute_flags(), "CCSPlayerController::m_uiCommunicationMuteFlags")
+    }
+
+    pub fn try_communication_mute_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UI_COMMUNICATION_MUTE_FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_communication_mute_flags(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_communication_mute_flags(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_communication_mute_flags(value), "CCSPlayerController::m_uiCommunicationMuteFlags");
+    }
+
+    pub fn try_set_communication_mute_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UI_COMMUNICATION_MUTE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_szCrosshairCodes`.
-    pub fn crosshair_codes(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn crosshair_codes(&self) -> String {
+        crate::schema::expect_access(self.try_crosshair_codes(), "CCSPlayerController::m_szCrosshairCodes")
+    }
+
+    pub fn try_crosshair_codes(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CROSSHAIR_CODES;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_crosshair_codes(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_crosshair_codes(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_crosshair_codes(value), "CCSPlayerController::m_szCrosshairCodes");
+    }
+
+    pub fn try_set_crosshair_codes(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CROSSHAIR_CODES;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCSPlayerController::m_iPendingTeamNum`.
-    pub fn pending_team_num(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn pending_team_num(&self) -> u8 {
+        crate::schema::expect_access(self.try_pending_team_num(), "CCSPlayerController::m_iPendingTeamNum")
+    }
+
+    pub fn try_pending_team_num(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_PENDING_TEAM_NUM;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pending_team_num(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pending_team_num(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_pending_team_num(value), "CCSPlayerController::m_iPendingTeamNum");
+    }
+
+    pub fn try_set_pending_team_num(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_PENDING_TEAM_NUM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_flForceTeamTime`.
-    pub fn force_team_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_team_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_force_team_time(), "CCSPlayerController::m_flForceTeamTime")
+    }
+
+    pub fn try_force_team_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORCE_TEAM_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_force_team_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_team_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_force_team_time(value), "CCSPlayerController::m_flForceTeamTime");
+    }
+
+    pub fn try_set_force_team_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORCE_TEAM_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iCompTeammateColor`.
-    pub fn comp_teammate_color(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn comp_teammate_color(&self) -> i32 {
+        crate::schema::expect_access(self.try_comp_teammate_color(), "CCSPlayerController::m_iCompTeammateColor")
+    }
+
+    pub fn try_comp_teammate_color(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COMP_TEAMMATE_COLOR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_comp_teammate_color(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_comp_teammate_color(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_comp_teammate_color(value), "CCSPlayerController::m_iCompTeammateColor");
+    }
+
+    pub fn try_set_comp_teammate_color(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COMP_TEAMMATE_COLOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bEverPlayedOnTeam`.
-    pub fn ever_played_on_team(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ever_played_on_team(&self) -> bool {
+        crate::schema::expect_access(self.try_ever_played_on_team(), "CCSPlayerController::m_bEverPlayedOnTeam")
+    }
+
+    pub fn try_ever_played_on_team(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EVER_PLAYED_ON_TEAM;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ever_played_on_team(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ever_played_on_team(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ever_played_on_team(value), "CCSPlayerController::m_bEverPlayedOnTeam");
+    }
+
+    pub fn try_set_ever_played_on_team(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EVER_PLAYED_ON_TEAM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bAttemptedToGetColor`.
-    pub fn attempted_to_get_color(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn attempted_to_get_color(&self) -> bool {
+        crate::schema::expect_access(self.try_attempted_to_get_color(), "CCSPlayerController::m_bAttemptedToGetColor")
+    }
+
+    pub fn try_attempted_to_get_color(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTEMPTED_TO_GET_COLOR;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_attempted_to_get_color(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_attempted_to_get_color(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_attempted_to_get_color(value), "CCSPlayerController::m_bAttemptedToGetColor");
+    }
+
+    pub fn try_set_attempted_to_get_color(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTEMPTED_TO_GET_COLOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iTeammatePreferredColor`.
-    pub fn teammate_preferred_color(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn teammate_preferred_color(&self) -> i32 {
+        crate::schema::expect_access(self.try_teammate_preferred_color(), "CCSPlayerController::m_iTeammatePreferredColor")
+    }
+
+    pub fn try_teammate_preferred_color(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TEAMMATE_PREFERRED_COLOR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_teammate_preferred_color(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_teammate_preferred_color(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_teammate_preferred_color(value), "CCSPlayerController::m_iTeammatePreferredColor");
+    }
+
+    pub fn try_set_teammate_preferred_color(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TEAMMATE_PREFERRED_COLOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bTeamChanged`.
-    pub fn team_changed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn team_changed(&self) -> bool {
+        crate::schema::expect_access(self.try_team_changed(), "CCSPlayerController::m_bTeamChanged")
+    }
+
+    pub fn try_team_changed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TEAM_CHANGED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_team_changed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_team_changed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_team_changed(value), "CCSPlayerController::m_bTeamChanged");
+    }
+
+    pub fn try_set_team_changed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TEAM_CHANGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bInSwitchTeam`.
-    pub fn in_switch_team(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn in_switch_team(&self) -> bool {
+        crate::schema::expect_access(self.try_in_switch_team(), "CCSPlayerController::m_bInSwitchTeam")
+    }
+
+    pub fn try_in_switch_team(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_SWITCH_TEAM;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_in_switch_team(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_switch_team(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_switch_team(value), "CCSPlayerController::m_bInSwitchTeam");
+    }
+
+    pub fn try_set_in_switch_team(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_SWITCH_TEAM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bHasSeenJoinGame`.
-    pub fn has_seen_join_game(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_seen_join_game(&self) -> bool {
+        crate::schema::expect_access(self.try_has_seen_join_game(), "CCSPlayerController::m_bHasSeenJoinGame")
+    }
+
+    pub fn try_has_seen_join_game(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_SEEN_JOIN_GAME;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_seen_join_game(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_seen_join_game(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_seen_join_game(value), "CCSPlayerController::m_bHasSeenJoinGame");
+    }
+
+    pub fn try_set_has_seen_join_game(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_SEEN_JOIN_GAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bJustBecameSpectator`.
-    pub fn just_became_spectator(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn just_became_spectator(&self) -> bool {
+        crate::schema::expect_access(self.try_just_became_spectator(), "CCSPlayerController::m_bJustBecameSpectator")
+    }
+
+    pub fn try_just_became_spectator(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_JUST_BECAME_SPECTATOR;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_just_became_spectator(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_just_became_spectator(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_just_became_spectator(value), "CCSPlayerController::m_bJustBecameSpectator");
+    }
+
+    pub fn try_set_just_became_spectator(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_JUST_BECAME_SPECTATOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bSwitchTeamsOnNextRoundReset`.
-    pub fn switch_teams_on_next_round_reset(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn switch_teams_on_next_round_reset(&self) -> bool {
+        crate::schema::expect_access(self.try_switch_teams_on_next_round_reset(), "CCSPlayerController::m_bSwitchTeamsOnNextRoundReset")
+    }
+
+    pub fn try_switch_teams_on_next_round_reset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SWITCH_TEAMS_ON_NEXT_ROUND_RESET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_switch_teams_on_next_round_reset(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_switch_teams_on_next_round_reset(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_switch_teams_on_next_round_reset(value), "CCSPlayerController::m_bSwitchTeamsOnNextRoundReset");
+    }
+
+    pub fn try_set_switch_teams_on_next_round_reset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SWITCH_TEAMS_ON_NEXT_ROUND_RESET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bRemoveAllItemsOnNextRoundReset`.
-    pub fn remove_all_items_on_next_round_reset(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn remove_all_items_on_next_round_reset(&self) -> bool {
+        crate::schema::expect_access(self.try_remove_all_items_on_next_round_reset(), "CCSPlayerController::m_bRemoveAllItemsOnNextRoundReset")
+    }
+
+    pub fn try_remove_all_items_on_next_round_reset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REMOVE_ALL_ITEMS_ON_NEXT_ROUND_RESET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_remove_all_items_on_next_round_reset(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_remove_all_items_on_next_round_reset(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_remove_all_items_on_next_round_reset(value), "CCSPlayerController::m_bRemoveAllItemsOnNextRoundReset");
+    }
+
+    pub fn try_set_remove_all_items_on_next_round_reset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REMOVE_ALL_ITEMS_ON_NEXT_ROUND_RESET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_flLastJoinTeamTime`.
-    pub fn last_join_team_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_join_team_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_join_team_time(), "CCSPlayerController::m_flLastJoinTeamTime")
+    }
+
+    pub fn try_last_join_team_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_JOIN_TEAM_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_join_team_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_join_team_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_join_team_time(value), "CCSPlayerController::m_flLastJoinTeamTime");
+    }
+
+    pub fn try_set_last_join_team_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_JOIN_TEAM_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_szClan`.
-    pub fn clan(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn clan(&self) -> String {
+        crate::schema::expect_access(self.try_clan(), "CCSPlayerController::m_szClan")
+    }
+
+    pub fn try_clan(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CLAN;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_clan(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_clan(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_clan(value), "CCSPlayerController::m_szClan");
+    }
+
+    pub fn try_set_clan(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CLAN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CCSPlayerController::m_iCoachingTeam`.
-    pub fn coaching_team(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn coaching_team(&self) -> i32 {
+        crate::schema::expect_access(self.try_coaching_team(), "CCSPlayerController::m_iCoachingTeam")
+    }
+
+    pub fn try_coaching_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COACHING_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_coaching_team(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_coaching_team(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_coaching_team(value), "CCSPlayerController::m_iCoachingTeam");
+    }
+
+    pub fn try_set_coaching_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COACHING_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_nPlayerDominated`.
-    pub fn player_dominated(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn player_dominated(&self) -> u64 {
+        crate::schema::expect_access(self.try_player_dominated(), "CCSPlayerController::m_nPlayerDominated")
+    }
+
+    pub fn try_player_dominated(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_PLAYER_DOMINATED;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_player_dominated(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_dominated(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_player_dominated(value), "CCSPlayerController::m_nPlayerDominated");
+    }
+
+    pub fn try_set_player_dominated(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_PLAYER_DOMINATED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_nPlayerDominatingMe`.
-    pub fn player_dominating_me(&self) -> Result<u64, crate::ApiError> {
+    #[track_caller]
+    pub fn player_dominating_me(&self) -> u64 {
+        crate::schema::expect_access(self.try_player_dominating_me(), "CCSPlayerController::m_nPlayerDominatingMe")
+    }
+
+    pub fn try_player_dominating_me(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_PLAYER_DOMINATING_ME;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_player_dominating_me(&self, value: u64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_dominating_me(&self, value: u64) {
+        crate::schema::expect_access(self.try_set_player_dominating_me(value), "CCSPlayerController::m_nPlayerDominatingMe");
+    }
+
+    pub fn try_set_player_dominating_me(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_PLAYER_DOMINATING_ME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_iCompetitiveRanking`.
-    pub fn competitive_ranking(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn competitive_ranking(&self) -> i32 {
+        crate::schema::expect_access(self.try_competitive_ranking(), "CCSPlayerController::m_iCompetitiveRanking")
+    }
+
+    pub fn try_competitive_ranking(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_competitive_ranking(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_competitive_ranking(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_competitive_ranking(value), "CCSPlayerController::m_iCompetitiveRanking");
+    }
+
+    pub fn try_set_competitive_ranking(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iCompetitiveWins`.
-    pub fn competitive_wins(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn competitive_wins(&self) -> i32 {
+        crate::schema::expect_access(self.try_competitive_wins(), "CCSPlayerController::m_iCompetitiveWins")
+    }
+
+    pub fn try_competitive_wins(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COMPETITIVE_WINS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_competitive_wins(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_competitive_wins(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_competitive_wins(value), "CCSPlayerController::m_iCompetitiveWins");
+    }
+
+    pub fn try_set_competitive_wins(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COMPETITIVE_WINS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iCompetitiveRankType`.
-    pub fn competitive_rank_type(&self) -> Result<i8, crate::ApiError> {
+    #[track_caller]
+    pub fn competitive_rank_type(&self) -> i8 {
+        crate::schema::expect_access(self.try_competitive_rank_type(), "CCSPlayerController::m_iCompetitiveRankType")
+    }
+
+    pub fn try_competitive_rank_type(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANK_TYPE;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_competitive_rank_type(&self, value: i8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_competitive_rank_type(&self, value: i8) {
+        crate::schema::expect_access(self.try_set_competitive_rank_type(value), "CCSPlayerController::m_iCompetitiveRankType");
+    }
+
+    pub fn try_set_competitive_rank_type(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANK_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_iCompetitiveRankingPredicted_Win`.
-    pub fn competitive_ranking_predicted_win(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn competitive_ranking_predicted_win(&self) -> i32 {
+        crate::schema::expect_access(self.try_competitive_ranking_predicted_win(), "CCSPlayerController::m_iCompetitiveRankingPredicted_Win")
+    }
+
+    pub fn try_competitive_ranking_predicted_win(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING_PREDICTED_WIN;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_competitive_ranking_predicted_win(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_competitive_ranking_predicted_win(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_competitive_ranking_predicted_win(value), "CCSPlayerController::m_iCompetitiveRankingPredicted_Win");
+    }
+
+    pub fn try_set_competitive_ranking_predicted_win(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING_PREDICTED_WIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iCompetitiveRankingPredicted_Loss`.
-    pub fn competitive_ranking_predicted_loss(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn competitive_ranking_predicted_loss(&self) -> i32 {
+        crate::schema::expect_access(self.try_competitive_ranking_predicted_loss(), "CCSPlayerController::m_iCompetitiveRankingPredicted_Loss")
+    }
+
+    pub fn try_competitive_ranking_predicted_loss(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING_PREDICTED_LOSS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_competitive_ranking_predicted_loss(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_competitive_ranking_predicted_loss(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_competitive_ranking_predicted_loss(value), "CCSPlayerController::m_iCompetitiveRankingPredicted_Loss");
+    }
+
+    pub fn try_set_competitive_ranking_predicted_loss(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING_PREDICTED_LOSS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iCompetitiveRankingPredicted_Tie`.
-    pub fn competitive_ranking_predicted_tie(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn competitive_ranking_predicted_tie(&self) -> i32 {
+        crate::schema::expect_access(self.try_competitive_ranking_predicted_tie(), "CCSPlayerController::m_iCompetitiveRankingPredicted_Tie")
+    }
+
+    pub fn try_competitive_ranking_predicted_tie(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING_PREDICTED_TIE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_competitive_ranking_predicted_tie(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_competitive_ranking_predicted_tie(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_competitive_ranking_predicted_tie(value), "CCSPlayerController::m_iCompetitiveRankingPredicted_Tie");
+    }
+
+    pub fn try_set_competitive_ranking_predicted_tie(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COMPETITIVE_RANKING_PREDICTED_TIE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_nEndMatchNextMapVote`.
-    pub fn end_match_next_map_vote(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn end_match_next_map_vote(&self) -> i32 {
+        crate::schema::expect_access(self.try_end_match_next_map_vote(), "CCSPlayerController::m_nEndMatchNextMapVote")
+    }
+
+    pub fn try_end_match_next_map_vote(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_END_MATCH_NEXT_MAP_VOTE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_end_match_next_map_vote(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_match_next_map_vote(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_end_match_next_map_vote(value), "CCSPlayerController::m_nEndMatchNextMapVote");
+    }
+
+    pub fn try_set_end_match_next_map_vote(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_END_MATCH_NEXT_MAP_VOTE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_unActiveQuestId`.
-    pub fn active_quest_id(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn active_quest_id(&self) -> u16 {
+        crate::schema::expect_access(self.try_active_quest_id(), "CCSPlayerController::m_unActiveQuestId")
+    }
+
+    pub fn try_active_quest_id(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_ACTIVE_QUEST_ID;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_active_quest_id(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active_quest_id(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_active_quest_id(value), "CCSPlayerController::m_unActiveQuestId");
+    }
+
+    pub fn try_set_active_quest_id(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_ACTIVE_QUEST_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_rtActiveMissionPeriod`.
-    pub fn rt_active_mission_period(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn rt_active_mission_period(&self) -> u32 {
+        crate::schema::expect_access(self.try_rt_active_mission_period(), "CCSPlayerController::m_rtActiveMissionPeriod")
+    }
+
+    pub fn try_rt_active_mission_period(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::RT_ACTIVE_MISSION_PERIOD;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_rt_active_mission_period(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rt_active_mission_period(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_rt_active_mission_period(value), "CCSPlayerController::m_rtActiveMissionPeriod");
+    }
+
+    pub fn try_set_rt_active_mission_period(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::RT_ACTIVE_MISSION_PERIOD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_unPlayerTvControlFlags`.
-    pub fn player_tv_control_flags(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn player_tv_control_flags(&self) -> u32 {
+        crate::schema::expect_access(self.try_player_tv_control_flags(), "CCSPlayerController::m_unPlayerTvControlFlags")
+    }
+
+    pub fn try_player_tv_control_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_PLAYER_TV_CONTROL_FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_player_tv_control_flags(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_tv_control_flags(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_player_tv_control_flags(value), "CCSPlayerController::m_unPlayerTvControlFlags");
+    }
+
+    pub fn try_set_player_tv_control_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_PLAYER_TV_CONTROL_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_iDraftIndex`.
-    pub fn draft_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn draft_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_draft_index(), "CCSPlayerController::m_iDraftIndex")
+    }
+
+    pub fn try_draft_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DRAFT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_draft_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_draft_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_draft_index(value), "CCSPlayerController::m_iDraftIndex");
+    }
+
+    pub fn try_set_draft_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DRAFT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_msQueuedModeDisconnectionTimestamp`.
-    pub fn ms_queued_mode_disconnection_timestamp(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn ms_queued_mode_disconnection_timestamp(&self) -> u32 {
+        crate::schema::expect_access(self.try_ms_queued_mode_disconnection_timestamp(), "CCSPlayerController::m_msQueuedModeDisconnectionTimestamp")
+    }
+
+    pub fn try_ms_queued_mode_disconnection_timestamp(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::MS_QUEUED_MODE_DISCONNECTION_TIMESTAMP;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ms_queued_mode_disconnection_timestamp(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ms_queued_mode_disconnection_timestamp(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_ms_queued_mode_disconnection_timestamp(value), "CCSPlayerController::m_msQueuedModeDisconnectionTimestamp");
+    }
+
+    pub fn try_set_ms_queued_mode_disconnection_timestamp(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::MS_QUEUED_MODE_DISCONNECTION_TIMESTAMP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_uiAbandonRecordedReason`.
-    pub fn abandon_recorded_reason(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn abandon_recorded_reason(&self) -> u32 {
+        crate::schema::expect_access(self.try_abandon_recorded_reason(), "CCSPlayerController::m_uiAbandonRecordedReason")
+    }
+
+    pub fn try_abandon_recorded_reason(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UI_ABANDON_RECORDED_REASON;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_abandon_recorded_reason(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_abandon_recorded_reason(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_abandon_recorded_reason(value), "CCSPlayerController::m_uiAbandonRecordedReason");
+    }
+
+    pub fn try_set_abandon_recorded_reason(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UI_ABANDON_RECORDED_REASON;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_eNetworkDisconnectionReason`.
-    pub fn network_disconnection_reason(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn network_disconnection_reason(&self) -> u32 {
+        crate::schema::expect_access(self.try_network_disconnection_reason(), "CCSPlayerController::m_eNetworkDisconnectionReason")
+    }
+
+    pub fn try_network_disconnection_reason(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::E_NETWORK_DISCONNECTION_REASON;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_network_disconnection_reason(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_network_disconnection_reason(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_network_disconnection_reason(value), "CCSPlayerController::m_eNetworkDisconnectionReason");
+    }
+
+    pub fn try_set_network_disconnection_reason(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::E_NETWORK_DISCONNECTION_REASON;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_bCannotBeKicked`.
-    pub fn cannot_be_kicked(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn cannot_be_kicked(&self) -> bool {
+        crate::schema::expect_access(self.try_cannot_be_kicked(), "CCSPlayerController::m_bCannotBeKicked")
+    }
+
+    pub fn try_cannot_be_kicked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CANNOT_BE_KICKED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_cannot_be_kicked(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cannot_be_kicked(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_cannot_be_kicked(value), "CCSPlayerController::m_bCannotBeKicked");
+    }
+
+    pub fn try_set_cannot_be_kicked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CANNOT_BE_KICKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bEverFullyConnected`.
-    pub fn ever_fully_connected(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ever_fully_connected(&self) -> bool {
+        crate::schema::expect_access(self.try_ever_fully_connected(), "CCSPlayerController::m_bEverFullyConnected")
+    }
+
+    pub fn try_ever_fully_connected(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EVER_FULLY_CONNECTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ever_fully_connected(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ever_fully_connected(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ever_fully_connected(value), "CCSPlayerController::m_bEverFullyConnected");
+    }
+
+    pub fn try_set_ever_fully_connected(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EVER_FULLY_CONNECTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bAbandonAllowsSurrender`.
-    pub fn abandon_allows_surrender(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn abandon_allows_surrender(&self) -> bool {
+        crate::schema::expect_access(self.try_abandon_allows_surrender(), "CCSPlayerController::m_bAbandonAllowsSurrender")
+    }
+
+    pub fn try_abandon_allows_surrender(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ABANDON_ALLOWS_SURRENDER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_abandon_allows_surrender(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_abandon_allows_surrender(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_abandon_allows_surrender(value), "CCSPlayerController::m_bAbandonAllowsSurrender");
+    }
+
+    pub fn try_set_abandon_allows_surrender(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ABANDON_ALLOWS_SURRENDER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bAbandonOffersInstantSurrender`.
-    pub fn abandon_offers_instant_surrender(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn abandon_offers_instant_surrender(&self) -> bool {
+        crate::schema::expect_access(self.try_abandon_offers_instant_surrender(), "CCSPlayerController::m_bAbandonOffersInstantSurrender")
+    }
+
+    pub fn try_abandon_offers_instant_surrender(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ABANDON_OFFERS_INSTANT_SURRENDER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_abandon_offers_instant_surrender(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_abandon_offers_instant_surrender(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_abandon_offers_instant_surrender(value), "CCSPlayerController::m_bAbandonOffersInstantSurrender");
+    }
+
+    pub fn try_set_abandon_offers_instant_surrender(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ABANDON_OFFERS_INSTANT_SURRENDER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bDisconnection1MinWarningPrinted`.
-    pub fn disconnection1_min_warning_printed(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disconnection1_min_warning_printed(&self) -> bool {
+        crate::schema::expect_access(self.try_disconnection1_min_warning_printed(), "CCSPlayerController::m_bDisconnection1MinWarningPrinted")
+    }
+
+    pub fn try_disconnection1_min_warning_printed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISCONNECTION1_MIN_WARNING_PRINTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disconnection1_min_warning_printed(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disconnection1_min_warning_printed(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disconnection1_min_warning_printed(value), "CCSPlayerController::m_bDisconnection1MinWarningPrinted");
+    }
+
+    pub fn try_set_disconnection1_min_warning_printed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISCONNECTION1_MIN_WARNING_PRINTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bScoreReported`.
-    pub fn score_reported(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn score_reported(&self) -> bool {
+        crate::schema::expect_access(self.try_score_reported(), "CCSPlayerController::m_bScoreReported")
+    }
+
+    pub fn try_score_reported(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SCORE_REPORTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_score_reported(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_score_reported(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_score_reported(value), "CCSPlayerController::m_bScoreReported");
+    }
+
+    pub fn try_set_score_reported(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SCORE_REPORTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_nDisconnectionTick`.
-    pub fn disconnection_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn disconnection_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_disconnection_tick(), "CCSPlayerController::m_nDisconnectionTick")
+    }
+
+    pub fn try_disconnection_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DISCONNECTION_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_disconnection_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disconnection_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_disconnection_tick(value), "CCSPlayerController::m_nDisconnectionTick");
+    }
+
+    pub fn try_set_disconnection_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DISCONNECTION_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bControllingBot`.
-    pub fn controlling_bot(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn controlling_bot(&self) -> bool {
+        crate::schema::expect_access(self.try_controlling_bot(), "CCSPlayerController::m_bControllingBot")
+    }
+
+    pub fn try_controlling_bot(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONTROLLING_BOT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_controlling_bot(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_controlling_bot(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_controlling_bot(value), "CCSPlayerController::m_bControllingBot");
+    }
+
+    pub fn try_set_controlling_bot(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONTROLLING_BOT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bHasControlledBotThisRound`.
-    pub fn has_controlled_bot_this_round(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_controlled_bot_this_round(&self) -> bool {
+        crate::schema::expect_access(self.try_has_controlled_bot_this_round(), "CCSPlayerController::m_bHasControlledBotThisRound")
+    }
+
+    pub fn try_has_controlled_bot_this_round(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_CONTROLLED_BOT_THIS_ROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_controlled_bot_this_round(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_controlled_bot_this_round(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_controlled_bot_this_round(value), "CCSPlayerController::m_bHasControlledBotThisRound");
+    }
+
+    pub fn try_set_has_controlled_bot_this_round(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_CONTROLLED_BOT_THIS_ROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bHasBeenControlledByPlayerThisRound`.
-    pub fn has_been_controlled_by_player_this_round(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_been_controlled_by_player_this_round(&self) -> bool {
+        crate::schema::expect_access(self.try_has_been_controlled_by_player_this_round(), "CCSPlayerController::m_bHasBeenControlledByPlayerThisRound")
+    }
+
+    pub fn try_has_been_controlled_by_player_this_round(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_BEEN_CONTROLLED_BY_PLAYER_THIS_ROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_been_controlled_by_player_this_round(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_been_controlled_by_player_this_round(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_been_controlled_by_player_this_round(value), "CCSPlayerController::m_bHasBeenControlledByPlayerThisRound");
+    }
+
+    pub fn try_set_has_been_controlled_by_player_this_round(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_BEEN_CONTROLLED_BY_PLAYER_THIS_ROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_nBotsControlledThisRound`.
-    pub fn bots_controlled_this_round(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn bots_controlled_this_round(&self) -> i32 {
+        crate::schema::expect_access(self.try_bots_controlled_this_round(), "CCSPlayerController::m_nBotsControlledThisRound")
+    }
+
+    pub fn try_bots_controlled_this_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOTS_CONTROLLED_THIS_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_bots_controlled_this_round(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bots_controlled_this_round(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_bots_controlled_this_round(value), "CCSPlayerController::m_nBotsControlledThisRound");
+    }
+
+    pub fn try_set_bots_controlled_this_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOTS_CONTROLLED_THIS_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bCanControlObservedBot`.
-    pub fn can_control_observed_bot(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn can_control_observed_bot(&self) -> bool {
+        crate::schema::expect_access(self.try_can_control_observed_bot(), "CCSPlayerController::m_bCanControlObservedBot")
+    }
+
+    pub fn try_can_control_observed_bot(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_CONTROL_OBSERVED_BOT;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_can_control_observed_bot(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_can_control_observed_bot(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_can_control_observed_bot(value), "CCSPlayerController::m_bCanControlObservedBot");
+    }
+
+    pub fn try_set_can_control_observed_bot(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_CONTROL_OBSERVED_BOT;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -575,9 +1045,14 @@ impl CCSPlayerController {
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_player_pawn(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_pawn(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_player_pawn(value), "CCSPlayerController::m_hPlayerPawn");
+    }
+
+    pub fn try_set_player_pawn(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER_PAWN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_hObserverPawn`.
@@ -586,128 +1061,243 @@ impl CCSPlayerController {
         super::CCSObserverPawn::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_observer_pawn(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_observer_pawn(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_observer_pawn(value), "CCSPlayerController::m_hObserverPawn");
+    }
+
+    pub fn try_set_observer_pawn(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OBSERVER_PAWN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_DesiredObserverMode`.
-    pub fn desired_observer_mode(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_observer_mode(&self) -> i32 {
+        crate::schema::expect_access(self.try_desired_observer_mode(), "CCSPlayerController::m_DesiredObserverMode")
+    }
+
+    pub fn try_desired_observer_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DESIRED_OBSERVER_MODE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_desired_observer_mode(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_observer_mode(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_desired_observer_mode(value), "CCSPlayerController::m_DesiredObserverMode");
+    }
+
+    pub fn try_set_desired_observer_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DESIRED_OBSERVER_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_hDesiredObserverTarget`.
-    pub fn desired_observer_target(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_observer_target(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
+        crate::schema::expect_access(self.try_desired_observer_target(), "CCSPlayerController::m_hDesiredObserverTarget")
+    }
+
+    pub fn try_desired_observer_target(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_DESIRED_OBSERVER_TARGET;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_desired_observer_target(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_observer_target(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
+        crate::schema::expect_access(self.try_set_desired_observer_target(value), "CCSPlayerController::m_hDesiredObserverTarget");
+    }
+
+    pub fn try_set_desired_observer_target(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_DESIRED_OBSERVER_TARGET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_bPawnIsAlive`.
-    pub fn pawn_is_alive(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_is_alive(&self) -> bool {
+        crate::schema::expect_access(self.try_pawn_is_alive(), "CCSPlayerController::m_bPawnIsAlive")
+    }
+
+    pub fn try_pawn_is_alive(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PAWN_IS_ALIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_pawn_is_alive(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_is_alive(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_pawn_is_alive(value), "CCSPlayerController::m_bPawnIsAlive");
+    }
+
+    pub fn try_set_pawn_is_alive(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PAWN_IS_ALIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iPawnHealth`.
-    pub fn pawn_health(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_health(&self) -> u32 {
+        crate::schema::expect_access(self.try_pawn_health(), "CCSPlayerController::m_iPawnHealth")
+    }
+
+    pub fn try_pawn_health(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_PAWN_HEALTH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pawn_health(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_health(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_pawn_health(value), "CCSPlayerController::m_iPawnHealth");
+    }
+
+    pub fn try_set_pawn_health(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PAWN_HEALTH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_iPawnArmor`.
-    pub fn pawn_armor(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_armor(&self) -> i32 {
+        crate::schema::expect_access(self.try_pawn_armor(), "CCSPlayerController::m_iPawnArmor")
+    }
+
+    pub fn try_pawn_armor(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PAWN_ARMOR;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_pawn_armor(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_armor(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pawn_armor(value), "CCSPlayerController::m_iPawnArmor");
+    }
+
+    pub fn try_set_pawn_armor(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PAWN_ARMOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bPawnHasDefuser`.
-    pub fn pawn_has_defuser(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_has_defuser(&self) -> bool {
+        crate::schema::expect_access(self.try_pawn_has_defuser(), "CCSPlayerController::m_bPawnHasDefuser")
+    }
+
+    pub fn try_pawn_has_defuser(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PAWN_HAS_DEFUSER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_pawn_has_defuser(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_has_defuser(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_pawn_has_defuser(value), "CCSPlayerController::m_bPawnHasDefuser");
+    }
+
+    pub fn try_set_pawn_has_defuser(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PAWN_HAS_DEFUSER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bPawnHasHelmet`.
-    pub fn pawn_has_helmet(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_has_helmet(&self) -> bool {
+        crate::schema::expect_access(self.try_pawn_has_helmet(), "CCSPlayerController::m_bPawnHasHelmet")
+    }
+
+    pub fn try_pawn_has_helmet(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PAWN_HAS_HELMET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_pawn_has_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_has_helmet(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_pawn_has_helmet(value), "CCSPlayerController::m_bPawnHasHelmet");
+    }
+
+    pub fn try_set_pawn_has_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PAWN_HAS_HELMET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_nPawnCharacterDefIndex`.
-    pub fn pawn_character_def_index(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_character_def_index(&self) -> u16 {
+        crate::schema::expect_access(self.try_pawn_character_def_index(), "CCSPlayerController::m_nPawnCharacterDefIndex")
+    }
+
+    pub fn try_pawn_character_def_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_PAWN_CHARACTER_DEF_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pawn_character_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_character_def_index(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_pawn_character_def_index(value), "CCSPlayerController::m_nPawnCharacterDefIndex");
+    }
+
+    pub fn try_set_pawn_character_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_PAWN_CHARACTER_DEF_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_iPawnLifetimeStart`.
-    pub fn pawn_lifetime_start(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_lifetime_start(&self) -> i32 {
+        crate::schema::expect_access(self.try_pawn_lifetime_start(), "CCSPlayerController::m_iPawnLifetimeStart")
+    }
+
+    pub fn try_pawn_lifetime_start(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PAWN_LIFETIME_START;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_pawn_lifetime_start(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_lifetime_start(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pawn_lifetime_start(value), "CCSPlayerController::m_iPawnLifetimeStart");
+    }
+
+    pub fn try_set_pawn_lifetime_start(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PAWN_LIFETIME_START;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iPawnLifetimeEnd`.
-    pub fn pawn_lifetime_end(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_lifetime_end(&self) -> i32 {
+        crate::schema::expect_access(self.try_pawn_lifetime_end(), "CCSPlayerController::m_iPawnLifetimeEnd")
+    }
+
+    pub fn try_pawn_lifetime_end(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PAWN_LIFETIME_END;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_pawn_lifetime_end(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_lifetime_end(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pawn_lifetime_end(value), "CCSPlayerController::m_iPawnLifetimeEnd");
+    }
+
+    pub fn try_set_pawn_lifetime_end(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PAWN_LIFETIME_END;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iPawnBotDifficulty`.
-    pub fn pawn_bot_difficulty(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn pawn_bot_difficulty(&self) -> i32 {
+        crate::schema::expect_access(self.try_pawn_bot_difficulty(), "CCSPlayerController::m_iPawnBotDifficulty")
+    }
+
+    pub fn try_pawn_bot_difficulty(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PAWN_BOT_DIFFICULTY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_pawn_bot_difficulty(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn_bot_difficulty(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pawn_bot_difficulty(value), "CCSPlayerController::m_iPawnBotDifficulty");
+    }
+
+    pub fn try_set_pawn_bot_difficulty(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PAWN_BOT_DIFFICULTY;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -718,40 +1308,75 @@ impl CCSPlayerController {
         super::CCSPlayerController::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_original_controller_of_current_pawn(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_original_controller_of_current_pawn(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_original_controller_of_current_pawn(value), "CCSPlayerController::m_hOriginalControllerOfCurrentPawn");
+    }
+
+    pub fn try_set_original_controller_of_current_pawn(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ORIGINAL_CONTROLLER_OF_CURRENT_PAWN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iScore`.
-    pub fn score(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn score(&self) -> i32 {
+        crate::schema::expect_access(self.try_score(), "CCSPlayerController::m_iScore")
+    }
+
+    pub fn try_score(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SCORE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_score(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_score(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_score(value), "CCSPlayerController::m_iScore");
+    }
+
+    pub fn try_set_score(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SCORE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iRoundScore`.
-    pub fn round_score(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn round_score(&self) -> i32 {
+        crate::schema::expect_access(self.try_round_score(), "CCSPlayerController::m_iRoundScore")
+    }
+
+    pub fn try_round_score(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_SCORE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_round_score(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_round_score(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_round_score(value), "CCSPlayerController::m_iRoundScore");
+    }
+
+    pub fn try_set_round_score(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_SCORE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iRoundsWon`.
-    pub fn rounds_won(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn rounds_won(&self) -> i32 {
+        crate::schema::expect_access(self.try_rounds_won(), "CCSPlayerController::m_iRoundsWon")
+    }
+
+    pub fn try_rounds_won(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUNDS_WON;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_rounds_won(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rounds_won(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_rounds_won(value), "CCSPlayerController::m_iRoundsWon");
+    }
+
+    pub fn try_set_rounds_won(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUNDS_WON;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -763,100 +1388,190 @@ impl CCSPlayerController {
     }
 
     /// `CCSPlayerController::m_nFirstKill`.
-    pub fn first_kill(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn first_kill(&self) -> u8 {
+        crate::schema::expect_access(self.try_first_kill(), "CCSPlayerController::m_nFirstKill")
+    }
+
+    pub fn try_first_kill(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_FIRST_KILL;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_first_kill(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_first_kill(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_first_kill(value), "CCSPlayerController::m_nFirstKill");
+    }
+
+    pub fn try_set_first_kill(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_FIRST_KILL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_nKillCount`.
-    pub fn kill_count(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn kill_count(&self) -> u8 {
+        crate::schema::expect_access(self.try_kill_count(), "CCSPlayerController::m_nKillCount")
+    }
+
+    pub fn try_kill_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_KILL_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_kill_count(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_kill_count(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_kill_count(value), "CCSPlayerController::m_nKillCount");
+    }
+
+    pub fn try_set_kill_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_KILL_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_bMvpNoMusic`.
-    pub fn mvp_no_music(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn mvp_no_music(&self) -> bool {
+        crate::schema::expect_access(self.try_mvp_no_music(), "CCSPlayerController::m_bMvpNoMusic")
+    }
+
+    pub fn try_mvp_no_music(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MVP_NO_MUSIC;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_mvp_no_music(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mvp_no_music(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_mvp_no_music(value), "CCSPlayerController::m_bMvpNoMusic");
+    }
+
+    pub fn try_set_mvp_no_music(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MVP_NO_MUSIC;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_eMvpReason`.
-    pub fn mvp_reason(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn mvp_reason(&self) -> i32 {
+        crate::schema::expect_access(self.try_mvp_reason(), "CCSPlayerController::m_eMvpReason")
+    }
+
+    pub fn try_mvp_reason(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::E_MVP_REASON;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_mvp_reason(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mvp_reason(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_mvp_reason(value), "CCSPlayerController::m_eMvpReason");
+    }
+
+    pub fn try_set_mvp_reason(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::E_MVP_REASON;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iMusicKitID`.
-    pub fn music_kit_id(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn music_kit_id(&self) -> i32 {
+        crate::schema::expect_access(self.try_music_kit_id(), "CCSPlayerController::m_iMusicKitID")
+    }
+
+    pub fn try_music_kit_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MUSIC_KIT_ID;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_music_kit_id(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_music_kit_id(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_music_kit_id(value), "CCSPlayerController::m_iMusicKitID");
+    }
+
+    pub fn try_set_music_kit_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MUSIC_KIT_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iMusicKitMVPs`.
-    pub fn music_kit_mv_ps(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn music_kit_mv_ps(&self) -> i32 {
+        crate::schema::expect_access(self.try_music_kit_mv_ps(), "CCSPlayerController::m_iMusicKitMVPs")
+    }
+
+    pub fn try_music_kit_mv_ps(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MUSIC_KIT_MV_PS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_music_kit_mv_ps(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_music_kit_mv_ps(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_music_kit_mv_ps(value), "CCSPlayerController::m_iMusicKitMVPs");
+    }
+
+    pub fn try_set_music_kit_mv_ps(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MUSIC_KIT_MV_PS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iMVPs`.
-    pub fn mv_ps(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn mv_ps(&self) -> i32 {
+        crate::schema::expect_access(self.try_mv_ps(), "CCSPlayerController::m_iMVPs")
+    }
+
+    pub fn try_mv_ps(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MV_PS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_mv_ps(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_mv_ps(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_mv_ps(value), "CCSPlayerController::m_iMVPs");
+    }
+
+    pub fn try_set_mv_ps(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MV_PS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_nUpdateCounter`.
-    pub fn update_counter(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn update_counter(&self) -> i32 {
+        crate::schema::expect_access(self.try_update_counter(), "CCSPlayerController::m_nUpdateCounter")
+    }
+
+    pub fn try_update_counter(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_UPDATE_COUNTER;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_update_counter(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_update_counter(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_update_counter(value), "CCSPlayerController::m_nUpdateCounter");
+    }
+
+    pub fn try_set_update_counter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_UPDATE_COUNTER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_flSmoothedPing`.
-    pub fn smoothed_ping(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn smoothed_ping(&self) -> f32 {
+        crate::schema::expect_access(self.try_smoothed_ping(), "CCSPlayerController::m_flSmoothedPing")
+    }
+
+    pub fn try_smoothed_ping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SMOOTHED_PING;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_smoothed_ping(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_smoothed_ping(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_smoothed_ping(value), "CCSPlayerController::m_flSmoothedPing");
+    }
+
+    pub fn try_set_smoothed_ping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SMOOTHED_PING;
         self.object().set_float(field.class, field.field, value, true)
     }
@@ -868,133 +1583,253 @@ impl CCSPlayerController {
     }
 
     /// `CCSPlayerController::m_bShowHints`.
-    pub fn show_hints(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn show_hints(&self) -> bool {
+        crate::schema::expect_access(self.try_show_hints(), "CCSPlayerController::m_bShowHints")
+    }
+
+    pub fn try_show_hints(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOW_HINTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_show_hints(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_show_hints(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_show_hints(value), "CCSPlayerController::m_bShowHints");
+    }
+
+    pub fn try_set_show_hints(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOW_HINTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_iNextTimeCheck`.
-    pub fn next_time_check(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_time_check(&self) -> i32 {
+        crate::schema::expect_access(self.try_next_time_check(), "CCSPlayerController::m_iNextTimeCheck")
+    }
+
+    pub fn try_next_time_check(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NEXT_TIME_CHECK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_next_time_check(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_time_check(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_next_time_check(value), "CCSPlayerController::m_iNextTimeCheck");
+    }
+
+    pub fn try_set_next_time_check(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NEXT_TIME_CHECK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bJustDidTeamKill`.
-    pub fn just_did_team_kill(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn just_did_team_kill(&self) -> bool {
+        crate::schema::expect_access(self.try_just_did_team_kill(), "CCSPlayerController::m_bJustDidTeamKill")
+    }
+
+    pub fn try_just_did_team_kill(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_JUST_DID_TEAM_KILL;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_just_did_team_kill(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_just_did_team_kill(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_just_did_team_kill(value), "CCSPlayerController::m_bJustDidTeamKill");
+    }
+
+    pub fn try_set_just_did_team_kill(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_JUST_DID_TEAM_KILL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bPunishForTeamKill`.
-    pub fn punish_for_team_kill(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn punish_for_team_kill(&self) -> bool {
+        crate::schema::expect_access(self.try_punish_for_team_kill(), "CCSPlayerController::m_bPunishForTeamKill")
+    }
+
+    pub fn try_punish_for_team_kill(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PUNISH_FOR_TEAM_KILL;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_punish_for_team_kill(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_punish_for_team_kill(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_punish_for_team_kill(value), "CCSPlayerController::m_bPunishForTeamKill");
+    }
+
+    pub fn try_set_punish_for_team_kill(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PUNISH_FOR_TEAM_KILL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bGaveTeamDamageWarning`.
-    pub fn gave_team_damage_warning(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn gave_team_damage_warning(&self) -> bool {
+        crate::schema::expect_access(self.try_gave_team_damage_warning(), "CCSPlayerController::m_bGaveTeamDamageWarning")
+    }
+
+    pub fn try_gave_team_damage_warning(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GAVE_TEAM_DAMAGE_WARNING;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_gave_team_damage_warning(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_gave_team_damage_warning(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_gave_team_damage_warning(value), "CCSPlayerController::m_bGaveTeamDamageWarning");
+    }
+
+    pub fn try_set_gave_team_damage_warning(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GAVE_TEAM_DAMAGE_WARNING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_bGaveTeamDamageWarningThisRound`.
-    pub fn gave_team_damage_warning_this_round(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn gave_team_damage_warning_this_round(&self) -> bool {
+        crate::schema::expect_access(self.try_gave_team_damage_warning_this_round(), "CCSPlayerController::m_bGaveTeamDamageWarningThisRound")
+    }
+
+    pub fn try_gave_team_damage_warning_this_round(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GAVE_TEAM_DAMAGE_WARNING_THIS_ROUND;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_gave_team_damage_warning_this_round(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_gave_team_damage_warning_this_round(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_gave_team_damage_warning_this_round(value), "CCSPlayerController::m_bGaveTeamDamageWarningThisRound");
+    }
+
+    pub fn try_set_gave_team_damage_warning_this_round(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GAVE_TEAM_DAMAGE_WARNING_THIS_ROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_dblLastReceivedPacketPlatFloatTime`.
-    pub fn dbl_last_received_packet_plat_float_time(&self) -> Result<f64, crate::ApiError> {
+    #[track_caller]
+    pub fn dbl_last_received_packet_plat_float_time(&self) -> f64 {
+        crate::schema::expect_access(self.try_dbl_last_received_packet_plat_float_time(), "CCSPlayerController::m_dblLastReceivedPacketPlatFloatTime")
+    }
+
+    pub fn try_dbl_last_received_packet_plat_float_time(&self) -> Result<f64, crate::ApiError> {
         let field = &fields::DBL_LAST_RECEIVED_PACKET_PLAT_FLOAT_TIME;
         <f64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_dbl_last_received_packet_plat_float_time(&self, value: f64) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dbl_last_received_packet_plat_float_time(&self, value: f64) {
+        crate::schema::expect_access(self.try_set_dbl_last_received_packet_plat_float_time(value), "CCSPlayerController::m_dblLastReceivedPacketPlatFloatTime");
+    }
+
+    pub fn try_set_dbl_last_received_packet_plat_float_time(&self, value: f64) -> Result<(), crate::ApiError> {
         let field = &fields::DBL_LAST_RECEIVED_PACKET_PLAT_FLOAT_TIME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_LastTeamDamageWarningTime`.
-    pub fn last_team_damage_warning_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_team_damage_warning_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_team_damage_warning_time(), "CCSPlayerController::m_LastTeamDamageWarningTime")
+    }
+
+    pub fn try_last_team_damage_warning_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_TEAM_DAMAGE_WARNING_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_team_damage_warning_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_team_damage_warning_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_team_damage_warning_time(value), "CCSPlayerController::m_LastTeamDamageWarningTime");
+    }
+
+    pub fn try_set_last_team_damage_warning_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_TEAM_DAMAGE_WARNING_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_LastTimePlayerWasDisconnectedForPawnsRemove`.
-    pub fn last_time_player_was_disconnected_for_pawns_remove(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_time_player_was_disconnected_for_pawns_remove(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_time_player_was_disconnected_for_pawns_remove(), "CCSPlayerController::m_LastTimePlayerWasDisconnectedForPawnsRemove")
+    }
+
+    pub fn try_last_time_player_was_disconnected_for_pawns_remove(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_TIME_PLAYER_WAS_DISCONNECTED_FOR_PAWNS_REMOVE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_time_player_was_disconnected_for_pawns_remove(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_time_player_was_disconnected_for_pawns_remove(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_time_player_was_disconnected_for_pawns_remove(value), "CCSPlayerController::m_LastTimePlayerWasDisconnectedForPawnsRemove");
+    }
+
+    pub fn try_set_last_time_player_was_disconnected_for_pawns_remove(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_TIME_PLAYER_WAS_DISCONNECTED_FOR_PAWNS_REMOVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerController::m_nSuspiciousHitCount`.
-    pub fn suspicious_hit_count(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn suspicious_hit_count(&self) -> u32 {
+        crate::schema::expect_access(self.try_suspicious_hit_count(), "CCSPlayerController::m_nSuspiciousHitCount")
+    }
+
+    pub fn try_suspicious_hit_count(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_SUSPICIOUS_HIT_COUNT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_suspicious_hit_count(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_suspicious_hit_count(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_suspicious_hit_count(value), "CCSPlayerController::m_nSuspiciousHitCount");
+    }
+
+    pub fn try_set_suspicious_hit_count(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SUSPICIOUS_HIT_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_nNonSuspiciousHitStreak`.
-    pub fn non_suspicious_hit_streak(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn non_suspicious_hit_streak(&self) -> u32 {
+        crate::schema::expect_access(self.try_non_suspicious_hit_streak(), "CCSPlayerController::m_nNonSuspiciousHitStreak")
+    }
+
+    pub fn try_non_suspicious_hit_streak(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_NON_SUSPICIOUS_HIT_STREAK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_non_suspicious_hit_streak(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_non_suspicious_hit_streak(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_non_suspicious_hit_streak(value), "CCSPlayerController::m_nNonSuspiciousHitStreak");
+    }
+
+    pub fn try_set_non_suspicious_hit_streak(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NON_SUSPICIOUS_HIT_STREAK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerController::m_bFireBulletsSeedSynchronized`.
-    pub fn fire_bullets_seed_synchronized(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fire_bullets_seed_synchronized(&self) -> bool {
+        crate::schema::expect_access(self.try_fire_bullets_seed_synchronized(), "CCSPlayerController::m_bFireBulletsSeedSynchronized")
+    }
+
+    pub fn try_fire_bullets_seed_synchronized(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRE_BULLETS_SEED_SYNCHRONIZED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fire_bullets_seed_synchronized(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fire_bullets_seed_synchronized(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fire_bullets_seed_synchronized(value), "CCSPlayerController::m_bFireBulletsSeedSynchronized");
+    }
+
+    pub fn try_set_fire_bullets_seed_synchronized(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRE_BULLETS_SEED_SYNCHRONIZED;
         self.object().set_bool(field.class, field.field, value, true)
     }

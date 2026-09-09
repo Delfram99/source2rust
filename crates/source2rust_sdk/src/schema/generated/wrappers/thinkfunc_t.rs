@@ -24,34 +24,64 @@ impl thinkfunc_t {
     }
 
     /// `thinkfunc_t::m_nContext`.
-    pub fn context(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
+    #[track_caller]
+    pub fn context(&self) -> crate::schema::StringToken {
+        crate::schema::expect_access(self.try_context(), "thinkfunc_t::m_nContext")
+    }
+
+    pub fn try_context(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::N_CONTEXT;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_context(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_context(&self, value: crate::schema::StringToken) {
+        crate::schema::expect_access(self.try_set_context(value), "thinkfunc_t::m_nContext");
+    }
+
+    pub fn try_set_context(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::N_CONTEXT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `thinkfunc_t::m_nNextThinkTick`.
-    pub fn next_think_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_think_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_next_think_tick(), "thinkfunc_t::m_nNextThinkTick")
+    }
+
+    pub fn try_next_think_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_THINK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_next_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_think_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_next_think_tick(value), "thinkfunc_t::m_nNextThinkTick");
+    }
+
+    pub fn try_set_next_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_THINK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `thinkfunc_t::m_nLastThinkTick`.
-    pub fn last_think_tick(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_think_tick(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_think_tick(), "thinkfunc_t::m_nLastThinkTick")
+    }
+
+    pub fn try_last_think_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_THINK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_think_tick(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_think_tick(value), "thinkfunc_t::m_nLastThinkTick");
+    }
+
+    pub fn try_set_last_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_THINK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }

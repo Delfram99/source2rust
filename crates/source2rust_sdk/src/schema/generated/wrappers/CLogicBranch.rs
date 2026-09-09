@@ -29,12 +29,22 @@ impl CLogicBranch {
     }
 
     /// `CLogicBranch::m_bInValue`.
-    pub fn in_value(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn in_value(&self) -> bool {
+        crate::schema::expect_access(self.try_in_value(), "CLogicBranch::m_bInValue")
+    }
+
+    pub fn try_in_value(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_VALUE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_in_value(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_value(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_value(value), "CLogicBranch::m_bInValue");
+    }
+
+    pub fn try_set_in_value(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_VALUE;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -30,12 +30,22 @@ impl CDecalGroupVData {
     }
 
     /// `CDecalGroupVData::m_flTotalProbability`.
-    pub fn total_probability(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn total_probability(&self) -> f32 {
+        crate::schema::expect_access(self.try_total_probability(), "CDecalGroupVData::m_flTotalProbability")
+    }
+
+    pub fn try_total_probability(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTAL_PROBABILITY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_total_probability(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_total_probability(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_total_probability(value), "CDecalGroupVData::m_flTotalProbability");
+    }
+
+    pub fn try_set_total_probability(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTAL_PROBABILITY;
         self.object().set_float(field.class, field.field, value, true)
     }

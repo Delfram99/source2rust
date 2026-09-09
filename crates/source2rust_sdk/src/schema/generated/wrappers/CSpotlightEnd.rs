@@ -29,45 +29,85 @@ impl CSpotlightEnd {
     }
 
     /// `CSpotlightEnd::m_flLightScale`.
-    pub fn light_scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn light_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_light_scale(), "CSpotlightEnd::m_flLightScale")
+    }
+
+    pub fn try_light_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIGHT_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_light_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_light_scale(value), "CSpotlightEnd::m_flLightScale");
+    }
+
+    pub fn try_set_light_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIGHT_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSpotlightEnd::m_Radius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CSpotlightEnd::m_Radius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CSpotlightEnd::m_Radius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSpotlightEnd::m_vSpotlightDir`.
-    pub fn spotlight_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn spotlight_dir(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_spotlight_dir(), "CSpotlightEnd::m_vSpotlightDir")
+    }
+
+    pub fn try_spotlight_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_DIR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_spotlight_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spotlight_dir(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_spotlight_dir(value), "CSpotlightEnd::m_vSpotlightDir");
+    }
+
+    pub fn try_set_spotlight_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CSpotlightEnd::m_vSpotlightOrg`.
-    pub fn spotlight_org(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn spotlight_org(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_spotlight_org(), "CSpotlightEnd::m_vSpotlightOrg")
+    }
+
+    pub fn try_spotlight_org(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_ORG;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_spotlight_org(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spotlight_org(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_spotlight_org(value), "CSpotlightEnd::m_vSpotlightOrg");
+    }
+
+    pub fn try_set_spotlight_org(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_ORG;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

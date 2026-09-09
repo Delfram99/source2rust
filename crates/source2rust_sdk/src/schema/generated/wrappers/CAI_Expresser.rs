@@ -24,111 +24,211 @@ impl CAI_Expresser {
     }
 
     /// `CAI_Expresser::m_flStopTalkTime`.
-    pub fn stop_talk_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn stop_talk_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_stop_talk_time(), "CAI_Expresser::m_flStopTalkTime")
+    }
+
+    pub fn try_stop_talk_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_stop_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stop_talk_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stop_talk_time(value), "CAI_Expresser::m_flStopTalkTime");
+    }
+
+    pub fn try_set_stop_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_flStopTalkTimeWithoutDelay`.
-    pub fn stop_talk_time_without_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn stop_talk_time_without_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_stop_talk_time_without_delay(), "CAI_Expresser::m_flStopTalkTimeWithoutDelay")
+    }
+
+    pub fn try_stop_talk_time_without_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME_WITHOUT_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_stop_talk_time_without_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_stop_talk_time_without_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stop_talk_time_without_delay(value), "CAI_Expresser::m_flStopTalkTimeWithoutDelay");
+    }
+
+    pub fn try_set_stop_talk_time_without_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME_WITHOUT_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_flQueuedSpeechTime`.
-    pub fn queued_speech_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn queued_speech_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_queued_speech_time(), "CAI_Expresser::m_flQueuedSpeechTime")
+    }
+
+    pub fn try_queued_speech_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_QUEUED_SPEECH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_queued_speech_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_queued_speech_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_queued_speech_time(value), "CAI_Expresser::m_flQueuedSpeechTime");
+    }
+
+    pub fn try_set_queued_speech_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_QUEUED_SPEECH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_flBlockedTalkTime`.
-    pub fn blocked_talk_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn blocked_talk_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_blocked_talk_time(), "CAI_Expresser::m_flBlockedTalkTime")
+    }
+
+    pub fn try_blocked_talk_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCKED_TALK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_blocked_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blocked_talk_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_blocked_talk_time(value), "CAI_Expresser::m_flBlockedTalkTime");
+    }
+
+    pub fn try_set_blocked_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCKED_TALK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_voicePitch`.
-    pub fn voice_pitch(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn voice_pitch(&self) -> i32 {
+        crate::schema::expect_access(self.try_voice_pitch(), "CAI_Expresser::m_voicePitch")
+    }
+
+    pub fn try_voice_pitch(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VOICE_PITCH;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_voice_pitch(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_voice_pitch(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_voice_pitch(value), "CAI_Expresser::m_voicePitch");
+    }
+
+    pub fn try_set_voice_pitch(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VOICE_PITCH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_flLastTimeAcceptedSpeak`.
-    pub fn last_time_accepted_speak(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_time_accepted_speak(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_time_accepted_speak(), "CAI_Expresser::m_flLastTimeAcceptedSpeak")
+    }
+
+    pub fn try_last_time_accepted_speak(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_TIME_ACCEPTED_SPEAK;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_time_accepted_speak(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_time_accepted_speak(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_time_accepted_speak(value), "CAI_Expresser::m_flLastTimeAcceptedSpeak");
+    }
+
+    pub fn try_set_last_time_accepted_speak(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_TIME_ACCEPTED_SPEAK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_bAllowSpeakingInterrupts`.
-    pub fn allow_speaking_interrupts(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_speaking_interrupts(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_speaking_interrupts(), "CAI_Expresser::m_bAllowSpeakingInterrupts")
+    }
+
+    pub fn try_allow_speaking_interrupts(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_SPEAKING_INTERRUPTS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_speaking_interrupts(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_speaking_interrupts(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_speaking_interrupts(value), "CAI_Expresser::m_bAllowSpeakingInterrupts");
+    }
+
+    pub fn try_set_allow_speaking_interrupts(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_SPEAKING_INTERRUPTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_bConsiderSceneInvolvementAsSpeech`.
-    pub fn consider_scene_involvement_as_speech(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn consider_scene_involvement_as_speech(&self) -> bool {
+        crate::schema::expect_access(self.try_consider_scene_involvement_as_speech(), "CAI_Expresser::m_bConsiderSceneInvolvementAsSpeech")
+    }
+
+    pub fn try_consider_scene_involvement_as_speech(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONSIDER_SCENE_INVOLVEMENT_AS_SPEECH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_consider_scene_involvement_as_speech(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_consider_scene_involvement_as_speech(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_consider_scene_involvement_as_speech(value), "CAI_Expresser::m_bConsiderSceneInvolvementAsSpeech");
+    }
+
+    pub fn try_set_consider_scene_involvement_as_speech(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONSIDER_SCENE_INVOLVEMENT_AS_SPEECH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_bSceneEntityDisabled`.
-    pub fn scene_entity_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn scene_entity_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_scene_entity_disabled(), "CAI_Expresser::m_bSceneEntityDisabled")
+    }
+
+    pub fn try_scene_entity_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SCENE_ENTITY_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_scene_entity_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scene_entity_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_scene_entity_disabled(value), "CAI_Expresser::m_bSceneEntityDisabled");
+    }
+
+    pub fn try_set_scene_entity_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SCENE_ENTITY_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CAI_Expresser::m_nLastSpokenPriority`.
-    pub fn last_spoken_priority(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_spoken_priority(&self) -> i32 {
+        crate::schema::expect_access(self.try_last_spoken_priority(), "CAI_Expresser::m_nLastSpokenPriority")
+    }
+
+    pub fn try_last_spoken_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_SPOKEN_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_last_spoken_priority(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_spoken_priority(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_spoken_priority(value), "CAI_Expresser::m_nLastSpokenPriority");
+    }
+
+    pub fn try_set_last_spoken_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_SPOKEN_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }

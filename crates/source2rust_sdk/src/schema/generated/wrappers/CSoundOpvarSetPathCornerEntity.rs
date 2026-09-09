@@ -29,45 +29,85 @@ impl CSoundOpvarSetPathCornerEntity {
     }
 
     /// `CSoundOpvarSetPathCornerEntity::m_bUseParentedPath`.
-    pub fn use_parented_path(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_parented_path(&self) -> bool {
+        crate::schema::expect_access(self.try_use_parented_path(), "CSoundOpvarSetPathCornerEntity::m_bUseParentedPath")
+    }
+
+    pub fn try_use_parented_path(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PARENTED_PATH;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_parented_path(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_parented_path(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_parented_path(value), "CSoundOpvarSetPathCornerEntity::m_bUseParentedPath");
+    }
+
+    pub fn try_set_use_parented_path(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PARENTED_PATH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPathCornerEntity::m_flDistMinSqr`.
-    pub fn dist_min_sqr(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dist_min_sqr(&self) -> f32 {
+        crate::schema::expect_access(self.try_dist_min_sqr(), "CSoundOpvarSetPathCornerEntity::m_flDistMinSqr")
+    }
+
+    pub fn try_dist_min_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIST_MIN_SQR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dist_min_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dist_min_sqr(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dist_min_sqr(value), "CSoundOpvarSetPathCornerEntity::m_flDistMinSqr");
+    }
+
+    pub fn try_set_dist_min_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIST_MIN_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPathCornerEntity::m_flDistMaxSqr`.
-    pub fn dist_max_sqr(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn dist_max_sqr(&self) -> f32 {
+        crate::schema::expect_access(self.try_dist_max_sqr(), "CSoundOpvarSetPathCornerEntity::m_flDistMaxSqr")
+    }
+
+    pub fn try_dist_max_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIST_MAX_SQR;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_dist_max_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_dist_max_sqr(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_dist_max_sqr(value), "CSoundOpvarSetPathCornerEntity::m_flDistMaxSqr");
+    }
+
+    pub fn try_set_dist_max_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIST_MAX_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CSoundOpvarSetPathCornerEntity::m_iszPathCornerEntityName`.
-    pub fn path_corner_entity_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn path_corner_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_path_corner_entity_name(), "CSoundOpvarSetPathCornerEntity::m_iszPathCornerEntityName")
+    }
+
+    pub fn try_path_corner_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_CORNER_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_path_corner_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_corner_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_path_corner_entity_name(value), "CSoundOpvarSetPathCornerEntity::m_iszPathCornerEntityName");
+    }
+
+    pub fn try_set_path_corner_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_CORNER_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

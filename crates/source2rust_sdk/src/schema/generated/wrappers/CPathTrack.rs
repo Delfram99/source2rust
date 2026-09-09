@@ -34,9 +34,14 @@ impl CPathTrack {
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_pnext(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pnext(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pnext(value), "CPathTrack::m_pnext");
+    }
+
+    pub fn try_set_pnext(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PNEXT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPathTrack::m_pprevious`.
@@ -45,9 +50,14 @@ impl CPathTrack {
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_pprevious(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pprevious(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pprevious(value), "CPathTrack::m_pprevious");
+    }
+
+    pub fn try_set_pprevious(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PPREVIOUS;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPathTrack::m_paltpath`.
@@ -56,73 +66,138 @@ impl CPathTrack {
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_paltpath(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_paltpath(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_paltpath(value), "CPathTrack::m_paltpath");
+    }
+
+    pub fn try_set_paltpath(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PALTPATH;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPathTrack::m_flSpeed`.
-    pub fn speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CPathTrack::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CPathTrack::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathTrack::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CPathTrack::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CPathTrack::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathTrack::m_length`.
-    pub fn length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn length(&self) -> f32 {
+        crate::schema::expect_access(self.try_length(), "CPathTrack::m_length")
+    }
+
+    pub fn try_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_length(value), "CPathTrack::m_length");
+    }
+
+    pub fn try_set_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathTrack::m_altName`.
-    pub fn alt_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn alt_name(&self) -> String {
+        crate::schema::expect_access(self.try_alt_name(), "CPathTrack::m_altName")
+    }
+
+    pub fn try_alt_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ALT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_alt_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_alt_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_alt_name(value), "CPathTrack::m_altName");
+    }
+
+    pub fn try_set_alt_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ALT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPathTrack::m_nIterVal`.
-    pub fn iter_val(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn iter_val(&self) -> i32 {
+        crate::schema::expect_access(self.try_iter_val(), "CPathTrack::m_nIterVal")
+    }
+
+    pub fn try_iter_val(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ITER_VAL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_iter_val(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_iter_val(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_iter_val(value), "CPathTrack::m_nIterVal");
+    }
+
+    pub fn try_set_iter_val(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ITER_VAL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPathTrack::m_eOrientationType`.
-    pub fn orientation_type(&self) -> Result<crate::schema::enums::TrackOrientationType_t, crate::ApiError> {
+    #[track_caller]
+    pub fn orientation_type(&self) -> crate::schema::enums::TrackOrientationType_t {
+        crate::schema::expect_access(self.try_orientation_type(), "CPathTrack::m_eOrientationType")
+    }
+
+    pub fn try_orientation_type(&self) -> Result<crate::schema::enums::TrackOrientationType_t, crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         <crate::schema::enums::TrackOrientationType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_orientation_type(&self, value: crate::schema::enums::TrackOrientationType_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_orientation_type(&self, value: crate::schema::enums::TrackOrientationType_t) {
+        crate::schema::expect_access(self.try_set_orientation_type(value), "CPathTrack::m_eOrientationType");
+    }
+
+    pub fn try_set_orientation_type(&self, value: crate::schema::enums::TrackOrientationType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

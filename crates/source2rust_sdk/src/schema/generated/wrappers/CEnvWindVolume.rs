@@ -29,100 +29,190 @@ impl CEnvWindVolume {
     }
 
     /// `CEnvWindVolume::m_bActive`.
-    pub fn active(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn active(&self) -> bool {
+        crate::schema::expect_access(self.try_active(), "CEnvWindVolume::m_bActive")
+    }
+
+    pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_active(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_active(value), "CEnvWindVolume::m_bActive");
+    }
+
+    pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvWindVolume::m_vBoxMins`.
-    pub fn box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn box_mins(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_box_mins(), "CEnvWindVolume::m_vBoxMins")
+    }
+
+    pub fn try_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_mins(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_box_mins(value), "CEnvWindVolume::m_vBoxMins");
+    }
+
+    pub fn try_set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindVolume::m_vBoxMaxs`.
-    pub fn box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn box_maxs(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_box_maxs(), "CEnvWindVolume::m_vBoxMaxs")
+    }
+
+    pub fn try_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_box_maxs(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_box_maxs(value), "CEnvWindVolume::m_vBoxMaxs");
+    }
+
+    pub fn try_set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindVolume::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CEnvWindVolume::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CEnvWindVolume::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvWindVolume::m_nShape`.
-    pub fn shape(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn shape(&self) -> i32 {
+        crate::schema::expect_access(self.try_shape(), "CEnvWindVolume::m_nShape")
+    }
+
+    pub fn try_shape(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHAPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_shape(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shape(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_shape(value), "CEnvWindVolume::m_nShape");
+    }
+
+    pub fn try_set_shape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHAPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvWindVolume::m_fWindSpeedMultiplier`.
-    pub fn wind_speed_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_speed_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_speed_multiplier(), "CEnvWindVolume::m_fWindSpeedMultiplier")
+    }
+
+    pub fn try_wind_speed_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WIND_SPEED_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_speed_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_speed_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_speed_multiplier(value), "CEnvWindVolume::m_fWindSpeedMultiplier");
+    }
+
+    pub fn try_set_wind_speed_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WIND_SPEED_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindVolume::m_fWindTurbulenceMultiplier`.
-    pub fn wind_turbulence_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_turbulence_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_turbulence_multiplier(), "CEnvWindVolume::m_fWindTurbulenceMultiplier")
+    }
+
+    pub fn try_wind_turbulence_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WIND_TURBULENCE_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_turbulence_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_turbulence_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_turbulence_multiplier(value), "CEnvWindVolume::m_fWindTurbulenceMultiplier");
+    }
+
+    pub fn try_set_wind_turbulence_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WIND_TURBULENCE_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindVolume::m_fWindSpeedVariationMultiplier`.
-    pub fn wind_speed_variation_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_speed_variation_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_speed_variation_multiplier(), "CEnvWindVolume::m_fWindSpeedVariationMultiplier")
+    }
+
+    pub fn try_wind_speed_variation_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WIND_SPEED_VARIATION_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_speed_variation_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_speed_variation_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_speed_variation_multiplier(value), "CEnvWindVolume::m_fWindSpeedVariationMultiplier");
+    }
+
+    pub fn try_set_wind_speed_variation_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WIND_SPEED_VARIATION_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindVolume::m_fWindDirectionVariationMultiplier`.
-    pub fn wind_direction_variation_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_direction_variation_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_wind_direction_variation_multiplier(), "CEnvWindVolume::m_fWindDirectionVariationMultiplier")
+    }
+
+    pub fn try_wind_direction_variation_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WIND_DIRECTION_VARIATION_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_wind_direction_variation_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_direction_variation_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_wind_direction_variation_multiplier(value), "CEnvWindVolume::m_fWindDirectionVariationMultiplier");
+    }
+
+    pub fn try_set_wind_direction_variation_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WIND_DIRECTION_VARIATION_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }

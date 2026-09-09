@@ -29,45 +29,85 @@ impl CMarkupVolumeWithRef {
     }
 
     /// `CMarkupVolumeWithRef::m_bUseRef`.
-    pub fn use_ref(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn use_ref(&self) -> bool {
+        crate::schema::expect_access(self.try_use_ref(), "CMarkupVolumeWithRef::m_bUseRef")
+    }
+
+    pub fn try_use_ref(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_REF;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_use_ref(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_use_ref(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_use_ref(value), "CMarkupVolumeWithRef::m_bUseRef");
+    }
+
+    pub fn try_set_use_ref(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_REF;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CMarkupVolumeWithRef::m_vRefPosEntitySpace`.
-    pub fn ref_pos_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn ref_pos_entity_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_ref_pos_entity_space(), "CMarkupVolumeWithRef::m_vRefPosEntitySpace")
+    }
+
+    pub fn try_ref_pos_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_REF_POS_ENTITY_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ref_pos_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ref_pos_entity_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_ref_pos_entity_space(value), "CMarkupVolumeWithRef::m_vRefPosEntitySpace");
+    }
+
+    pub fn try_set_ref_pos_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_REF_POS_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CMarkupVolumeWithRef::m_vRefPosWorldSpace`.
-    pub fn ref_pos_world_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn ref_pos_world_space(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_ref_pos_world_space(), "CMarkupVolumeWithRef::m_vRefPosWorldSpace")
+    }
+
+    pub fn try_ref_pos_world_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_REF_POS_WORLD_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ref_pos_world_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ref_pos_world_space(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_ref_pos_world_space(value), "CMarkupVolumeWithRef::m_vRefPosWorldSpace");
+    }
+
+    pub fn try_set_ref_pos_world_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_REF_POS_WORLD_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CMarkupVolumeWithRef::m_flRefDot`.
-    pub fn ref_dot(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ref_dot(&self) -> f32 {
+        crate::schema::expect_access(self.try_ref_dot(), "CMarkupVolumeWithRef::m_flRefDot")
+    }
+
+    pub fn try_ref_dot(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REF_DOT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ref_dot(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ref_dot(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ref_dot(value), "CMarkupVolumeWithRef::m_flRefDot");
+    }
+
+    pub fn try_set_ref_dot(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REF_DOT;
         self.object().set_float(field.class, field.field, value, true)
     }

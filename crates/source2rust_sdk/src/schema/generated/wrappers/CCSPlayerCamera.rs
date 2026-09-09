@@ -34,29 +34,54 @@ impl CCSPlayerCamera {
         super::CCSPlayerPawnBase::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_pawn(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pawn(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_pawn(value), "CCSPlayerCamera::m_hPawn");
+    }
+
+    pub fn try_set_pawn(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PAWN;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerCamera::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CCSPlayerCamera::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CCSPlayerCamera::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerCamera::m_bIsControllingAngles`.
-    pub fn is_controlling_angles(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_controlling_angles(&self) -> bool {
+        crate::schema::expect_access(self.try_is_controlling_angles(), "CCSPlayerCamera::m_bIsControllingAngles")
+    }
+
+    pub fn try_is_controlling_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_CONTROLLING_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_controlling_angles(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_controlling_angles(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_controlling_angles(value), "CCSPlayerCamera::m_bIsControllingAngles");
+    }
+
+    pub fn try_set_is_controlling_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_CONTROLLING_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }

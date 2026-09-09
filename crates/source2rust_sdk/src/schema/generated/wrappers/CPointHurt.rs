@@ -29,56 +29,106 @@ impl CPointHurt {
     }
 
     /// `CPointHurt::m_nDamage`.
-    pub fn damage(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage(), "CPointHurt::m_nDamage")
+    }
+
+    pub fn try_damage(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage(value), "CPointHurt::m_nDamage");
+    }
+
+    pub fn try_set_damage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPointHurt::m_bitsDamageType`.
-    pub fn bits_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
+    #[track_caller]
+    pub fn bits_damage_type(&self) -> crate::schema::enums::DamageTypes_t {
+        crate::schema::expect_access(self.try_bits_damage_type(), "CPointHurt::m_bitsDamageType")
+    }
+
+    pub fn try_bits_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::BITS_DAMAGE_TYPE;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) {
+        crate::schema::expect_access(self.try_set_bits_damage_type(value), "CPointHurt::m_bitsDamageType");
+    }
+
+    pub fn try_set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::BITS_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CPointHurt::m_flRadius`.
-    pub fn radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_radius(), "CPointHurt::m_flRadius")
+    }
+
+    pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_radius(value), "CPointHurt::m_flRadius");
+    }
+
+    pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointHurt::m_flDelay`.
-    pub fn delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_delay(), "CPointHurt::m_flDelay")
+    }
+
+    pub fn try_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_delay(value), "CPointHurt::m_flDelay");
+    }
+
+    pub fn try_set_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPointHurt::m_strTarget`.
-    pub fn target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target(&self) -> String {
+        crate::schema::expect_access(self.try_target(), "CPointHurt::m_strTarget")
+    }
+
+    pub fn try_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target(value), "CPointHurt::m_strTarget");
+    }
+
+    pub fn try_set_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -89,9 +139,14 @@ impl CPointHurt {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_activator(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activator(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_activator(value), "CPointHurt::m_pActivator");
+    }
+
+    pub fn try_set_activator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_ACTIVATOR;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPointEntity {

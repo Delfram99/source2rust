@@ -35,9 +35,14 @@ impl CPlayer_WeaponServices {
         super::CBasePlayerWeapon::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_active_weapon(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_active_weapon(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_active_weapon(value), "CPlayer_WeaponServices::m_hActiveWeapon");
+    }
+
+    pub fn try_set_active_weapon(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ACTIVE_WEAPON;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayer_WeaponServices::m_hLastWeapon`.
@@ -46,9 +51,14 @@ impl CPlayer_WeaponServices {
         super::CBasePlayerWeapon::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_last_weapon(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_weapon(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_last_weapon(value), "CPlayer_WeaponServices::m_hLastWeapon");
+    }
+
+    pub fn try_set_last_weapon(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_WEAPON;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPlayer_WeaponServices::m_iAmmo`.
@@ -58,12 +68,22 @@ impl CPlayer_WeaponServices {
     }
 
     /// `CPlayer_WeaponServices::m_bPreventWeaponPickup`.
-    pub fn prevent_weapon_pickup(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn prevent_weapon_pickup(&self) -> bool {
+        crate::schema::expect_access(self.try_prevent_weapon_pickup(), "CPlayer_WeaponServices::m_bPreventWeaponPickup")
+    }
+
+    pub fn try_prevent_weapon_pickup(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_WEAPON_PICKUP;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_prevent_weapon_pickup(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prevent_weapon_pickup(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_prevent_weapon_pickup(value), "CPlayer_WeaponServices::m_bPreventWeaponPickup");
+    }
+
+    pub fn try_set_prevent_weapon_pickup(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_WEAPON_PICKUP;
         self.object().set_bool(field.class, field.field, value, true)
     }

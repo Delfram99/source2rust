@@ -29,12 +29,22 @@ impl FilterDamageType {
     }
 
     /// `FilterDamageType::m_iDamageType`.
-    pub fn damage_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage_type(), "FilterDamageType::m_iDamageType")
+    }
+
+    pub fn try_damage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DAMAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage_type(value), "FilterDamageType::m_iDamageType");
+    }
+
+    pub fn try_set_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DAMAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }

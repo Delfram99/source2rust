@@ -29,56 +29,106 @@ impl CFuncTimescale {
     }
 
     /// `CFuncTimescale::m_flDesiredTimescale`.
-    pub fn desired_timescale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn desired_timescale(&self) -> f32 {
+        crate::schema::expect_access(self.try_desired_timescale(), "CFuncTimescale::m_flDesiredTimescale")
+    }
+
+    pub fn try_desired_timescale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DESIRED_TIMESCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_desired_timescale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_desired_timescale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_desired_timescale(value), "CFuncTimescale::m_flDesiredTimescale");
+    }
+
+    pub fn try_set_desired_timescale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DESIRED_TIMESCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTimescale::m_flAcceleration`.
-    pub fn acceleration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn acceleration(&self) -> f32 {
+        crate::schema::expect_access(self.try_acceleration(), "CFuncTimescale::m_flAcceleration")
+    }
+
+    pub fn try_acceleration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACCELERATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_acceleration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_acceleration(value), "CFuncTimescale::m_flAcceleration");
+    }
+
+    pub fn try_set_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACCELERATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTimescale::m_flMinBlendRate`.
-    pub fn min_blend_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_blend_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_blend_rate(), "CFuncTimescale::m_flMinBlendRate")
+    }
+
+    pub fn try_min_blend_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_BLEND_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_blend_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_blend_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_blend_rate(value), "CFuncTimescale::m_flMinBlendRate");
+    }
+
+    pub fn try_set_min_blend_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_BLEND_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTimescale::m_flBlendDeltaMultiplier`.
-    pub fn blend_delta_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn blend_delta_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_blend_delta_multiplier(), "CFuncTimescale::m_flBlendDeltaMultiplier")
+    }
+
+    pub fn try_blend_delta_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLEND_DELTA_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_blend_delta_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_blend_delta_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_blend_delta_multiplier(value), "CFuncTimescale::m_flBlendDeltaMultiplier");
+    }
+
+    pub fn try_set_blend_delta_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLEND_DELTA_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncTimescale::m_isStarted`.
-    pub fn is_started(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_started(&self) -> bool {
+        crate::schema::expect_access(self.try_is_started(), "CFuncTimescale::m_isStarted")
+    }
+
+    pub fn try_is_started(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_STARTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_started(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_started(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_started(value), "CFuncTimescale::m_isStarted");
+    }
+
+    pub fn try_set_is_started(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_STARTED;
         self.object().set_bool(field.class, field.field, value, true)
     }

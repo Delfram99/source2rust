@@ -1,7 +1,11 @@
 #include "plugin.hpp"
 
 #include "core/dispatch.hpp"
+#include "natives/console.hpp"
+#include "engine/igameeventsystem.h"
+#include "networksystem/inetworkmessages.h"
 #include "core/events.hpp"
+#include "core/commands.hpp"
 #include "core/gamedata.hpp"
 #include "core/logger.hpp"
 #include "core/utils/utils.hpp"
@@ -94,9 +98,13 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
     GET_V_IFACE_CURRENT(GetEngineFactory, g_pGameResourceServiceServer, IGameResourceService, GAMERESOURCESERVICESERVER_INTERFACE_VERSION);
     GET_V_IFACE_CURRENT(GetEngineFactory, g_pSchemaSystem, ISchemaSystem, SCHEMASYSTEM_INTERFACE_VERSION);
+    GET_V_IFACE_CURRENT(GetEngineFactory, g_pEngineServer, IVEngineServer2, SOURCE2ENGINETOSERVER_INTERFACE_VERSION);
+    GET_V_IFACE_CURRENT(GetEngineFactory, g_pCVar, ICvar, CVAR_INTERFACE_VERSION);
     GET_V_IFACE_ANY(GetServerFactory, g_pSource2Server, ISource2Server, SOURCE2SERVER_INTERFACE_VERSION);
     GET_V_IFACE_ANY(GetServerFactory, g_pSource2GameClients, IServerGameClients, SOURCE2GAMECLIENTS_INTERFACE_VERSION);
     GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkServerService, INetworkServerService, NETWORKSERVERSERVICE_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkMessages, INetworkMessages, NETWORKMESSAGES_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetEngineFactory, g_pGameEventSystem, IGameEventSystem, GAMEEVENTSYSTEM_INTERFACE_VERSION);
 
     if (!g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
         return false;
@@ -110,11 +118,16 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     if (!g_Events.Initialize(error, maxlen))
         return false;
 
+    g_Commands.Initialize();
+
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
+        ShutdownConsole();
+        g_Commands.Shutdown();
         g_Events.Shutdown();
         utils::SetError(error, maxlen, "Source2Rust Rust core failed to start");
+
         return false;
     }
 
@@ -136,6 +149,8 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
     RemoveHooks();
     RemoveEntityListener();
+    ShutdownConsole();
+    g_Commands.Shutdown();
     g_Events.Shutdown();
 
     return true;
@@ -143,6 +158,9 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
+    if (simulating)
+        UpdateHtmlHudFix();
+
     S2RDispatchListeners<void (*)(bool, bool, bool)>(LISTENER_ON_GAME_FRAME, simulating, bFirstTick, bLastTick);
 
     return {KHook::Action::Ignore};
@@ -151,6 +169,7 @@ KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simu
 KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t&, ISource2WorldSession*,
                                                           const char* pszMapName)
 {
+    ResetHtmlHudFix();
     AddEntityListener();
     S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_STARTUP, pszMapName);
 

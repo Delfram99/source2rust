@@ -35,12 +35,22 @@ impl CPathMoverEntitySpawner {
     }
 
     /// `CPathMoverEntitySpawner::m_nSpawnIndex`.
-    pub fn spawn_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_spawn_index(), "CPathMoverEntitySpawner::m_nSpawnIndex")
+    }
+
+    pub fn try_spawn_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPAWN_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_spawn_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spawn_index(value), "CPathMoverEntitySpawner::m_nSpawnIndex");
+    }
+
+    pub fn try_set_spawn_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPAWN_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -51,84 +61,159 @@ impl CPathMoverEntitySpawner {
         super::CPathMover::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_path_mover(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_mover(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_path_mover(value), "CPathMoverEntitySpawner::m_hPathMover");
+    }
+
+    pub fn try_set_path_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PATH_MOVER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_flSpawnFrequencySeconds`.
-    pub fn spawn_frequency_seconds(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_frequency_seconds(&self) -> f32 {
+        crate::schema::expect_access(self.try_spawn_frequency_seconds(), "CPathMoverEntitySpawner::m_flSpawnFrequencySeconds")
+    }
+
+    pub fn try_spawn_frequency_seconds(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_SECONDS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_spawn_frequency_seconds(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_frequency_seconds(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_spawn_frequency_seconds(value), "CPathMoverEntitySpawner::m_flSpawnFrequencySeconds");
+    }
+
+    pub fn try_set_spawn_frequency_seconds(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_SECONDS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_flSpawnFrequencyDistToNearestMover`.
-    pub fn spawn_frequency_dist_to_nearest_mover(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_frequency_dist_to_nearest_mover(&self) -> f32 {
+        crate::schema::expect_access(self.try_spawn_frequency_dist_to_nearest_mover(), "CPathMoverEntitySpawner::m_flSpawnFrequencyDistToNearestMover")
+    }
+
+    pub fn try_spawn_frequency_dist_to_nearest_mover(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_DIST_TO_NEAREST_MOVER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_spawn_frequency_dist_to_nearest_mover(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_frequency_dist_to_nearest_mover(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_spawn_frequency_dist_to_nearest_mover(value), "CPathMoverEntitySpawner::m_flSpawnFrequencyDistToNearestMover");
+    }
+
+    pub fn try_set_spawn_frequency_dist_to_nearest_mover(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_DIST_TO_NEAREST_MOVER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_nMaxActive`.
-    pub fn max_active(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_active(&self) -> i32 {
+        crate::schema::expect_access(self.try_max_active(), "CPathMoverEntitySpawner::m_nMaxActive")
+    }
+
+    pub fn try_max_active(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_ACTIVE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_max_active(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_active(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_max_active(value), "CPathMoverEntitySpawner::m_nMaxActive");
+    }
+
+    pub fn try_set_max_active(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_ACTIVE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_nSpawnNum`.
-    pub fn spawn_num(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn spawn_num(&self) -> i32 {
+        crate::schema::expect_access(self.try_spawn_num(), "CPathMoverEntitySpawner::m_nSpawnNum")
+    }
+
+    pub fn try_spawn_num(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPAWN_NUM;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_spawn_num(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spawn_num(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_spawn_num(value), "CPathMoverEntitySpawner::m_nSpawnNum");
+    }
+
+    pub fn try_set_spawn_num(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPAWN_NUM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_flLastSpawnTime`.
-    pub fn last_spawn_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn last_spawn_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_last_spawn_time(), "CPathMoverEntitySpawner::m_flLastSpawnTime")
+    }
+
+    pub fn try_last_spawn_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_SPAWN_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_last_spawn_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_last_spawn_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_last_spawn_time(value), "CPathMoverEntitySpawner::m_flLastSpawnTime");
+    }
+
+    pub fn try_set_last_spawn_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_SPAWN_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "CPathMoverEntitySpawner::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "CPathMoverEntitySpawner::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_bDestroyMoverOnArrivedAtEnd`.
-    pub fn destroy_mover_on_arrived_at_end(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn destroy_mover_on_arrived_at_end(&self) -> bool {
+        crate::schema::expect_access(self.try_destroy_mover_on_arrived_at_end(), "CPathMoverEntitySpawner::m_bDestroyMoverOnArrivedAtEnd")
+    }
+
+    pub fn try_destroy_mover_on_arrived_at_end(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTROY_MOVER_ON_ARRIVED_AT_END;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_destroy_mover_on_arrived_at_end(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_destroy_mover_on_arrived_at_end(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_destroy_mover_on_arrived_at_end(value), "CPathMoverEntitySpawner::m_bDestroyMoverOnArrivedAtEnd");
+    }
+
+    pub fn try_set_destroy_mover_on_arrived_at_end(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTROY_MOVER_ON_ARRIVED_AT_END;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -152,23 +237,43 @@ impl CPathMoverEntitySpawner {
     }
 
     /// `CPathMoverEntitySpawner::m_iszPathMoverName`.
-    pub fn path_mover_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn path_mover_name(&self) -> String {
+        crate::schema::expect_access(self.try_path_mover_name(), "CPathMoverEntitySpawner::m_iszPathMoverName")
+    }
+
+    pub fn try_path_mover_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_MOVER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_path_mover_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_path_mover_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_path_mover_name(value), "CPathMoverEntitySpawner::m_iszPathMoverName");
+    }
+
+    pub fn try_set_path_mover_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_MOVER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CPathMoverEntitySpawner::m_bPrepopulateOnSpawn`.
-    pub fn prepopulate_on_spawn(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn prepopulate_on_spawn(&self) -> bool {
+        crate::schema::expect_access(self.try_prepopulate_on_spawn(), "CPathMoverEntitySpawner::m_bPrepopulateOnSpawn")
+    }
+
+    pub fn try_prepopulate_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREPOPULATE_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_prepopulate_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prepopulate_on_spawn(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_prepopulate_on_spawn(value), "CPathMoverEntitySpawner::m_bPrepopulateOnSpawn");
+    }
+
+    pub fn try_set_prepopulate_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREPOPULATE_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }

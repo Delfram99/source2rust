@@ -89,34 +89,64 @@ impl CBasePlayerPawn {
     }
 
     /// `CBasePlayerPawn::v_angle`.
-    pub fn v_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn v_angle(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_v_angle(), "CBasePlayerPawn::v_angle")
+    }
+
+    pub fn try_v_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_v_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_v_angle(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_v_angle(value), "CBasePlayerPawn::v_angle");
+    }
+
+    pub fn try_set_v_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerPawn::v_anglePrevious`.
-    pub fn v_angle_previous(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
+    #[track_caller]
+    pub fn v_angle_previous(&self) -> crate::schema::QAngle {
+        crate::schema::expect_access(self.try_v_angle_previous(), "CBasePlayerPawn::v_anglePrevious")
+    }
+
+    pub fn try_v_angle_previous(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ANGLE_PREVIOUS;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_v_angle_previous(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_v_angle_previous(&self, value: crate::schema::QAngle) {
+        crate::schema::expect_access(self.try_set_v_angle_previous(value), "CBasePlayerPawn::v_anglePrevious");
+    }
+
+    pub fn try_set_v_angle_previous(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANGLE_PREVIOUS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBasePlayerPawn::m_iHideHUD`.
-    pub fn hide_hud(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn hide_hud(&self) -> u32 {
+        crate::schema::expect_access(self.try_hide_hud(), "CBasePlayerPawn::m_iHideHUD")
+    }
+
+    pub fn try_hide_hud(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_HIDE_HUD;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hide_hud(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hide_hud(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_hide_hud(value), "CBasePlayerPawn::m_iHideHUD");
+    }
+
+    pub fn try_set_hide_hud(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HIDE_HUD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -128,45 +158,85 @@ impl CBasePlayerPawn {
     }
 
     /// `CBasePlayerPawn::m_fTimeLastHurt`.
-    pub fn time_last_hurt(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn time_last_hurt(&self) -> f32 {
+        crate::schema::expect_access(self.try_time_last_hurt(), "CBasePlayerPawn::m_fTimeLastHurt")
+    }
+
+    pub fn try_time_last_hurt(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_TIME_LAST_HURT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_time_last_hurt(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_time_last_hurt(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_time_last_hurt(value), "CBasePlayerPawn::m_fTimeLastHurt");
+    }
+
+    pub fn try_set_time_last_hurt(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_TIME_LAST_HURT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerPawn::m_flDeathTime`.
-    pub fn death_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn death_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_death_time(), "CBasePlayerPawn::m_flDeathTime")
+    }
+
+    pub fn try_death_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEATH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_death_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_death_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_death_time(value), "CBasePlayerPawn::m_flDeathTime");
+    }
+
+    pub fn try_set_death_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEATH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerPawn::m_fNextSuicideTime`.
-    pub fn next_suicide_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn next_suicide_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_next_suicide_time(), "CBasePlayerPawn::m_fNextSuicideTime")
+    }
+
+    pub fn try_next_suicide_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NEXT_SUICIDE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_next_suicide_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_next_suicide_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_next_suicide_time(value), "CBasePlayerPawn::m_fNextSuicideTime");
+    }
+
+    pub fn try_set_next_suicide_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NEXT_SUICIDE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerPawn::m_fInitHUD`.
-    pub fn init_hud(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn init_hud(&self) -> bool {
+        crate::schema::expect_access(self.try_init_hud(), "CBasePlayerPawn::m_fInitHUD")
+    }
+
+    pub fn try_init_hud(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_INIT_HUD;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_init_hud(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_init_hud(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_init_hud(value), "CBasePlayerPawn::m_fInitHUD");
+    }
+
+    pub fn try_set_init_hud(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_INIT_HUD;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -183,9 +253,14 @@ impl CBasePlayerPawn {
         super::CBasePlayerController::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_controller(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_controller(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_controller(value), "CBasePlayerPawn::m_hController");
+    }
+
+    pub fn try_set_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CONTROLLER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerPawn::m_hDefaultController`.
@@ -194,40 +269,75 @@ impl CBasePlayerPawn {
         super::CBasePlayerController::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_default_controller(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_default_controller(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_default_controller(value), "CBasePlayerPawn::m_hDefaultController");
+    }
+
+    pub fn try_set_default_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_DEFAULT_CONTROLLER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerPawn::m_fHltvReplayDelay`.
-    pub fn hltv_replay_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hltv_replay_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_hltv_replay_delay(), "CBasePlayerPawn::m_fHltvReplayDelay")
+    }
+
+    pub fn try_hltv_replay_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hltv_replay_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hltv_replay_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hltv_replay_delay(value), "CBasePlayerPawn::m_fHltvReplayDelay");
+    }
+
+    pub fn try_set_hltv_replay_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerPawn::m_fHltvReplayEnd`.
-    pub fn hltv_replay_end(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn hltv_replay_end(&self) -> f32 {
+        crate::schema::expect_access(self.try_hltv_replay_end(), "CBasePlayerPawn::m_fHltvReplayEnd")
+    }
+
+    pub fn try_hltv_replay_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_END;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_hltv_replay_end(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hltv_replay_end(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_hltv_replay_end(value), "CBasePlayerPawn::m_fHltvReplayEnd");
+    }
+
+    pub fn try_set_hltv_replay_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CBasePlayerPawn::m_iHltvReplayEntity`.
-    pub fn hltv_replay_entity(&self) -> Result<crate::schema::EntityIndex, crate::ApiError> {
+    #[track_caller]
+    pub fn hltv_replay_entity(&self) -> crate::schema::EntityIndex {
+        crate::schema::expect_access(self.try_hltv_replay_entity(), "CBasePlayerPawn::m_iHltvReplayEntity")
+    }
+
+    pub fn try_hltv_replay_entity(&self) -> Result<crate::schema::EntityIndex, crate::ApiError> {
         let field = &fields::I_HLTV_REPLAY_ENTITY;
         <crate::schema::EntityIndex as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hltv_replay_entity(&self, value: crate::schema::EntityIndex) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hltv_replay_entity(&self, value: crate::schema::EntityIndex) {
+        crate::schema::expect_access(self.try_set_hltv_replay_entity(value), "CBasePlayerPawn::m_iHltvReplayEntity");
+    }
+
+    pub fn try_set_hltv_replay_entity(&self, value: crate::schema::EntityIndex) -> Result<(), crate::ApiError> {
         let field = &fields::I_HLTV_REPLAY_ENTITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

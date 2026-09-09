@@ -29,12 +29,22 @@ impl CFuncLadder {
     }
 
     /// `CFuncLadder::m_vecLadderDir`.
-    pub fn ladder_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn ladder_dir(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_ladder_dir(), "CFuncLadder::m_vecLadderDir")
+    }
+
+    pub fn try_ladder_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LADDER_DIR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_ladder_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ladder_dir(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_ladder_dir(value), "CFuncLadder::m_vecLadderDir");
+    }
+
+    pub fn try_set_ladder_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LADDER_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -46,89 +56,169 @@ impl CFuncLadder {
     }
 
     /// `CFuncLadder::m_vecLocalTop`.
-    pub fn local_top(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn local_top(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_local_top(), "CFuncLadder::m_vecLocalTop")
+    }
+
+    pub fn try_local_top(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LOCAL_TOP;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_local_top(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_local_top(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_local_top(value), "CFuncLadder::m_vecLocalTop");
+    }
+
+    pub fn try_set_local_top(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LOCAL_TOP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncLadder::m_vecPlayerMountPositionTop`.
-    pub fn player_mount_position_top(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn player_mount_position_top(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_player_mount_position_top(), "CFuncLadder::m_vecPlayerMountPositionTop")
+    }
+
+    pub fn try_player_mount_position_top(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_TOP;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_player_mount_position_top(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_mount_position_top(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_player_mount_position_top(value), "CFuncLadder::m_vecPlayerMountPositionTop");
+    }
+
+    pub fn try_set_player_mount_position_top(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_TOP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncLadder::m_vecPlayerMountPositionBottom`.
-    pub fn player_mount_position_bottom(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn player_mount_position_bottom(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_player_mount_position_bottom(), "CFuncLadder::m_vecPlayerMountPositionBottom")
+    }
+
+    pub fn try_player_mount_position_bottom(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_BOTTOM;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_player_mount_position_bottom(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_player_mount_position_bottom(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_player_mount_position_bottom(value), "CFuncLadder::m_vecPlayerMountPositionBottom");
+    }
+
+    pub fn try_set_player_mount_position_bottom(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_BOTTOM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncLadder::m_flAutoRideSpeed`.
-    pub fn auto_ride_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_ride_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_auto_ride_speed(), "CFuncLadder::m_flAutoRideSpeed")
+    }
+
+    pub fn try_auto_ride_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AUTO_RIDE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_auto_ride_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_ride_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_auto_ride_speed(value), "CFuncLadder::m_flAutoRideSpeed");
+    }
+
+    pub fn try_set_auto_ride_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AUTO_RIDE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CFuncLadder::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CFuncLadder::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CFuncLadder::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncLadder::m_bFakeLadder`.
-    pub fn fake_ladder(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn fake_ladder(&self) -> bool {
+        crate::schema::expect_access(self.try_fake_ladder(), "CFuncLadder::m_bFakeLadder")
+    }
+
+    pub fn try_fake_ladder(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FAKE_LADDER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_fake_ladder(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fake_ladder(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_fake_ladder(value), "CFuncLadder::m_bFakeLadder");
+    }
+
+    pub fn try_set_fake_ladder(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FAKE_LADDER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncLadder::m_bHasSlack`.
-    pub fn has_slack(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn has_slack(&self) -> bool {
+        crate::schema::expect_access(self.try_has_slack(), "CFuncLadder::m_bHasSlack")
+    }
+
+    pub fn try_has_slack(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_SLACK;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_has_slack(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_has_slack(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_slack(value), "CFuncLadder::m_bHasSlack");
+    }
+
+    pub fn try_set_has_slack(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_SLACK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncLadder::m_surfacePropName`.
-    pub fn surface_prop_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn surface_prop_name(&self) -> String {
+        crate::schema::expect_access(self.try_surface_prop_name(), "CFuncLadder::m_surfacePropName")
+    }
+
+    pub fn try_surface_prop_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SURFACE_PROP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_surface_prop_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_surface_prop_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_surface_prop_name(value), "CFuncLadder::m_surfacePropName");
+    }
+
+    pub fn try_set_surface_prop_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SURFACE_PROP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

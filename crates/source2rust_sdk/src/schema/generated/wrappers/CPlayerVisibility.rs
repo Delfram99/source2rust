@@ -29,67 +29,127 @@ impl CPlayerVisibility {
     }
 
     /// `CPlayerVisibility::m_flVisibilityStrength`.
-    pub fn visibility_strength(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn visibility_strength(&self) -> f32 {
+        crate::schema::expect_access(self.try_visibility_strength(), "CPlayerVisibility::m_flVisibilityStrength")
+    }
+
+    pub fn try_visibility_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VISIBILITY_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_visibility_strength(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_visibility_strength(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_visibility_strength(value), "CPlayerVisibility::m_flVisibilityStrength");
+    }
+
+    pub fn try_set_visibility_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VISIBILITY_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlayerVisibility::m_flFogDistanceMultiplier`.
-    pub fn fog_distance_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_distance_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_distance_multiplier(), "CPlayerVisibility::m_flFogDistanceMultiplier")
+    }
+
+    pub fn try_fog_distance_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_DISTANCE_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_distance_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_distance_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_distance_multiplier(value), "CPlayerVisibility::m_flFogDistanceMultiplier");
+    }
+
+    pub fn try_set_fog_distance_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_DISTANCE_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlayerVisibility::m_flFogMaxDensityMultiplier`.
-    pub fn fog_max_density_multiplier(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fog_max_density_multiplier(&self) -> f32 {
+        crate::schema::expect_access(self.try_fog_max_density_multiplier(), "CPlayerVisibility::m_flFogMaxDensityMultiplier")
+    }
+
+    pub fn try_fog_max_density_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fog_max_density_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fog_max_density_multiplier(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fog_max_density_multiplier(value), "CPlayerVisibility::m_flFogMaxDensityMultiplier");
+    }
+
+    pub fn try_set_fog_max_density_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlayerVisibility::m_flFadeTime`.
-    pub fn fade_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn fade_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_fade_time(), "CPlayerVisibility::m_flFadeTime")
+    }
+
+    pub fn try_fade_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_fade_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_fade_time(value), "CPlayerVisibility::m_flFadeTime");
+    }
+
+    pub fn try_set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CPlayerVisibility::m_bStartDisabled`.
-    pub fn start_disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn start_disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_start_disabled(), "CPlayerVisibility::m_bStartDisabled")
+    }
+
+    pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_start_disabled(value), "CPlayerVisibility::m_bStartDisabled");
+    }
+
+    pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPlayerVisibility::m_bIsEnabled`.
-    pub fn is_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_is_enabled(), "CPlayerVisibility::m_bIsEnabled")
+    }
+
+    pub fn try_is_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_enabled(value), "CPlayerVisibility::m_bIsEnabled");
+    }
+
+    pub fn try_set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }

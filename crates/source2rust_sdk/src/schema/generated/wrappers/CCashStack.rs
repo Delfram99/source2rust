@@ -29,12 +29,22 @@ impl CCashStack {
     }
 
     /// `CCashStack::m_nCashStackValue`.
-    pub fn cash_stack_value(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cash_stack_value(&self) -> i32 {
+        crate::schema::expect_access(self.try_cash_stack_value(), "CCashStack::m_nCashStackValue")
+    }
+
+    pub fn try_cash_stack_value(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CASH_STACK_VALUE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cash_stack_value(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cash_stack_value(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cash_stack_value(value), "CCashStack::m_nCashStackValue");
+    }
+
+    pub fn try_set_cash_stack_value(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CASH_STACK_VALUE;
         self.object().set_int(field.class, field.field, value, true)
     }

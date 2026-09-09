@@ -29,45 +29,85 @@ impl CInfoDynamicShadowHint {
     }
 
     /// `CInfoDynamicShadowHint::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CInfoDynamicShadowHint::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CInfoDynamicShadowHint::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CInfoDynamicShadowHint::m_flRange`.
-    pub fn range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn range(&self) -> f32 {
+        crate::schema::expect_access(self.try_range(), "CInfoDynamicShadowHint::m_flRange")
+    }
+
+    pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_range(value), "CInfoDynamicShadowHint::m_flRange");
+    }
+
+    pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CInfoDynamicShadowHint::m_nImportance`.
-    pub fn importance(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn importance(&self) -> i32 {
+        crate::schema::expect_access(self.try_importance(), "CInfoDynamicShadowHint::m_nImportance")
+    }
+
+    pub fn try_importance(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_IMPORTANCE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_importance(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_importance(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_importance(value), "CInfoDynamicShadowHint::m_nImportance");
+    }
+
+    pub fn try_set_importance(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_IMPORTANCE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CInfoDynamicShadowHint::m_nLightChoice`.
-    pub fn light_choice(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn light_choice(&self) -> i32 {
+        crate::schema::expect_access(self.try_light_choice(), "CInfoDynamicShadowHint::m_nLightChoice")
+    }
+
+    pub fn try_light_choice(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_CHOICE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_light_choice(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light_choice(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_light_choice(value), "CInfoDynamicShadowHint::m_nLightChoice");
+    }
+
+    pub fn try_set_light_choice(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_CHOICE;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -78,9 +118,14 @@ impl CInfoDynamicShadowHint {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_light(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_light(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_light(value), "CInfoDynamicShadowHint::m_hLight");
+    }
+
+    pub fn try_set_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LIGHT;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CPointEntity {

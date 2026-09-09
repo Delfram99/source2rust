@@ -29,23 +29,43 @@ impl CLogicAchievement {
     }
 
     /// `CLogicAchievement::m_bDisabled`.
-    pub fn disabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn disabled(&self) -> bool {
+        crate::schema::expect_access(self.try_disabled(), "CLogicAchievement::m_bDisabled")
+    }
+
+    pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_disabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disabled(value), "CLogicAchievement::m_bDisabled");
+    }
+
+    pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CLogicAchievement::m_iszAchievementEventID`.
-    pub fn achievement_event_id(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn achievement_event_id(&self) -> String {
+        crate::schema::expect_access(self.try_achievement_event_id(), "CLogicAchievement::m_iszAchievementEventID")
+    }
+
+    pub fn try_achievement_event_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ACHIEVEMENT_EVENT_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_achievement_event_id(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_achievement_event_id(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_achievement_event_id(value), "CLogicAchievement::m_iszAchievementEventID");
+    }
+
+    pub fn try_set_achievement_event_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ACHIEVEMENT_EVENT_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

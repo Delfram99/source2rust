@@ -41,12 +41,22 @@ impl CBaseAnimGraph {
     }
 
     /// `CBaseAnimGraph::m_bInitiallyPopulateInterpHistory`.
-    pub fn initially_populate_interp_history(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn initially_populate_interp_history(&self) -> bool {
+        crate::schema::expect_access(self.try_initially_populate_interp_history(), "CBaseAnimGraph::m_bInitiallyPopulateInterpHistory")
+    }
+
+    pub fn try_initially_populate_interp_history(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INITIALLY_POPULATE_INTERP_HISTORY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_initially_populate_interp_history(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initially_populate_interp_history(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_initially_populate_interp_history(value), "CBaseAnimGraph::m_bInitiallyPopulateInterpHistory");
+    }
+
+    pub fn try_set_initially_populate_interp_history(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INITIALLY_POPULATE_INTERP_HISTORY;
         self.object().set_bool(field.class, field.field, value, true)
     }
@@ -64,45 +74,85 @@ impl CBaseAnimGraph {
     }
 
     /// `CBaseAnimGraph::m_bAnimGraphUpdateEnabled`.
-    pub fn anim_graph_update_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn anim_graph_update_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_anim_graph_update_enabled(), "CBaseAnimGraph::m_bAnimGraphUpdateEnabled")
+    }
+
+    pub fn try_anim_graph_update_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANIM_GRAPH_UPDATE_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_anim_graph_update_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_anim_graph_update_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_anim_graph_update_enabled(value), "CBaseAnimGraph::m_bAnimGraphUpdateEnabled");
+    }
+
+    pub fn try_set_anim_graph_update_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANIM_GRAPH_UPDATE_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraph::m_bAnimationUpdateScheduled`.
-    pub fn animation_update_scheduled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn animation_update_scheduled(&self) -> bool {
+        crate::schema::expect_access(self.try_animation_update_scheduled(), "CBaseAnimGraph::m_bAnimationUpdateScheduled")
+    }
+
+    pub fn try_animation_update_scheduled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANIMATION_UPDATE_SCHEDULED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_animation_update_scheduled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_animation_update_scheduled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_animation_update_scheduled(value), "CBaseAnimGraph::m_bAnimationUpdateScheduled");
+    }
+
+    pub fn try_set_animation_update_scheduled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANIMATION_UPDATE_SCHEDULED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraph::m_vecForce`.
-    pub fn force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn force(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_force(), "CBaseAnimGraph::m_vecForce")
+    }
+
+    pub fn try_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_force(value), "CBaseAnimGraph::m_vecForce");
+    }
+
+    pub fn try_set_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CBaseAnimGraph::m_nForceBone`.
-    pub fn force_bone(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn force_bone(&self) -> i32 {
+        crate::schema::expect_access(self.try_force_bone(), "CBaseAnimGraph::m_nForceBone")
+    }
+
+    pub fn try_force_bone(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FORCE_BONE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_force_bone(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_bone(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_force_bone(value), "CBaseAnimGraph::m_nForceBone");
+    }
+
+    pub fn try_set_force_bone(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCE_BONE;
         self.object().set_int(field.class, field.field, value, true)
     }
@@ -120,34 +170,64 @@ impl CBaseAnimGraph {
     }
 
     /// `CBaseAnimGraph::m_bRagdollEnabled`.
-    pub fn ragdoll_enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ragdoll_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_ragdoll_enabled(), "CBaseAnimGraph::m_bRagdollEnabled")
+    }
+
+    pub fn try_ragdoll_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RAGDOLL_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ragdoll_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ragdoll_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ragdoll_enabled(value), "CBaseAnimGraph::m_bRagdollEnabled");
+    }
+
+    pub fn try_set_ragdoll_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RAGDOLL_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraph::m_bRagdollClientSide`.
-    pub fn ragdoll_client_side(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn ragdoll_client_side(&self) -> bool {
+        crate::schema::expect_access(self.try_ragdoll_client_side(), "CBaseAnimGraph::m_bRagdollClientSide")
+    }
+
+    pub fn try_ragdoll_client_side(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RAGDOLL_CLIENT_SIDE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_ragdoll_client_side(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ragdoll_client_side(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ragdoll_client_side(value), "CBaseAnimGraph::m_bRagdollClientSide");
+    }
+
+    pub fn try_set_ragdoll_client_side(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RAGDOLL_CLIENT_SIDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace`.
-    pub fn x_parented_ragdoll_root_in_entity_space(&self) -> Result<crate::schema::Transform, crate::ApiError> {
+    #[track_caller]
+    pub fn x_parented_ragdoll_root_in_entity_space(&self) -> crate::schema::Transform {
+        crate::schema::expect_access(self.try_x_parented_ragdoll_root_in_entity_space(), "CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace")
+    }
+
+    pub fn try_x_parented_ragdoll_root_in_entity_space(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::X_PARENTED_RAGDOLL_ROOT_IN_ENTITY_SPACE;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_x_parented_ragdoll_root_in_entity_space(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_x_parented_ragdoll_root_in_entity_space(&self, value: crate::schema::Transform) {
+        crate::schema::expect_access(self.try_set_x_parented_ragdoll_root_in_entity_space(value), "CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace");
+    }
+
+    pub fn try_set_x_parented_ragdoll_root_in_entity_space(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::X_PARENTED_RAGDOLL_ROOT_IN_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

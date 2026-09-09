@@ -29,95 +29,180 @@ impl CEnvDecal {
     }
 
     /// `CEnvDecal::m_hDecalMaterial`.
-    pub fn decal_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+    #[track_caller]
+    pub fn decal_material(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_decal_material(), "CEnvDecal::m_hDecalMaterial")
+    }
+
+    pub fn try_decal_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_DECAL_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
     /// `CEnvDecal::m_flWidth`.
-    pub fn width(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn width(&self) -> f32 {
+        crate::schema::expect_access(self.try_width(), "CEnvDecal::m_flWidth")
+    }
+
+    pub fn try_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_width(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_width(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_width(value), "CEnvDecal::m_flWidth");
+    }
+
+    pub fn try_set_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvDecal::m_flHeight`.
-    pub fn height(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn height(&self) -> f32 {
+        crate::schema::expect_access(self.try_height(), "CEnvDecal::m_flHeight")
+    }
+
+    pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_height(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_height(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_height(value), "CEnvDecal::m_flHeight");
+    }
+
+    pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvDecal::m_flDepth`.
-    pub fn depth(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn depth(&self) -> f32 {
+        crate::schema::expect_access(self.try_depth(), "CEnvDecal::m_flDepth")
+    }
+
+    pub fn try_depth(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_depth(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_depth(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_depth(value), "CEnvDecal::m_flDepth");
+    }
+
+    pub fn try_set_depth(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvDecal::m_nRenderOrder`.
-    pub fn render_order(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn render_order(&self) -> u32 {
+        crate::schema::expect_access(self.try_render_order(), "CEnvDecal::m_nRenderOrder")
+    }
+
+    pub fn try_render_order(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_RENDER_ORDER;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_render_order(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_render_order(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_render_order(value), "CEnvDecal::m_nRenderOrder");
+    }
+
+    pub fn try_set_render_order(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_ORDER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvDecal::m_bProjectOnWorld`.
-    pub fn project_on_world(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn project_on_world(&self) -> bool {
+        crate::schema::expect_access(self.try_project_on_world(), "CEnvDecal::m_bProjectOnWorld")
+    }
+
+    pub fn try_project_on_world(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WORLD;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_project_on_world(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_project_on_world(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_project_on_world(value), "CEnvDecal::m_bProjectOnWorld");
+    }
+
+    pub fn try_set_project_on_world(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WORLD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvDecal::m_bProjectOnCharacters`.
-    pub fn project_on_characters(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn project_on_characters(&self) -> bool {
+        crate::schema::expect_access(self.try_project_on_characters(), "CEnvDecal::m_bProjectOnCharacters")
+    }
+
+    pub fn try_project_on_characters(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PROJECT_ON_CHARACTERS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_project_on_characters(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_project_on_characters(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_project_on_characters(value), "CEnvDecal::m_bProjectOnCharacters");
+    }
+
+    pub fn try_set_project_on_characters(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PROJECT_ON_CHARACTERS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvDecal::m_bProjectOnWater`.
-    pub fn project_on_water(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn project_on_water(&self) -> bool {
+        crate::schema::expect_access(self.try_project_on_water(), "CEnvDecal::m_bProjectOnWater")
+    }
+
+    pub fn try_project_on_water(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WATER;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_project_on_water(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_project_on_water(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_project_on_water(value), "CEnvDecal::m_bProjectOnWater");
+    }
+
+    pub fn try_set_project_on_water(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WATER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvDecal::m_flDepthSortBias`.
-    pub fn depth_sort_bias(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn depth_sort_bias(&self) -> f32 {
+        crate::schema::expect_access(self.try_depth_sort_bias(), "CEnvDecal::m_flDepthSortBias")
+    }
+
+    pub fn try_depth_sort_bias(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH_SORT_BIAS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_depth_sort_bias(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_depth_sort_bias(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_depth_sort_bias(value), "CEnvDecal::m_flDepthSortBias");
+    }
+
+    pub fn try_set_depth_sort_bias(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH_SORT_BIAS;
         self.object().set_float(field.class, field.field, value, true)
     }

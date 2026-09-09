@@ -29,12 +29,22 @@ impl CEnvSoundscapeProxy {
     }
 
     /// `CEnvSoundscapeProxy::m_MainSoundscapeName`.
-    pub fn main_soundscape_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn main_soundscape_name(&self) -> String {
+        crate::schema::expect_access(self.try_main_soundscape_name(), "CEnvSoundscapeProxy::m_MainSoundscapeName")
+    }
+
+    pub fn try_main_soundscape_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MAIN_SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_main_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_main_soundscape_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_main_soundscape_name(value), "CEnvSoundscapeProxy::m_MainSoundscapeName");
+    }
+
+    pub fn try_set_main_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MAIN_SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }

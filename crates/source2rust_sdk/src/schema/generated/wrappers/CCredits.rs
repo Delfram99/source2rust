@@ -35,23 +35,43 @@ impl CCredits {
     }
 
     /// `CCredits::m_bRolledOutroCredits`.
-    pub fn rolled_outro_credits(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn rolled_outro_credits(&self) -> bool {
+        crate::schema::expect_access(self.try_rolled_outro_credits(), "CCredits::m_bRolledOutroCredits")
+    }
+
+    pub fn try_rolled_outro_credits(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ROLLED_OUTRO_CREDITS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_rolled_outro_credits(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_rolled_outro_credits(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_rolled_outro_credits(value), "CCredits::m_bRolledOutroCredits");
+    }
+
+    pub fn try_set_rolled_outro_credits(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ROLLED_OUTRO_CREDITS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCredits::m_flLogoLength`.
-    pub fn logo_length(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn logo_length(&self) -> f32 {
+        crate::schema::expect_access(self.try_logo_length(), "CCredits::m_flLogoLength")
+    }
+
+    pub fn try_logo_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOGO_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_logo_length(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_logo_length(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_logo_length(value), "CCredits::m_flLogoLength");
+    }
+
+    pub fn try_set_logo_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOGO_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }

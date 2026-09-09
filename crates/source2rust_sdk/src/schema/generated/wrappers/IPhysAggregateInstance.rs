@@ -24,12 +24,22 @@ impl IPhysAggregateInstance {
     }
 
     /// `IPhysAggregateInstance::m_bIsAxisAligned`.
-    pub fn is_axis_aligned(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn is_axis_aligned(&self) -> bool {
+        crate::schema::expect_access(self.try_is_axis_aligned(), "IPhysAggregateInstance::m_bIsAxisAligned")
+    }
+
+    pub fn try_is_axis_aligned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_AXIS_ALIGNED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_is_axis_aligned(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_is_axis_aligned(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_axis_aligned(value), "IPhysAggregateInstance::m_bIsAxisAligned");
+    }
+
+    pub fn try_set_is_axis_aligned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_AXIS_ALIGNED;
         self.object().set_bool(field.class, field.field, value, true)
     }

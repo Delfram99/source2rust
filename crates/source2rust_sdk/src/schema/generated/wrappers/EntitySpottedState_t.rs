@@ -24,12 +24,22 @@ impl EntitySpottedState_t {
     }
 
     /// `EntitySpottedState_t::m_bSpotted`.
-    pub fn spotted(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn spotted(&self) -> bool {
+        crate::schema::expect_access(self.try_spotted(), "EntitySpottedState_t::m_bSpotted")
+    }
+
+    pub fn try_spotted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPOTTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_spotted(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_spotted(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_spotted(value), "EntitySpottedState_t::m_bSpotted");
+    }
+
+    pub fn try_set_spotted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPOTTED;
         self.object().set_bool(field.class, field.field, value, true)
     }

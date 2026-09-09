@@ -24,155 +24,295 @@ impl CEnvWindShared {
     }
 
     /// `CEnvWindShared::m_flStartTime`.
-    pub fn start_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_time(), "CEnvWindShared::m_flStartTime")
+    }
+
+    pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_time(value), "CEnvWindShared::m_flStartTime");
+    }
+
+    pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindShared::m_iWindSeed`.
-    pub fn wind_seed(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_seed(&self) -> u32 {
+        crate::schema::expect_access(self.try_wind_seed(), "CEnvWindShared::m_iWindSeed")
+    }
+
+    pub fn try_wind_seed(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_WIND_SEED;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_wind_seed(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_seed(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_wind_seed(value), "CEnvWindShared::m_iWindSeed");
+    }
+
+    pub fn try_set_wind_seed(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_WIND_SEED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindShared::m_iMinWind`.
-    pub fn min_wind(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn min_wind(&self) -> u16 {
+        crate::schema::expect_access(self.try_min_wind(), "CEnvWindShared::m_iMinWind")
+    }
+
+    pub fn try_min_wind(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MIN_WIND;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_min_wind(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_wind(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_min_wind(value), "CEnvWindShared::m_iMinWind");
+    }
+
+    pub fn try_set_min_wind(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MIN_WIND;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindShared::m_iMaxWind`.
-    pub fn max_wind(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn max_wind(&self) -> u16 {
+        crate::schema::expect_access(self.try_max_wind(), "CEnvWindShared::m_iMaxWind")
+    }
+
+    pub fn try_max_wind(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MAX_WIND;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_max_wind(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_wind(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_max_wind(value), "CEnvWindShared::m_iMaxWind");
+    }
+
+    pub fn try_set_max_wind(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_WIND;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindShared::m_windRadius`.
-    pub fn wind_radius(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn wind_radius(&self) -> i32 {
+        crate::schema::expect_access(self.try_wind_radius(), "CEnvWindShared::m_windRadius")
+    }
+
+    pub fn try_wind_radius(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::WIND_RADIUS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_wind_radius(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_wind_radius(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_wind_radius(value), "CEnvWindShared::m_windRadius");
+    }
+
+    pub fn try_set_wind_radius(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::WIND_RADIUS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvWindShared::m_iMinGust`.
-    pub fn min_gust(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn min_gust(&self) -> u16 {
+        crate::schema::expect_access(self.try_min_gust(), "CEnvWindShared::m_iMinGust")
+    }
+
+    pub fn try_min_gust(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MIN_GUST;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_min_gust(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_gust(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_min_gust(value), "CEnvWindShared::m_iMinGust");
+    }
+
+    pub fn try_set_min_gust(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MIN_GUST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindShared::m_iMaxGust`.
-    pub fn max_gust(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn max_gust(&self) -> u16 {
+        crate::schema::expect_access(self.try_max_gust(), "CEnvWindShared::m_iMaxGust")
+    }
+
+    pub fn try_max_gust(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MAX_GUST;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_max_gust(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_gust(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_max_gust(value), "CEnvWindShared::m_iMaxGust");
+    }
+
+    pub fn try_set_max_gust(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_GUST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindShared::m_flMinGustDelay`.
-    pub fn min_gust_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn min_gust_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_min_gust_delay(), "CEnvWindShared::m_flMinGustDelay")
+    }
+
+    pub fn try_min_gust_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_GUST_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_min_gust_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_min_gust_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_min_gust_delay(value), "CEnvWindShared::m_flMinGustDelay");
+    }
+
+    pub fn try_set_min_gust_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_GUST_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindShared::m_flMaxGustDelay`.
-    pub fn max_gust_delay(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_gust_delay(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_gust_delay(), "CEnvWindShared::m_flMaxGustDelay")
+    }
+
+    pub fn try_max_gust_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_GUST_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_gust_delay(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_gust_delay(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_gust_delay(value), "CEnvWindShared::m_flMaxGustDelay");
+    }
+
+    pub fn try_set_max_gust_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_GUST_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindShared::m_flGustDuration`.
-    pub fn gust_duration(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn gust_duration(&self) -> f32 {
+        crate::schema::expect_access(self.try_gust_duration(), "CEnvWindShared::m_flGustDuration")
+    }
+
+    pub fn try_gust_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GUST_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_gust_duration(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_gust_duration(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_gust_duration(value), "CEnvWindShared::m_flGustDuration");
+    }
+
+    pub fn try_set_gust_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GUST_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindShared::m_iGustDirChange`.
-    pub fn gust_dir_change(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn gust_dir_change(&self) -> u16 {
+        crate::schema::expect_access(self.try_gust_dir_change(), "CEnvWindShared::m_iGustDirChange")
+    }
+
+    pub fn try_gust_dir_change(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_GUST_DIR_CHANGE;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_gust_dir_change(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_gust_dir_change(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_gust_dir_change(value), "CEnvWindShared::m_iGustDirChange");
+    }
+
+    pub fn try_set_gust_dir_change(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_GUST_DIR_CHANGE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindShared::m_iInitialWindDir`.
-    pub fn initial_wind_dir(&self) -> Result<u16, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_wind_dir(&self) -> u16 {
+        crate::schema::expect_access(self.try_initial_wind_dir(), "CEnvWindShared::m_iInitialWindDir")
+    }
+
+    pub fn try_initial_wind_dir(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_INITIAL_WIND_DIR;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_initial_wind_dir(&self, value: u16) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_wind_dir(&self, value: u16) {
+        crate::schema::expect_access(self.try_set_initial_wind_dir(value), "CEnvWindShared::m_iInitialWindDir");
+    }
+
+    pub fn try_set_initial_wind_dir(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_WIND_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvWindShared::m_flInitialWindSpeed`.
-    pub fn initial_wind_speed(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn initial_wind_speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_initial_wind_speed(), "CEnvWindShared::m_flInitialWindSpeed")
+    }
+
+    pub fn try_initial_wind_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_WIND_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_initial_wind_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_initial_wind_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_initial_wind_speed(value), "CEnvWindShared::m_flInitialWindSpeed");
+    }
+
+    pub fn try_set_initial_wind_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_WIND_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvWindShared::m_location`.
-    pub fn location(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn location(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_location(), "CEnvWindShared::m_location")
+    }
+
+    pub fn try_location(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LOCATION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_location(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_location(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_location(value), "CEnvWindShared::m_location");
+    }
+
+    pub fn try_set_location(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LOCATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -195,9 +335,14 @@ impl CEnvWindShared {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_ent_owner(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ent_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_ent_owner(value), "CEnvWindShared::m_hEntOwner");
+    }
+
+    pub fn try_set_ent_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENT_OWNER;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 }
 

@@ -1,11 +1,61 @@
 use crate::schema::wrappers::{CBaseEntity, CCSPlayerPawn};
 use crate::{ApiError, CCSPlayerController};
 
-pub use source2rust_host::events::game_events::{AsEventKey, EventHook, EventKey, GameEvent, OwnedEvent, load_events_from_file};
+use source2rust_host::events::game_events as host;
+pub use source2rust_host::events::game_events::{AsEventKey, EventHook, EventKey, load_events_from_file};
 
 #[rustfmt::skip]
 mod generated;
 pub use generated::*;
+
+#[derive(Clone, Copy)]
+pub struct GameEvent<'event>(host::GameEvent<'event>);
+
+impl GameEvent<'_> {
+    pub fn fire_to_client(&self, player: &CCSPlayerController) -> Result<(), ApiError> {
+        self.0.fire_to_client(player.checked_slot()?)
+    }
+
+    pub fn set_player(&self, key: &(impl AsEventKey + ?Sized), player: Option<&CCSPlayerController>) -> Result<(), ApiError> {
+        let slot = player.map(CCSPlayerController::checked_slot).transpose()?.unwrap_or(-1);
+        self.0.set_player_slot(key, slot)
+    }
+}
+
+impl<'event> From<host::GameEvent<'event>> for GameEvent<'event> {
+    fn from(event: host::GameEvent<'event>) -> Self {
+        Self(event)
+    }
+}
+
+impl<'event> core::ops::Deref for GameEvent<'event> {
+    type Target = host::GameEvent<'event>;
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
+pub struct OwnedEvent(host::OwnedEvent);
+
+impl OwnedEvent {
+    pub fn create(name: &str, force: bool) -> Result<Self, ApiError> {
+        host::OwnedEvent::create(name, force).map(Self)
+    }
+
+    pub fn event(&self) -> GameEvent<'_> {
+        self.0.event().into()
+    }
+
+    /// Consumes the event even when the engine reports that it was blocked.
+    pub fn fire(self, dont_broadcast: bool) -> Result<bool, ApiError> {
+        self.0.fire(dont_broadcast)
+    }
+
+    pub fn cancel(self) -> Result<(), ApiError> {
+        self.0.cancel()
+    }
+}
 
 #[repr(i32)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]

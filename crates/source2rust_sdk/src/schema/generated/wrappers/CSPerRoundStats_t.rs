@@ -24,144 +24,274 @@ impl CSPerRoundStats_t {
     }
 
     /// `CSPerRoundStats_t::m_iKills`.
-    pub fn kills(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn kills(&self) -> i32 {
+        crate::schema::expect_access(self.try_kills(), "CSPerRoundStats_t::m_iKills")
+    }
+
+    pub fn try_kills(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_KILLS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_kills(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_kills(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_kills(value), "CSPerRoundStats_t::m_iKills");
+    }
+
+    pub fn try_set_kills(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_KILLS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iDeaths`.
-    pub fn deaths(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn deaths(&self) -> i32 {
+        crate::schema::expect_access(self.try_deaths(), "CSPerRoundStats_t::m_iDeaths")
+    }
+
+    pub fn try_deaths(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DEATHS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_deaths(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_deaths(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_deaths(value), "CSPerRoundStats_t::m_iDeaths");
+    }
+
+    pub fn try_set_deaths(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DEATHS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iAssists`.
-    pub fn assists(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn assists(&self) -> i32 {
+        crate::schema::expect_access(self.try_assists(), "CSPerRoundStats_t::m_iAssists")
+    }
+
+    pub fn try_assists(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ASSISTS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_assists(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_assists(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_assists(value), "CSPerRoundStats_t::m_iAssists");
+    }
+
+    pub fn try_set_assists(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ASSISTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iDamage`.
-    pub fn damage(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn damage(&self) -> i32 {
+        crate::schema::expect_access(self.try_damage(), "CSPerRoundStats_t::m_iDamage")
+    }
+
+    pub fn try_damage(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DAMAGE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_damage(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_damage(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_damage(value), "CSPerRoundStats_t::m_iDamage");
+    }
+
+    pub fn try_set_damage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DAMAGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iEquipmentValue`.
-    pub fn equipment_value(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn equipment_value(&self) -> i32 {
+        crate::schema::expect_access(self.try_equipment_value(), "CSPerRoundStats_t::m_iEquipmentValue")
+    }
+
+    pub fn try_equipment_value(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_EQUIPMENT_VALUE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_equipment_value(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_equipment_value(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_equipment_value(value), "CSPerRoundStats_t::m_iEquipmentValue");
+    }
+
+    pub fn try_set_equipment_value(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_EQUIPMENT_VALUE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iMoneySaved`.
-    pub fn money_saved(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn money_saved(&self) -> i32 {
+        crate::schema::expect_access(self.try_money_saved(), "CSPerRoundStats_t::m_iMoneySaved")
+    }
+
+    pub fn try_money_saved(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MONEY_SAVED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_money_saved(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_money_saved(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_money_saved(value), "CSPerRoundStats_t::m_iMoneySaved");
+    }
+
+    pub fn try_set_money_saved(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MONEY_SAVED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iKillReward`.
-    pub fn kill_reward(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn kill_reward(&self) -> i32 {
+        crate::schema::expect_access(self.try_kill_reward(), "CSPerRoundStats_t::m_iKillReward")
+    }
+
+    pub fn try_kill_reward(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_KILL_REWARD;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_kill_reward(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_kill_reward(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_kill_reward(value), "CSPerRoundStats_t::m_iKillReward");
+    }
+
+    pub fn try_set_kill_reward(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_KILL_REWARD;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iLiveTime`.
-    pub fn live_time(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn live_time(&self) -> i32 {
+        crate::schema::expect_access(self.try_live_time(), "CSPerRoundStats_t::m_iLiveTime")
+    }
+
+    pub fn try_live_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LIVE_TIME;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_live_time(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_live_time(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_live_time(value), "CSPerRoundStats_t::m_iLiveTime");
+    }
+
+    pub fn try_set_live_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LIVE_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iHeadShotKills`.
-    pub fn head_shot_kills(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn head_shot_kills(&self) -> i32 {
+        crate::schema::expect_access(self.try_head_shot_kills(), "CSPerRoundStats_t::m_iHeadShotKills")
+    }
+
+    pub fn try_head_shot_kills(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HEAD_SHOT_KILLS;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_head_shot_kills(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_head_shot_kills(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_head_shot_kills(value), "CSPerRoundStats_t::m_iHeadShotKills");
+    }
+
+    pub fn try_set_head_shot_kills(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HEAD_SHOT_KILLS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iObjective`.
-    pub fn objective(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn objective(&self) -> i32 {
+        crate::schema::expect_access(self.try_objective(), "CSPerRoundStats_t::m_iObjective")
+    }
+
+    pub fn try_objective(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_OBJECTIVE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_objective(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_objective(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_objective(value), "CSPerRoundStats_t::m_iObjective");
+    }
+
+    pub fn try_set_objective(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_OBJECTIVE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iCashEarned`.
-    pub fn cash_earned(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn cash_earned(&self) -> i32 {
+        crate::schema::expect_access(self.try_cash_earned(), "CSPerRoundStats_t::m_iCashEarned")
+    }
+
+    pub fn try_cash_earned(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CASH_EARNED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_cash_earned(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_cash_earned(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_cash_earned(value), "CSPerRoundStats_t::m_iCashEarned");
+    }
+
+    pub fn try_set_cash_earned(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CASH_EARNED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iUtilityDamage`.
-    pub fn utility_damage(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn utility_damage(&self) -> i32 {
+        crate::schema::expect_access(self.try_utility_damage(), "CSPerRoundStats_t::m_iUtilityDamage")
+    }
+
+    pub fn try_utility_damage(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_UTILITY_DAMAGE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_utility_damage(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_utility_damage(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_utility_damage(value), "CSPerRoundStats_t::m_iUtilityDamage");
+    }
+
+    pub fn try_set_utility_damage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_UTILITY_DAMAGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CSPerRoundStats_t::m_iEnemiesFlashed`.
-    pub fn enemies_flashed(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn enemies_flashed(&self) -> i32 {
+        crate::schema::expect_access(self.try_enemies_flashed(), "CSPerRoundStats_t::m_iEnemiesFlashed")
+    }
+
+    pub fn try_enemies_flashed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ENEMIES_FLASHED;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_enemies_flashed(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enemies_flashed(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_enemies_flashed(value), "CSPerRoundStats_t::m_iEnemiesFlashed");
+    }
+
+    pub fn try_set_enemies_flashed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ENEMIES_FLASHED;
         self.object().set_int(field.class, field.field, value, true)
     }

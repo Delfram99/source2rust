@@ -30,45 +30,85 @@ impl audioparams_t {
     }
 
     /// `audioparams_t::soundscapeIndex`.
-    pub fn soundscape_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn soundscape_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_soundscape_index(), "audioparams_t::soundscapeIndex")
+    }
+
+    pub fn try_soundscape_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_soundscape_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_soundscape_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_soundscape_index(value), "audioparams_t::soundscapeIndex");
+    }
+
+    pub fn try_set_soundscape_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `audioparams_t::localBits`.
-    pub fn local_bits(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn local_bits(&self) -> u8 {
+        crate::schema::expect_access(self.try_local_bits(), "audioparams_t::localBits")
+    }
+
+    pub fn try_local_bits(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::LOCAL_BITS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_local_bits(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_local_bits(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_local_bits(value), "audioparams_t::localBits");
+    }
+
+    pub fn try_set_local_bits(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::LOCAL_BITS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `audioparams_t::soundscapeEntityListIndex`.
-    pub fn soundscape_entity_list_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn soundscape_entity_list_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_soundscape_entity_list_index(), "audioparams_t::soundscapeEntityListIndex")
+    }
+
+    pub fn try_soundscape_entity_list_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_soundscape_entity_list_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_soundscape_entity_list_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_soundscape_entity_list_index(value), "audioparams_t::soundscapeEntityListIndex");
+    }
+
+    pub fn try_set_soundscape_entity_list_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `audioparams_t::soundEventHash`.
-    pub fn sound_event_hash(&self) -> Result<u32, crate::ApiError> {
+    #[track_caller]
+    pub fn sound_event_hash(&self) -> u32 {
+        crate::schema::expect_access(self.try_sound_event_hash(), "audioparams_t::soundEventHash")
+    }
+
+    pub fn try_sound_event_hash(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_sound_event_hash(&self, value: u32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_sound_event_hash(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_sound_event_hash(value), "audioparams_t::soundEventHash");
+    }
+
+    pub fn try_set_sound_event_hash(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

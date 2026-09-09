@@ -24,12 +24,22 @@ impl PrecipitationFilter_t {
     }
 
     /// `PrecipitationFilter_t::m_flMaxRadius`.
-    pub fn max_radius(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn max_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_max_radius(), "PrecipitationFilter_t::m_flMaxRadius")
+    }
+
+    pub fn try_max_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_max_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_max_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_max_radius(value), "PrecipitationFilter_t::m_flMaxRadius");
+    }
+
+    pub fn try_set_max_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }

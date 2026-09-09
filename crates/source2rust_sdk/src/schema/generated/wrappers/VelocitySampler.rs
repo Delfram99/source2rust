@@ -24,34 +24,64 @@ impl VelocitySampler {
     }
 
     /// `VelocitySampler::m_prevSample`.
-    pub fn prev_sample(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn prev_sample(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_prev_sample(), "VelocitySampler::m_prevSample")
+    }
+
+    pub fn try_prev_sample(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::PREV_SAMPLE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_prev_sample(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev_sample(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_prev_sample(value), "VelocitySampler::m_prevSample");
+    }
+
+    pub fn try_set_prev_sample(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::PREV_SAMPLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `VelocitySampler::m_fPrevSampleTime`.
-    pub fn prev_sample_time(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn prev_sample_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_prev_sample_time(), "VelocitySampler::m_fPrevSampleTime")
+    }
+
+    pub fn try_prev_sample_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_PREV_SAMPLE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_prev_sample_time(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_prev_sample_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_prev_sample_time(value), "VelocitySampler::m_fPrevSampleTime");
+    }
+
+    pub fn try_set_prev_sample_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_PREV_SAMPLE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `VelocitySampler::m_fIdealSampleRate`.
-    pub fn ideal_sample_rate(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn ideal_sample_rate(&self) -> f32 {
+        crate::schema::expect_access(self.try_ideal_sample_rate(), "VelocitySampler::m_fIdealSampleRate")
+    }
+
+    pub fn try_ideal_sample_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_IDEAL_SAMPLE_RATE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_ideal_sample_rate(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_ideal_sample_rate(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_ideal_sample_rate(value), "VelocitySampler::m_fIdealSampleRate");
+    }
+
+    pub fn try_set_ideal_sample_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_IDEAL_SAMPLE_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }

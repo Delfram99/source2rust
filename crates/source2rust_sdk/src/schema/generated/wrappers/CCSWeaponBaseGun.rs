@@ -29,111 +29,211 @@ impl CCSWeaponBaseGun {
     }
 
     /// `CCSWeaponBaseGun::m_zoomLevel`.
-    pub fn zoom_level(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn zoom_level(&self) -> i32 {
+        crate::schema::expect_access(self.try_zoom_level(), "CCSWeaponBaseGun::m_zoomLevel")
+    }
+
+    pub fn try_zoom_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ZOOM_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_zoom_level(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_zoom_level(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_zoom_level(value), "CCSWeaponBaseGun::m_zoomLevel");
+    }
+
+    pub fn try_set_zoom_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ZOOM_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_iBurstShotsRemaining`.
-    pub fn burst_shots_remaining(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn burst_shots_remaining(&self) -> i32 {
+        crate::schema::expect_access(self.try_burst_shots_remaining(), "CCSWeaponBaseGun::m_iBurstShotsRemaining")
+    }
+
+    pub fn try_burst_shots_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_BURST_SHOTS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_burst_shots_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_burst_shots_remaining(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_burst_shots_remaining(value), "CCSWeaponBaseGun::m_iBurstShotsRemaining");
+    }
+
+    pub fn try_set_burst_shots_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_BURST_SHOTS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_silencedModelIndex`.
-    pub fn silenced_model_index(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn silenced_model_index(&self) -> i32 {
+        crate::schema::expect_access(self.try_silenced_model_index(), "CCSWeaponBaseGun::m_silencedModelIndex")
+    }
+
+    pub fn try_silenced_model_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SILENCED_MODEL_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_silenced_model_index(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_silenced_model_index(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_silenced_model_index(value), "CCSWeaponBaseGun::m_silencedModelIndex");
+    }
+
+    pub fn try_set_silenced_model_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SILENCED_MODEL_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_inPrecache`.
-    pub fn in_precache(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn in_precache(&self) -> bool {
+        crate::schema::expect_access(self.try_in_precache(), "CCSWeaponBaseGun::m_inPrecache")
+    }
+
+    pub fn try_in_precache(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IN_PRECACHE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_in_precache(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_in_precache(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_precache(value), "CCSWeaponBaseGun::m_inPrecache");
+    }
+
+    pub fn try_set_in_precache(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IN_PRECACHE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_bNeedsBoltAction`.
-    pub fn needs_bolt_action(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn needs_bolt_action(&self) -> bool {
+        crate::schema::expect_access(self.try_needs_bolt_action(), "CCSWeaponBaseGun::m_bNeedsBoltAction")
+    }
+
+    pub fn try_needs_bolt_action(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEEDS_BOLT_ACTION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_needs_bolt_action(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_needs_bolt_action(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_needs_bolt_action(value), "CCSWeaponBaseGun::m_bNeedsBoltAction");
+    }
+
+    pub fn try_set_needs_bolt_action(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEEDS_BOLT_ACTION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_nRevolverCylinderIdx`.
-    pub fn revolver_cylinder_idx(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn revolver_cylinder_idx(&self) -> i32 {
+        crate::schema::expect_access(self.try_revolver_cylinder_idx(), "CCSWeaponBaseGun::m_nRevolverCylinderIdx")
+    }
+
+    pub fn try_revolver_cylinder_idx(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_REVOLVER_CYLINDER_IDX;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_revolver_cylinder_idx(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_revolver_cylinder_idx(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_revolver_cylinder_idx(value), "CCSWeaponBaseGun::m_nRevolverCylinderIdx");
+    }
+
+    pub fn try_set_revolver_cylinder_idx(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_REVOLVER_CYLINDER_IDX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_bSkillReloadAvailable`.
-    pub fn skill_reload_available(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn skill_reload_available(&self) -> bool {
+        crate::schema::expect_access(self.try_skill_reload_available(), "CCSWeaponBaseGun::m_bSkillReloadAvailable")
+    }
+
+    pub fn try_skill_reload_available(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_AVAILABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_skill_reload_available(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skill_reload_available(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_skill_reload_available(value), "CCSWeaponBaseGun::m_bSkillReloadAvailable");
+    }
+
+    pub fn try_set_skill_reload_available(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_AVAILABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_bSkillReloadLiftedReloadKey`.
-    pub fn skill_reload_lifted_reload_key(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn skill_reload_lifted_reload_key(&self) -> bool {
+        crate::schema::expect_access(self.try_skill_reload_lifted_reload_key(), "CCSWeaponBaseGun::m_bSkillReloadLiftedReloadKey")
+    }
+
+    pub fn try_skill_reload_lifted_reload_key(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_LIFTED_RELOAD_KEY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_skill_reload_lifted_reload_key(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skill_reload_lifted_reload_key(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_skill_reload_lifted_reload_key(value), "CCSWeaponBaseGun::m_bSkillReloadLiftedReloadKey");
+    }
+
+    pub fn try_set_skill_reload_lifted_reload_key(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_LIFTED_RELOAD_KEY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_bSkillBoltInterruptAvailable`.
-    pub fn skill_bolt_interrupt_available(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn skill_bolt_interrupt_available(&self) -> bool {
+        crate::schema::expect_access(self.try_skill_bolt_interrupt_available(), "CCSWeaponBaseGun::m_bSkillBoltInterruptAvailable")
+    }
+
+    pub fn try_skill_bolt_interrupt_available(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_INTERRUPT_AVAILABLE;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_skill_bolt_interrupt_available(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skill_bolt_interrupt_available(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_skill_bolt_interrupt_available(value), "CCSWeaponBaseGun::m_bSkillBoltInterruptAvailable");
+    }
+
+    pub fn try_set_skill_bolt_interrupt_available(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_INTERRUPT_AVAILABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseGun::m_bSkillBoltLiftedFireKey`.
-    pub fn skill_bolt_lifted_fire_key(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn skill_bolt_lifted_fire_key(&self) -> bool {
+        crate::schema::expect_access(self.try_skill_bolt_lifted_fire_key(), "CCSWeaponBaseGun::m_bSkillBoltLiftedFireKey")
+    }
+
+    pub fn try_skill_bolt_lifted_fire_key(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_LIFTED_FIRE_KEY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_skill_bolt_lifted_fire_key(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_skill_bolt_lifted_fire_key(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_skill_bolt_lifted_fire_key(value), "CCSWeaponBaseGun::m_bSkillBoltLiftedFireKey");
+    }
+
+    pub fn try_set_skill_bolt_lifted_fire_key(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_LIFTED_FIRE_KEY;
         self.object().set_bool(field.class, field.field, value, true)
     }

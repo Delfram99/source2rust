@@ -29,34 +29,64 @@ impl SpawnPoint {
     }
 
     /// `SpawnPoint::m_iPriority`.
-    pub fn priority(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn priority(&self) -> i32 {
+        crate::schema::expect_access(self.try_priority(), "SpawnPoint::m_iPriority")
+    }
+
+    pub fn try_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_priority(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_priority(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_priority(value), "SpawnPoint::m_iPriority");
+    }
+
+    pub fn try_set_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `SpawnPoint::m_bEnabled`.
-    pub fn enabled(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_enabled(), "SpawnPoint::m_bEnabled")
+    }
+
+    pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enabled(value), "SpawnPoint::m_bEnabled");
+    }
+
+    pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `SpawnPoint::m_nType`.
-    pub fn type_(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn type_(&self) -> i32 {
+        crate::schema::expect_access(self.try_type_(), "SpawnPoint::m_nType")
+    }
+
+    pub fn try_type_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_type_(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_type_(value), "SpawnPoint::m_nType");
+    }
+
+    pub fn try_set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }

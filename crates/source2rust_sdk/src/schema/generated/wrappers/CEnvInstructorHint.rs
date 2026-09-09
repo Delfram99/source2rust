@@ -29,265 +29,505 @@ impl CEnvInstructorHint {
     }
 
     /// `CEnvInstructorHint::m_iszName`.
-    pub fn name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn name(&self) -> String {
+        crate::schema::expect_access(self.try_name(), "CEnvInstructorHint::m_iszName")
+    }
+
+    pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_name(value), "CEnvInstructorHint::m_iszName");
+    }
+
+    pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_iszReplace_Key`.
-    pub fn replace_key(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn replace_key(&self) -> String {
+        crate::schema::expect_access(self.try_replace_key(), "CEnvInstructorHint::m_iszReplace_Key")
+    }
+
+    pub fn try_replace_key(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REPLACE_KEY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_replace_key(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_replace_key(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_replace_key(value), "CEnvInstructorHint::m_iszReplace_Key");
+    }
+
+    pub fn try_set_replace_key(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REPLACE_KEY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_iszHintTargetEntity`.
-    pub fn hint_target_entity(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn hint_target_entity(&self) -> String {
+        crate::schema::expect_access(self.try_hint_target_entity(), "CEnvInstructorHint::m_iszHintTargetEntity")
+    }
+
+    pub fn try_hint_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hint_target_entity(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_hint_target_entity(value), "CEnvInstructorHint::m_iszHintTargetEntity");
+    }
+
+    pub fn try_set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_iTimeout`.
-    pub fn timeout(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn timeout(&self) -> i32 {
+        crate::schema::expect_access(self.try_timeout(), "CEnvInstructorHint::m_iTimeout")
+    }
+
+    pub fn try_timeout(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_timeout(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_timeout(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_timeout(value), "CEnvInstructorHint::m_iTimeout");
+    }
+
+    pub fn try_set_timeout(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_iDisplayLimit`.
-    pub fn display_limit(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn display_limit(&self) -> i32 {
+        crate::schema::expect_access(self.try_display_limit(), "CEnvInstructorHint::m_iDisplayLimit")
+    }
+
+    pub fn try_display_limit(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DISPLAY_LIMIT;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_display_limit(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_display_limit(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_display_limit(value), "CEnvInstructorHint::m_iDisplayLimit");
+    }
+
+    pub fn try_set_display_limit(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DISPLAY_LIMIT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_iszIcon_Onscreen`.
-    pub fn icon_onscreen(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn icon_onscreen(&self) -> String {
+        crate::schema::expect_access(self.try_icon_onscreen(), "CEnvInstructorHint::m_iszIcon_Onscreen")
+    }
+
+    pub fn try_icon_onscreen(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ICON_ONSCREEN;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_icon_onscreen(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_icon_onscreen(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_icon_onscreen(value), "CEnvInstructorHint::m_iszIcon_Onscreen");
+    }
+
+    pub fn try_set_icon_onscreen(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ICON_ONSCREEN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_iszIcon_Offscreen`.
-    pub fn icon_offscreen(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn icon_offscreen(&self) -> String {
+        crate::schema::expect_access(self.try_icon_offscreen(), "CEnvInstructorHint::m_iszIcon_Offscreen")
+    }
+
+    pub fn try_icon_offscreen(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ICON_OFFSCREEN;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_icon_offscreen(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_icon_offscreen(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_icon_offscreen(value), "CEnvInstructorHint::m_iszIcon_Offscreen");
+    }
+
+    pub fn try_set_icon_offscreen(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ICON_OFFSCREEN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_iszCaption`.
-    pub fn caption(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn caption(&self) -> String {
+        crate::schema::expect_access(self.try_caption(), "CEnvInstructorHint::m_iszCaption")
+    }
+
+    pub fn try_caption(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_caption(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_caption(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_caption(value), "CEnvInstructorHint::m_iszCaption");
+    }
+
+    pub fn try_set_caption(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_iszActivatorCaption`.
-    pub fn activator_caption(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn activator_caption(&self) -> String {
+        crate::schema::expect_access(self.try_activator_caption(), "CEnvInstructorHint::m_iszActivatorCaption")
+    }
+
+    pub fn try_activator_caption(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ACTIVATOR_CAPTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_activator_caption(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_activator_caption(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_activator_caption(value), "CEnvInstructorHint::m_iszActivatorCaption");
+    }
+
+    pub fn try_set_activator_caption(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ACTIVATOR_CAPTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_Color`.
-    pub fn color(&self) -> Result<crate::schema::Color, crate::ApiError> {
+    #[track_caller]
+    pub fn color(&self) -> crate::schema::Color {
+        crate::schema::expect_access(self.try_color(), "CEnvInstructorHint::m_Color")
+    }
+
+    pub fn try_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_color(&self, value: crate::schema::Color) {
+        crate::schema::expect_access(self.try_set_color(value), "CEnvInstructorHint::m_Color");
+    }
+
+    pub fn try_set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvInstructorHint::m_fIconOffset`.
-    pub fn icon_offset(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn icon_offset(&self) -> f32 {
+        crate::schema::expect_access(self.try_icon_offset(), "CEnvInstructorHint::m_fIconOffset")
+    }
+
+    pub fn try_icon_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_ICON_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_icon_offset(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_icon_offset(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_icon_offset(value), "CEnvInstructorHint::m_fIconOffset");
+    }
+
+    pub fn try_set_icon_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_ICON_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_fRange`.
-    pub fn range(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn range(&self) -> f32 {
+        crate::schema::expect_access(self.try_range(), "CEnvInstructorHint::m_fRange")
+    }
+
+    pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_range(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_range(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_range(value), "CEnvInstructorHint::m_fRange");
+    }
+
+    pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_iPulseOption`.
-    pub fn pulse_option(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn pulse_option(&self) -> u8 {
+        crate::schema::expect_access(self.try_pulse_option(), "CEnvInstructorHint::m_iPulseOption")
+    }
+
+    pub fn try_pulse_option(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_PULSE_OPTION;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_pulse_option(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_pulse_option(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_pulse_option(value), "CEnvInstructorHint::m_iPulseOption");
+    }
+
+    pub fn try_set_pulse_option(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_PULSE_OPTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvInstructorHint::m_iAlphaOption`.
-    pub fn alpha_option(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn alpha_option(&self) -> u8 {
+        crate::schema::expect_access(self.try_alpha_option(), "CEnvInstructorHint::m_iAlphaOption")
+    }
+
+    pub fn try_alpha_option(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_ALPHA_OPTION;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_alpha_option(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_alpha_option(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_alpha_option(value), "CEnvInstructorHint::m_iAlphaOption");
+    }
+
+    pub fn try_set_alpha_option(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_ALPHA_OPTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvInstructorHint::m_iShakeOption`.
-    pub fn shake_option(&self) -> Result<u8, crate::ApiError> {
+    #[track_caller]
+    pub fn shake_option(&self) -> u8 {
+        crate::schema::expect_access(self.try_shake_option(), "CEnvInstructorHint::m_iShakeOption")
+    }
+
+    pub fn try_shake_option(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_SHAKE_OPTION;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_shake_option(&self, value: u8) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_shake_option(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_shake_option(value), "CEnvInstructorHint::m_iShakeOption");
+    }
+
+    pub fn try_set_shake_option(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_SHAKE_OPTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CEnvInstructorHint::m_bStatic`.
-    pub fn static_(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn static_(&self) -> bool {
+        crate::schema::expect_access(self.try_static_(), "CEnvInstructorHint::m_bStatic")
+    }
+
+    pub fn try_static_(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STATIC;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_static_(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_static_(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_static_(value), "CEnvInstructorHint::m_bStatic");
+    }
+
+    pub fn try_set_static_(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STATIC;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_bNoOffscreen`.
-    pub fn no_offscreen(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn no_offscreen(&self) -> bool {
+        crate::schema::expect_access(self.try_no_offscreen(), "CEnvInstructorHint::m_bNoOffscreen")
+    }
+
+    pub fn try_no_offscreen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_OFFSCREEN;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_no_offscreen(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_no_offscreen(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_no_offscreen(value), "CEnvInstructorHint::m_bNoOffscreen");
+    }
+
+    pub fn try_set_no_offscreen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_OFFSCREEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_bForceCaption`.
-    pub fn force_caption(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn force_caption(&self) -> bool {
+        crate::schema::expect_access(self.try_force_caption(), "CEnvInstructorHint::m_bForceCaption")
+    }
+
+    pub fn try_force_caption(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_CAPTION;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_force_caption(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_force_caption(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_caption(value), "CEnvInstructorHint::m_bForceCaption");
+    }
+
+    pub fn try_set_force_caption(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_CAPTION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_iInstanceType`.
-    pub fn instance_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn instance_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_instance_type(), "CEnvInstructorHint::m_iInstanceType")
+    }
+
+    pub fn try_instance_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INSTANCE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_instance_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_instance_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_instance_type(value), "CEnvInstructorHint::m_iInstanceType");
+    }
+
+    pub fn try_set_instance_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INSTANCE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_bSuppressRest`.
-    pub fn suppress_rest(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn suppress_rest(&self) -> bool {
+        crate::schema::expect_access(self.try_suppress_rest(), "CEnvInstructorHint::m_bSuppressRest")
+    }
+
+    pub fn try_suppress_rest(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SUPPRESS_REST;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_suppress_rest(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_suppress_rest(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_suppress_rest(value), "CEnvInstructorHint::m_bSuppressRest");
+    }
+
+    pub fn try_set_suppress_rest(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SUPPRESS_REST;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_iszBinding`.
-    pub fn binding(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn binding(&self) -> String {
+        crate::schema::expect_access(self.try_binding(), "CEnvInstructorHint::m_iszBinding")
+    }
+
+    pub fn try_binding(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_BINDING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_binding(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_binding(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_binding(value), "CEnvInstructorHint::m_iszBinding");
+    }
+
+    pub fn try_set_binding(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_BINDING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CEnvInstructorHint::m_bAllowNoDrawTarget`.
-    pub fn allow_no_draw_target(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn allow_no_draw_target(&self) -> bool {
+        crate::schema::expect_access(self.try_allow_no_draw_target(), "CEnvInstructorHint::m_bAllowNoDrawTarget")
+    }
+
+    pub fn try_allow_no_draw_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_NO_DRAW_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_allow_no_draw_target(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_allow_no_draw_target(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_allow_no_draw_target(value), "CEnvInstructorHint::m_bAllowNoDrawTarget");
+    }
+
+    pub fn try_set_allow_no_draw_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_NO_DRAW_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_bAutoStart`.
-    pub fn auto_start(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn auto_start(&self) -> bool {
+        crate::schema::expect_access(self.try_auto_start(), "CEnvInstructorHint::m_bAutoStart")
+    }
+
+    pub fn try_auto_start(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_START;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_auto_start(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_auto_start(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_auto_start(value), "CEnvInstructorHint::m_bAutoStart");
+    }
+
+    pub fn try_set_auto_start(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_START;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CEnvInstructorHint::m_bLocalPlayerOnly`.
-    pub fn local_player_only(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn local_player_only(&self) -> bool {
+        crate::schema::expect_access(self.try_local_player_only(), "CEnvInstructorHint::m_bLocalPlayerOnly")
+    }
+
+    pub fn try_local_player_only(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOCAL_PLAYER_ONLY;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_local_player_only(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_local_player_only(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_local_player_only(value), "CEnvInstructorHint::m_bLocalPlayerOnly");
+    }
+
+    pub fn try_set_local_player_only(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOCAL_PLAYER_ONLY;
         self.object().set_bool(field.class, field.field, value, true)
     }

@@ -29,12 +29,22 @@ impl CPhysThruster {
     }
 
     /// `CPhysThruster::m_localOrigin`.
-    pub fn local_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn local_origin(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_local_origin(), "CPhysThruster::m_localOrigin")
+    }
+
+    pub fn try_local_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LOCAL_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_local_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_local_origin(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_local_origin(value), "CPhysThruster::m_localOrigin");
+    }
+
+    pub fn try_set_local_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LOCAL_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }

@@ -29,34 +29,64 @@ impl CLogicMeasureMovement {
     }
 
     /// `CLogicMeasureMovement::m_strMeasureTarget`.
-    pub fn measure_target(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn measure_target(&self) -> String {
+        crate::schema::expect_access(self.try_measure_target(), "CLogicMeasureMovement::m_strMeasureTarget")
+    }
+
+    pub fn try_measure_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_MEASURE_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_measure_target(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_measure_target(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_measure_target(value), "CLogicMeasureMovement::m_strMeasureTarget");
+    }
+
+    pub fn try_set_measure_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_MEASURE_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicMeasureMovement::m_strMeasureReference`.
-    pub fn measure_reference(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn measure_reference(&self) -> String {
+        crate::schema::expect_access(self.try_measure_reference(), "CLogicMeasureMovement::m_strMeasureReference")
+    }
+
+    pub fn try_measure_reference(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_MEASURE_REFERENCE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_measure_reference(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_measure_reference(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_measure_reference(value), "CLogicMeasureMovement::m_strMeasureReference");
+    }
+
+    pub fn try_set_measure_reference(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_MEASURE_REFERENCE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CLogicMeasureMovement::m_strTargetReference`.
-    pub fn target_reference(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn target_reference(&self) -> String {
+        crate::schema::expect_access(self.try_target_reference(), "CLogicMeasureMovement::m_strTargetReference")
+    }
+
+    pub fn try_target_reference(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_TARGET_REFERENCE;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_target_reference(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_reference(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_target_reference(value), "CLogicMeasureMovement::m_strTargetReference");
+    }
+
+    pub fn try_set_target_reference(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_TARGET_REFERENCE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -67,9 +97,14 @@ impl CLogicMeasureMovement {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_measure_target_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_measure_target_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_measure_target_2(value), "CLogicMeasureMovement::m_hMeasureTarget");
+    }
+
+    pub fn try_set_measure_target_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MEASURE_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CLogicMeasureMovement::m_hMeasureReference`.
@@ -78,9 +113,14 @@ impl CLogicMeasureMovement {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_measure_reference_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_measure_reference_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_measure_reference_2(value), "CLogicMeasureMovement::m_hMeasureReference");
+    }
+
+    pub fn try_set_measure_reference_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MEASURE_REFERENCE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CLogicMeasureMovement::m_hTarget`.
@@ -89,9 +129,14 @@ impl CLogicMeasureMovement {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target(value), "CLogicMeasureMovement::m_hTarget");
+    }
+
+    pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CLogicMeasureMovement::m_hTargetReference`.
@@ -100,29 +145,54 @@ impl CLogicMeasureMovement {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_target_reference_2(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_target_reference_2(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_target_reference_2(value), "CLogicMeasureMovement::m_hTargetReference");
+    }
+
+    pub fn try_set_target_reference_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_REFERENCE;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CLogicMeasureMovement::m_flScale`.
-    pub fn scale(&self) -> Result<f32, crate::ApiError> {
+    #[track_caller]
+    pub fn scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_scale(), "CLogicMeasureMovement::m_flScale")
+    }
+
+    pub fn try_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    pub fn set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_scale(value), "CLogicMeasureMovement::m_flScale");
+    }
+
+    pub fn try_set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
     /// `CLogicMeasureMovement::m_nMeasureType`.
-    pub fn measure_type(&self) -> Result<i32, crate::ApiError> {
+    #[track_caller]
+    pub fn measure_type(&self) -> i32 {
+        crate::schema::expect_access(self.try_measure_type(), "CLogicMeasureMovement::m_nMeasureType")
+    }
+
+    pub fn try_measure_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MEASURE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
-    pub fn set_measure_type(&self, value: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_measure_type(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_measure_type(value), "CLogicMeasureMovement::m_nMeasureType");
+    }
+
+    pub fn try_set_measure_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MEASURE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }

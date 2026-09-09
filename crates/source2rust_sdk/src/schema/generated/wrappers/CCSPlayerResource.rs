@@ -47,23 +47,43 @@ impl CCSPlayerResource {
     }
 
     /// `CCSPlayerResource::m_bombsiteCenterA`.
-    pub fn bombsite_center_a(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn bombsite_center_a(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_bombsite_center_a(), "CCSPlayerResource::m_bombsiteCenterA")
+    }
+
+    pub fn try_bombsite_center_a(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_A;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_bombsite_center_a(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bombsite_center_a(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_bombsite_center_a(value), "CCSPlayerResource::m_bombsiteCenterA");
+    }
+
+    pub fn try_set_bombsite_center_a(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_A;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CCSPlayerResource::m_bombsiteCenterB`.
-    pub fn bombsite_center_b(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn bombsite_center_b(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_bombsite_center_b(), "CCSPlayerResource::m_bombsiteCenterB")
+    }
+
+    pub fn try_bombsite_center_b(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_B;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_bombsite_center_b(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_bombsite_center_b(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_bombsite_center_b(value), "CCSPlayerResource::m_bombsiteCenterB");
+    }
+
+    pub fn try_set_bombsite_center_b(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_B;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
@@ -87,23 +107,43 @@ impl CCSPlayerResource {
     }
 
     /// `CCSPlayerResource::m_bEndMatchNextMapAllVoted`.
-    pub fn end_match_next_map_all_voted(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn end_match_next_map_all_voted(&self) -> bool {
+        crate::schema::expect_access(self.try_end_match_next_map_all_voted(), "CCSPlayerResource::m_bEndMatchNextMapAllVoted")
+    }
+
+    pub fn try_end_match_next_map_all_voted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_END_MATCH_NEXT_MAP_ALL_VOTED;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_end_match_next_map_all_voted(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_match_next_map_all_voted(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_end_match_next_map_all_voted(value), "CCSPlayerResource::m_bEndMatchNextMapAllVoted");
+    }
+
+    pub fn try_set_end_match_next_map_all_voted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_END_MATCH_NEXT_MAP_ALL_VOTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSPlayerResource::m_foundGoalPositions`.
-    pub fn found_goal_positions(&self) -> Result<bool, crate::ApiError> {
+    #[track_caller]
+    pub fn found_goal_positions(&self) -> bool {
+        crate::schema::expect_access(self.try_found_goal_positions(), "CCSPlayerResource::m_foundGoalPositions")
+    }
+
+    pub fn try_found_goal_positions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::FOUND_GOAL_POSITIONS;
         self.object().get_bool(field.class, field.field)
     }
 
-    pub fn set_found_goal_positions(&self, value: bool) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_found_goal_positions(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_found_goal_positions(value), "CCSPlayerResource::m_foundGoalPositions");
+    }
+
+    pub fn try_set_found_goal_positions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::FOUND_GOAL_POSITIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }

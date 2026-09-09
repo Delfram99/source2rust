@@ -29,12 +29,22 @@ impl CLogicLineToEntity {
     }
 
     /// `CLogicLineToEntity::m_SourceName`.
-    pub fn source_name(&self) -> Result<String, crate::ApiError> {
+    #[track_caller]
+    pub fn source_name(&self) -> String {
+        crate::schema::expect_access(self.try_source_name(), "CLogicLineToEntity::m_SourceName")
+    }
+
+    pub fn try_source_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOURCE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    pub fn set_source_name(&self, value: &str) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_source_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_source_name(value), "CLogicLineToEntity::m_SourceName");
+    }
+
+    pub fn try_set_source_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOURCE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
@@ -45,9 +55,14 @@ impl CLogicLineToEntity {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_start_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_start_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_start_entity(value), "CLogicLineToEntity::m_StartEntity");
+    }
+
+    pub fn try_set_start_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::START_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     /// `CLogicLineToEntity::m_EndEntity`.
@@ -56,9 +71,14 @@ impl CLogicLineToEntity {
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
-    pub fn set_end_entity(&self, entity_handle: i32) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_end_entity(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_end_entity(value), "CLogicLineToEntity::m_EndEntity");
+    }
+
+    pub fn try_set_end_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::END_ENTITY;
-        self.object().set_handle(field.class, field.field, entity_handle, true)
+        self.object().set_handle(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CLogicalEntity {

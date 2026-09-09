@@ -24,23 +24,43 @@ impl Extent {
     }
 
     /// `Extent::lo`.
-    pub fn lo(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn lo(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_lo(), "Extent::lo")
+    }
+
+    pub fn try_lo(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LO;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_lo(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_lo(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_lo(value), "Extent::lo");
+    }
+
+    pub fn try_set_lo(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `Extent::hi`.
-    pub fn hi(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+    #[track_caller]
+    pub fn hi(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_hi(), "Extent::hi")
+    }
+
+    pub fn try_hi(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::HI;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    pub fn set_hi(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+    #[track_caller]
+    pub fn set_hi(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_hi(value), "Extent::hi");
+    }
+
+    pub fn try_set_hi(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::HI;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
