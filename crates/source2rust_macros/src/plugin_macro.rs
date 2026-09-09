@@ -105,10 +105,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
 
     let map_start = on_map_start.as_ref().map(|_| {
         quote! {
-            if let Err(error) = ::source2rust_sdk::register_listener!(OnServerStartup, on_map_start) {
-                ::source2rust_sdk::error!("Cannot register on_map_start: {error}");
-                return false;
-            }
+            ::source2rust_sdk::register_listener!(OnServerStartup, on_map_start);
         }
     });
 
@@ -121,10 +118,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 }
             }
 
-            if let Err(error) = ::source2rust_sdk::register_listener!(OnGameFrame, __s2r_tick) {
-                ::source2rust_sdk::error!("Cannot register on_tick: {error}");
-                return false;
-            }
+            ::source2rust_sdk::register_listener!(OnGameFrame, __s2r_tick);
         }
     });
 
@@ -176,7 +170,6 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 ::source2rust_sdk::__runtime::panic_guard::catch_or_ignore("on_unload", || {
                     #unload
                 });
-                ::source2rust_sdk::__host::clear_host();
             }
 
             const fn __s2r_metadata(value: &'static [u8]) -> *const ::core::ffi::c_char {

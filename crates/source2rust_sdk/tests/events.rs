@@ -116,6 +116,7 @@ static COMMAND: LazyLock<S2RCommandApi> = LazyLock::new(S2RCommandApi::default);
 static CONSOLE: LazyLock<S2RConsoleApi> = LazyLock::new(S2RConsoleApi::default);
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+    static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
@@ -123,6 +124,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
         b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
         b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
+        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         _ => std::ptr::null(),
     }
 }
@@ -132,7 +134,7 @@ unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 fn weapon_fire(event: WeaponFireEvent, info: GameEventInfo<'_>) -> Action {
     assert!(event.userid.is_none());
     assert!(event.userid_pawn.is_none());
-    info.event().set_string("weapon", "changed").unwrap();
+    info.event().set_string("weapon", "changed");
     assert_eq!(event.weapon, "ak47");
     SNAPSHOT.set(event.weapon);
     info.set_dont_broadcast(true);
@@ -157,27 +159,27 @@ fn typed_callbacks_copy_strings_and_created_events_are_consumed_once() {
     assert_eq!(SNAPSHOT.take(), "ak47");
     unsafe { cancel(pointer) };
 
-    register_event!(WeaponFireEvent, weapon_fire).unwrap();
-    register_event!(WeaponFireEvent, pOsT, weapon_fire).unwrap();
+    register_event!(WeaponFireEvent, weapon_fire);
+    register_event!(WeaponFireEvent, pOsT, weapon_fire);
     HOOKS.with_borrow(|hooks| assert_eq!(hooks[1..].iter().map(|(mode, _)| *mode).collect::<Vec<_>>(), [EVENT_HOOK_POST; 2]));
 
-    let owned = WeaponFireEvent::create(true).unwrap();
+    let owned = WeaponFireEvent::create(true);
     let before = FREED.get();
     let player = CCSPlayerController::from_slot(0).unwrap();
-    owned.event().fire_to_client(&player).unwrap();
-    owned.event().set_player("userid", Some(&player)).unwrap();
-    owned.event().set_player("userid", None).unwrap();
+    owned.event().fire_to_client(&player);
+    owned.event().set_player("userid", Some(&player));
+    owned.event().set_player("userid", None);
     PLAYER_FIELDS.with_borrow(|slots| assert_eq!(slots.as_slice(), &[0, -1]));
     PLAYER_HANDLE.set(54321);
-    assert_eq!(owned.event().fire_to_client(&player), Err(ApiError::InvalidPlayer));
-    assert_eq!(owned.event().set_player("userid", Some(&player)), Err(ApiError::InvalidPlayer));
+    assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| owned.event().fire_to_client(&player))).is_err());
+    assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| owned.event().set_player("userid", Some(&player)))).is_err());
     assert_eq!(SENT.get(), 1);
     assert_eq!(FREED.get(), before);
-    assert!(!owned.fire(false).unwrap());
+    assert!(!owned.fire(false));
     assert_eq!(FREED.get(), before + 1);
-    drop(OwnedEvent::create("round_start", true).unwrap());
+    drop(OwnedEvent::create("round_start", true));
     assert_eq!(FREED.get(), before + 2);
-    OwnedEvent::create("round_start", true).unwrap().cancel().unwrap();
+    OwnedEvent::create("round_start", true).cancel();
     assert_eq!(FREED.get(), before + 3);
     source2rust_host::clear_host();
 }

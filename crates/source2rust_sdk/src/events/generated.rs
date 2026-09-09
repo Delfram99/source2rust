@@ -10,18 +10,18 @@ pub struct AchievementEarnedEvent {
 impl EventSpec for AchievementEarnedEvent {
     const NAME: &'static str = "achievement_earned";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             achievement: {
                 static KEY: EventKey = EventKey::new(c"achievement");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             player: {
                 static KEY: EventKey = EventKey::new(c"player");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -34,18 +34,18 @@ pub struct AchievementEarnedLocalEvent {
 impl EventSpec for AchievementEarnedLocalEvent {
     const NAME: &'static str = "achievement_earned_local";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             achievement: {
                 static KEY: EventKey = EventKey::new(c"achievement");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             splitscreenplayer: {
                 static KEY: EventKey = EventKey::new(c"splitscreenplayer");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -59,22 +59,22 @@ pub struct AchievementEventEvent {
 impl EventSpec for AchievementEventEvent {
     const NAME: &'static str = "achievement_event";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             achievement_name: {
                 static KEY: EventKey = EventKey::new(c"achievement_name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             cur_val: {
                 static KEY: EventKey = EventKey::new(c"cur_val");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             max_val: {
                 static KEY: EventKey = EventKey::new(c"max_val");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -85,10 +85,10 @@ pub struct AchievementInfoLoadedEvent {
 impl EventSpec for AchievementInfoLoadedEvent {
     const NAME: &'static str = "achievement_info_loaded";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -99,10 +99,10 @@ pub struct AchievementWriteFailedEvent {
 impl EventSpec for AchievementWriteFailedEvent {
     const NAME: &'static str = "achievement_write_failed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -125,58 +125,58 @@ pub struct AddBulletHitMarkerEvent {
 impl EventSpec for AddBulletHitMarkerEvent {
     const NAME: &'static str = "add_bullet_hit_marker";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             ang_x: {
                 static KEY: EventKey = EventKey::new(c"ang_x");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             ang_y: {
                 static KEY: EventKey = EventKey::new(c"ang_y");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             ang_z: {
                 static KEY: EventKey = EventKey::new(c"ang_z");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             bone: {
                 static KEY: EventKey = EventKey::new(c"bone");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hit: {
                 static KEY: EventKey = EventKey::new(c"hit");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             pos_x: {
                 static KEY: EventKey = EventKey::new(c"pos_x");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             pos_y: {
                 static KEY: EventKey = EventKey::new(c"pos_y");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             pos_z: {
                 static KEY: EventKey = EventKey::new(c"pos_z");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             start_x: {
                 static KEY: EventKey = EventKey::new(c"start_x");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             start_y: {
                 static KEY: EventKey = EventKey::new(c"start_y");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             start_z: {
                 static KEY: EventKey = EventKey::new(c"start_z");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -191,26 +191,26 @@ pub struct AddPlayerSonarIconEvent {
 impl EventSpec for AddPlayerSonarIconEvent {
     const NAME: &'static str = "add_player_sonar_icon";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             pos_x: {
                 static KEY: EventKey = EventKey::new(c"pos_x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             pos_y: {
                 static KEY: EventKey = EventKey::new(c"pos_y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             pos_z: {
                 static KEY: EventKey = EventKey::new(c"pos_z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -224,22 +224,22 @@ pub struct AmmoPickupEvent {
 impl EventSpec for AmmoPickupEvent {
     const NAME: &'static str = "ammo_pickup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             index: {
                 static KEY: EventKey = EventKey::new(c"index");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             item: {
                 static KEY: EventKey = EventKey::new(c"item");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -252,18 +252,18 @@ pub struct AmmoRefillEvent {
 impl EventSpec for AmmoRefillEvent {
     const NAME: &'static str = "ammo_refill";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             success: {
                 static KEY: EventKey = EventKey::new(c"success");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -274,10 +274,10 @@ pub struct AnnouncePhaseEndEvent {
 impl EventSpec for AnnouncePhaseEndEvent {
     const NAME: &'static str = "announce_phase_end";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -288,10 +288,10 @@ pub struct BeginNewMatchEvent {
 impl EventSpec for BeginNewMatchEvent {
     const NAME: &'static str = "begin_new_match";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -304,18 +304,18 @@ pub struct BombAbortdefuseEvent {
 impl EventSpec for BombAbortdefuseEvent {
     const NAME: &'static str = "bomb_abortdefuse";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -329,22 +329,22 @@ pub struct BombAbortplantEvent {
 impl EventSpec for BombAbortplantEvent {
     const NAME: &'static str = "bomb_abortplant";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             site: {
                 static KEY: EventKey = EventKey::new(c"site");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -356,14 +356,14 @@ pub struct BombBeepEvent {
 impl EventSpec for BombBeepEvent {
     const NAME: &'static str = "bomb_beep";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -377,22 +377,22 @@ pub struct BombBegindefuseEvent {
 impl EventSpec for BombBegindefuseEvent {
     const NAME: &'static str = "bomb_begindefuse";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             haskit: {
                 static KEY: EventKey = EventKey::new(c"haskit");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -406,22 +406,22 @@ pub struct BombBeginplantEvent {
 impl EventSpec for BombBeginplantEvent {
     const NAME: &'static str = "bomb_beginplant";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             site: {
                 static KEY: EventKey = EventKey::new(c"site");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -436,26 +436,26 @@ pub struct BombDefusedEvent {
 impl EventSpec for BombDefusedEvent {
     const NAME: &'static str = "bomb_defused";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             c4: {
                 static KEY: EventKey = EventKey::new(c"c4");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             site: {
                 static KEY: EventKey = EventKey::new(c"site");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -469,22 +469,22 @@ pub struct BombDroppedEvent {
 impl EventSpec for BombDroppedEvent {
     const NAME: &'static str = "bomb_dropped";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -499,26 +499,26 @@ pub struct BombExplodedEvent {
 impl EventSpec for BombExplodedEvent {
     const NAME: &'static str = "bomb_exploded";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             c4: {
                 static KEY: EventKey = EventKey::new(c"c4");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             site: {
                 static KEY: EventKey = EventKey::new(c"site");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -530,14 +530,14 @@ pub struct BombPickupEvent {
 impl EventSpec for BombPickupEvent {
     const NAME: &'static str = "bomb_pickup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -552,26 +552,26 @@ pub struct BombPlantedEvent {
 impl EventSpec for BombPlantedEvent {
     const NAME: &'static str = "bomb_planted";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             c4: {
                 static KEY: EventKey = EventKey::new(c"c4");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             site: {
                 static KEY: EventKey = EventKey::new(c"site");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -586,26 +586,26 @@ pub struct BonusUpdatedEvent {
 impl EventSpec for BonusUpdatedEvent {
     const NAME: &'static str = "bonus_updated";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             numadvanced: {
                 static KEY: EventKey = EventKey::new(c"numadvanced");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             numbronze: {
                 static KEY: EventKey = EventKey::new(c"numbronze");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             numgold: {
                 static KEY: EventKey = EventKey::new(c"numgold");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             numsilver: {
                 static KEY: EventKey = EventKey::new(c"numsilver");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -622,34 +622,34 @@ pub struct BotTakeoverEvent {
 impl EventSpec for BotTakeoverEvent {
     const NAME: &'static str = "bot_takeover";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             botid: {
                 static KEY: EventKey = EventKey::new(c"botid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             p: {
                 static KEY: EventKey = EventKey::new(c"p");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             r: {
                 static KEY: EventKey = EventKey::new(c"r");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -663,22 +663,22 @@ pub struct BreakBreakableEvent {
 impl EventSpec for BreakBreakableEvent {
     const NAME: &'static str = "break_breakable";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             material: {
                 static KEY: EventKey = EventKey::new(c"material");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -694,30 +694,30 @@ pub struct BreakPropEvent {
 impl EventSpec for BreakPropEvent {
     const NAME: &'static str = "break_prop";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             player_dropped: {
                 static KEY: EventKey = EventKey::new(c"player_dropped");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             player_held: {
                 static KEY: EventKey = EventKey::new(c"player_held");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             player_thrown: {
                 static KEY: EventKey = EventKey::new(c"player_thrown");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -731,22 +731,22 @@ pub struct BrokenBreakableEvent {
 impl EventSpec for BrokenBreakableEvent {
     const NAME: &'static str = "broken_breakable";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             material: {
                 static KEY: EventKey = EventKey::new(c"material");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -783,114 +783,114 @@ pub struct BulletDamageEvent {
 impl EventSpec for BulletDamageEvent {
     const NAME: &'static str = "bullet_damage";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             aim_punch_x: {
                 static KEY: EventKey = EventKey::new(c"aim_punch_x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             aim_punch_y: {
                 static KEY: EventKey = EventKey::new(c"aim_punch_y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             aim_punch_z: {
                 static KEY: EventKey = EventKey::new(c"aim_punch_z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             attack_tick_count: {
                 static KEY: EventKey = EventKey::new(c"attack_tick_count");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             attack_tick_frac: {
                 static KEY: EventKey = EventKey::new(c"attack_tick_frac");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             attacker: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             attacker_pawn: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             damage_dir_x: {
                 static KEY: EventKey = EventKey::new(c"damage_dir_x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             damage_dir_y: {
                 static KEY: EventKey = EventKey::new(c"damage_dir_y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             damage_dir_z: {
                 static KEY: EventKey = EventKey::new(c"damage_dir_z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             distance: {
                 static KEY: EventKey = EventKey::new(c"distance");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             in_air: {
                 static KEY: EventKey = EventKey::new(c"in_air");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             inaccuracy_air: {
                 static KEY: EventKey = EventKey::new(c"inaccuracy_air");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             inaccuracy_move: {
                 static KEY: EventKey = EventKey::new(c"inaccuracy_move");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             inaccuracy_total: {
                 static KEY: EventKey = EventKey::new(c"inaccuracy_total");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             no_scope: {
                 static KEY: EventKey = EventKey::new(c"no_scope");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             num_penetrations: {
                 static KEY: EventKey = EventKey::new(c"num_penetrations");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             recoil_index: {
                 static KEY: EventKey = EventKey::new(c"recoil_index");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             render_tick_count: {
                 static KEY: EventKey = EventKey::new(c"render_tick_count");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             render_tick_frac: {
                 static KEY: EventKey = EventKey::new(c"render_tick_frac");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             shoot_ang_x: {
                 static KEY: EventKey = EventKey::new(c"shoot_ang_x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             shoot_ang_y: {
                 static KEY: EventKey = EventKey::new(c"shoot_ang_y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             shoot_ang_z: {
                 static KEY: EventKey = EventKey::new(c"shoot_ang_z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             r#type: {
                 static KEY: EventKey = EventKey::new(c"type");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             victim: {
                 static KEY: EventKey = EventKey::new(c"victim");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             victim_pawn: {
                 static KEY: EventKey = EventKey::new(c"victim");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -906,30 +906,30 @@ pub struct BulletImpactEvent {
 impl EventSpec for BulletImpactEvent {
     const NAME: &'static str = "bullet_impact";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -941,14 +941,14 @@ pub struct BuymenuCloseEvent {
 impl EventSpec for BuymenuCloseEvent {
     const NAME: &'static str = "buymenu_close";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -959,10 +959,10 @@ pub struct BuymenuOpenEvent {
 impl EventSpec for BuymenuOpenEvent {
     const NAME: &'static str = "buymenu_open";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -973,10 +973,10 @@ pub struct BuytimeEndedEvent {
 impl EventSpec for BuytimeEndedEvent {
     const NAME: &'static str = "buytime_ended";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -987,10 +987,10 @@ pub struct CartUpdatedEvent {
 impl EventSpec for CartUpdatedEvent {
     const NAME: &'static str = "cart_updated";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1002,14 +1002,14 @@ pub struct ChoppersIncomingWarningEvent {
 impl EventSpec for ChoppersIncomingWarningEvent {
     const NAME: &'static str = "choppers_incoming_warning";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             global: {
                 static KEY: EventKey = EventKey::new(c"global");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1020,10 +1020,10 @@ pub struct ClientDisconnectEvent {
 impl EventSpec for ClientDisconnectEvent {
     const NAME: &'static str = "client_disconnect";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1034,10 +1034,10 @@ pub struct ClientLoadoutChangedEvent {
 impl EventSpec for ClientLoadoutChangedEvent {
     const NAME: &'static str = "client_loadout_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1049,14 +1049,14 @@ pub struct ClientsideLessonClosedEvent {
 impl EventSpec for ClientsideLessonClosedEvent {
     const NAME: &'static str = "clientside_lesson_closed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             lesson_name: {
                 static KEY: EventKey = EventKey::new(c"lesson_name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1068,14 +1068,14 @@ pub struct ClientsideReloadCustomEconEvent {
 impl EventSpec for ClientsideReloadCustomEconEvent {
     const NAME: &'static str = "clientside_reload_custom_econ";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             steamid: {
                 static KEY: EventKey = EventKey::new(c"steamid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1086,10 +1086,10 @@ pub struct CsGameDisconnectedEvent {
 impl EventSpec for CsGameDisconnectedEvent {
     const NAME: &'static str = "cs_game_disconnected";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1100,10 +1100,10 @@ pub struct CsIntermissionEvent {
 impl EventSpec for CsIntermissionEvent {
     const NAME: &'static str = "cs_intermission";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1114,10 +1114,10 @@ pub struct CsMatchEndRestartEvent {
 impl EventSpec for CsMatchEndRestartEvent {
     const NAME: &'static str = "cs_match_end_restart";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1128,10 +1128,10 @@ pub struct CsPreRestartEvent {
 impl EventSpec for CsPreRestartEvent {
     const NAME: &'static str = "cs_pre_restart";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1143,14 +1143,14 @@ pub struct CsPrevNextSpectatorEvent {
 impl EventSpec for CsPrevNextSpectatorEvent {
     const NAME: &'static str = "cs_prev_next_spectator";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             next: {
                 static KEY: EventKey = EventKey::new(c"next");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1161,10 +1161,10 @@ pub struct CsRoundFinalBeepEvent {
 impl EventSpec for CsRoundFinalBeepEvent {
     const NAME: &'static str = "cs_round_final_beep";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1175,10 +1175,10 @@ pub struct CsRoundStartBeepEvent {
 impl EventSpec for CsRoundStartBeepEvent {
     const NAME: &'static str = "cs_round_start_beep";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1189,10 +1189,10 @@ pub struct CsWinPanelMatchEvent {
 impl EventSpec for CsWinPanelMatchEvent {
     const NAME: &'static str = "cs_win_panel_match";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1212,46 +1212,46 @@ pub struct CsWinPanelRoundEvent {
 impl EventSpec for CsWinPanelRoundEvent {
     const NAME: &'static str = "cs_win_panel_round";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             final_event: {
                 static KEY: EventKey = EventKey::new(c"final_event");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             funfact_data1: {
                 static KEY: EventKey = EventKey::new(c"funfact_data1");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             funfact_data2: {
                 static KEY: EventKey = EventKey::new(c"funfact_data2");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             funfact_data3: {
                 static KEY: EventKey = EventKey::new(c"funfact_data3");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             funfact_player: {
                 static KEY: EventKey = EventKey::new(c"funfact_player");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             funfact_token: {
                 static KEY: EventKey = EventKey::new(c"funfact_token");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             show_timer_attack: {
                 static KEY: EventKey = EventKey::new(c"show_timer_attack");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             show_timer_defend: {
                 static KEY: EventKey = EventKey::new(c"show_timer_defend");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             timer_time: {
                 static KEY: EventKey = EventKey::new(c"timer_time");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1268,34 +1268,34 @@ pub struct DecoyDetonateEvent {
 impl EventSpec for DecoyDetonateEvent {
     const NAME: &'static str = "decoy_detonate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1312,34 +1312,34 @@ pub struct DecoyFiringEvent {
 impl EventSpec for DecoyFiringEvent {
     const NAME: &'static str = "decoy_firing";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1355,30 +1355,30 @@ pub struct DecoyStartedEvent {
 impl EventSpec for DecoyStartedEvent {
     const NAME: &'static str = "decoy_started";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1390,14 +1390,14 @@ pub struct DefuserDroppedEvent {
 impl EventSpec for DefuserDroppedEvent {
     const NAME: &'static str = "defuser_dropped";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1411,22 +1411,22 @@ pub struct DefuserPickupEvent {
 impl EventSpec for DefuserPickupEvent {
     const NAME: &'static str = "defuser_pickup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1441,26 +1441,26 @@ pub struct DemoSkipEvent {
 impl EventSpec for DemoSkipEvent {
     const NAME: &'static str = "demo_skip";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             dota_hero_chase_list: {
                 static KEY: EventKey = EventKey::new(c"dota_hero_chase_list");
-                event.get_ptr(&KEY)?
+                event.get_ptr(&KEY)
             },
             playback_tick: {
                 static KEY: EventKey = EventKey::new(c"playback_tick");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             skipto_tick: {
                 static KEY: EventKey = EventKey::new(c"skipto_tick");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             user_message_list: {
                 static KEY: EventKey = EventKey::new(c"user_message_list");
-                event.get_ptr(&KEY)?
+                event.get_ptr(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1474,22 +1474,22 @@ pub struct DemoStartEvent {
 impl EventSpec for DemoStartEvent {
     const NAME: &'static str = "demo_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             dota_combatlog_list: {
                 static KEY: EventKey = EventKey::new(c"dota_combatlog_list");
-                event.get_ptr(&KEY)?
+                event.get_ptr(&KEY)
             },
             dota_hero_chase_list: {
                 static KEY: EventKey = EventKey::new(c"dota_hero_chase_list");
-                event.get_ptr(&KEY)?
+                event.get_ptr(&KEY)
             },
             dota_pick_hero_list: {
                 static KEY: EventKey = EventKey::new(c"dota_pick_hero_list");
-                event.get_ptr(&KEY)?
+                event.get_ptr(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1500,10 +1500,10 @@ pub struct DemoStopEvent {
 impl EventSpec for DemoStopEvent {
     const NAME: &'static str = "demo_stop";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1517,22 +1517,22 @@ pub struct DifficultyChangedEvent {
 impl EventSpec for DifficultyChangedEvent {
     const NAME: &'static str = "difficulty_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             new_difficulty: {
                 static KEY: EventKey = EventKey::new(c"newDifficulty");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             old_difficulty: {
                 static KEY: EventKey = EventKey::new(c"oldDifficulty");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             str_difficulty: {
                 static KEY: EventKey = EventKey::new(c"strDifficulty");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1545,18 +1545,18 @@ pub struct DmBonusWeaponStartEvent {
 impl EventSpec for DmBonusWeaponStartEvent {
     const NAME: &'static str = "dm_bonus_weapon_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             pos: {
                 static KEY: EventKey = EventKey::new(c"Pos");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             time: {
                 static KEY: EventKey = EventKey::new(c"time");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1569,18 +1569,18 @@ pub struct DoorBreakEvent {
 impl EventSpec for DoorBreakEvent {
     const NAME: &'static str = "door_break";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             dmgstate: {
                 static KEY: EventKey = EventKey::new(c"dmgstate");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1593,18 +1593,18 @@ pub struct DoorCloseEvent {
 impl EventSpec for DoorCloseEvent {
     const NAME: &'static str = "door_close";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             checkpoint: {
                 static KEY: EventKey = EventKey::new(c"checkpoint");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1617,18 +1617,18 @@ pub struct DoorClosedEvent {
 impl EventSpec for DoorClosedEvent {
     const NAME: &'static str = "door_closed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1642,22 +1642,22 @@ pub struct DoorMovingEvent {
 impl EventSpec for DoorMovingEvent {
     const NAME: &'static str = "door_moving";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1670,18 +1670,18 @@ pub struct DoorOpenEvent {
 impl EventSpec for DoorOpenEvent {
     const NAME: &'static str = "door_open";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1694,18 +1694,18 @@ pub struct DroneAboveRoofEvent {
 impl EventSpec for DroneAboveRoofEvent {
     const NAME: &'static str = "drone_above_roof";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             cargo: {
                 static KEY: EventKey = EventKey::new(c"cargo");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1719,22 +1719,22 @@ pub struct DroneCargoDetachedEvent {
 impl EventSpec for DroneCargoDetachedEvent {
     const NAME: &'static str = "drone_cargo_detached";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             cargo: {
                 static KEY: EventKey = EventKey::new(c"cargo");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             delivered: {
                 static KEY: EventKey = EventKey::new(c"delivered");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1748,22 +1748,22 @@ pub struct DroneDispatchedEvent {
 impl EventSpec for DroneDispatchedEvent {
     const NAME: &'static str = "drone_dispatched";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             drone_dispatched: {
                 static KEY: EventKey = EventKey::new(c"drone_dispatched");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             priority: {
                 static KEY: EventKey = EventKey::new(c"priority");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1775,14 +1775,14 @@ pub struct DronegunAttackEvent {
 impl EventSpec for DronegunAttackEvent {
     const NAME: &'static str = "dronegun_attack";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1793,10 +1793,10 @@ pub struct DropRateModifiedEvent {
 impl EventSpec for DropRateModifiedEvent {
     const NAME: &'static str = "drop_rate_modified";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1807,10 +1807,10 @@ pub struct DynamicShadowLightChangedEvent {
 impl EventSpec for DynamicShadowLightChangedEvent {
     const NAME: &'static str = "dynamic_shadow_light_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1824,22 +1824,22 @@ pub struct DzItemInteractionEvent {
 impl EventSpec for DzItemInteractionEvent {
     const NAME: &'static str = "dz_item_interaction";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             subject: {
                 static KEY: EventKey = EventKey::new(c"subject");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             r#type: {
                 static KEY: EventKey = EventKey::new(c"type");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1851,14 +1851,14 @@ pub struct EnableRestartVotingEvent {
 impl EventSpec for EnableRestartVotingEvent {
     const NAME: &'static str = "enable_restart_voting";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             enable: {
                 static KEY: EventKey = EventKey::new(c"enable");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1869,10 +1869,10 @@ pub struct EndmatchCmmStartRevealItemsEvent {
 impl EventSpec for EndmatchCmmStartRevealItemsEvent {
     const NAME: &'static str = "endmatch_cmm_start_reveal_items";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -1894,54 +1894,54 @@ pub struct EndmatchMapvoteSelectingMapEvent {
 impl EventSpec for EndmatchMapvoteSelectingMapEvent {
     const NAME: &'static str = "endmatch_mapvote_selecting_map";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             count: {
                 static KEY: EventKey = EventKey::new(c"count");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot1: {
                 static KEY: EventKey = EventKey::new(c"slot1");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot10: {
                 static KEY: EventKey = EventKey::new(c"slot10");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot2: {
                 static KEY: EventKey = EventKey::new(c"slot2");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot3: {
                 static KEY: EventKey = EventKey::new(c"slot3");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot4: {
                 static KEY: EventKey = EventKey::new(c"slot4");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot5: {
                 static KEY: EventKey = EventKey::new(c"slot5");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot6: {
                 static KEY: EventKey = EventKey::new(c"slot6");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot7: {
                 static KEY: EventKey = EventKey::new(c"slot7");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot8: {
                 static KEY: EventKey = EventKey::new(c"slot8");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slot9: {
                 static KEY: EventKey = EventKey::new(c"slot9");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -1955,22 +1955,22 @@ pub struct EnterBombzoneEvent {
 impl EventSpec for EnterBombzoneEvent {
     const NAME: &'static str = "enter_bombzone";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hasbomb: {
                 static KEY: EventKey = EventKey::new(c"hasbomb");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             isplanted: {
                 static KEY: EventKey = EventKey::new(c"isplanted");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -1983,18 +1983,18 @@ pub struct EnterBuyzoneEvent {
 impl EventSpec for EnterBuyzoneEvent {
     const NAME: &'static str = "enter_buyzone";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             canbuy: {
                 static KEY: EventKey = EventKey::new(c"canbuy");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2006,14 +2006,14 @@ pub struct EnterRescueZoneEvent {
 impl EventSpec for EnterRescueZoneEvent {
     const NAME: &'static str = "enter_rescue_zone";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2028,26 +2028,26 @@ pub struct EntityKilledEvent {
 impl EventSpec for EntityKilledEvent {
     const NAME: &'static str = "entity_killed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             damagebits: {
                 static KEY: EventKey = EventKey::new(c"damagebits");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             entindex_attacker: {
                 static KEY: EventKey = EventKey::new(c"entindex_attacker");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             entindex_inflictor: {
                 static KEY: EventKey = EventKey::new(c"entindex_inflictor");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             entindex_killed: {
                 static KEY: EventKey = EventKey::new(c"entindex_killed");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2062,26 +2062,26 @@ pub struct EntityVisibleEvent {
 impl EventSpec for EntityVisibleEvent {
     const NAME: &'static str = "entity_visible";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             classname: {
                 static KEY: EventKey = EventKey::new(c"classname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             entityname: {
                 static KEY: EventKey = EventKey::new(c"entityname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             subject: {
                 static KEY: EventKey = EventKey::new(c"subject");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2092,10 +2092,10 @@ pub struct EventTicketModifiedEvent {
 impl EventSpec for EventTicketModifiedEvent {
     const NAME: &'static str = "event_ticket_modified";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2109,22 +2109,22 @@ pub struct ExitBombzoneEvent {
 impl EventSpec for ExitBombzoneEvent {
     const NAME: &'static str = "exit_bombzone";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hasbomb: {
                 static KEY: EventKey = EventKey::new(c"hasbomb");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             isplanted: {
                 static KEY: EventKey = EventKey::new(c"isplanted");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2137,18 +2137,18 @@ pub struct ExitBuyzoneEvent {
 impl EventSpec for ExitBuyzoneEvent {
     const NAME: &'static str = "exit_buyzone";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             canbuy: {
                 static KEY: EventKey = EventKey::new(c"canbuy");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2160,14 +2160,14 @@ pub struct ExitRescueZoneEvent {
 impl EventSpec for ExitRescueZoneEvent {
     const NAME: &'static str = "exit_rescue_zone";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2179,14 +2179,14 @@ pub struct FinaleStartEvent {
 impl EventSpec for FinaleStartEvent {
     const NAME: &'static str = "finale_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             rushes: {
                 static KEY: EventKey = EventKey::new(c"rushes");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2198,14 +2198,14 @@ pub struct FirstbombsIncomingWarningEvent {
 impl EventSpec for FirstbombsIncomingWarningEvent {
     const NAME: &'static str = "firstbombs_incoming_warning";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             global: {
                 static KEY: EventKey = EventKey::new(c"global");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2217,14 +2217,14 @@ pub struct FlareIgniteNpcEvent {
 impl EventSpec for FlareIgniteNpcEvent {
     const NAME: &'static str = "flare_ignite_npc";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2241,34 +2241,34 @@ pub struct FlashbangDetonateEvent {
 impl EventSpec for FlashbangDetonateEvent {
     const NAME: &'static str = "flashbang_detonate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2280,14 +2280,14 @@ pub struct GameEndEvent {
 impl EventSpec for GameEndEvent {
     const NAME: &'static str = "game_end";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             winner: {
                 static KEY: EventKey = EventKey::new(c"winner");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2298,10 +2298,10 @@ pub struct GameInitEvent {
 impl EventSpec for GameInitEvent {
     const NAME: &'static str = "game_init";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2314,18 +2314,18 @@ pub struct GameMessageEvent {
 impl EventSpec for GameMessageEvent {
     const NAME: &'static str = "game_message";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             target: {
                 static KEY: EventKey = EventKey::new(c"target");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             text: {
                 static KEY: EventKey = EventKey::new(c"text");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2338,18 +2338,18 @@ pub struct GameNewmapEvent {
 impl EventSpec for GameNewmapEvent {
     const NAME: &'static str = "game_newmap";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             mapname: {
                 static KEY: EventKey = EventKey::new(c"mapname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             transition: {
                 static KEY: EventKey = EventKey::new(c"transition");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2361,14 +2361,14 @@ pub struct GamePhaseChangedEvent {
 impl EventSpec for GamePhaseChangedEvent {
     const NAME: &'static str = "game_phase_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             new_phase: {
                 static KEY: EventKey = EventKey::new(c"new_phase");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2383,26 +2383,26 @@ pub struct GameStartEvent {
 impl EventSpec for GameStartEvent {
     const NAME: &'static str = "game_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             fraglimit: {
                 static KEY: EventKey = EventKey::new(c"fraglimit");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             objective: {
                 static KEY: EventKey = EventKey::new(c"objective");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             roundslimit: {
                 static KEY: EventKey = EventKey::new(c"roundslimit");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             timelimit: {
                 static KEY: EventKey = EventKey::new(c"timelimit");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2413,10 +2413,10 @@ pub struct GameinstructorDrawEvent {
 impl EventSpec for GameinstructorDrawEvent {
     const NAME: &'static str = "gameinstructor_draw";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2427,10 +2427,10 @@ pub struct GameinstructorNodrawEvent {
 impl EventSpec for GameinstructorNodrawEvent {
     const NAME: &'static str = "gameinstructor_nodraw";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2441,10 +2441,10 @@ pub struct GameuiHiddenEvent {
 impl EventSpec for GameuiHiddenEvent {
     const NAME: &'static str = "gameui_hidden";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2455,10 +2455,10 @@ pub struct GcConnectedEvent {
 impl EventSpec for GcConnectedEvent {
     const NAME: &'static str = "gc_connected";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2474,30 +2474,30 @@ pub struct GgKilledEnemyEvent {
 impl EventSpec for GgKilledEnemyEvent {
     const NAME: &'static str = "gg_killed_enemy";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             attackerid: {
                 static KEY: EventKey = EventKey::new(c"attackerid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             bonus: {
                 static KEY: EventKey = EventKey::new(c"bonus");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             dominated: {
                 static KEY: EventKey = EventKey::new(c"dominated");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             revenge: {
                 static KEY: EventKey = EventKey::new(c"revenge");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             victimid: {
                 static KEY: EventKey = EventKey::new(c"victimid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2510,18 +2510,18 @@ pub struct GrenadeBounceEvent {
 impl EventSpec for GrenadeBounceEvent {
     const NAME: &'static str = "grenade_bounce";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2535,22 +2535,22 @@ pub struct GrenadeThrownEvent {
 impl EventSpec for GrenadeThrownEvent {
     const NAME: &'static str = "grenade_thrown";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2561,10 +2561,10 @@ pub struct GuardianWaveRestartEvent {
 impl EventSpec for GuardianWaveRestartEvent {
     const NAME: &'static str = "guardian_wave_restart";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2581,34 +2581,34 @@ pub struct HegrenadeDetonateEvent {
 impl EventSpec for HegrenadeDetonateEvent {
     const NAME: &'static str = "hegrenade_detonate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2619,10 +2619,10 @@ pub struct HelicopterGrenadePuntMissEvent {
 impl EventSpec for HelicopterGrenadePuntMissEvent {
     const NAME: &'static str = "helicopter_grenade_punt_miss";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2633,10 +2633,10 @@ pub struct HideDeathpanelEvent {
 impl EventSpec for HideDeathpanelEvent {
     const NAME: &'static str = "hide_deathpanel";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -2648,14 +2648,14 @@ pub struct HltvCameramanEvent {
 impl EventSpec for HltvCameramanEvent {
     const NAME: &'static str = "hltv_cameraman";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2669,22 +2669,22 @@ pub struct HltvChangedModeEvent {
 impl EventSpec for HltvChangedModeEvent {
     const NAME: &'static str = "hltv_changed_mode";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             newmode: {
                 static KEY: EventKey = EventKey::new(c"newmode");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             obs_target: {
                 static KEY: EventKey = EventKey::new(c"obs_target");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             oldmode: {
                 static KEY: EventKey = EventKey::new(c"oldmode");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2702,38 +2702,38 @@ pub struct HltvChaseEvent {
 impl EventSpec for HltvChaseEvent {
     const NAME: &'static str = "hltv_chase";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             distance: {
                 static KEY: EventKey = EventKey::new(c"distance");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             inertia: {
                 static KEY: EventKey = EventKey::new(c"inertia");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             ineye: {
                 static KEY: EventKey = EventKey::new(c"ineye");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             phi: {
                 static KEY: EventKey = EventKey::new(c"phi");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             target1: {
                 static KEY: EventKey = EventKey::new(c"target1");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             target2: {
                 static KEY: EventKey = EventKey::new(c"target2");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             theta: {
                 static KEY: EventKey = EventKey::new(c"theta");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2746,18 +2746,18 @@ pub struct HltvChatEvent {
 impl EventSpec for HltvChatEvent {
     const NAME: &'static str = "hltv_chat";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             steam_id: {
                 static KEY: EventKey = EventKey::new(c"steamID");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
             text: {
                 static KEY: EventKey = EventKey::new(c"text");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2776,42 +2776,42 @@ pub struct HltvFixedEvent {
 impl EventSpec for HltvFixedEvent {
     const NAME: &'static str = "hltv_fixed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             fov: {
                 static KEY: EventKey = EventKey::new(c"fov");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             offset: {
                 static KEY: EventKey = EventKey::new(c"offset");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             phi: {
                 static KEY: EventKey = EventKey::new(c"phi");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             posx: {
                 static KEY: EventKey = EventKey::new(c"posx");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             posy: {
                 static KEY: EventKey = EventKey::new(c"posy");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             posz: {
                 static KEY: EventKey = EventKey::new(c"posz");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             target: {
                 static KEY: EventKey = EventKey::new(c"target");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             theta: {
                 static KEY: EventKey = EventKey::new(c"theta");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2823,14 +2823,14 @@ pub struct HltvMessageEvent {
 impl EventSpec for HltvMessageEvent {
     const NAME: &'static str = "hltv_message";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             text: {
                 static KEY: EventKey = EventKey::new(c"text");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2844,22 +2844,22 @@ pub struct HltvRankCameraEvent {
 impl EventSpec for HltvRankCameraEvent {
     const NAME: &'static str = "hltv_rank_camera";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             index: {
                 static KEY: EventKey = EventKey::new(c"index");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             rank: {
                 static KEY: EventKey = EventKey::new(c"rank");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             target: {
                 static KEY: EventKey = EventKey::new(c"target");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2873,22 +2873,22 @@ pub struct HltvRankEntityEvent {
 impl EventSpec for HltvRankEntityEvent {
     const NAME: &'static str = "hltv_rank_entity";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             rank: {
                 static KEY: EventKey = EventKey::new(c"rank");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             target: {
                 static KEY: EventKey = EventKey::new(c"target");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -2901,18 +2901,18 @@ pub struct HltvReplayEvent {
 impl EventSpec for HltvReplayEvent {
     const NAME: &'static str = "hltv_replay";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             delay: {
                 static KEY: EventKey = EventKey::new(c"delay");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2924,14 +2924,14 @@ pub struct HltvReplayStatusEvent {
 impl EventSpec for HltvReplayStatusEvent {
     const NAME: &'static str = "hltv_replay_status";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2946,26 +2946,26 @@ pub struct HltvStatusEvent {
 impl EventSpec for HltvStatusEvent {
     const NAME: &'static str = "hltv_status";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             clients: {
                 static KEY: EventKey = EventKey::new(c"clients");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             master: {
                 static KEY: EventKey = EventKey::new(c"master");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             proxies: {
                 static KEY: EventKey = EventKey::new(c"proxies");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             slots: {
                 static KEY: EventKey = EventKey::new(c"slots");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2977,14 +2977,14 @@ pub struct HltvTitleEvent {
 impl EventSpec for HltvTitleEvent {
     const NAME: &'static str = "hltv_title";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             text: {
                 static KEY: EventKey = EventKey::new(c"text");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -2996,14 +2996,14 @@ pub struct HltvVersioninfoEvent {
 impl EventSpec for HltvVersioninfoEvent {
     const NAME: &'static str = "hltv_versioninfo";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             version: {
                 static KEY: EventKey = EventKey::new(c"version");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3015,14 +3015,14 @@ pub struct HostageCallForHelpEvent {
 impl EventSpec for HostageCallForHelpEvent {
     const NAME: &'static str = "hostage_call_for_help";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hostage: {
                 static KEY: EventKey = EventKey::new(c"hostage");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3036,22 +3036,22 @@ pub struct HostageFollowsEvent {
 impl EventSpec for HostageFollowsEvent {
     const NAME: &'static str = "hostage_follows";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hostage: {
                 static KEY: EventKey = EventKey::new(c"hostage");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3065,22 +3065,22 @@ pub struct HostageHurtEvent {
 impl EventSpec for HostageHurtEvent {
     const NAME: &'static str = "hostage_hurt";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hostage: {
                 static KEY: EventKey = EventKey::new(c"hostage");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3094,22 +3094,22 @@ pub struct HostageKilledEvent {
 impl EventSpec for HostageKilledEvent {
     const NAME: &'static str = "hostage_killed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hostage: {
                 static KEY: EventKey = EventKey::new(c"hostage");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3124,26 +3124,26 @@ pub struct HostageRescuedEvent {
 impl EventSpec for HostageRescuedEvent {
     const NAME: &'static str = "hostage_rescued";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hostage: {
                 static KEY: EventKey = EventKey::new(c"hostage");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             site: {
                 static KEY: EventKey = EventKey::new(c"site");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3154,10 +3154,10 @@ pub struct HostageRescuedAllEvent {
 impl EventSpec for HostageRescuedAllEvent {
     const NAME: &'static str = "hostage_rescued_all";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -3171,22 +3171,22 @@ pub struct HostageStopsFollowingEvent {
 impl EventSpec for HostageStopsFollowingEvent {
     const NAME: &'static str = "hostage_stops_following";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hostage: {
                 static KEY: EventKey = EventKey::new(c"hostage");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3198,14 +3198,14 @@ pub struct HostnameChangedEvent {
 impl EventSpec for HostnameChangedEvent {
     const NAME: &'static str = "hostname_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hostname: {
                 static KEY: EventKey = EventKey::new(c"hostname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3220,26 +3220,26 @@ pub struct InfernoExpireEvent {
 impl EventSpec for InfernoExpireEvent {
     const NAME: &'static str = "inferno_expire";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3254,26 +3254,26 @@ pub struct InfernoExtinguishEvent {
 impl EventSpec for InfernoExtinguishEvent {
     const NAME: &'static str = "inferno_extinguish";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3288,26 +3288,26 @@ pub struct InfernoStartburnEvent {
 impl EventSpec for InfernoStartburnEvent {
     const NAME: &'static str = "inferno_startburn";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3320,18 +3320,18 @@ pub struct InspectWeaponEvent {
 impl EventSpec for InspectWeaponEvent {
     const NAME: &'static str = "inspect_weapon";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3344,18 +3344,18 @@ pub struct InstructorCloseLessonEvent {
 impl EventSpec for InstructorCloseLessonEvent {
     const NAME: &'static str = "instructor_close_lesson";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hint_name: {
                 static KEY: EventKey = EventKey::new(c"hint_name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3394,122 +3394,122 @@ pub struct InstructorServerHintCreateEvent {
 impl EventSpec for InstructorServerHintCreateEvent {
     const NAME: &'static str = "instructor_server_hint_create";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hint_activator_caption: {
                 static KEY: EventKey = EventKey::new(c"hint_activator_caption");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_activator_userid: {
                 static KEY: EventKey = EventKey::new(c"hint_activator_userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             hint_allow_nodraw_target: {
                 static KEY: EventKey = EventKey::new(c"hint_allow_nodraw_target");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             hint_binding: {
                 static KEY: EventKey = EventKey::new(c"hint_binding");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_caption: {
                 static KEY: EventKey = EventKey::new(c"hint_caption");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_color: {
                 static KEY: EventKey = EventKey::new(c"hint_color");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_entindex: {
                 static KEY: EventKey = EventKey::new(c"hint_entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hint_flags: {
                 static KEY: EventKey = EventKey::new(c"hint_flags");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hint_forcecaption: {
                 static KEY: EventKey = EventKey::new(c"hint_forcecaption");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             hint_gamepad_binding: {
                 static KEY: EventKey = EventKey::new(c"hint_gamepad_binding");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_icon_offscreen: {
                 static KEY: EventKey = EventKey::new(c"hint_icon_offscreen");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_icon_offset: {
                 static KEY: EventKey = EventKey::new(c"hint_icon_offset");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             hint_icon_onscreen: {
                 static KEY: EventKey = EventKey::new(c"hint_icon_onscreen");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_layoutfile: {
                 static KEY: EventKey = EventKey::new(c"hint_layoutfile");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_local_player_only: {
                 static KEY: EventKey = EventKey::new(c"hint_local_player_only");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             hint_name: {
                 static KEY: EventKey = EventKey::new(c"hint_name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_nooffscreen: {
                 static KEY: EventKey = EventKey::new(c"hint_nooffscreen");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             hint_range: {
                 static KEY: EventKey = EventKey::new(c"hint_range");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             hint_replace_key: {
                 static KEY: EventKey = EventKey::new(c"hint_replace_key");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_start_sound: {
                 static KEY: EventKey = EventKey::new(c"hint_start_sound");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_target: {
                 static KEY: EventKey = EventKey::new(c"hint_target");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hint_timeout: {
                 static KEY: EventKey = EventKey::new(c"hint_timeout");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hint_vr_height_offset: {
                 static KEY: EventKey = EventKey::new(c"hint_vr_height_offset");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             hint_vr_offset_x: {
                 static KEY: EventKey = EventKey::new(c"hint_vr_offset_x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             hint_vr_offset_y: {
                 static KEY: EventKey = EventKey::new(c"hint_vr_offset_y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             hint_vr_offset_z: {
                 static KEY: EventKey = EventKey::new(c"hint_vr_offset_z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             hint_vr_panel_type: {
                 static KEY: EventKey = EventKey::new(c"hint_vr_panel_type");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3522,18 +3522,18 @@ pub struct InstructorServerHintStopEvent {
 impl EventSpec for InstructorServerHintStopEvent {
     const NAME: &'static str = "instructor_server_hint_stop";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hint_entindex: {
                 static KEY: EventKey = EventKey::new(c"hint_entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hint_name: {
                 static KEY: EventKey = EventKey::new(c"hint_name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3550,34 +3550,34 @@ pub struct InstructorStartLessonEvent {
 impl EventSpec for InstructorStartLessonEvent {
     const NAME: &'static str = "instructor_start_lesson";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hint_name: {
                 static KEY: EventKey = EventKey::new(c"hint_name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hint_target: {
                 static KEY: EventKey = EventKey::new(c"hint_target");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             vr_controller_type: {
                 static KEY: EventKey = EventKey::new(c"vr_controller_type");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             vr_movement_type: {
                 static KEY: EventKey = EventKey::new(c"vr_movement_type");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             vr_single_controller: {
                 static KEY: EventKey = EventKey::new(c"vr_single_controller");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3590,18 +3590,18 @@ pub struct InventoryUpdatedEvent {
 impl EventSpec for InventoryUpdatedEvent {
     const NAME: &'static str = "inventory_updated";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             itemdef: {
                 static KEY: EventKey = EventKey::new(c"itemdef");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             itemid: {
                 static KEY: EventKey = EventKey::new(c"itemid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3621,46 +3621,46 @@ pub struct ItemEquipEvent {
 impl EventSpec for ItemEquipEvent {
     const NAME: &'static str = "item_equip";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             canzoom: {
                 static KEY: EventKey = EventKey::new(c"canzoom");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             defindex: {
                 static KEY: EventKey = EventKey::new(c"defindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hassilencer: {
                 static KEY: EventKey = EventKey::new(c"hassilencer");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             hastracers: {
                 static KEY: EventKey = EventKey::new(c"hastracers");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             ispainted: {
                 static KEY: EventKey = EventKey::new(c"ispainted");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             issilenced: {
                 static KEY: EventKey = EventKey::new(c"issilenced");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             item: {
                 static KEY: EventKey = EventKey::new(c"item");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             weptype: {
                 static KEY: EventKey = EventKey::new(c"weptype");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3675,26 +3675,26 @@ pub struct ItemPickupEvent {
 impl EventSpec for ItemPickupEvent {
     const NAME: &'static str = "item_pickup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             defindex: {
                 static KEY: EventKey = EventKey::new(c"defindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             item: {
                 static KEY: EventKey = EventKey::new(c"item");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             silent: {
                 static KEY: EventKey = EventKey::new(c"silent");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3709,26 +3709,26 @@ pub struct ItemPickupFailedEvent {
 impl EventSpec for ItemPickupFailedEvent {
     const NAME: &'static str = "item_pickup_failed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             item: {
                 static KEY: EventKey = EventKey::new(c"item");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             limit: {
                 static KEY: EventKey = EventKey::new(c"limit");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3742,22 +3742,22 @@ pub struct ItemPickupSlerpEvent {
 impl EventSpec for ItemPickupSlerpEvent {
     const NAME: &'static str = "item_pickup_slerp";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             behavior: {
                 static KEY: EventKey = EventKey::new(c"behavior");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             index: {
                 static KEY: EventKey = EventKey::new(c"index");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3772,26 +3772,26 @@ pub struct ItemPurchaseEvent {
 impl EventSpec for ItemPurchaseEvent {
     const NAME: &'static str = "item_purchase";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             loadout: {
                 static KEY: EventKey = EventKey::new(c"loadout");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -3805,22 +3805,22 @@ pub struct ItemRemoveEvent {
 impl EventSpec for ItemRemoveEvent {
     const NAME: &'static str = "item_remove";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             defindex: {
                 static KEY: EventKey = EventKey::new(c"defindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             item: {
                 static KEY: EventKey = EventKey::new(c"item");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3831,10 +3831,10 @@ pub struct ItemSchemaInitializedEvent {
 impl EventSpec for ItemSchemaInitializedEvent {
     const NAME: &'static str = "item_schema_initialized";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -3847,18 +3847,18 @@ pub struct JointeamFailedEvent {
 impl EventSpec for JointeamFailedEvent {
     const NAME: &'static str = "jointeam_failed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3869,10 +3869,10 @@ pub struct LocalPlayerControllerTeamEvent {
 impl EventSpec for LocalPlayerControllerTeamEvent {
     const NAME: &'static str = "local_player_controller_team";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -3883,10 +3883,10 @@ pub struct LocalPlayerPawnChangedEvent {
 impl EventSpec for LocalPlayerPawnChangedEvent {
     const NAME: &'static str = "local_player_pawn_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -3897,10 +3897,10 @@ pub struct LocalPlayerTeamEvent {
 impl EventSpec for LocalPlayerTeamEvent {
     const NAME: &'static str = "local_player_team";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -3913,18 +3913,18 @@ pub struct LootCrateOpenedEvent {
 impl EventSpec for LootCrateOpenedEvent {
     const NAME: &'static str = "loot_crate_opened";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             r#type: {
                 static KEY: EventKey = EventKey::new(c"type");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3938,22 +3938,22 @@ pub struct LootCrateVisibleEvent {
 impl EventSpec for LootCrateVisibleEvent {
     const NAME: &'static str = "loot_crate_visible";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             subject: {
                 static KEY: EventKey = EventKey::new(c"subject");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             r#type: {
                 static KEY: EventKey = EventKey::new(c"type");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -3964,10 +3964,10 @@ pub struct MapShutdownEvent {
 impl EventSpec for MapShutdownEvent {
     const NAME: &'static str = "map_shutdown";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -3978,10 +3978,10 @@ pub struct MapTransitionEvent {
 impl EventSpec for MapTransitionEvent {
     const NAME: &'static str = "map_transition";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -3996,26 +3996,26 @@ pub struct MatchEndConditionsEvent {
 impl EventSpec for MatchEndConditionsEvent {
     const NAME: &'static str = "match_end_conditions";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             frags: {
                 static KEY: EventKey = EventKey::new(c"frags");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             max_rounds: {
                 static KEY: EventKey = EventKey::new(c"max_rounds");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             time: {
                 static KEY: EventKey = EventKey::new(c"time");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             win_rounds: {
                 static KEY: EventKey = EventKey::new(c"win_rounds");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4026,10 +4026,10 @@ pub struct MaterialDefaultCompleteEvent {
 impl EventSpec for MaterialDefaultCompleteEvent {
     const NAME: &'static str = "material_default_complete";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -4040,10 +4040,10 @@ pub struct MbInputLockCancelEvent {
 impl EventSpec for MbInputLockCancelEvent {
     const NAME: &'static str = "mb_input_lock_cancel";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -4054,10 +4054,10 @@ pub struct MbInputLockSuccessEvent {
 impl EventSpec for MbInputLockSuccessEvent {
     const NAME: &'static str = "mb_input_lock_success";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -4073,30 +4073,30 @@ pub struct MolotovDetonateEvent {
 impl EventSpec for MolotovDetonateEvent {
     const NAME: &'static str = "molotov_detonate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4109,18 +4109,18 @@ pub struct NavBlockedEvent {
 impl EventSpec for NavBlockedEvent {
     const NAME: &'static str = "nav_blocked";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             area: {
                 static KEY: EventKey = EventKey::new(c"area");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             blocked: {
                 static KEY: EventKey = EventKey::new(c"blocked");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4131,10 +4131,10 @@ pub struct NavGenerateEvent {
 impl EventSpec for NavGenerateEvent {
     const NAME: &'static str = "nav_generate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -4148,22 +4148,22 @@ pub struct NextlevelChangedEvent {
 impl EventSpec for NextlevelChangedEvent {
     const NAME: &'static str = "nextlevel_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             mapgroup: {
                 static KEY: EventKey = EventKey::new(c"mapgroup");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             nextlevel: {
                 static KEY: EventKey = EventKey::new(c"nextlevel");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             skirmishmode: {
                 static KEY: EventKey = EventKey::new(c"skirmishmode");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4177,22 +4177,22 @@ pub struct OpenCrateInstrEvent {
 impl EventSpec for OpenCrateInstrEvent {
     const NAME: &'static str = "open_crate_instr";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             subject: {
                 static KEY: EventKey = EventKey::new(c"subject");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             r#type: {
                 static KEY: EventKey = EventKey::new(c"type");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4215,58 +4215,58 @@ pub struct OtherDeathEvent {
 impl EventSpec for OtherDeathEvent {
     const NAME: &'static str = "other_death";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             attacker: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             attackerblind: {
                 static KEY: EventKey = EventKey::new(c"attackerblind");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             headshot: {
                 static KEY: EventKey = EventKey::new(c"headshot");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             noscope: {
                 static KEY: EventKey = EventKey::new(c"noscope");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             otherid: {
                 static KEY: EventKey = EventKey::new(c"otherid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             othertype: {
                 static KEY: EventKey = EventKey::new(c"othertype");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             penetrated: {
                 static KEY: EventKey = EventKey::new(c"penetrated");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             thrusmoke: {
                 static KEY: EventKey = EventKey::new(c"thrusmoke");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             weapon_fauxitemid: {
                 static KEY: EventKey = EventKey::new(c"weapon_fauxitemid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             weapon_itemid: {
                 static KEY: EventKey = EventKey::new(c"weapon_itemid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             weapon_originalowner_xuid: {
                 static KEY: EventKey = EventKey::new(c"weapon_originalowner_xuid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4278,14 +4278,14 @@ pub struct ParachuteDeployEvent {
 impl EventSpec for ParachuteDeployEvent {
     const NAME: &'static str = "parachute_deploy";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4297,14 +4297,14 @@ pub struct ParachutePickupEvent {
 impl EventSpec for ParachutePickupEvent {
     const NAME: &'static str = "parachute_pickup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4316,14 +4316,14 @@ pub struct PhysgunPickupEvent {
 impl EventSpec for PhysgunPickupEvent {
     const NAME: &'static str = "physgun_pickup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             target: {
                 static KEY: EventKey = EventKey::new(c"target");
-                read_entity(event, &KEY)?
+                read_entity(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4335,14 +4335,14 @@ pub struct PlayerActivateEvent {
 impl EventSpec for PlayerActivateEvent {
     const NAME: &'static str = "player_activate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4355,18 +4355,18 @@ pub struct PlayerAvengedTeammateEvent {
 impl EventSpec for PlayerAvengedTeammateEvent {
     const NAME: &'static str = "player_avenged_teammate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             avenged_player_id: {
                 static KEY: EventKey = EventKey::new(c"avenged_player_id");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             avenger_id: {
                 static KEY: EventKey = EventKey::new(c"avenger_id");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4381,26 +4381,26 @@ pub struct PlayerBlindEvent {
 impl EventSpec for PlayerBlindEvent {
     const NAME: &'static str = "player_blind";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             attacker: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             blind_duration: {
                 static KEY: EventKey = EventKey::new(c"blind_duration");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4414,22 +4414,22 @@ pub struct PlayerChangenameEvent {
 impl EventSpec for PlayerChangenameEvent {
     const NAME: &'static str = "player_changename";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             newname: {
                 static KEY: EventKey = EventKey::new(c"newname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             oldname: {
                 static KEY: EventKey = EventKey::new(c"oldname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4444,26 +4444,26 @@ pub struct PlayerChatEvent {
 impl EventSpec for PlayerChatEvent {
     const NAME: &'static str = "player_chat";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             playerid: {
                 static KEY: EventKey = EventKey::new(c"playerid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             teamonly: {
                 static KEY: EventKey = EventKey::new(c"teamonly");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             text: {
                 static KEY: EventKey = EventKey::new(c"text");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4479,30 +4479,30 @@ pub struct PlayerConnectEvent {
 impl EventSpec for PlayerConnectEvent {
     const NAME: &'static str = "player_connect";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             bot: {
                 static KEY: EventKey = EventKey::new(c"bot");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             name: {
                 static KEY: EventKey = EventKey::new(c"name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             networkid: {
                 static KEY: EventKey = EventKey::new(c"networkid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             xuid: {
                 static KEY: EventKey = EventKey::new(c"xuid");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4514,14 +4514,14 @@ pub struct PlayerConnectFullEvent {
 impl EventSpec for PlayerConnectFullEvent {
     const NAME: &'static str = "player_connect_full";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4557,110 +4557,110 @@ pub struct PlayerDeathEvent {
 impl EventSpec for PlayerDeathEvent {
     const NAME: &'static str = "player_death";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             assistedflash: {
                 static KEY: EventKey = EventKey::new(c"assistedflash");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             assister: {
                 static KEY: EventKey = EventKey::new(c"assister");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             assister_pawn: {
                 static KEY: EventKey = EventKey::new(c"assister");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             attacker: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             attacker_pawn: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             attackerblind: {
                 static KEY: EventKey = EventKey::new(c"attackerblind");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             attackerinair: {
                 static KEY: EventKey = EventKey::new(c"attackerinair");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             distance: {
                 static KEY: EventKey = EventKey::new(c"distance");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             dmg_armor: {
                 static KEY: EventKey = EventKey::new(c"dmg_armor");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             dmg_health: {
                 static KEY: EventKey = EventKey::new(c"dmg_health");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             dominated: {
                 static KEY: EventKey = EventKey::new(c"dominated");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             headshot: {
                 static KEY: EventKey = EventKey::new(c"headshot");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             hitgroup: {
                 static KEY: EventKey = EventKey::new(c"hitgroup");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             noreplay: {
                 static KEY: EventKey = EventKey::new(c"noreplay");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             noscope: {
                 static KEY: EventKey = EventKey::new(c"noscope");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             penetrated: {
                 static KEY: EventKey = EventKey::new(c"penetrated");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             revenge: {
                 static KEY: EventKey = EventKey::new(c"revenge");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             thrusmoke: {
                 static KEY: EventKey = EventKey::new(c"thrusmoke");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             weapon_fauxitemid: {
                 static KEY: EventKey = EventKey::new(c"weapon_fauxitemid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             weapon_itemid: {
                 static KEY: EventKey = EventKey::new(c"weapon_itemid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             weapon_originalowner_xuid: {
                 static KEY: EventKey = EventKey::new(c"weapon_originalowner_xuid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             wipe: {
                 static KEY: EventKey = EventKey::new(c"wipe");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4672,14 +4672,14 @@ pub struct PlayerDecalEvent {
 impl EventSpec for PlayerDecalEvent {
     const NAME: &'static str = "player_decal";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4697,38 +4697,38 @@ pub struct PlayerDisconnectEvent {
 impl EventSpec for PlayerDisconnectEvent {
     const NAME: &'static str = "player_disconnect";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             player_id: {
                 static KEY: EventKey = EventKey::new(c"PlayerID");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             ever_fully_connected: {
                 static KEY: EventKey = EventKey::new(c"ever_fully_connected");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             name: {
                 static KEY: EventKey = EventKey::new(c"name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             networkid: {
                 static KEY: EventKey = EventKey::new(c"networkid");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             xuid: {
                 static KEY: EventKey = EventKey::new(c"xuid");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4742,22 +4742,22 @@ pub struct PlayerFalldamageEvent {
 impl EventSpec for PlayerFalldamageEvent {
     const NAME: &'static str = "player_falldamage";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             damage: {
                 static KEY: EventKey = EventKey::new(c"damage");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4770,18 +4770,18 @@ pub struct PlayerFootstepEvent {
 impl EventSpec for PlayerFootstepEvent {
     const NAME: &'static str = "player_footstep";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4794,18 +4794,18 @@ pub struct PlayerFullUpdateEvent {
 impl EventSpec for PlayerFullUpdateEvent {
     const NAME: &'static str = "player_full_update";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             count: {
                 static KEY: EventKey = EventKey::new(c"count");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4817,14 +4817,14 @@ pub struct PlayerGivenC4Event {
 impl EventSpec for PlayerGivenC4Event {
     const NAME: &'static str = "player_given_c4";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4836,14 +4836,14 @@ pub struct PlayerHintmessageEvent {
 impl EventSpec for PlayerHintmessageEvent {
     const NAME: &'static str = "player_hintmessage";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hintmessage: {
                 static KEY: EventKey = EventKey::new(c"hintmessage");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4864,50 +4864,50 @@ pub struct PlayerHurtEvent {
 impl EventSpec for PlayerHurtEvent {
     const NAME: &'static str = "player_hurt";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             armor: {
                 static KEY: EventKey = EventKey::new(c"armor");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             attacker: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             attacker_pawn: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             dmg_armor: {
                 static KEY: EventKey = EventKey::new(c"dmg_armor");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             dmg_health: {
                 static KEY: EventKey = EventKey::new(c"dmg_health");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             health: {
                 static KEY: EventKey = EventKey::new(c"health");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hitgroup: {
                 static KEY: EventKey = EventKey::new(c"hitgroup");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -4922,26 +4922,26 @@ pub struct PlayerInfoEvent {
 impl EventSpec for PlayerInfoEvent {
     const NAME: &'static str = "player_info";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             bot: {
                 static KEY: EventKey = EventKey::new(c"bot");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             name: {
                 static KEY: EventKey = EventKey::new(c"name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             steamid: {
                 static KEY: EventKey = EventKey::new(c"steamid");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4953,14 +4953,14 @@ pub struct PlayerJumpEvent {
 impl EventSpec for PlayerJumpEvent {
     const NAME: &'static str = "player_jump";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -4978,38 +4978,38 @@ pub struct PlayerPingEvent {
 impl EventSpec for PlayerPingEvent {
     const NAME: &'static str = "player_ping";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             urgent: {
                 static KEY: EventKey = EventKey::new(c"urgent");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5021,14 +5021,14 @@ pub struct PlayerPingStopEvent {
 impl EventSpec for PlayerPingStopEvent {
     const NAME: &'static str = "player_ping_stop";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5042,22 +5042,22 @@ pub struct PlayerRadioEvent {
 impl EventSpec for PlayerRadioEvent {
     const NAME: &'static str = "player_radio";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             slot: {
                 static KEY: EventKey = EventKey::new(c"slot");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5070,18 +5070,18 @@ pub struct PlayerResetVoteEvent {
 impl EventSpec for PlayerResetVoteEvent {
     const NAME: &'static str = "player_reset_vote";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             vote: {
                 static KEY: EventKey = EventKey::new(c"vote");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5096,26 +5096,26 @@ pub struct PlayerScoreEvent {
 impl EventSpec for PlayerScoreEvent {
     const NAME: &'static str = "player_score";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             deaths: {
                 static KEY: EventKey = EventKey::new(c"deaths");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             kills: {
                 static KEY: EventKey = EventKey::new(c"kills");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             score: {
                 static KEY: EventKey = EventKey::new(c"score");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5130,26 +5130,26 @@ pub struct PlayerShootEvent {
 impl EventSpec for PlayerShootEvent {
     const NAME: &'static str = "player_shoot";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             mode: {
                 static KEY: EventKey = EventKey::new(c"mode");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5165,30 +5165,30 @@ pub struct PlayerSoundEvent {
 impl EventSpec for PlayerSoundEvent {
     const NAME: &'static str = "player_sound";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             duration: {
                 static KEY: EventKey = EventKey::new(c"duration");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             radius: {
                 static KEY: EventKey = EventKey::new(c"radius");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             step: {
                 static KEY: EventKey = EventKey::new(c"step");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5201,18 +5201,18 @@ pub struct PlayerSpawnEvent {
 impl EventSpec for PlayerSpawnEvent {
     const NAME: &'static str = "player_spawn";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5226,22 +5226,22 @@ pub struct PlayerSpawnedEvent {
 impl EventSpec for PlayerSpawnedEvent {
     const NAME: &'static str = "player_spawned";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             inrestart: {
                 static KEY: EventKey = EventKey::new(c"inrestart");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5253,14 +5253,14 @@ pub struct PlayerStatsUpdatedEvent {
 impl EventSpec for PlayerStatsUpdatedEvent {
     const NAME: &'static str = "player_stats_updated";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             forceupload: {
                 static KEY: EventKey = EventKey::new(c"forceupload");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5279,42 +5279,42 @@ pub struct PlayerTeamEvent {
 impl EventSpec for PlayerTeamEvent {
     const NAME: &'static str = "player_team";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             disconnect: {
                 static KEY: EventKey = EventKey::new(c"disconnect");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             isbot: {
                 static KEY: EventKey = EventKey::new(c"isbot");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             name: {
                 static KEY: EventKey = EventKey::new(c"name");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             oldteam: {
                 static KEY: EventKey = EventKey::new(c"oldteam");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             silent: {
                 static KEY: EventKey = EventKey::new(c"silent");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5326,14 +5326,14 @@ pub struct RagdollDissolvedEvent {
 impl EventSpec for RagdollDissolvedEvent {
     const NAME: &'static str = "ragdoll_dissolved";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5345,14 +5345,14 @@ pub struct ReadGameTitledataEvent {
 impl EventSpec for ReadGameTitledataEvent {
     const NAME: &'static str = "read_game_titledata";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             controller_id: {
                 static KEY: EventKey = EventKey::new(c"controllerId");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5364,14 +5364,14 @@ pub struct RepostXboxAchievementsEvent {
 impl EventSpec for RepostXboxAchievementsEvent {
     const NAME: &'static str = "repost_xbox_achievements";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             splitscreenplayer: {
                 static KEY: EventKey = EventKey::new(c"splitscreenplayer");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5383,14 +5383,14 @@ pub struct ResetGameTitledataEvent {
 impl EventSpec for ResetGameTitledataEvent {
     const NAME: &'static str = "reset_game_titledata";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             controller_id: {
                 static KEY: EventKey = EventKey::new(c"controllerId");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5401,10 +5401,10 @@ pub struct RoundAnnounceFinalEvent {
 impl EventSpec for RoundAnnounceFinalEvent {
     const NAME: &'static str = "round_announce_final";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5415,10 +5415,10 @@ pub struct RoundAnnounceLastRoundHalfEvent {
 impl EventSpec for RoundAnnounceLastRoundHalfEvent {
     const NAME: &'static str = "round_announce_last_round_half";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5429,10 +5429,10 @@ pub struct RoundAnnounceMatchPointEvent {
 impl EventSpec for RoundAnnounceMatchPointEvent {
     const NAME: &'static str = "round_announce_match_point";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5443,10 +5443,10 @@ pub struct RoundAnnounceMatchStartEvent {
 impl EventSpec for RoundAnnounceMatchStartEvent {
     const NAME: &'static str = "round_announce_match_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5457,10 +5457,10 @@ pub struct RoundAnnounceWarmupEvent {
 impl EventSpec for RoundAnnounceWarmupEvent {
     const NAME: &'static str = "round_announce_warmup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5478,38 +5478,38 @@ pub struct RoundEndEvent {
 impl EventSpec for RoundEndEvent {
     const NAME: &'static str = "round_end";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             legacy: {
                 static KEY: EventKey = EventKey::new(c"legacy");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             message: {
                 static KEY: EventKey = EventKey::new(c"message");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             nomusic: {
                 static KEY: EventKey = EventKey::new(c"nomusic");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             player_count: {
                 static KEY: EventKey = EventKey::new(c"player_count");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             time: {
                 static KEY: EventKey = EventKey::new(c"time");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             winner: {
                 static KEY: EventKey = EventKey::new(c"winner");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5520,10 +5520,10 @@ pub struct RoundEndUploadStatsEvent {
 impl EventSpec for RoundEndUploadStatsEvent {
     const NAME: &'static str = "round_end_upload_stats";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5534,10 +5534,10 @@ pub struct RoundFreezeEndEvent {
 impl EventSpec for RoundFreezeEndEvent {
     const NAME: &'static str = "round_freeze_end";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5554,34 +5554,34 @@ pub struct RoundMvpEvent {
 impl EventSpec for RoundMvpEvent {
     const NAME: &'static str = "round_mvp";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             musickitid: {
                 static KEY: EventKey = EventKey::new(c"musickitid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             musickitmvps: {
                 static KEY: EventKey = EventKey::new(c"musickitmvps");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             nomusic: {
                 static KEY: EventKey = EventKey::new(c"nomusic");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             value: {
                 static KEY: EventKey = EventKey::new(c"value");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5592,10 +5592,10 @@ pub struct RoundOfficiallyEndedEvent {
 impl EventSpec for RoundOfficiallyEndedEvent {
     const NAME: &'static str = "round_officially_ended";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5606,10 +5606,10 @@ pub struct RoundPoststartEvent {
 impl EventSpec for RoundPoststartEvent {
     const NAME: &'static str = "round_poststart";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5620,10 +5620,10 @@ pub struct RoundPrestartEvent {
 impl EventSpec for RoundPrestartEvent {
     const NAME: &'static str = "round_prestart";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5637,22 +5637,22 @@ pub struct RoundStartEvent {
 impl EventSpec for RoundStartEvent {
     const NAME: &'static str = "round_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             fraglimit: {
                 static KEY: EventKey = EventKey::new(c"fraglimit");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             objective: {
                 static KEY: EventKey = EventKey::new(c"objective");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             timelimit: {
                 static KEY: EventKey = EventKey::new(c"timelimit");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5663,10 +5663,10 @@ pub struct RoundStartPostNavEvent {
 impl EventSpec for RoundStartPostNavEvent {
     const NAME: &'static str = "round_start_post_nav";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5677,10 +5677,10 @@ pub struct RoundStartPreEntityEvent {
 impl EventSpec for RoundStartPreEntityEvent {
     const NAME: &'static str = "round_start_pre_entity";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5691,10 +5691,10 @@ pub struct RoundTimeWarningEvent {
 impl EventSpec for RoundTimeWarningEvent {
     const NAME: &'static str = "round_time_warning";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -5708,22 +5708,22 @@ pub struct SeasoncoinLevelupEvent {
 impl EventSpec for SeasoncoinLevelupEvent {
     const NAME: &'static str = "seasoncoin_levelup";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             category: {
                 static KEY: EventKey = EventKey::new(c"category");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             rank: {
                 static KEY: EventKey = EventKey::new(c"rank");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5736,18 +5736,18 @@ pub struct ServerCvarEvent {
 impl EventSpec for ServerCvarEvent {
     const NAME: &'static str = "server_cvar";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             cvarname: {
                 static KEY: EventKey = EventKey::new(c"cvarname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             cvarvalue: {
                 static KEY: EventKey = EventKey::new(c"cvarvalue");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5759,14 +5759,14 @@ pub struct ServerMessageEvent {
 impl EventSpec for ServerMessageEvent {
     const NAME: &'static str = "server_message";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             text: {
                 static KEY: EventKey = EventKey::new(c"text");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5778,14 +5778,14 @@ pub struct ServerPreShutdownEvent {
 impl EventSpec for ServerPreShutdownEvent {
     const NAME: &'static str = "server_pre_shutdown";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5797,14 +5797,14 @@ pub struct ServerShutdownEvent {
 impl EventSpec for ServerShutdownEvent {
     const NAME: &'static str = "server_shutdown";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             reason: {
                 static KEY: EventKey = EventKey::new(c"reason");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5825,50 +5825,50 @@ pub struct ServerSpawnEvent {
 impl EventSpec for ServerSpawnEvent {
     const NAME: &'static str = "server_spawn";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             addonname: {
                 static KEY: EventKey = EventKey::new(c"addonname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             address: {
                 static KEY: EventKey = EventKey::new(c"address");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             dedicated: {
                 static KEY: EventKey = EventKey::new(c"dedicated");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             game: {
                 static KEY: EventKey = EventKey::new(c"game");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             hostname: {
                 static KEY: EventKey = EventKey::new(c"hostname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             mapname: {
                 static KEY: EventKey = EventKey::new(c"mapname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             maxplayers: {
                 static KEY: EventKey = EventKey::new(c"maxplayers");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             os: {
                 static KEY: EventKey = EventKey::new(c"os");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             password: {
                 static KEY: EventKey = EventKey::new(c"password");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             port: {
                 static KEY: EventKey = EventKey::new(c"port");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5881,18 +5881,18 @@ pub struct SetInstructorGroupEnabledEvent {
 impl EventSpec for SetInstructorGroupEnabledEvent {
     const NAME: &'static str = "set_instructor_group_enabled";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             enabled: {
                 static KEY: EventKey = EventKey::new(c"enabled");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             group: {
                 static KEY: EventKey = EventKey::new(c"group");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5906,22 +5906,22 @@ pub struct SfuieventEvent {
 impl EventSpec for SfuieventEvent {
     const NAME: &'static str = "sfuievent";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             action: {
                 static KEY: EventKey = EventKey::new(c"action");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             data: {
                 static KEY: EventKey = EventKey::new(c"data");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             slot: {
                 static KEY: EventKey = EventKey::new(c"slot");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -5940,42 +5940,42 @@ pub struct ShowDeathpanelEvent {
 impl EventSpec for ShowDeathpanelEvent {
     const NAME: &'static str = "show_deathpanel";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             damage_given: {
                 static KEY: EventKey = EventKey::new(c"damage_given");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             damage_taken: {
                 static KEY: EventKey = EventKey::new(c"damage_taken");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hits_given: {
                 static KEY: EventKey = EventKey::new(c"hits_given");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             hits_taken: {
                 static KEY: EventKey = EventKey::new(c"hits_taken");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             killer: {
                 static KEY: EventKey = EventKey::new(c"killer");
-                read_entity(event, &KEY)?
+                read_entity(event, &KEY)
             },
             killer_controller: {
                 static KEY: EventKey = EventKey::new(c"killer_controller");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             victim: {
                 static KEY: EventKey = EventKey::new(c"victim");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             victim_pawn: {
                 static KEY: EventKey = EventKey::new(c"victim");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -5990,26 +5990,26 @@ pub struct ShowSurvivalRespawnStatusEvent {
 impl EventSpec for ShowSurvivalRespawnStatusEvent {
     const NAME: &'static str = "show_survival_respawn_status";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             duration: {
                 static KEY: EventKey = EventKey::new(c"duration");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             loc_token: {
                 static KEY: EventKey = EventKey::new(c"loc_token");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6022,18 +6022,18 @@ pub struct SilencerDetachEvent {
 impl EventSpec for SilencerDetachEvent {
     const NAME: &'static str = "silencer_detach";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6045,14 +6045,14 @@ pub struct SilencerOffEvent {
 impl EventSpec for SilencerOffEvent {
     const NAME: &'static str = "silencer_off";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6064,14 +6064,14 @@ pub struct SilencerOnEvent {
 impl EventSpec for SilencerOnEvent {
     const NAME: &'static str = "silencer_on";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6084,18 +6084,18 @@ pub struct SmokeBeaconParadropEvent {
 impl EventSpec for SmokeBeaconParadropEvent {
     const NAME: &'static str = "smoke_beacon_paradrop";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             paradrop: {
                 static KEY: EventKey = EventKey::new(c"paradrop");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6112,34 +6112,34 @@ pub struct SmokegrenadeDetonateEvent {
 impl EventSpec for SmokegrenadeDetonateEvent {
     const NAME: &'static str = "smokegrenade_detonate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6156,34 +6156,34 @@ pub struct SmokegrenadeExpiredEvent {
 impl EventSpec for SmokegrenadeExpiredEvent {
     const NAME: &'static str = "smokegrenade_expired";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6195,14 +6195,14 @@ pub struct SpecModeUpdatedEvent {
 impl EventSpec for SpecModeUpdatedEvent {
     const NAME: &'static str = "spec_mode_updated";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6216,22 +6216,22 @@ pub struct SpecTargetUpdatedEvent {
 impl EventSpec for SpecTargetUpdatedEvent {
     const NAME: &'static str = "spec_target_updated";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             target: {
                 static KEY: EventKey = EventKey::new(c"target");
-                read_entity(event, &KEY)?
+                read_entity(event, &KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6242,10 +6242,10 @@ pub struct StartHalftimeEvent {
 impl EventSpec for StartHalftimeEvent {
     const NAME: &'static str = "start_halftime";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -6259,22 +6259,22 @@ pub struct StartVoteEvent {
 impl EventSpec for StartVoteEvent {
     const NAME: &'static str = "start_vote";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             r#type: {
                 static KEY: EventKey = EventKey::new(c"type");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             vote_parameter: {
                 static KEY: EventKey = EventKey::new(c"vote_parameter");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6285,10 +6285,10 @@ pub struct StorePricesheetUpdatedEvent {
 impl EventSpec for StorePricesheetUpdatedEvent {
     const NAME: &'static str = "store_pricesheet_updated";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -6300,14 +6300,14 @@ pub struct SurvivalAnnouncePhaseEvent {
 impl EventSpec for SurvivalAnnouncePhaseEvent {
     const NAME: &'static str = "survival_announce_phase";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             phase: {
                 static KEY: EventKey = EventKey::new(c"phase");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6319,14 +6319,14 @@ pub struct SurvivalNoRespawnsFinalEvent {
 impl EventSpec for SurvivalNoRespawnsFinalEvent {
     const NAME: &'static str = "survival_no_respawns_final";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6338,14 +6338,14 @@ pub struct SurvivalNoRespawnsWarningEvent {
 impl EventSpec for SurvivalNoRespawnsWarningEvent {
     const NAME: &'static str = "survival_no_respawns_warning";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6357,14 +6357,14 @@ pub struct SurvivalParadropBreakEvent {
 impl EventSpec for SurvivalParadropBreakEvent {
     const NAME: &'static str = "survival_paradrop_break";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6376,14 +6376,14 @@ pub struct SurvivalParadropSpawnEvent {
 impl EventSpec for SurvivalParadropSpawnEvent {
     const NAME: &'static str = "survival_paradrop_spawn";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6395,14 +6395,14 @@ pub struct SurvivalTeammateRespawnEvent {
 impl EventSpec for SurvivalTeammateRespawnEvent {
     const NAME: &'static str = "survival_teammate_respawn";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6418,30 +6418,30 @@ pub struct SwitchTeamEvent {
 impl EventSpec for SwitchTeamEvent {
     const NAME: &'static str = "switch_team";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             avg_rank: {
                 static KEY: EventKey = EventKey::new(c"avg_rank");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             num_ct_slots_free: {
                 static KEY: EventKey = EventKey::new(c"numCTSlotsFree");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             num_players: {
                 static KEY: EventKey = EventKey::new(c"numPlayers");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             num_spectators: {
                 static KEY: EventKey = EventKey::new(c"numSpectators");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             num_t_slots_free: {
                 static KEY: EventKey = EventKey::new(c"numTSlotsFree");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6457,30 +6457,30 @@ pub struct TagrenadeDetonateEvent {
 impl EventSpec for TagrenadeDetonateEvent {
     const NAME: &'static str = "tagrenade_detonate";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             x: {
                 static KEY: EventKey = EventKey::new(c"x");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             y: {
                 static KEY: EventKey = EventKey::new(c"y");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
             z: {
                 static KEY: EventKey = EventKey::new(c"z");
-                event.get_float(&KEY)?
+                event.get_float(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6493,18 +6493,18 @@ pub struct TeamInfoEvent {
 impl EventSpec for TeamInfoEvent {
     const NAME: &'static str = "team_info";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             teamid: {
                 static KEY: EventKey = EventKey::new(c"teamid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             teamname: {
                 static KEY: EventKey = EventKey::new(c"teamname");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6515,10 +6515,10 @@ pub struct TeamIntroEndEvent {
 impl EventSpec for TeamIntroEndEvent {
     const NAME: &'static str = "team_intro_end";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -6529,10 +6529,10 @@ pub struct TeamIntroStartEvent {
 impl EventSpec for TeamIntroStartEvent {
     const NAME: &'static str = "team_intro_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -6545,18 +6545,18 @@ pub struct TeamScoreEvent {
 impl EventSpec for TeamScoreEvent {
     const NAME: &'static str = "team_score";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             score: {
                 static KEY: EventKey = EventKey::new(c"score");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             teamid: {
                 static KEY: EventKey = EventKey::new(c"teamid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6569,18 +6569,18 @@ pub struct TeamchangePendingEvent {
 impl EventSpec for TeamchangePendingEvent {
     const NAME: &'static str = "teamchange_pending";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             toteam: {
                 static KEY: EventKey = EventKey::new(c"toteam");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6593,18 +6593,18 @@ pub struct TeamplayBroadcastAudioEvent {
 impl EventSpec for TeamplayBroadcastAudioEvent {
     const NAME: &'static str = "teamplay_broadcast_audio";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             sound: {
                 static KEY: EventKey = EventKey::new(c"sound");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6616,14 +6616,14 @@ pub struct TeamplayRoundStartEvent {
 impl EventSpec for TeamplayRoundStartEvent {
     const NAME: &'static str = "teamplay_round_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             full_reset: {
                 static KEY: EventKey = EventKey::new(c"full_reset");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6637,22 +6637,22 @@ pub struct TournamentRewardEvent {
 impl EventSpec for TournamentRewardEvent {
     const NAME: &'static str = "tournament_reward";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             accountid: {
                 static KEY: EventKey = EventKey::new(c"accountid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             defindex: {
                 static KEY: EventKey = EventKey::new(c"defindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             totalrewards: {
                 static KEY: EventKey = EventKey::new(c"totalrewards");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6664,14 +6664,14 @@ pub struct TrialTimeExpiredEvent {
 impl EventSpec for TrialTimeExpiredEvent {
     const NAME: &'static str = "trial_time_expired";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6683,14 +6683,14 @@ pub struct UgcFileDownloadFinishedEvent {
 impl EventSpec for UgcFileDownloadFinishedEvent {
     const NAME: &'static str = "ugc_file_download_finished";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hcontent: {
                 static KEY: EventKey = EventKey::new(c"hcontent");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6703,18 +6703,18 @@ pub struct UgcFileDownloadStartEvent {
 impl EventSpec for UgcFileDownloadStartEvent {
     const NAME: &'static str = "ugc_file_download_start";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             hcontent: {
                 static KEY: EventKey = EventKey::new(c"hcontent");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
             published_file_id: {
                 static KEY: EventKey = EventKey::new(c"published_file_id");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6727,18 +6727,18 @@ pub struct UgcMapDownloadErrorEvent {
 impl EventSpec for UgcMapDownloadErrorEvent {
     const NAME: &'static str = "ugc_map_download_error";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             error_code: {
                 static KEY: EventKey = EventKey::new(c"error_code");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             published_file_id: {
                 static KEY: EventKey = EventKey::new(c"published_file_id");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6750,14 +6750,14 @@ pub struct UgcMapInfoReceivedEvent {
 impl EventSpec for UgcMapInfoReceivedEvent {
     const NAME: &'static str = "ugc_map_info_received";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             published_file_id: {
                 static KEY: EventKey = EventKey::new(c"published_file_id");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6769,14 +6769,14 @@ pub struct UgcMapUnsubscribedEvent {
 impl EventSpec for UgcMapUnsubscribedEvent {
     const NAME: &'static str = "ugc_map_unsubscribed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             published_file_id: {
                 static KEY: EventKey = EventKey::new(c"published_file_id");
-                event.get_uint64(&KEY)?
+                event.get_uint64(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6787,10 +6787,10 @@ pub struct UpdateMatchmakingStatsEvent {
 impl EventSpec for UpdateMatchmakingStatsEvent {
     const NAME: &'static str = "update_matchmaking_stats";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -6801,10 +6801,10 @@ pub struct UserDataDownloadedEvent {
 impl EventSpec for UserDataDownloadedEvent {
     const NAME: &'static str = "user_data_downloaded";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -6816,14 +6816,14 @@ pub struct VipEscapedEvent {
 impl EventSpec for VipEscapedEvent {
     const NAME: &'static str = "vip_escaped";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6836,18 +6836,18 @@ pub struct VipKilledEvent {
 impl EventSpec for VipKilledEvent {
     const NAME: &'static str = "vip_killed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             attacker: {
                 static KEY: EventKey = EventKey::new(c"attacker");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -6861,22 +6861,22 @@ pub struct VoteCastEvent {
 impl EventSpec for VoteCastEvent {
     const NAME: &'static str = "vote_cast";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             vote_option: {
                 static KEY: EventKey = EventKey::new(c"vote_option");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6889,18 +6889,18 @@ pub struct VoteCastNoEvent {
 impl EventSpec for VoteCastNoEvent {
     const NAME: &'static str = "vote_cast_no";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6913,18 +6913,18 @@ pub struct VoteCastYesEvent {
 impl EventSpec for VoteCastYesEvent {
     const NAME: &'static str = "vote_cast_yes";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entityid: {
                 static KEY: EventKey = EventKey::new(c"entityid");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6943,42 +6943,42 @@ pub struct VoteChangedEvent {
 impl EventSpec for VoteChangedEvent {
     const NAME: &'static str = "vote_changed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             no_votes: {
                 static KEY: EventKey = EventKey::new(c"noVotes");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             potential_votes: {
                 static KEY: EventKey = EventKey::new(c"potentialVotes");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             vote_option1: {
                 static KEY: EventKey = EventKey::new(c"vote_option1");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             vote_option2: {
                 static KEY: EventKey = EventKey::new(c"vote_option2");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             vote_option3: {
                 static KEY: EventKey = EventKey::new(c"vote_option3");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             vote_option4: {
                 static KEY: EventKey = EventKey::new(c"vote_option4");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             vote_option5: {
                 static KEY: EventKey = EventKey::new(c"vote_option5");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             yes_votes: {
                 static KEY: EventKey = EventKey::new(c"yesVotes");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -6989,10 +6989,10 @@ pub struct VoteEndedEvent {
 impl EventSpec for VoteEndedEvent {
     const NAME: &'static str = "vote_ended";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -7004,14 +7004,14 @@ pub struct VoteFailedEvent {
 impl EventSpec for VoteFailedEvent {
     const NAME: &'static str = "vote_failed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -7028,34 +7028,34 @@ pub struct VoteOptionsEvent {
 impl EventSpec for VoteOptionsEvent {
     const NAME: &'static str = "vote_options";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             count: {
                 static KEY: EventKey = EventKey::new(c"count");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             option1: {
                 static KEY: EventKey = EventKey::new(c"option1");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             option2: {
                 static KEY: EventKey = EventKey::new(c"option2");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             option3: {
                 static KEY: EventKey = EventKey::new(c"option3");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             option4: {
                 static KEY: EventKey = EventKey::new(c"option4");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             option5: {
                 static KEY: EventKey = EventKey::new(c"option5");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -7069,22 +7069,22 @@ pub struct VotePassedEvent {
 impl EventSpec for VotePassedEvent {
     const NAME: &'static str = "vote_passed";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             details: {
                 static KEY: EventKey = EventKey::new(c"details");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             param1: {
                 static KEY: EventKey = EventKey::new(c"param1");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -7100,30 +7100,30 @@ pub struct VoteStartedEvent {
 impl EventSpec for VoteStartedEvent {
     const NAME: &'static str = "vote_started";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             initiator: {
                 static KEY: EventKey = EventKey::new(c"initiator");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             issue: {
                 static KEY: EventKey = EventKey::new(c"issue");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             param1: {
                 static KEY: EventKey = EventKey::new(c"param1");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
             team: {
                 static KEY: EventKey = EventKey::new(c"team");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             votedata: {
                 static KEY: EventKey = EventKey::new(c"votedata");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -7134,10 +7134,10 @@ pub struct WarmupEndEvent {
 impl EventSpec for WarmupEndEvent {
     const NAME: &'static str = "warmup_end";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 
@@ -7152,26 +7152,26 @@ pub struct WeaponFireEvent {
 impl EventSpec for WeaponFireEvent {
     const NAME: &'static str = "weapon_fire";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             silenced: {
                 static KEY: EventKey = EventKey::new(c"silenced");
-                event.get_bool(&KEY)?
+                event.get_bool(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -7185,22 +7185,22 @@ pub struct WeaponFireOnEmptyEvent {
 impl EventSpec for WeaponFireOnEmptyEvent {
     const NAME: &'static str = "weapon_fire_on_empty";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
             weapon: {
                 static KEY: EventKey = EventKey::new(c"weapon");
-                event.get_string(&KEY)?
+                event.get_string(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -7213,18 +7213,18 @@ pub struct WeaponReloadEvent {
 impl EventSpec for WeaponReloadEvent {
     const NAME: &'static str = "weapon_reload";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -7237,18 +7237,18 @@ pub struct WeaponZoomEvent {
 impl EventSpec for WeaponZoomEvent {
     const NAME: &'static str = "weapon_zoom";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -7261,18 +7261,18 @@ pub struct WeaponZoomRifleEvent {
 impl EventSpec for WeaponZoomRifleEvent {
     const NAME: &'static str = "weapon_zoom_rifle";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -7287,26 +7287,26 @@ pub struct WeaponhudSelectionEvent {
 impl EventSpec for WeaponhudSelectionEvent {
     const NAME: &'static str = "weaponhud_selection";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             entindex: {
                 static KEY: EventKey = EventKey::new(c"entindex");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             mode: {
                 static KEY: EventKey = EventKey::new(c"mode");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
             userid: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_controller(event, &KEY)?
+                read_controller(event, &KEY)
             },
             userid_pawn: {
                 static KEY: EventKey = EventKey::new(c"userid");
-                read_pawn(event, &KEY)?
+                read_pawn(event, &KEY)
             },
-        })
+        }
     }
 }
 
@@ -7318,14 +7318,14 @@ pub struct WriteGameTitledataEvent {
 impl EventSpec for WriteGameTitledataEvent {
     const NAME: &'static str = "write_game_titledata";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
+        Self {
             controller_id: {
                 static KEY: EventKey = EventKey::new(c"controllerId");
-                event.get_int(&KEY)?
+                event.get_int(&KEY)
             },
-        })
+        }
     }
 }
 
@@ -7336,10 +7336,10 @@ pub struct WriteProfileDataEvent {
 impl EventSpec for WriteProfileDataEvent {
     const NAME: &'static str = "write_profile_data";
 
-    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {
+    fn from_event(event: &GameEvent<'_>) -> Self {
         let _ = event;
-        Ok(Self {
-        })
+        Self {
+        }
     }
 }
 

@@ -62,15 +62,15 @@ pub fn generate(events: &Events) -> Result<String> {
         }
         writeln!(
             output,
-            "}}\n\nimpl EventSpec for {class} {{\n    const NAME: &'static str = {name:?};\n\n    fn from_event(event: &GameEvent<'_>) -> Result<Self, ApiError> {{\n        let _ = event;\n        Ok(Self {{"
+            "}}\n\nimpl EventSpec for {class} {{\n    const NAME: &'static str = {name:?};\n\n    fn from_event(event: &GameEvent<'_>) -> Self {{\n        let _ = event;\n        Self {{"
         )?;
         for (key, kind) in fields {
             let field = identifier(key);
             let (_, getter) = field_type(kind)?;
             let expression = if getter.starts_with("read_") {
-                format!("{getter}(event, &KEY)?")
+                format!("{getter}(event, &KEY)")
             } else {
-                format!("event.{getter}(&KEY)?")
+                format!("event.{getter}(&KEY)")
             };
             writeln!(
                 output,
@@ -80,11 +80,11 @@ pub fn generate(events: &Events) -> Result<String> {
                 // The engine adds the companion pawn field to combined player keys.
                 writeln!(
                     output,
-                    "            {field}_pawn: {{\n                static KEY: EventKey = EventKey::new(c{key:?});\n                read_pawn(event, &KEY)?\n            }},"
+                    "            {field}_pawn: {{\n                static KEY: EventKey = EventKey::new(c{key:?});\n                read_pawn(event, &KEY)\n            }},"
                 )?;
             }
         }
-        writeln!(output, "        }})\n    }}\n}}\n")?;
+        writeln!(output, "        }}\n    }}\n}}\n")?;
     }
     Ok(output)
 }

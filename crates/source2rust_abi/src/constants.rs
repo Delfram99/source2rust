@@ -62,3 +62,6 @@ pub const LISTENER_COUNT: usize = 44;
 
 pub const COMMAND_CONTEXT_CONSOLE: i32 = 0;
 pub const COMMAND_CONTEXT_CHAT: i32 = 1;
+
+pub const TIMER_FLAG_REPEAT: u32 = 1 << 0;
+pub const TIMER_FLAG_STOP_ON_MAP_CHANGE: u32 = 1 << 1;

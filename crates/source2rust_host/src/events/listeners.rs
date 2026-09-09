@@ -27,8 +27,9 @@ pub struct ListenerHandle {
 }
 
 impl ListenerHandle {
-    pub fn unregister(self) -> Result<bool, ApiError> {
-        unsafe { unregister_listener(self.id, self.callback) }
+    #[track_caller]
+    pub fn unregister(self) -> bool {
+        crate::expect_api(unsafe { unregister_listener(self.id, self.callback) }, "listener.unregister")
     }
 }
 

@@ -159,8 +159,9 @@ pub struct CommandHook {
 }
 
 impl CommandHook {
-    pub fn unregister(self) -> Result<(), ApiError> {
-        remove_listener(&self.name, self.mode, self.callback)
+    #[track_caller]
+    pub fn unregister(self) {
+        crate::expect_api(remove_listener(&self.name, self.mode, self.callback), "command_listener.unregister")
     }
 }
 

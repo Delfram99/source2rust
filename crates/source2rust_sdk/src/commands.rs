@@ -6,7 +6,7 @@
 //! #[console_command("s2r_echo", "Print arguments")]
 //! #[command_helper(min_args = 1, usage = "<message>")]
 //! fn echo(_player: Option<CCSPlayerController>, command: &CommandInfo) {
-//!     let _ = command.reply(command.args());
+//!     command.reply(command.args());
 //! }
 //!
 //! #[command_listener("jointeam", pre)]
@@ -25,9 +25,9 @@
 
 use crate::console;
 pub use crate::events::{Action, HookMode, IntoAction};
-use crate::{ApiError, CCSPlayerController};
+use crate::{CCSPlayerController, expect_api};
 use source2rust_host::events::commands as host;
-pub use source2rust_host::events::commands::{CommandArgs, CommandCallback, CommandHook, CommandListenerCallback, register_command};
+pub use source2rust_host::events::commands::{CommandArgs, CommandCallback, CommandHook, CommandListenerCallback};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CommandCallingContext {
@@ -99,14 +99,16 @@ impl<'a> CommandInfo<'a> {
         self.arguments
     }
 
-    pub fn reply(&self, message: &str) -> Result<(), ApiError> {
-        if self.slot == -1 {
-            console::print_to_server(&format!("{message}\n"))
+    #[track_caller]
+    pub fn reply(&self, message: &str) {
+        let result = if self.slot == -1 {
+            source2rust_host::console::print_to_server(&format!("{message}\n"))
         } else if self.is_chat() {
             source2rust_host::console::print_to_client(self.slot, console::HudDestination::Chat as i32, message)
         } else {
             source2rust_host::console::print_to_client(self.slot, console::HudDestination::Console as i32, &format!("{message}\n"))
-        }
+        };
+        expect_api(result, "command.reply");
     }
 
     #[doc(hidden)]
@@ -122,7 +124,7 @@ impl<'a> CommandInfo<'a> {
             _ => None,
         };
         if let Some(error) = error {
-            let _ = self.reply(&error);
+            self.reply(&error);
             false
         } else {
             true
@@ -130,30 +132,48 @@ impl<'a> CommandInfo<'a> {
     }
 }
 
-pub fn client_command(player: &CCSPlayerController, command: &str) -> Result<(), ApiError> {
-    host::client_command(player.checked_slot()?, command)
+#[track_caller]
+pub fn client_command(player: &CCSPlayerController, command: &str) {
+    expect_api(
+        player.checked_slot().and_then(|slot| host::client_command(slot, command)),
+        "client_command",
+    )
 }
 
-pub fn fake_client_command(player: &CCSPlayerController, command: &str) -> Result<(), ApiError> {
-    host::fake_client_command(player.checked_slot()?, command)
+#[track_caller]
+pub fn fake_client_command(player: &CCSPlayerController, command: &str) {
+    expect_api(
+        player.checked_slot().and_then(|slot| host::fake_client_command(slot, command)),
+        "fake_client_command",
+    )
 }
 
-pub fn reply_to_command(info: &CommandInfo<'_>, message: &str) -> Result<(), ApiError> {
-    info.reply(message)
+#[track_caller]
+pub fn reply_to_command(info: &CommandInfo<'_>, message: &str) {
+    info.reply(message);
 }
 
-pub fn add_listener(name: &str, callback: CommandListenerCallback) -> Result<CommandHook, ApiError> {
+#[track_caller]
+pub fn register_command(name: &str, description: &str, callback: CommandCallback) {
+    expect_api(host::register_command(name, description, callback), "register_command")
+}
+
+#[track_caller]
+pub fn add_listener(name: &str, callback: CommandListenerCallback) -> CommandHook {
     add_listener_with_mode(name, HookMode::Pre, callback)
 }
 
-pub fn add_listener_with_mode(name: &str, mode: HookMode, callback: CommandListenerCallback) -> Result<CommandHook, ApiError> {
-    host::add_listener(name, mode as i32, callback)
+#[track_caller]
+pub fn add_listener_with_mode(name: &str, mode: HookMode, callback: CommandListenerCallback) -> CommandHook {
+    expect_api(host::add_listener(name, mode as i32, callback), "add_listener_with_mode")
 }
 
-pub fn remove_listener(name: &str, callback: CommandListenerCallback) -> Result<(), ApiError> {
-    remove_listener_with_mode(name, HookMode::Pre, callback)
+#[track_caller]
+pub fn remove_listener(name: &str, callback: CommandListenerCallback) {
+    remove_listener_with_mode(name, HookMode::Pre, callback);
 }
 
-pub fn remove_listener_with_mode(name: &str, mode: HookMode, callback: CommandListenerCallback) -> Result<(), ApiError> {
-    host::remove_listener(name, mode as i32, callback)
+#[track_caller]
+pub fn remove_listener_with_mode(name: &str, mode: HookMode, callback: CommandListenerCallback) {
+    expect_api(host::remove_listener(name, mode as i32, callback), "remove_listener_with_mode")
 }

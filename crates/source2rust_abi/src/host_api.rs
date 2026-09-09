@@ -14,6 +14,7 @@ pub const IFACE_SCHEMA: &[u8] = b"S2RSchemaApi\0";
 pub const IFACE_EVENT: &[u8] = b"S2REventApi\0";
 pub const IFACE_COMMAND: &[u8] = b"S2RCommandApi\0";
 pub const IFACE_CONSOLE: &[u8] = b"S2RConsoleApi\0";
+pub const IFACE_TIMER: &[u8] = b"S2RTimerApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -275,4 +276,24 @@ pub struct S2RConsoleApi {
     pub print_center_html: Option<unsafe extern "C" fn(slot: i32, message: *const c_char, duration: i32)>,
     pub print_center_html_all: Option<unsafe extern "C" fn(message: *const c_char, duration: i32)>,
     pub enable_html_hud_fix: Option<unsafe extern "C" fn()>,
+}
+
+pub type S2RTimerCallback = unsafe extern "C" fn(timer_id: usize, user_data: *mut c_void) -> bool;
+pub type S2RTimerDrop = unsafe extern "C" fn(user_data: *mut c_void);
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RTimerApi {
+    pub create_timer: Option<
+        unsafe extern "C" fn(
+            delay: f64,
+            callback: S2RTimerCallback,
+            user_data: *mut c_void,
+            flags: u32,
+            drop_callback: S2RTimerDrop,
+        ) -> usize,
+    >,
+    pub kill_timer: Option<unsafe extern "C" fn(timer_id: usize) -> bool>,
+    pub reschedule_timer: Option<unsafe extern "C" fn(timer_id: usize, delay: f64) -> bool>,
+    pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
 }

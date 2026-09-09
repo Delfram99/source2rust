@@ -24,6 +24,7 @@ public:
 
     bool Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool late) override;
     bool Unload(char* error, size_t max_length) override;
+    void OnLevelShutdown() override;
 
     const char* GetAuthor() override
     {
@@ -97,6 +98,7 @@ private:
     S2REventApi m_EventApi{};
     S2RCommandApi m_CommandApi{};
     S2RConsoleApi m_ConsoleApi{};
+    S2RTimerApi m_TimerApi{};
 };
 
 extern Source2RustPlugin gPlugin;

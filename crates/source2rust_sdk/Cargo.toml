@@ -9,6 +9,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+bitflags.workspace = true
 source2rust_abi.workspace = true
 source2rust_host.workspace = true
 source2rust_macros.workspace = true

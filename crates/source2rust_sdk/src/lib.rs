@@ -1,5 +1,10 @@
 #![forbid(unsafe_code)]
 
+//! SDK operations return values directly. API failures end the current plugin callback;
+//! the callback boundary catches and logs the error. Earlier operations are not rolled back.
+
+use source2rust_host::expect_api;
+
 pub mod players;
 
 pub mod listeners;
@@ -11,6 +16,8 @@ pub mod events;
 pub mod commands;
 
 pub mod console;
+
+pub mod timers;
 
 pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
@@ -43,6 +50,8 @@ pub mod prelude {
     };
 
     pub use crate::console::{self, HudDestination};
+
+    pub use crate::timers::{self, TimerFlags, TimerHandle, add_timer};
 }
 
 pub use source2rust_macros::{

@@ -14,6 +14,8 @@ use crate::{S2RCommandApi, S2RCommandArgs};
 
 use crate::S2RConsoleApi;
 
+use crate::S2RTimerApi;
+
 pub struct AbiField {
     pub name: &'static str,
     pub offset: usize,
@@ -146,6 +148,12 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         print_center_html,
         print_center_html_all,
         enable_html_hud_fix,
+    }),
+    abi_struct!(S2RTimerApi {
+        create_timer,
+        kill_timer,
+        reschedule_timer,
+        clear_plugin,
     }),
     abi_struct!(S2REventContext { dont_broadcast }),
     abi_struct!(S2RSchemaField {

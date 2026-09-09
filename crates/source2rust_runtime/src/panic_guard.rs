@@ -4,11 +4,7 @@ pub fn catch_or_default<T: Default>(context: &str, operation: impl FnOnce() -> T
     match catch_unwind(AssertUnwindSafe(operation)) {
         Ok(value) => value,
         Err(payload) => {
-            let message = payload
-                .downcast_ref::<&str>()
-                .copied()
-                .or_else(|| payload.downcast_ref::<String>().map(String::as_str))
-                .unwrap_or("unknown panic");
+            let message = source2rust_host::panic_message(payload.as_ref());
             let _ = source2rust_host::log(
                 source2rust_abi::LOG_ERROR,
                 &format!("panic caught at the Rust FFI boundary: {context}: {message}"),

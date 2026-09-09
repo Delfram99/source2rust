@@ -10,6 +10,7 @@ pub enum ApiError {
     ListenerRegistrationFailed,
     EventOperationFailed,
     CommandOperationFailed,
+    TimerOperationFailed,
 }
 
 impl fmt::Display for ApiError {
@@ -22,9 +23,26 @@ impl fmt::Display for ApiError {
             Self::SchemaAccessFailed => "native schema access failed",
             Self::EventOperationFailed => "event operation failed",
             Self::CommandOperationFailed => "command operation failed",
+            Self::TimerOperationFailed => "timer operation failed",
             Self::ListenerRegistrationFailed => "listener registration failed",
         })
     }
 }
 
 impl std::error::Error for ApiError {}
+
+#[track_caller]
+pub fn expect_api<T>(result: Result<T, ApiError>, context: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{context}: {error}"),
+    }
+}
+
+pub fn panic_message(payload: &(dyn std::any::Any + Send)) -> &str {
+    payload
+        .downcast_ref::<&str>()
+        .copied()
+        .or_else(|| payload.downcast_ref::<String>().map(String::as_str))
+        .unwrap_or("unknown panic")
+}

@@ -15,7 +15,12 @@ pub mod events;
 #[allow(unsafe_code)]
 pub mod console;
 
+#[allow(unsafe_code)]
+pub mod timers;
+
 pub use error::ApiError;
+#[doc(hidden)]
+pub use error::{expect_api, panic_message};
 pub use host::{clear_host, init_host, is_initialized, log, string_from_c_ptr, with_c_str};
 
 #[doc(hidden)]

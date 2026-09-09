@@ -159,6 +159,7 @@ static COMMAND: LazyLock<S2RCommandApi> = LazyLock::new(S2RCommandApi::default);
 static CONSOLE: LazyLock<S2RConsoleApi> = LazyLock::new(S2RConsoleApi::default);
 
 unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_void {
+    static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     assert_eq!(version, 1);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER).cast(),
@@ -167,6 +168,7 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
         b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
         b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
         b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
+        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         _ => std::ptr::null(),
     }
 }
@@ -226,7 +228,7 @@ fn generated_player_fields_inheritance_and_component_paths() {
     assert_eq!(NOTIFICATIONS.get(), 3);
 
     PAWN_HANDLE.set(PAWN);
-    source2rust_sdk::register_listener!(OnGameFrame, schema_callback).unwrap();
+    source2rust_sdk::register_listener!(OnGameFrame, schema_callback);
     let callback = CALLBACK.get().unwrap();
     for read in [true, false] {
         unsafe { callback(read, false, false) };

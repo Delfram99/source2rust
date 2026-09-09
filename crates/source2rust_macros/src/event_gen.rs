@@ -46,13 +46,7 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
             ::source2rust_sdk::__runtime::panic_guard::catch_or_default("game_event", || {
                 unsafe { ::source2rust_sdk::__host::events::game_events::with_event(pointer, context, |event| {
                     let event = ::source2rust_sdk::events::GameEvent::from(event);
-                    let snapshot = match <#event as ::source2rust_sdk::events::EventSpec>::from_event(&event) {
-                        Ok(snapshot) => snapshot,
-                        Err(error) => {
-                            ::source2rust_sdk::error!("Cannot read game event: {error}");
-                            return 0;
-                        }
-                    };
+                    let snapshot = <#event as ::source2rust_sdk::events::EventSpec>::from_event(&event);
                     let result = #handler(snapshot, ::source2rust_sdk::events::GameEventInfo::new(event));
                     ::source2rust_sdk::events::IntoAction::into_action(result) as i32
                 }) }

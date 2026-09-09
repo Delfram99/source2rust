@@ -9,10 +9,30 @@ mod event_gen;
 mod listener_gen;
 mod plugin_macro;
 
+/// Creates a timer: `add_timer!(seconds, callback[, flags])`.
+/// Without flags, the timer runs once and survives map changes.
+#[proc_macro]
+pub fn add_timer(input: TokenStream) -> TokenStream {
+    let arguments = parse_macro_input!(input with syn::punctuated::Punctuated::<syn::Expr, syn::Token![,]>::parse_terminated);
+    let arguments: Vec<_> = arguments.into_iter().collect();
+    let (interval, callback, flags) = match arguments.as_slice() {
+        [interval, callback] => (interval, callback, quote!(::source2rust_sdk::timers::TimerFlags::empty())),
+        [interval, callback, flags] => (interval, callback, quote!(#flags)),
+        _ => {
+            return syn::Error::new(proc_macro2::Span::call_site(), "expected interval, callback, and optional flags")
+                .into_compile_error()
+                .into();
+        }
+    };
+
+    quote!(::source2rust_sdk::timers::add_timer(#interval, #callback, #flags)).into()
+}
+
 /// Registers a typed game event handler. Defaults to Post: `register_event!(PlayerDeathEvent, handler)`.
 #[proc_macro]
 pub fn register_event(input: TokenStream) -> TokenStream {
     event_gen::expand(parse_macro_input!(input as event_gen::EventInput))
+        .map(|registration| quote!(::source2rust_sdk::__host::expect_api(#registration, "register_event")))
         .unwrap_or_else(syn::Error::into_compile_error)
         .into()
 }
@@ -35,6 +55,7 @@ pub fn plugin(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn register_listener(input: TokenStream) -> TokenStream {
     listener_gen::expand(parse_macro_input!(input as listener_gen::ListenerInput))
+        .map(|registration| quote!(::source2rust_sdk::__host::expect_api(#registration, "register_listener")))
         .unwrap_or_else(syn::Error::into_compile_error)
         .into()
 }

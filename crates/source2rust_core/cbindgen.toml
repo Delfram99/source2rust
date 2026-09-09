@@ -30,6 +30,13 @@ include = [
     "s2r_listener_count",
     "s2r_plugin_set_active",
     "s2r_plugin_get_active",
+    "s2r_timer_create",
+    "s2r_timer_kill",
+    "s2r_timer_reschedule",
+    "s2r_timer_clear_plugin",
+    "s2r_timer_on_game_frame",
+    "s2r_timer_on_map_start",
+    "s2r_timer_on_map_end",
 ]
 
 [fn]

@@ -42,9 +42,9 @@ plugin! {
 }
 
 fn load() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    register_listener!(OnGameFrame, frame, 10)?;
-    register_listener!(OnClientConnected, connected)?;
-    CREATED.set(Some(register_listener!(OnEntityCreated, created)?));
+    register_listener!(OnGameFrame, frame, 10);
+    register_listener!(OnClientConnected, connected);
+    CREATED.set(Some(register_listener!(OnEntityCreated, created)));
 
     info!("{NAME}:load");
 
@@ -68,7 +68,7 @@ fn frame(simulating: bool, first: bool, last: bool) {
         return;
     }
     if !ADDED.replace(true) {
-        register_listener!(OnGameFrame, extra_frame, -10).unwrap();
+        register_listener!(OnGameFrame, extra_frame, -10);
     }
     info!("{NAME}:frame");
 }
@@ -131,7 +131,7 @@ fn disconnect(player: Option<CCSPlayerController>, reason: i32) {
 fn created(handle: i32, class: &str) {
     assert_eq!((handle, class), (-42, "class"));
     if KIND == "good" {
-        assert!(CREATED.take().unwrap().unregister().unwrap());
+        assert!(CREATED.take().unwrap().unregister());
     }
     info!("{NAME}:created");
 }

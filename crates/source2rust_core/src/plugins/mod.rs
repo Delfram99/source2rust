@@ -19,10 +19,10 @@ pub(crate) fn set_active(plugin_id: usize) -> usize {
     ACTIVE_PLUGIN.replace(plugin_id)
 }
 
-struct ActivePlugin(usize);
+pub(crate) struct ActivePlugin(usize);
 
 impl ActivePlugin {
-    fn enter(plugin_id: usize) -> Self {
+    pub(crate) fn enter(plugin_id: usize) -> Self {
         Self(set_active(plugin_id))
     }
 }

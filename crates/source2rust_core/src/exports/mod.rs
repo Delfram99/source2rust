@@ -4,6 +4,7 @@ use std::ffi::{CStr, c_char};
 use std::path::Path;
 
 pub(crate) mod listeners;
+pub(crate) mod timers;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn s2r_abi_fingerprint() -> u64 {

@@ -158,6 +158,10 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
+    auto* globals = g_pEngineServer->GetServerGlobals();
+    if (globals)
+        s2r_timer_on_game_frame(simulating, globals->curtime);
+
     if (simulating)
         UpdateHtmlHudFix();
 
@@ -169,11 +173,17 @@ KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simu
 KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t&, ISource2WorldSession*,
                                                           const char* pszMapName)
 {
+    s2r_timer_on_map_start();
     ResetHtmlHudFix();
     AddEntityListener();
     S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_STARTUP, pszMapName);
 
     return {KHook::Action::Ignore};
+}
+
+void Source2RustPlugin::OnLevelShutdown()
+{
+    s2r_timer_on_map_end();
 }
 
 }  // namespace source2rust

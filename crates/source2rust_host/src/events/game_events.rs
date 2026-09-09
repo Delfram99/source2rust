@@ -279,11 +279,15 @@ pub struct EventHook {
 }
 
 impl EventHook {
-    pub fn unregister(self) -> Result<(), ApiError> {
-        let function = event_api()?.unhook_event.ok_or(ApiError::FunctionNotAvailable)?;
-        with_c_str(&self.name, |name| {
-            success(unsafe { function(name.as_ptr(), self.mode, self.callback) })
-        })
+    #[track_caller]
+    pub fn unregister(self) {
+        let result = event_api().and_then(|api| {
+            let function = api.unhook_event.ok_or(ApiError::FunctionNotAvailable)?;
+            with_c_str(&self.name, |name| {
+                success(unsafe { function(name.as_ptr(), self.mode, self.callback) })
+            })
+        });
+        crate::expect_api(result, "event.unregister");
     }
 }
 

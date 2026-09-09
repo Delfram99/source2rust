@@ -96,6 +96,7 @@ static CONSOLE_API: S2RConsoleApi = S2RConsoleApi {
 };
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+    static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER_API).cast(),
         b"S2RListenerApi" => (&raw const LISTENER_API).cast(),
@@ -103,6 +104,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2REventApi" => std::ptr::from_ref(&*EVENT_API).cast(),
         b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND_API).cast(),
         b"S2RConsoleApi" => (&raw const CONSOLE_API).cast(),
+        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         _ => std::ptr::null(),
     }
 }
@@ -131,7 +133,7 @@ fn client_only(_: CCSPlayerController, _: &str) {
 #[console_command("s2r_echo", "Reply to the caller")]
 #[command_helper(min_args = 1, usage = "<message>")]
 fn echo(_: Option<CCSPlayerController>, command: &CommandInfo) {
-    command.reply(command.args()).unwrap();
+    command.reply(command.args());
 }
 
 #[command_listener("jointeam")]
@@ -144,6 +146,12 @@ fn panicking(_: Option<CCSPlayerController>, _: &commands::CommandInfo) -> Actio
     panic!("callback panic");
 }
 
+fn invalid_output(_: Option<CCSPlayerController>, _: &commands::CommandInfo) -> Action {
+    console::print_to_chat_all("invalid\0message");
+    CALLS.set(CALLS.get() + 1);
+    Action::Stop
+}
+
 #[test]
 fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     assert!(unsafe {
@@ -154,7 +162,8 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         })
     });
     source2rust_host::events::commands::register_all().unwrap();
-    hook_command_listener!("panic", panicking).unwrap();
+    hook_command_listener!("panic", panicking);
+    hook_command_listener!("api_error", invalid_output);
 
     let values = [c"s2r_test".as_ptr(), c"quoted value".as_ptr(), c"42".as_ptr()];
     let args = S2RCommandArgs {
@@ -215,7 +224,11 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         )
     });
     ERRORS.with_borrow(|errors| assert!(errors.is_empty(), "unexpected callback errors: {errors:?}"));
-    for (name, expected_mode, expected) in [("jointeam", EVENT_HOOK_PRE, HOOK_HANDLED), ("panic", EVENT_HOOK_PRE, HOOK_CONTINUE)] {
+    for (name, expected_mode, expected) in [
+        ("jointeam", EVENT_HOOK_PRE, HOOK_HANDLED),
+        ("panic", EVENT_HOOK_PRE, HOOK_CONTINUE),
+        ("api_error", EVENT_HOOK_PRE, HOOK_CONTINUE),
+    ] {
         let (mode, callback) = LISTENERS.with_borrow(|listeners| {
             let (_, mode, callback) = listeners.iter().find(|(registered, _, _)| registered == name).unwrap();
             (*mode, callback.unwrap())
@@ -224,19 +237,28 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         assert_eq!(unsafe { callback(-1, COMMAND_CONTEXT_CONSOLE, &args) }, expected);
     }
     ERRORS.with_borrow(|errors| {
-        assert_eq!(errors.len(), 1);
+        assert_eq!(errors.len(), 2);
         assert!(errors[0].contains("callback panic"));
+        assert!(errors[1].contains("print_to_all_clients: invalid string argument"));
     });
+    assert_eq!(CALLS.get(), 1);
 
     OUTPUT.with_borrow_mut(Vec::clear);
     let player = CCSPlayerController::from_slot(7).unwrap();
-    console::print_to_chat_all("Hello everyone").unwrap();
-    console::print_to_center(&player, "Ready").unwrap();
+    console::print_to_chat_all("Hello everyone");
+    console::print_to_center(&player, "Ready");
     OUTPUT.with_borrow(|output| assert_eq!(output.as_slice(), &[(-1, 3, "Hello everyone".into()), (7, 4, "Ready".into())]));
 
-    console::print_center_html(&player, "<b>100%</b>", 5).unwrap();
-    console::print_center_html_all("<b>Round started</b>", 3).unwrap();
-    assert!(console::print_center_html(&player, "invalid\0message", 5).is_err());
+    console::print_center_html(&player, "<b>100%</b>", 5);
+    console::print_center_html_all("<b>Round started</b>", 3);
+    assert!(
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| console::print_center_html(
+            &player,
+            "invalid\0message",
+            5
+        )))
+        .is_err()
+    );
     HTML.with_borrow(|messages| {
         assert_eq!(
             messages.as_slice(),
@@ -244,19 +266,32 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         )
     });
     assert!(!HTML_FIX.get());
-    console::enable_html_hud_fix().unwrap();
+    console::enable_html_hud_fix();
     assert!(HTML_FIX.get());
 
-    commands::client_command(&player, "status").unwrap();
-    commands::fake_client_command(&player, "jointeam 2").unwrap();
+    commands::client_command(&player, "status");
+    commands::fake_client_command(&player, "jointeam 2");
     CLIENT_COMMANDS.with_borrow(|commands| assert_eq!(commands.as_slice(), &[(false, 7, "status".into()), (true, 7, "jointeam 2".into())]));
 
     PLAYER_HANDLE.set(54321);
     assert!(!player.is_valid());
-    assert_eq!(console::print_to_chat(&player, "stale player"), Err(ApiError::InvalidPlayer));
-    assert_eq!(console::print_center_html(&player, "stale player", 5), Err(ApiError::InvalidPlayer));
-    assert_eq!(commands::client_command(&player, "status"), Err(ApiError::InvalidPlayer));
-    assert_eq!(commands::fake_client_command(&player, "jointeam 2"), Err(ApiError::InvalidPlayer));
+    assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| console::print_to_chat(&player, "stale player"))).is_err());
+    assert!(
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| console::print_center_html(
+            &player,
+            "stale player",
+            5
+        )))
+        .is_err()
+    );
+    assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| commands::client_command(&player, "status"))).is_err());
+    assert!(
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| commands::fake_client_command(
+            &player,
+            "jointeam 2"
+        )))
+        .is_err()
+    );
     OUTPUT.with_borrow(|messages| assert_eq!(messages.len(), 2));
     HTML.with_borrow(|messages| assert_eq!(messages.len(), 2));
     CLIENT_COMMANDS.with_borrow(|commands| assert_eq!(commands.len(), 2));

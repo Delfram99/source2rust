@@ -42,6 +42,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
     static const InterfaceEntry kInterfaces[] = {
         {"S2RPlayerApi", &gPlugin.m_PlayerApi}, {"S2RListenerApi", &gPlugin.m_ListenerApi}, {"S2RSchemaApi", &gPlugin.m_schemaApi},
         {"S2REventApi", &gPlugin.m_EventApi},   {"S2RCommandApi", &gPlugin.m_CommandApi},   {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
+        {"S2RTimerApi", &gPlugin.m_TimerApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -128,6 +129,11 @@ void Source2RustPlugin::InitializeHostApi()
     m_ConsoleApi.print_center_html = &PrintCenterHtml;
     m_ConsoleApi.print_center_html_all = &PrintCenterHtmlAll;
     m_ConsoleApi.enable_html_hud_fix = &EnableHtmlHudFix;
+
+    m_TimerApi.create_timer = &s2r_timer_create;
+    m_TimerApi.kill_timer = &s2r_timer_kill;
+    m_TimerApi.reschedule_timer = &s2r_timer_reschedule;
+    m_TimerApi.clear_plugin = &s2r_timer_clear_plugin;
 }
 
 }  // namespace source2rust

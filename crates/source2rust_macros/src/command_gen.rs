@@ -231,7 +231,7 @@ pub(crate) fn console_command(attr: TokenStream, mut function: ItemFn) -> syn::R
         .iter()
         .map(|command| {
             let CommandAttribute { name, description } = command;
-            quote! { ::source2rust_sdk::commands::register_command(#name, #description, #callback)?; }
+            quote! { ::source2rust_sdk::__host::events::commands::register_command(#name, #description, #callback)?; }
         })
         .collect();
     automatic(function, registrations)
@@ -267,7 +267,7 @@ pub(crate) fn command_listener(attr: TokenStream, function: ItemFn) -> syn::Resu
     automatic(
         function,
         quote! {
-            ::source2rust_sdk::commands::add_listener_with_mode(#name, ::source2rust_sdk::commands::HookMode::#mode, #callback)?;
+            ::source2rust_sdk::__host::events::commands::add_listener(#name, ::source2rust_sdk::commands::HookMode::#mode as i32, #callback)?;
         },
     )
 }

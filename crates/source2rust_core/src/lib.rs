@@ -25,6 +25,7 @@ pub(crate) fn stop() -> bool {
     }
 
     plugins::unload();
+    timers::clear_all();
     dispatch::listener_dispatch::clear_all();
     source2rust_host::clear_host();
     logging::shutdown();
@@ -38,3 +39,5 @@ mod exports;
 mod logging;
 #[allow(unsafe_code)]
 mod plugins;
+#[allow(unsafe_code)]
+mod timers;
