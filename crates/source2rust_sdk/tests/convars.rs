@@ -1,0 +1,200 @@
+use std::cell::{Cell, RefCell};
+use std::ffi::{CStr, c_char, c_void};
+use std::rc::Rc;
+use std::sync::LazyLock;
+
+use source2rust_abi::*;
+use source2rust_sdk::prelude::*;
+
+type Change = (S2RConVarChangeCallback, *mut c_void, S2RConVarDrop);
+type Query = (S2RConVarQueryCallback, *mut c_void, S2RConVarDrop);
+
+thread_local! {
+    static CHANGE: RefCell<Option<Change>> = const { RefCell::new(None) };
+    static QUERY: RefCell<Option<Query>> = const { RefCell::new(None) };
+    static ACCEPT: Cell<bool> = const { Cell::new(true) };
+    static ERRORS: Cell<u32> = const { Cell::new(0) };
+    static PLAYER: Cell<i32> = const { Cell::new(65) };
+}
+
+unsafe extern "C" fn hook(_: u64, call: S2RConVarChangeCallback, data: *mut c_void, release: S2RConVarDrop) -> usize {
+    if !ACCEPT.get() {
+        return 0;
+    }
+    CHANGE.replace(Some((call, data, release)));
+    1
+}
+
+unsafe extern "C" fn unhook(_: usize) -> bool {
+    if let Some((_, data, release)) = CHANGE.take() {
+        unsafe { release(data) };
+        true
+    } else {
+        false
+    }
+}
+
+unsafe extern "C" fn query(_: i32, name: *const c_char, call: S2RConVarQueryCallback, data: *mut c_void, release: S2RConVarDrop) -> bool {
+    assert_eq!(unsafe { CStr::from_ptr(name) }, c"cl_language");
+    if !ACCEPT.get() {
+        return false;
+    }
+    QUERY.replace(Some((call, data, release)));
+    true
+}
+
+unsafe extern "C" fn find(_: *const c_char) -> u64 {
+    1
+}
+
+unsafe extern "C" fn player(_: i32) -> i32 {
+    PLAYER.get()
+}
+
+unsafe extern "C" fn log(level: u32, _: *const c_char) {
+    if level == LOG_ERROR {
+        ERRORS.set(ERRORS.get() + 1);
+    }
+}
+
+unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+    static PLAYER_API: S2RPlayerApi = S2RPlayerApi {
+        get_player_controller_handle: Some(player),
+    };
+    static LISTENER: S2RListenerApi = S2RListenerApi {
+        register_listener: None,
+        unregister_listener: None,
+        register_listener_with_priority: None,
+    };
+    static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(S2RSchemaApi::default);
+    static EVENT: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+    static COMMAND: LazyLock<S2RCommandApi> = LazyLock::new(S2RCommandApi::default);
+    static CONSOLE: LazyLock<S2RConsoleApi> = LazyLock::new(S2RConsoleApi::default);
+    static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
+    static CONVAR: LazyLock<S2RConVarApi> = LazyLock::new(|| S2RConVarApi {
+        find_convar: Some(find),
+        hook_convar_change: Some(hook),
+        unhook_convar_change: Some(unhook),
+        query_client_convar_value: Some(query),
+        ..S2RConVarApi::default()
+    });
+    match unsafe { CStr::from_ptr(name) }.to_bytes() {
+        b"S2RPlayerApi" => std::ptr::from_ref(&PLAYER_API).cast(),
+        b"S2RListenerApi" => std::ptr::from_ref(&LISTENER).cast(),
+        b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
+        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
+        b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
+        b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
+        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        _ => std::ptr::null(),
+    }
+}
+
+fn initialize() {
+    source2rust_host::clear_host();
+    let host = S2RHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { source2rust_host::init_host(&host) });
+    ACCEPT.set(true);
+    ERRORS.set(0);
+    PLAYER.set(65);
+}
+
+struct Capture(Rc<Cell<u32>>);
+impl Drop for Capture {
+    fn drop(&mut self) {
+        self.0.set(self.0.get() + 1);
+    }
+}
+
+#[test]
+fn callback_failures_and_rejected_registrations_release_captures() {
+    initialize();
+    let drops = Rc::new(Cell::new(0));
+    let capture = Capture(drops.clone());
+    let convar = ConVar::find("example").unwrap();
+    let hook = convar.on_change(move |_, old, new| {
+        let _keep_alive = &capture;
+        assert_eq!((old, new), ("1", "2"));
+        panic!("callback failure");
+    });
+    let (callback, data, _) = CHANGE.with_borrow(|value| value.unwrap());
+    unsafe { callback(1, c"1".as_ptr(), c"2".as_ptr(), data) };
+    assert_eq!(ERRORS.get(), 1);
+    assert_eq!(drops.get(), 0);
+    assert!(hook.unhook());
+    assert!(!hook.unhook());
+    assert_eq!(drops.get(), 1);
+
+    ACCEPT.set(false);
+    let capture = Capture(drops.clone());
+    assert!(
+        source2rust_host::convars::hook_change(1, move |_, _, _| {
+            let _keep_alive = &capture;
+        })
+        .is_err()
+    );
+    let capture = Capture(drops.clone());
+    assert!(
+        source2rust_host::convars::query_client_value(0, "cl_language", move |_, _, _, _| {
+            let _keep_alive = &capture;
+        })
+        .is_err()
+    );
+    assert_eq!(drops.get(), 3);
+    source2rust_host::clear_host();
+}
+
+#[test]
+fn queries_do_not_return_a_replacement_player_and_release_on_cancellation() {
+    initialize();
+    let drops = Rc::new(Cell::new(0));
+    let calls = Rc::new(Cell::new(0));
+    let player = CCSPlayerController::from_slot(0).unwrap();
+    let capture = Capture(drops.clone());
+    let count = calls.clone();
+    convars::query_client_value(&player, "cl_language", move |player, status, name, value| {
+        let _keep_alive = &capture;
+        assert!(player.is_none());
+        assert_eq!(status, QueryCvarStatus::ValueIntact);
+        assert_eq!((name, value), ("cl_language", "english"));
+        count.set(count.get() + 1);
+    });
+    PLAYER.set(129);
+    let (callback, data, release) = QUERY.take().unwrap();
+    unsafe {
+        callback(0, 0, c"cl_language".as_ptr(), c"english".as_ptr(), data);
+        release(data);
+    }
+    assert_eq!(calls.get(), 1);
+    assert_eq!(drops.get(), 1);
+
+    let player = CCSPlayerController::from_slot(0).unwrap();
+    let capture = Capture(drops.clone());
+    convars::query_client_value(&player, "cl_language", move |player, status, _, _| {
+        let _keep_alive = &capture;
+        assert!(player.is_none());
+        assert_eq!(status, QueryCvarStatus::Cancelled);
+    });
+    let (callback, data, release) = QUERY.take().unwrap();
+    unsafe {
+        callback(0, -1, c"cl_language".as_ptr(), c"".as_ptr(), data);
+        release(data);
+    }
+    assert_eq!(drops.get(), 2);
+
+    let capture = Capture(drops.clone());
+    convars::query_client_value(&player, "cl_language", move |_, _, _, _| {
+        let _keep_alive = &capture;
+        panic!("unloaded plugin called");
+    });
+    let (_, data, release) = QUERY.take().unwrap();
+    unsafe { release(data) };
+    assert_eq!(drops.get(), 3);
+    assert_eq!(ERRORS.get(), 0);
+    source2rust_host::clear_host();
+}

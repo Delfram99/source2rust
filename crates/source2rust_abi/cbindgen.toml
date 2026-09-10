@@ -43,6 +43,7 @@ include = [
     "S2RCommandApi",
     "S2RConsoleApi",
     "S2RTimerApi",
+    "S2RConVarApi",
     "S2RTimerCallback",
     "S2RTimerDrop",
     "TIMER_FLAG_REPEAT",

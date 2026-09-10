@@ -12,6 +12,7 @@ type Fields = HashMap<String, (S2RSchemaValueType, Vec<u8>)>;
 thread_local! {
     static FIELDS: RefCell<Fields> = RefCell::new(HashMap::new());
     static TEXT: RefCell<String> = const { RefCell::new(String::new()) };
+    static STRING_READS: Cell<usize> = const { Cell::new(0) };
     static COUNT: Cell<u32> = const { Cell::new(3) };
     static LIVE: Cell<bool> = const { Cell::new(true) };
     static NOTICES: Cell<usize> = const { Cell::new(0) };
@@ -62,14 +63,20 @@ unsafe extern "C" fn write(path: *const S2RSchemaObject, kind: S2RSchemaValueTyp
 }
 
 unsafe extern "C" fn read_string(_: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
+    STRING_READS.set(STRING_READS.get() + 1);
+    if !LIVE.get() {
+        return false;
+    }
     TEXT.with_borrow(|text| {
+        unsafe { length.write(text.len() as u32) };
         if !output.is_null() {
-            assert!(capacity as usize >= text.len());
+            if (capacity as usize) < text.len() {
+                return false;
+            }
             unsafe { std::ptr::copy_nonoverlapping(text.as_ptr(), output, text.len()) };
         }
-        unsafe { length.write(text.len() as u32) };
-    });
-    true
+        true
+    })
 }
 
 unsafe extern "C" fn write_string(_: *const S2RSchemaObject, input: *const c_char, _: bool) -> bool {
@@ -129,6 +136,7 @@ static COMMAND: LazyLock<S2RCommandApi> = LazyLock::new(S2RCommandApi::default);
 static CONSOLE: LazyLock<S2RConsoleApi> = LazyLock::new(S2RConsoleApi::default);
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+    static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
     static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER).cast(),
@@ -138,10 +146,64 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
         b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
         _ => std::ptr::null(),
     }
 }
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
+
+#[test]
+fn string_reads_retry_only_when_the_buffer_is_too_small() {
+    let host = S2RHostApi {
+        version: 1,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { __host::init_host(&host) });
+    let field = SchemaObject::from_entity(1).follow(c"Example", c"text");
+
+    TEXT.set("a".repeat(512));
+    assert_eq!(field.read_string().unwrap(), TEXT.with_borrow(Clone::clone));
+    assert_eq!(STRING_READS.get(), 1);
+
+    TEXT.with_borrow_mut(|text| text.push('b'));
+    STRING_READS.set(0);
+    assert_eq!(field.read_string().unwrap(), TEXT.with_borrow(Clone::clone));
+    assert_eq!(STRING_READS.get(), 2);
+
+    LIVE.set(false);
+    STRING_READS.set(0);
+    assert_eq!(field.read_string(), Err(ApiError::SchemaAccessFailed));
+    assert_eq!(STRING_READS.get(), 1);
+    __host::clear_host();
+}
+
+#[test]
+fn long_paths_preserve_fields_indices_and_the_parent_path() {
+    let host = S2RHostApi {
+        version: 1,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { __host::init_host(&host) });
+    let parent = SchemaObject::from_entity(1)
+        .follow(c"Entity", c"body")
+        .follow(c"Body", c"node")
+        .follow(c"Node", c"children")
+        .element(2)
+        .unwrap();
+    let field = parent.follow(c"Node", c"scale");
+    field
+        .write_value(S2RSchemaValueType::Float32, &0.5f32.to_ne_bytes(), false)
+        .unwrap();
+    FIELDS.with_borrow(|fields| {
+        assert_eq!(fields["Entity::bodyBody::nodeNode::children[2]Node::scale"].1, 0.5f32.to_ne_bytes());
+    });
+    assert_eq!(field.read_value::<4>(S2RSchemaValueType::Float32), Ok(0.5f32.to_ne_bytes()));
+    parent.write_value(S2RSchemaValueType::UInt8, &[7], false).unwrap();
+    FIELDS.with_borrow(|fields| assert_eq!(fields["Entity::bodyBody::nodeNode::children[2]"].1, [7]));
+    __host::clear_host();
+}
 
 #[test]
 fn generated_values_preserve_widths_strings_and_collection_paths() {

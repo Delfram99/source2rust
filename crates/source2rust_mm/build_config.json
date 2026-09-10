@@ -4,6 +4,7 @@
   "project_sources": [
     "cpp/core/clients.cpp",
     "cpp/core/commands.cpp",
+    "cpp/core/convars.cpp",
     "cpp/core/entity_listener.cpp",
     "cpp/core/events.cpp",
     "cpp/core/gamedata.cpp",
@@ -18,6 +19,7 @@
     "cpp/core/utils/utils.cpp",
     "cpp/natives/commands.cpp",
     "cpp/natives/console.cpp",
+    "cpp/natives/convars.cpp",
     "cpp/natives/events.cpp",
     "cpp/natives/players.cpp",
     "cpp/natives/schema.cpp",
@@ -32,6 +34,8 @@
   "proto_files": [
     "gameevents.proto",
     "network_connection.proto",
+    "netmessages.proto",
+    "source2_steam_stats.proto",
     "networkbasetypes.proto",
     "valveextensions.proto",
     "usermessages.proto"

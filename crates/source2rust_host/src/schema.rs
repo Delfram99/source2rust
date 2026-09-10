@@ -3,8 +3,11 @@
 use std::ffi::{CStr, c_char};
 
 use crate::{ApiError, host};
+use smallvec::SmallVec;
 use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RSchemaField, S2RSchemaObject};
 pub use source2rust_abi::{S2RSchemaCollectionAction as CollectionAction, S2RSchemaValueType as ValueType};
+
+const INLINE_PATH_CAPACITY: usize = 4;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 enum PathStep {
@@ -15,7 +18,7 @@ enum PathStep {
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SchemaObject {
     entity_handle: i32,
-    path: Vec<PathStep>,
+    path: SmallVec<[PathStep; INLINE_PATH_CAPACITY]>,
     error: Option<ApiError>,
 }
 
@@ -23,7 +26,7 @@ impl SchemaObject {
     pub const fn from_entity(entity_handle: i32) -> Self {
         Self {
             entity_handle,
-            path: Vec::new(),
+            path: SmallVec::new_const(),
             error: None,
         }
     }
@@ -85,12 +88,18 @@ impl SchemaObject {
     pub fn read_string(&self) -> Result<String, ApiError> {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_read_string.ok_or(ApiError::FunctionNotAvailable)?;
+            let mut buffer = [0; 512];
             let mut length = 0;
-            if !unsafe { function(object, std::ptr::null_mut(), 0, &mut length) } {
+            if unsafe { function(object, buffer.as_mut_ptr(), buffer.len() as u32, &mut length) } {
+                let bytes = buffer.get(..length as usize).ok_or(ApiError::SchemaAccessFailed)?;
+                return Ok(String::from_utf8_lossy(bytes).into_owned());
+            }
+            if length as usize <= buffer.len() {
                 return Err(ApiError::SchemaAccessFailed);
             }
+
             let mut bytes = vec![0; length as usize];
-            if !unsafe { function(object, bytes.as_mut_ptr(), length, &mut length) } {
+            if !unsafe { function(object, bytes.as_mut_ptr(), length, &mut length) } || length as usize > bytes.len() {
                 return Err(ApiError::SchemaAccessFailed);
             }
             bytes.truncate(length as usize);
@@ -147,7 +156,7 @@ impl SchemaObject {
         if let Some(error) = self.error {
             return Err(error);
         }
-        let path: Vec<_> = self
+        let path: SmallVec<[S2RSchemaField; INLINE_PATH_CAPACITY]> = self
             .path
             .iter()
             .map(|step| match step {

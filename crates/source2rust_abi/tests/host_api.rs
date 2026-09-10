@@ -15,6 +15,8 @@ use source2rust_abi::S2RConsoleApi;
 
 use source2rust_abi::S2RTimerApi;
 
+use source2rust_abi::S2RConVarApi;
+
 #[test]
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
@@ -91,4 +93,8 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RTimerApi, kill_timer), 8);
     assert_eq!(offset_of!(S2RTimerApi, reschedule_timer), 16);
     assert_eq!(offset_of!(S2RTimerApi, clear_plugin), 24);
+
+    assert_eq!(size_of::<S2RConVarApi>(), 184);
+    assert_eq!(offset_of!(S2RConVarApi, query_client_convar_value), 128);
+    assert_eq!(offset_of!(S2RConVarApi, clear_plugin), 176);
 }

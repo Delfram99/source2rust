@@ -96,6 +96,7 @@ static CONSOLE_API: S2RConsoleApi = S2RConsoleApi {
 };
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+    static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
     static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
         b"S2RPlayerApi" => (&raw const PLAYER_API).cast(),
@@ -105,6 +106,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND_API).cast(),
         b"S2RConsoleApi" => (&raw const CONSOLE_API).cast(),
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
         _ => std::ptr::null(),
     }
 }

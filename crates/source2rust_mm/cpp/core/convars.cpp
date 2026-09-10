@@ -1,0 +1,299 @@
+#include "convars.hpp"
+
+#include "dispatch.hpp"
+#include "gamedata.hpp"
+#include "utils/module.hpp"
+#include "utils/utils.hpp"
+#include "../natives/console.hpp"
+#include "engine/igameeventsystem.h"
+#include "interfaces/interfaces.h"
+#include "networksystem/inetworkmessages.h"
+#include <netmessages.pb.h>
+
+#include <algorithm>
+#include <cstring>
+#include <limits>
+#include <type_traits>
+
+namespace source2rust
+{
+ConVarManager g_ConVars;
+
+ConVarManager::Callback::~Callback()
+{
+    ActivePluginScope scope(owner);
+    release(data);
+}
+
+bool ConVarManager::Initialize(char* error, std::size_t maxlen)
+{
+    const int index = g_GameData.GetOffset("CServerSideClient::ProcessRespondCvarValue");
+    auto* vtable = utils::CModule::FindVirtualTable(*reinterpret_cast<void**>(g_pEngineServer), "CServerSideClient");
+    if (index < 0 || !vtable)
+    {
+        utils::SetError(error, maxlen, "Source2Rust could not initialize client convar queries");
+        return false;
+    }
+
+    m_ResponseHook = std::make_unique<KHook::Virtual<CServerSideClient, bool, const CNetMessagePB<CCLCMsg_RespondCvarValue>&>>(
+        index, this, nullptr, &ConVarManager::OnResponse);
+    m_ResponseHook->AddGlobal(reinterpret_cast<CServerSideClient*>(&vtable));
+    g_pCVar->InstallGlobalChangeCallback(&OnChanged);
+    m_Initialized = true;
+    return true;
+}
+
+void ConVarManager::Shutdown()
+{
+    if (!m_Initialized)
+        return;
+
+    m_Initialized = false;
+    g_pCVar->RemoveGlobalChangeCallback(&OnChanged);
+    m_ResponseHook.reset();
+    ClearPlugin(0);
+    m_PendingValues.clear();
+    m_ConVars.clear();
+    m_Created.clear();
+}
+
+ConVarRefAbstract* ConVarManager::Get(uint64_t handle)
+{
+    const auto found = m_ConVars.find(handle);
+    return found == m_ConVars.end() ? nullptr : &found->second;
+}
+
+uint64_t ConVarManager::Find(const char* name)
+{
+    if (!name || !*name)
+        return 0;
+
+    ConVarRefAbstract ref(name, true);
+    if (!ref.IsValidRef() || !ref.IsConVarDataAvailable())
+        return 0;
+
+    const uint64_t handle = static_cast<uint64_t>(ref.GetAccessIndex()) + 1;
+    m_ConVars.try_emplace(handle, ref);
+    return handle;
+}
+
+uint64_t ConVarManager::Create(const char* name, const char* description, EConVarType type, const CVValue_t& value,
+                                uint64_t flags, const CVValue_t* min, const CVValue_t* max)
+{
+    if (!m_Initialized || !s2r_plugin_get_active() || !name || !*name)
+        return 0;
+
+    if (const auto existing = Find(name))
+        return Get(existing)->GetType() == type ? existing : 0;
+
+    if (g_pCVar->FindConCommand(name, true).IsValidRef())
+        return 0;
+
+    std::shared_ptr<ConVarRefAbstract> ref;
+    const auto create = [&]<typename T>()
+    {
+        return std::make_shared<CConVar<T>>(name, flags | FCVAR_RELEASE, description ? description : "", static_cast<const T&>(value),
+                                           min != nullptr, min ? static_cast<const T&>(*min) : T{},
+                                           max != nullptr, max ? static_cast<const T&>(*max) : T{});
+    };
+    switch (type)
+    {
+        case EConVarType_Bool: ref = create.operator()<bool>(); break;
+        case EConVarType_Int32: ref = create.operator()<int32>(); break;
+        case EConVarType_Float32: ref = create.operator()<float32>(); break;
+        case EConVarType_String: ref = create.operator()<CUtlString>(); break;
+        default: return 0;
+    }
+    m_Created.push_back(std::move(ref));
+    return Find(name);
+}
+
+bool ConVarManager::Set(uint64_t handle, const char* value)
+{
+    auto* ref = Get(handle);
+    if (!ref || !value)
+        return false;
+
+    if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
+    {
+        QueueSet(handle, std::string(value));
+        return true;
+    }
+    return ref->SetString(value);
+}
+
+void ConVarManager::QueueSet(uint64_t handle, Value value)
+{
+    m_PendingValues.emplace_back(handle, std::move(value));
+}
+
+void ConVarManager::Update()
+{
+    auto pending = std::move(m_PendingValues);
+    m_PendingValues.clear();
+    for (auto& [handle, value] : pending)
+    {
+        auto* ref = Get(handle);
+        if (!ref)
+            continue;
+        if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
+        {
+            QueueSet(handle, std::move(value));
+            continue;
+        }
+
+        std::visit([ref](const auto& stored)
+        {
+            if constexpr (std::is_same_v<std::decay_t<decltype(stored)>, std::string>)
+                ref->SetString(stored.c_str());
+            else
+                ref->SetAs(stored);
+        }, value);
+    }
+}
+
+uintptr_t ConVarManager::Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release)
+{
+    const auto owner = s2r_plugin_get_active();
+    if (!m_Initialized || !owner || !Get(handle) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
+        return 0;
+
+    auto entry = std::make_shared<Change>();
+    entry->owner = owner;
+    entry->data = data;
+    entry->release = release;
+    entry->handle = handle;
+    entry->call = callback;
+    const auto id = m_NextHook++;
+    m_Changes.emplace(id, std::move(entry));
+    return id;
+}
+
+bool ConVarManager::Unhook(uintptr_t id)
+{
+    const auto found = m_Changes.find(id);
+    if (found == m_Changes.end() || found->second->owner != s2r_plugin_get_active())
+        return false;
+
+    auto entry = std::move(found->second);
+    m_Changes.erase(found);
+    entry->active = false;
+    return true;
+}
+
+void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, void*)
+{
+    const uint64_t handle = static_cast<uint64_t>(ref->GetAccessIndex()) + 1;
+    std::vector<std::shared_ptr<Change>> callbacks;
+    for (const auto& [id, entry] : g_ConVars.m_Changes)
+        if (entry->handle == handle)
+            callbacks.push_back(entry);
+
+    for (const auto& entry : callbacks)
+    {
+        if (!entry->active)
+            continue;
+        ActivePluginScope scope(entry->owner);
+        entry->call(handle, oldValue, value, entry->data);
+    }
+}
+
+// Adapted from ClientCvarValue, written by Phoenix (komashchenko), 2026.
+// GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
+bool ConVarManager::Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release)
+{
+    const auto owner = s2r_plugin_get_active();
+    if (!m_Initialized || m_CancellingQueries || !owner || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT
+        || !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
+        return false;
+
+    auto* messageType = g_pNetworkMessages->FindNetworkMessagePartial("CSVCMsg_GetCvarValue");
+    if (!messageType)
+        return false;
+
+    if (m_NextCookie == 0x7fffffffu)
+        return false;
+    const auto cookie = static_cast<int32_t>(0x80000000u | m_NextCookie++);
+
+    auto message = std::unique_ptr<CNetMessagePB<CSVCMsg_GetCvarValue>>(messageType->AllocateMessage()->ToPB<CSVCMsg_GetCvarValue>());
+    message->set_cookie(cookie);
+    message->set_cvar_name(name);
+
+    auto entry = std::make_shared<QueryRequest>();
+    entry->owner = owner;
+    entry->data = data;
+    entry->release = release;
+    entry->slot = slot;
+    entry->name = name;
+    entry->call = callback;
+    m_Queries.emplace(cookie, std::move(entry));
+
+    CPlayerBitVec recipients;
+    recipients.Set(slot);
+    g_pGameEventSystem->PostEventAbstract(-1, false, ABSOLUTE_PLAYER_LIMIT, reinterpret_cast<const uint64*>(recipients.Base()),
+                                          messageType, message.get(), 0, BUF_RELIABLE);
+    return true;
+}
+
+// Adapted from ClientCvarValue, written by Phoenix (komashchenko), 2026.
+// GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
+KHook::Return<bool> ConVarManager::OnResponse(CServerSideClient* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& message)
+{
+    constexpr std::size_t clientSlotOffset = 72;
+    int32_t slot;
+    std::memcpy(&slot, reinterpret_cast<const char*>(client) + clientSlotOffset, sizeof(slot));
+    const auto found = m_Queries.find(message.cookie());
+    if (found == m_Queries.end() || found->second->slot != slot || V_stricmp(found->second->name.c_str(), message.name().c_str()) != 0)
+        return {KHook::Action::Ignore};
+
+    auto entry = std::move(found->second);
+    m_Queries.erase(found);
+    ActivePluginScope scope(entry->owner);
+    entry->call(slot, message.status_code(), entry->name.c_str(), message.value().c_str(), entry->data);
+    return {KHook::Action::Ignore};
+}
+
+void ConVarManager::ClearPlugin(uintptr_t owner)
+{
+    std::vector<std::shared_ptr<Callback>> removed;
+    const auto remove = [&](const auto& pair)
+    {
+        auto& entry = pair.second;
+        if (owner && entry->owner != owner)
+            return false;
+        entry->active = false;
+        entry->owner = 0;
+        removed.push_back(entry);
+        return true;
+    };
+    std::erase_if(m_Changes, remove);
+    std::erase_if(m_Queries, remove);
+}
+
+void ConVarManager::ClearClient(int32_t slot)
+{
+    const bool wasCancelling = m_CancellingQueries;
+    m_CancellingQueries = true;
+    std::vector<std::shared_ptr<QueryRequest>> removed;
+    std::erase_if(m_Queries, [&](const auto& pair)
+    {
+        if (slot >= 0 && pair.second->slot != slot)
+            return false;
+        removed.push_back(pair.second);
+        return true;
+    });
+    for (const auto& entry : removed)
+    {
+        ActivePluginScope scope(entry->owner);
+        entry->call(entry->slot, -1, entry->name.c_str(), "", entry->data);
+    }
+    removed.clear();
+    m_CancellingQueries = wasCancelling;
+}
+
+void ConVarManager::ClearQueries()
+{
+    ClearClient(-1);
+}
+
+}  // namespace source2rust

@@ -246,13 +246,16 @@ bool ReadString(const S2RSchemaObject* path, uint8_t* output, uint32_t capacity,
     if (storage != StringStorage::Buffer)
         size = text ? std::strlen(text) : 0;
 
-    if (size > (std::numeric_limits<uint32_t>::max)() || (output && capacity < size))
+    if (size > (std::numeric_limits<uint32_t>::max)())
+        return false;
+
+    *length = static_cast<uint32_t>(size);
+    if (output && capacity < size)
         return false;
 
     if (output && size)
         std::memcpy(output, text, size);
 
-    *length = static_cast<uint32_t>(size);
     return true;
 }
 

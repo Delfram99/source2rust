@@ -6,6 +6,7 @@
 #include "../natives/events.hpp"
 #include "../natives/commands.hpp"
 #include "../natives/console.hpp"
+#include "../natives/convars.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -42,7 +43,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
     static const InterfaceEntry kInterfaces[] = {
         {"S2RPlayerApi", &gPlugin.m_PlayerApi}, {"S2RListenerApi", &gPlugin.m_ListenerApi}, {"S2RSchemaApi", &gPlugin.m_schemaApi},
         {"S2REventApi", &gPlugin.m_EventApi},   {"S2RCommandApi", &gPlugin.m_CommandApi},   {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
-        {"S2RTimerApi", &gPlugin.m_TimerApi},
+        {"S2RTimerApi", &gPlugin.m_TimerApi}, {"S2RConVarApi", &gPlugin.m_ConVarApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -134,6 +135,30 @@ void Source2RustPlugin::InitializeHostApi()
     m_TimerApi.kill_timer = &s2r_timer_kill;
     m_TimerApi.reschedule_timer = &s2r_timer_reschedule;
     m_TimerApi.clear_plugin = &s2r_timer_clear_plugin;
+
+    m_ConVarApi.create_convar_bool = &CreateConVarBool;
+    m_ConVarApi.create_convar_i32 = &CreateConVarI32;
+    m_ConVarApi.create_convar_f32 = &CreateConVarF32;
+    m_ConVarApi.create_convar_string = &CreateConVarString;
+    m_ConVarApi.find_convar = &FindConVar;
+    m_ConVarApi.get_convar_bool = &GetConVarBool;
+    m_ConVarApi.get_convar_i32 = &GetConVarI32;
+    m_ConVarApi.get_convar_f32 = &GetConVarF32;
+    m_ConVarApi.get_convar_string = &GetConVarString;
+    m_ConVarApi.set_convar_bool = &SetConVarBool;
+    m_ConVarApi.set_convar_i32 = &SetConVarI32;
+    m_ConVarApi.set_convar_f32 = &SetConVarF32;
+    m_ConVarApi.set_convar_string = &SetConVarString;
+    m_ConVarApi.get_convar_flags = &GetConVarFlags;
+    m_ConVarApi.set_convar_flags = &SetConVarFlags;
+    m_ConVarApi.get_client_convar_value = &GetClientConVarValue;
+    m_ConVarApi.query_client_convar_value = &QueryClientConVarValue;
+    m_ConVarApi.hook_convar_change = &HookConVarChange;
+    m_ConVarApi.unhook_convar_change = &UnhookConVarChange;
+    m_ConVarApi.replicate_convar_to_client = &ReplicateConVarToClient;
+    m_ConVarApi.convar_get_value_ptr = &ConVarGetValuePtr;
+    m_ConVarApi.send_multiple_convar_values = &SendMultipleConVarValues;
+    m_ConVarApi.clear_plugin = &ClearPluginConVars;
 }
 
 }  // namespace source2rust

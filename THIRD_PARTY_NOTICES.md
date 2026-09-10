@@ -59,6 +59,35 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Components: schema, virtual calls, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
+### ClientCvarValue
+
+- Source: <https://github.com/komashchenko/ClientCvarValue>
+- Components: client ConVar queries, adapted to KHook
+- License: GPL-3.0-only (see `LICENSE`)
+
+<details>
+<summary>Original notice</summary>
+
+```text
+/**
+ * vim: set ts=4 sw=4 tw=99 noet :
+ * ======================================================
+ * ClientCvarValue
+ * Written by Phoenix (˙·٠●Феникс●٠·˙) 2026.
+ * ======================================================
+ *
+ * This program is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License, version 3.0, as published by the
+ * Free Software Foundation.
+ *
+ * This software is provided 'as-is', without any express or implied warranty.
+ * In no event will the authors be held liable for any damages arising from
+ * the use of this software.
+ */
+```
+
+</details>
+
 ### nlohmann/json
 
 - Source: <https://github.com/nlohmann/json/tree/v3.12.0>
@@ -125,7 +154,7 @@ Exact dependency versions are recorded in `Cargo.lock`.
 
 ### License overview
 
-- MIT License: 39 package(s)
+- MIT License: 40 package(s)
 - ISC License: 1 package(s)
 - Mozilla Public License 2.0: 1 package(s)
 - Unicode License v3: 1 package(s)
@@ -410,6 +439,41 @@ Used by:
 - [equivalent 1.0.2](https://github.com/indexmap-rs/equivalent)
 
 <pre>Copyright (c) 2016--2023
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the &quot;Software&quot;), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+</pre>
+</details>
+
+<details>
+<summary><strong>smallvec 1.16.0</strong> - MIT License</summary>
+
+Used by:
+
+- [smallvec 1.16.0](https://github.com/servo/rust-smallvec)
+
+<pre>Copyright (c) 2018 The Servo Project Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated

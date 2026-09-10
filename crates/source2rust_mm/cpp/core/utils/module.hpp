@@ -38,6 +38,7 @@ class CModule
 public:
     explicit CModule(const char* path);
     void* FindSignature(const char* signature, SigError& error) const;
+    static void* FindVirtualTable(const void* address, const char* name);
 
 private:
     void* m_base = nullptr;

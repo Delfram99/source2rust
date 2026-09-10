@@ -16,6 +16,7 @@ use source2rust_abi::{IFACE_COMMAND, S2RCommandApi};
 
 use source2rust_abi::{IFACE_CONSOLE, S2RConsoleApi};
 
+use source2rust_abi::{IFACE_CONVAR, S2RConVarApi};
 use source2rust_abi::{IFACE_TIMER, S2RTimerApi};
 
 use crate::ApiError;
@@ -30,6 +31,7 @@ struct InterfaceTable {
     command: S2RCommandApi,
     console: S2RConsoleApi,
     timer: S2RTimerApi,
+    convar: S2RConVarApi,
 }
 
 thread_local! {
@@ -79,6 +81,11 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
+    let pointer = unsafe { (host.get_interface)(IFACE_CONVAR.as_ptr().cast(), API_VERSION as i32) };
+    let Some(convar) = (unsafe { pointer.cast::<S2RConVarApi>().as_ref() }).copied() else {
+        return false;
+    };
+
     INTERFACES.with(|interfaces| {
         interfaces.set(Some(InterfaceTable {
             host: *host,
@@ -89,6 +96,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             command,
             console,
             timer,
+            convar,
         }))
     });
     true
@@ -128,6 +136,10 @@ pub(crate) fn console_api() -> Result<S2RConsoleApi, ApiError> {
 
 pub(crate) fn timer_api() -> Result<S2RTimerApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.timer).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn convar_api() -> Result<S2RConVarApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.convar).ok_or(ApiError::NotInitialized))
 }
 
 pub fn log(level: u32, message: &str) -> Result<(), ApiError> {

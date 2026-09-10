@@ -184,6 +184,7 @@ static CONSOLE: S2RConsoleApi = S2RConsoleApi {
 };
 
 unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
+    static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
     static TIMER: LazyLock<source2rust_abi::S2RTimerApi> = LazyLock::new(source2rust_abi::S2RTimerApi::default);
     assert_eq!(version, API_VERSION as i32);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
@@ -194,6 +195,7 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
         b"S2RCommandApi" => (&raw const COMMAND).cast(),
         b"S2RConsoleApi" => (&raw const CONSOLE).cast(),
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
         _ => core::ptr::null(),
     }
 }
@@ -231,6 +233,7 @@ fn lifecycle_and_thread_binding() {
         c"S2RCommandApi",
         c"S2RConsoleApi",
         c"S2RTimerApi",
+        c"S2RConVarApi",
     ] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {

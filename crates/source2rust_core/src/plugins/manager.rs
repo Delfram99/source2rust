@@ -23,6 +23,7 @@ impl LoadedPlugin {
         }
 
         crate::timers::clear_plugin(self.id);
+        unsafe { source2rust_host::convars::clear_plugin(self.id) };
         listener_dispatch::clear_plugin(self.id);
         unsafe { source2rust_host::events::commands::clear_plugin(self.id) };
         unsafe { source2rust_host::events::game_events::clear_plugin(self.id) };

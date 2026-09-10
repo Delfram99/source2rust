@@ -16,6 +16,8 @@ use crate::S2RConsoleApi;
 
 use crate::S2RTimerApi;
 
+use crate::S2RConVarApi;
+
 pub struct AbiField {
     pub name: &'static str,
     pub offset: usize,
@@ -153,6 +155,31 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         create_timer,
         kill_timer,
         reschedule_timer,
+        clear_plugin,
+    }),
+    abi_struct!(S2RConVarApi {
+        create_convar_bool,
+        create_convar_i32,
+        create_convar_f32,
+        create_convar_string,
+        find_convar,
+        get_convar_bool,
+        get_convar_i32,
+        get_convar_f32,
+        get_convar_string,
+        set_convar_bool,
+        set_convar_i32,
+        set_convar_f32,
+        set_convar_string,
+        get_convar_flags,
+        set_convar_flags,
+        get_client_convar_value,
+        query_client_convar_value,
+        hook_convar_change,
+        unhook_convar_change,
+        replicate_convar_to_client,
+        convar_get_value_ptr,
+        send_multiple_convar_values,
         clear_plugin,
     }),
     abi_struct!(S2REventContext { dont_broadcast }),

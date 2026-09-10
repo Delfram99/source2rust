@@ -162,17 +162,19 @@ SchemaKey schema::GetOffset(const char* className, uint32_t classKey, const char
 {
     static SchemaTableMap_t schemaTableMap;
 
-    if (!schemaTableMap.contains(classKey))
+    auto classEntry = schemaTableMap.find(classKey);
+    if (classEntry == schemaTableMap.end())
     {
-        if (InitSchemaFieldsForClass(schemaTableMap, className, classKey))
-            return GetOffset(className, classKey, memberName, memberKey);
+        if (!InitSchemaFieldsForClass(schemaTableMap, className, classKey))
+            return {0, 0};
 
-        return {0, 0};
+        classEntry = schemaTableMap.find(classKey);
     }
 
-    const SchemaKeyValueMap_t& tableMap = schemaTableMap.at(classKey);
+    const SchemaKeyValueMap_t& tableMap = classEntry->second;
 
-    if (!tableMap.contains(memberKey))
+    auto memberEntry = tableMap.find(memberKey);
+    if (memberEntry == tableMap.end())
     {
         if (memberKey != g_ChainKey)
             Warning("schema::GetOffset(): '%s' was not found in '%s'!\n", memberName, className);
@@ -180,7 +182,7 @@ SchemaKey schema::GetOffset(const char* className, uint32_t classKey, const char
         return {0, 0};
     }
 
-    return tableMap.at(memberKey);
+    return memberEntry->second;
 }
 
 void NetworkVarStateChanged(uintptr_t pNetworkVar, uint32_t nOffset, uint32 nNetworkStateChangedOffset)

@@ -6,6 +6,7 @@
 #include "networksystem/inetworkmessages.h"
 #include "core/events.hpp"
 #include "core/commands.hpp"
+#include "core/convars.hpp"
 #include "core/gamedata.hpp"
 #include "core/logger.hpp"
 #include "core/utils/utils.hpp"
@@ -119,10 +120,17 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
 
     g_Commands.Initialize();
+    if (!g_ConVars.Initialize(error, maxlen))
+    {
+        g_Commands.Shutdown();
+        g_Events.Shutdown();
+        return false;
+    }
 
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
+        g_ConVars.Shutdown();
         ShutdownConsole();
         g_Commands.Shutdown();
         g_Events.Shutdown();
@@ -147,6 +155,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
         return false;
     }
 
+    g_ConVars.Shutdown();
     RemoveHooks();
     RemoveEntityListener();
     ShutdownConsole();
@@ -158,6 +167,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
+    g_ConVars.Update();
     auto* globals = g_pEngineServer->GetServerGlobals();
     if (globals)
         s2r_timer_on_game_frame(simulating, globals->curtime);
@@ -184,6 +194,7 @@ KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*
 void Source2RustPlugin::OnLevelShutdown()
 {
     s2r_timer_on_map_end();
+    g_ConVars.ClearQueries();
 }
 
 }  // namespace source2rust

@@ -28,6 +28,9 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
+#include <span>
+#include <string>
+#include <vector>
 
 #ifdef _WIN32
 #include <Windows.h>
@@ -39,6 +42,102 @@
 
 namespace source2rust::utils
 {
+
+void* CModule::FindVirtualTable(const void* address, const char* name)
+{
+    using Region = std::span<const uint8_t>;
+    std::vector<Region> regions;
+#ifdef _WIN32
+    HMODULE module = nullptr;
+    if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                            reinterpret_cast<LPCSTR>(address), &module))
+        return nullptr;
+
+    auto* base = reinterpret_cast<const uint8_t*>(module);
+    auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+    auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew);
+    auto* sections = IMAGE_FIRST_SECTION(nt);
+    for (unsigned i = 0; i < nt->FileHeader.NumberOfSections; ++i)
+        if ((sections[i].Characteristics & IMAGE_SCN_MEM_READ) && !(sections[i].Characteristics & IMAGE_SCN_MEM_EXECUTE))
+            regions.emplace_back(base + sections[i].VirtualAddress, sections[i].Misc.VirtualSize);
+#else
+    Dl_info info{};
+    if (!dladdr(address, &info))
+        return nullptr;
+
+    auto* base = static_cast<const uint8_t*>(info.dli_fbase);
+    auto* header = reinterpret_cast<const ElfW(Ehdr)*>(base);
+    auto* segments = reinterpret_cast<const ElfW(Phdr)*>(base + header->e_phoff);
+    for (unsigned i = 0; i < header->e_phnum; ++i)
+        if (segments[i].p_type == PT_LOAD && (segments[i].p_flags & PF_R) && !(segments[i].p_flags & PF_X))
+            regions.emplace_back(base + segments[i].p_vaddr, segments[i].p_memsz);
+#endif
+
+    auto find = [&](const void* bytes, std::size_t size) -> const uint8_t*
+    {
+        auto* pattern = static_cast<const uint8_t*>(bytes);
+        for (const auto region : regions)
+        {
+            const auto found = std::search(region.begin(), region.end(), pattern, pattern + size);
+            if (found != region.end())
+                return &*found;
+        }
+        return nullptr;
+    };
+
+#ifdef _WIN32
+    std::string decoratedName = std::string(".?AV") + name + "@@";
+    auto* descriptor = find(decoratedName.c_str(), decoratedName.size() + 1);
+    if (!descriptor)
+    {
+        decoratedName = std::string(".?AU") + name + "@@";
+        descriptor = find(decoratedName.c_str(), decoratedName.size() + 1);
+    }
+    if (!descriptor)
+        return nullptr;
+
+    const auto typeRva = static_cast<uint32_t>(descriptor - base - 16);
+    for (const auto region : regions)
+    {
+        for (std::size_t i = 0; i + 24 <= region.size(); i += 4)
+        {
+            uint32_t locator[6];
+            std::memcpy(locator, region.data() + i, sizeof(locator));
+            if (locator[0] != 1 || locator[1] != 0 || locator[3] != typeRva)
+                continue;
+
+            const auto* locatorAddress = region.data() + i;
+            const auto* table = find(&locatorAddress, sizeof(locatorAddress));
+            if (table)
+                return const_cast<uint8_t*>(table + sizeof(void*));
+        }
+    }
+#else
+    const std::string decoratedName = std::to_string(std::strlen(name)) + name;
+    const auto* typeName = find(decoratedName.c_str(), decoratedName.size() + 1);
+    if (!typeName)
+        return nullptr;
+
+    const auto* namePointer = find(&typeName, sizeof(typeName));
+    if (!namePointer)
+        return nullptr;
+
+    const auto* typeInfo = namePointer - sizeof(void*);
+    for (const auto region : regions)
+    {
+        for (std::size_t i = sizeof(void*); i + 2 * sizeof(void*) <= region.size(); i += sizeof(void*))
+        {
+            const void* pointer;
+            std::intptr_t offset;
+            std::memcpy(&pointer, region.data() + i, sizeof(pointer));
+            std::memcpy(&offset, region.data() + i - sizeof(offset), sizeof(offset));
+            if (pointer == typeInfo && offset == 0)
+                return const_cast<uint8_t*>(region.data() + i + sizeof(void*));
+        }
+    }
+#endif
+    return nullptr;
+}
 
 CModule::CModule(const char* path)
 {

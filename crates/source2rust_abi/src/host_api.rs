@@ -15,6 +15,7 @@ pub const IFACE_EVENT: &[u8] = b"S2REventApi\0";
 pub const IFACE_COMMAND: &[u8] = b"S2RCommandApi\0";
 pub const IFACE_CONSOLE: &[u8] = b"S2RConsoleApi\0";
 pub const IFACE_TIMER: &[u8] = b"S2RTimerApi\0";
+pub const IFACE_CONVAR: &[u8] = b"S2RConVarApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -30,7 +31,7 @@ pub struct S2RListenerApi {
     pub register_listener_with_priority: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void, priority: i32) -> bool>,
 }
 
-/// Callbacks return true on success. Failed getters leave the output unchanged.
+/// Callbacks return true on success. Failed getters leave the output unchanged, except as documented below.
 /// Boolean field values use bytes: getters write 0/1, setters treat nonzero as true.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -115,6 +116,9 @@ pub struct S2RSchemaApi {
             change_state: bool,
         ) -> bool,
     >,
+    /// Copies bytes without a terminator; null output queries the length.
+    /// A short buffer returns false and sets the required length without writing bytes.
+    /// Other failures leave both outputs unchanged.
     pub schema_read_string:
         Option<unsafe extern "C" fn(value: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool>,
     pub schema_write_string: Option<unsafe extern "C" fn(value: *const S2RSchemaObject, input: *const c_char, change_state: bool) -> bool>,
@@ -295,5 +299,69 @@ pub struct S2RTimerApi {
     >,
     pub kill_timer: Option<unsafe extern "C" fn(timer_id: usize) -> bool>,
     pub reschedule_timer: Option<unsafe extern "C" fn(timer_id: usize, delay: f64) -> bool>,
+    pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
+}
+
+pub type S2RConVarChangeCallback =
+    unsafe extern "C" fn(handle: u64, old_value: *const c_char, new_value: *const c_char, user_data: *mut c_void);
+pub type S2RConVarQueryCallback =
+    unsafe extern "C" fn(slot: i32, status: i32, name: *const c_char, value: *const c_char, user_data: *mut c_void);
+pub type S2RConVarDrop = unsafe extern "C" fn(user_data: *mut c_void);
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RConVarApi {
+    pub create_convar_bool: Option<unsafe extern "C" fn(name: *const c_char, description: *const c_char, value: bool, flags: u64) -> u64>,
+    pub create_convar_i32: Option<
+        unsafe extern "C" fn(
+            name: *const c_char,
+            description: *const c_char,
+            value: i32,
+            flags: u64,
+            min: *const i32,
+            max: *const i32,
+        ) -> u64,
+    >,
+    pub create_convar_f32: Option<
+        unsafe extern "C" fn(
+            name: *const c_char,
+            description: *const c_char,
+            value: f32,
+            flags: u64,
+            min: *const f32,
+            max: *const f32,
+        ) -> u64,
+    >,
+    pub create_convar_string:
+        Option<unsafe extern "C" fn(name: *const c_char, description: *const c_char, value: *const c_char, flags: u64) -> u64>,
+    pub find_convar: Option<unsafe extern "C" fn(name: *const c_char) -> u64>,
+    pub get_convar_bool: Option<unsafe extern "C" fn(handle: u64, value: *mut bool) -> bool>,
+    pub get_convar_i32: Option<unsafe extern "C" fn(handle: u64, value: *mut i32) -> bool>,
+    pub get_convar_f32: Option<unsafe extern "C" fn(handle: u64, value: *mut f32) -> bool>,
+    pub get_convar_string: Option<unsafe extern "C" fn(handle: u64) -> *const c_char>,
+    pub set_convar_bool: Option<unsafe extern "C" fn(handle: u64, value: bool) -> bool>,
+    pub set_convar_i32: Option<unsafe extern "C" fn(handle: u64, value: i32) -> bool>,
+    pub set_convar_f32: Option<unsafe extern "C" fn(handle: u64, value: f32) -> bool>,
+    pub set_convar_string: Option<unsafe extern "C" fn(handle: u64, value: *const c_char) -> bool>,
+    pub get_convar_flags: Option<unsafe extern "C" fn(handle: u64, flags: *mut u64) -> bool>,
+    pub set_convar_flags: Option<unsafe extern "C" fn(handle: u64, flags: u64) -> bool>,
+    pub get_client_convar_value: Option<unsafe extern "C" fn(slot: i32, name: *const c_char) -> *const c_char>,
+    pub query_client_convar_value: Option<
+        unsafe extern "C" fn(
+            slot: i32,
+            name: *const c_char,
+            callback: S2RConVarQueryCallback,
+            user_data: *mut c_void,
+            drop_callback: S2RConVarDrop,
+        ) -> bool,
+    >,
+    pub hook_convar_change: Option<
+        unsafe extern "C" fn(handle: u64, callback: S2RConVarChangeCallback, user_data: *mut c_void, drop_callback: S2RConVarDrop) -> usize,
+    >,
+    pub unhook_convar_change: Option<unsafe extern "C" fn(hook_id: usize) -> bool>,
+    pub replicate_convar_to_client: Option<unsafe extern "C" fn(slot: i32, name: *const c_char, value: *const c_char) -> bool>,
+    pub convar_get_value_ptr: Option<unsafe extern "C" fn(handle: u64) -> *mut c_void>,
+    pub send_multiple_convar_values:
+        Option<unsafe extern "C" fn(slot: i32, names: *const *const c_char, values: *const *const c_char, count: u32) -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
 }
