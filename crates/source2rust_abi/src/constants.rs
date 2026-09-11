@@ -6,8 +6,6 @@ pub const LOG_INFO: u32 = 1;
 pub const LOG_WARN: u32 = 2;
 pub const LOG_ERROR: u32 = 3;
 
-pub const EVENT_HOOK_PRE: i32 = 0;
-pub const EVENT_HOOK_POST: i32 = 1;
 pub const HOOK_CONTINUE: i32 = 0;
 pub const HOOK_CHANGED: i32 = 1;
 pub const HOOK_HANDLED: i32 = 3;
@@ -59,6 +57,12 @@ pub const LISTENER_ON_PLAYER_BUTTONS_CHANGED: i32 = 42;
 pub const LISTENER_ON_PROCESS_USERCMDS: i32 = 43;
 
 pub const LISTENER_COUNT: usize = 44;
+
+pub const SCHEMA_PATH_SKELETON_INSTANCE: i32 = -2;
+pub const SCHEMA_PATH_VDATA: i32 = -3;
+
+pub const EVENT_HOOK_PRE: i32 = 0;
+pub const EVENT_HOOK_POST: i32 = 1;
 
 pub const COMMAND_CONTEXT_CONSOLE: i32 = 0;
 pub const COMMAND_CONTEXT_CHAT: i32 = 1;

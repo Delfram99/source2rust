@@ -26,10 +26,12 @@
 #include <khook.hpp>
 
 #include <algorithm>
+#include <charconv>
 #include <cstdint>
 #include <cstring>
 #include <span>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #ifdef _WIN32
@@ -42,6 +44,57 @@
 
 namespace source2rust::utils
 {
+
+std::string CModule::GetVirtualClassName(const void* table, std::ptrdiff_t& offsetToTop)
+{
+    const auto* entries = static_cast<const void* const*>(table);
+#ifdef _WIN32
+    struct CompleteObjectLocator
+    {
+        uint32_t signature;
+        uint32_t offset;
+        uint32_t constructorOffset;
+        uint32_t typeRva;
+        uint32_t hierarchyRva;
+        uint32_t selfRva;
+    };
+
+    auto* locator = static_cast<const CompleteObjectLocator*>(entries[-1]);
+    if (!locator || locator->signature != 1 || locator->constructorOffset != 0)
+        return {};
+
+    const auto* base = reinterpret_cast<const char*>(locator) - locator->selfRva;
+    std::string_view name(base + locator->typeRva + 2 * sizeof(void*));
+    if ((!name.starts_with(".?AV") && !name.starts_with(".?AU")) || !name.ends_with("@@"))
+        return {};
+
+    name.remove_prefix(4);
+    name.remove_suffix(2);
+    if (name.find('@') != std::string_view::npos)
+        return {};
+
+    offsetToTop = -static_cast<std::ptrdiff_t>(locator->offset);
+#else
+    const auto* typeInfo = static_cast<const char* const*>(entries[-1]);
+    if (!typeInfo)
+        return {};
+
+    std::string_view encoded(typeInfo[1]);
+    size_t length = 0;
+    const auto [start, error] = std::from_chars(encoded.data(), encoded.data() + encoded.size(), length);
+    if (error != std::errc{} || length != static_cast<size_t>(encoded.data() + encoded.size() - start))
+        return {};
+
+    std::string_view name(start, length);
+    std::memcpy(&offsetToTop, entries - 2, sizeof(offsetToTop));
+#endif
+    return std::string(name);
+}
+
+void* CModule::FindVirtualTable(const char* name) const
+{
+    return m_base ? FindVirtualTable(m_base, name) : nullptr;
+}
 
 void* CModule::FindVirtualTable(const void* address, const char* name)
 {

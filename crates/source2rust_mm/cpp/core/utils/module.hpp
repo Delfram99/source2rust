@@ -21,6 +21,7 @@
 #pragma once
 
 #include <cstddef>
+#include <string>
 
 namespace source2rust::utils
 {
@@ -38,7 +39,9 @@ class CModule
 public:
     explicit CModule(const char* path);
     void* FindSignature(const char* signature, SigError& error) const;
+    void* FindVirtualTable(const char* name) const;
     static void* FindVirtualTable(const void* address, const char* name);
+    static std::string GetVirtualClassName(const void* table, std::ptrdiff_t& offsetToTop);
 
 private:
     void* m_base = nullptr;

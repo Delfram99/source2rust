@@ -66,6 +66,7 @@ unsafe extern "C" fn fake_client_command(slot: i32, command: *const c_char) {
 
 static PLAYER_API: S2RPlayerApi = S2RPlayerApi {
     get_player_controller_handle: Some(player_handle),
+    change_team: None,
 };
 
 static LISTENER_API: S2RListenerApi = S2RListenerApi {
@@ -107,6 +108,10 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RConsoleApi" => (&raw const CONSOLE_API).cast(),
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"S2REntityApi" => {
+            static ENTITY: LazyLock<source2rust_abi::S2REntityApi> = LazyLock::new(source2rust_abi::S2REntityApi::default);
+            std::ptr::from_ref(&*ENTITY).cast()
+        }
         _ => std::ptr::null(),
     }
 }

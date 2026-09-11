@@ -1,4 +1,4 @@
-use crate::ApiError;
+use crate::{ApiError, expect_api};
 
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerController {
@@ -44,6 +44,17 @@ impl core::ops::Deref for CCSPlayerController {
 
     fn deref(&self) -> &Self::Target {
         &self.inner
+    }
+}
+
+impl crate::schema::wrappers::CCSPlayerController {
+    /// Changes the player's team through the engine: 0 = unassigned, 1 = spectator, 2 = T, 3 = CT.
+    #[track_caller]
+    pub fn change_team(&self, team: i32) {
+        expect_api(
+            source2rust_host::players::change_team(self.schema(), team),
+            "CCSPlayerController::ChangeTeam",
+        );
     }
 }
 

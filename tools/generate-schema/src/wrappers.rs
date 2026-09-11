@@ -226,6 +226,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
         });
         out.push_str("    }\n\n");
         out.push_str("    pub fn schema(&self) -> &crate::schema::SchemaObject {\n        self.object()\n    }\n\n");
+        out.push_str("    pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {\n        T::read_schema(self.object().clone()).ok()\n    }\n\n");
         writeln!(
             out,
             "    pub fn is_valid(&self) -> bool {{\n        self.object().is_valid(c{})\n    }}",
@@ -238,7 +239,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
             )?;
         }
 
-        let mut methods: BTreeSet<String> = ["new", "object", "schema", "is_valid", "from_handle", "parent"]
+        let mut methods: BTreeSet<String> = ["new", "object", "schema", "cast", "is_valid", "from_handle", "parent"]
             .into_iter()
             .map(str::to_owned)
             .collect();

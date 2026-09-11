@@ -12,6 +12,7 @@ bool Write(const S2RSchemaObject* object, const char* className, const char* fie
 bool ReadHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t* outValue);
 bool WriteHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t value, bool changeState);
 bool IsValid(const S2RSchemaObject* object, const char* className);
+void* ResolveObjectPointer(const S2RSchemaObject* object, const char* className);
 
 bool ReadValue(const S2RSchemaObject* value, S2RSchemaValueType kind, uint8_t* output, uint32_t size);
 bool WriteValue(const S2RSchemaObject* value, S2RSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState);

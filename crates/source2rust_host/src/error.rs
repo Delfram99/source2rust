@@ -12,6 +12,7 @@ pub enum ApiError {
     CommandOperationFailed,
     TimerOperationFailed,
     ConVarOperationFailed,
+    EntityOperationFailed,
 }
 
 impl fmt::Display for ApiError {
@@ -26,6 +27,7 @@ impl fmt::Display for ApiError {
             Self::CommandOperationFailed => "command operation failed",
             Self::TimerOperationFailed => "timer operation failed",
             Self::ConVarOperationFailed => "convar operation failed",
+            Self::EntityOperationFailed => "entity operation failed",
             Self::ListenerRegistrationFailed => "listener registration failed",
         })
     }

@@ -1,16 +1,22 @@
 #include "schema_internal.hpp"
 
 #include "schema.hpp"
+#include "../gamedata.hpp"
+#include "../memory.hpp"
+#include "../utils/module.hpp"
 #include "entity2/entitysystem.h"
 #include "interfaces/interfaces.h"
 #include "schemasystem/schemasystem.h"
 
 #include <cstring>
+#include <unordered_map>
 
 namespace source2rust::schema_access
 {
 namespace detail
 {
+
+static void ResolveDynamicClass(Object& object);
 
 const SchemaClassInfoData_t* FindClass(const SchemaClassInfoData_t* info, const char* name, size_t& offset)
 {
@@ -41,6 +47,15 @@ bool IsClass(const SchemaClassInfoData_t* info, const char* name)
     return FindClass(info, name, offset) != nullptr;
 }
 
+static const SchemaClassInfoData_t* FindObjectClass(Object& object, const char* name, size_t& offset)
+{
+    if (auto* info = FindClass(object.info, name, offset))
+        return info;
+
+    ResolveDynamicClass(object);
+    return FindClass(object.info, name, offset);
+}
+
 bool ResolveEntity(int32_t handle, Object& object)
 {
     if (!g_pGameResourceServiceServer || !g_pSchemaSystem)
@@ -63,13 +78,13 @@ bool ResolveEntity(int32_t handle, Object& object)
     return info != nullptr;
 }
 
-bool FindField(const Object& object, const char* className, const char* fieldName, Field& field)
+bool FindField(Object object, const char* className, const char* fieldName, Field& field)
 {
     if (!fieldName || !*fieldName)
         return false;
 
     size_t baseOffset = 0;
-    auto* info = FindClass(object.info, className, baseOffset);
+    auto* info = FindObjectClass(object, className, baseOffset);
     if (!info)
         return false;
 
@@ -207,6 +222,51 @@ bool PrepareNotification(const Field& field, bool changeState, Notification& not
     return object.pointer != object.networkRoot && FindNotification(object.networkRoot, object.networkInfo, field.address, notification);
 }
 
+struct DynamicClass
+{
+    const SchemaClassInfoData_t* info = nullptr;
+    std::ptrdiff_t offsetToTop = 0;
+};
+
+static DynamicClass FindDynamicClass(const uint8_t* pointer)
+{
+    static std::unordered_map<const void*, DynamicClass> classes;
+    const void* table;
+    std::memcpy(&table, pointer, sizeof(table));
+    auto [entry, inserted] = classes.try_emplace(table);
+    auto& type = entry->second;
+    if (inserted && table)
+    {
+        const auto name = utils::CModule::GetVirtualClassName(table, type.offsetToTop);
+        auto* scope = g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT);
+        if (!name.empty() && scope)
+            type.info = scope->FindDeclaredClass(name.c_str()).Get();
+    }
+
+    return type;
+}
+
+static void ResolveDynamicClass(Object& object)
+{
+    if (!object.info || !(object.info->m_nFlags1 & SCHEMA_CF1_HAS_VIRTUAL_MEMBERS))
+        return;
+
+    const auto type = FindDynamicClass(object.pointer);
+    size_t baseOffset = 0;
+    if (type.info && FindClass(type.info, object.info->m_pszName, baseOffset) &&
+        static_cast<std::ptrdiff_t>(baseOffset) == -type.offsetToTop)
+    {
+        const bool networkRoot = object.networkRoot == object.pointer;
+        object.pointer += type.offsetToTop;
+        object.info = type.info;
+        if (networkRoot)
+        {
+            object.networkRoot = object.pointer;
+            object.networkInfo = object.info;
+        }
+    }
+}
+
 bool ValueAsObject(Value& value, Object& object)
 {
     if (!value.type)
@@ -236,7 +296,7 @@ bool ValueAsObject(Value& value, Object& object)
         if (pointerType && IsClass(object.info, "CEntityInstance"))
             object.info = reinterpret_cast<CEntityInstance*>(pointer)->Schema_DynamicBinding().Get();
 
-        object.networkRoot = pointer;
+        object.networkRoot = object.pointer;
         object.networkInfo = object.info;
     }
 
@@ -249,6 +309,64 @@ bool ValueAsObject(Value& value, Object& object)
     return object.info != nullptr;
 }
 
+static bool ResolveSkeletonInstance(Value& value)
+{
+    Object scene;
+    size_t offset = 0;
+    if (!ValueAsObject(value, scene) || !FindClass(scene.info, "CGameSceneNode", offset))
+        return false;
+
+    const int index = g_GameData.GetOffset("CGameSceneNode::GetSkeletonInstance");
+    if (index < 0 || !scene.info->m_pTypeScope)
+        return false;
+
+    auto* info = scene.info->m_pTypeScope->FindDeclaredClass("CSkeletonInstance").Get();
+    if (!info)
+        return false;
+
+    auto* skeleton = CALL_VIRTUAL(uint8_t*, index, scene.pointer + offset);
+    if (!skeleton)
+        return false;
+
+    const bool trackNotifications = value.trackNotifications;
+    value = {};
+    value.owner = {skeleton, info, skeleton, info};
+    value.address = skeleton;
+    value.size = info->m_nSize;
+    value.trackNotifications = trackNotifications;
+    return true;
+}
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+static bool ResolveVData(Value& value)
+{
+    Object entity;
+    Field subclass;
+    if (!ValueAsObject(value, entity) || !FindField(entity, "CBaseEntity", "m_nSubclassID", subclass))
+        return false;
+
+    uint8_t* pointer;
+    std::memcpy(&pointer, subclass.address + sizeof(uint32_t), sizeof(pointer));
+    if (!pointer)
+        return false;
+
+    const auto type = FindDynamicClass(pointer);
+    if (!IsClass(type.info, "CEntitySubclassVDataBase"))
+        return false;
+
+    pointer += type.offsetToTop;
+    Object data{pointer, type.info, pointer, type.info};
+
+    const bool trackNotifications = value.trackNotifications;
+    value = {};
+    value.owner = data;
+    value.address = data.pointer;
+    value.size = data.info->m_nSize;
+    value.trackNotifications = trackNotifications;
+    return true;
+}
+
 bool ResolveValue(const S2RSchemaObject* path, Value& value)
 {
     if (!path || (path->path_length && !path->path) || !ResolveEntity(path->entity_handle, value.owner))
@@ -259,6 +377,22 @@ bool ResolveValue(const S2RSchemaObject* path, Value& value)
     for (uint32_t i = 0; i < path->path_length; ++i)
     {
         const auto& step = path->path[i];
+        if (step.index == SCHEMA_PATH_VDATA)
+        {
+            if (!ResolveVData(value))
+                return false;
+
+            continue;
+        }
+
+        if (step.index == SCHEMA_PATH_SKELETON_INSTANCE)
+        {
+            if (!ResolveSkeletonInstance(value))
+                return false;
+
+            continue;
+        }
+
         if (step.index >= 0)
         {
             if (!CollectionElement(value, static_cast<uint32_t>(step.index)))
@@ -267,7 +401,7 @@ bool ResolveValue(const S2RSchemaObject* path, Value& value)
             continue;
         }
 
-        if (!ResolveMember(value, step.class_name, step.field_name))
+        if (step.index != -1 || !ResolveMember(value, step.class_name, step.field_name))
             return false;
     }
 
@@ -350,7 +484,18 @@ bool WriteHandle(const S2RSchemaObject* object, const char* className, const cha
 bool IsValid(const S2RSchemaObject* object, const char* className)
 {
     Object resolved;
-    return ResolveObject(object, resolved) && IsClass(resolved.info, className);
+    size_t offset = 0;
+    return ResolveObject(object, resolved) && FindObjectClass(resolved, className, offset);
+}
+
+void* ResolveObjectPointer(const S2RSchemaObject* object, const char* className)
+{
+    Object resolved;
+    size_t offset = 0;
+    if (!ResolveObject(object, resolved) || !FindObjectClass(resolved, className, offset))
+        return nullptr;
+
+    return resolved.pointer + offset;
 }
 
 bool StateChanged(const S2RSchemaObject* path)

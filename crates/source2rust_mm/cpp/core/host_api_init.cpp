@@ -7,6 +7,7 @@
 #include "../natives/commands.hpp"
 #include "../natives/console.hpp"
 #include "../natives/convars.hpp"
+#include "../natives/entities.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -43,7 +44,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
     static const InterfaceEntry kInterfaces[] = {
         {"S2RPlayerApi", &gPlugin.m_PlayerApi}, {"S2RListenerApi", &gPlugin.m_ListenerApi}, {"S2RSchemaApi", &gPlugin.m_schemaApi},
         {"S2REventApi", &gPlugin.m_EventApi},   {"S2RCommandApi", &gPlugin.m_CommandApi},   {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
-        {"S2RTimerApi", &gPlugin.m_TimerApi}, {"S2RConVarApi", &gPlugin.m_ConVarApi},
+        {"S2RTimerApi", &gPlugin.m_TimerApi},   {"S2RConVarApi", &gPlugin.m_ConVarApi},     {"S2REntityApi", &gPlugin.m_EntityApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -60,6 +61,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_hostApi.log = &logger::Write;
 
     m_PlayerApi.get_player_controller_handle = &GetPlayerControllerHandle;
+    m_PlayerApi.change_team = &ChangePlayerTeam;
 
     m_ListenerApi.register_listener = &RegisterListener;
     m_ListenerApi.unregister_listener = &UnregisterListener;
@@ -159,6 +161,15 @@ void Source2RustPlugin::InitializeHostApi()
     m_ConVarApi.convar_get_value_ptr = &ConVarGetValuePtr;
     m_ConVarApi.send_multiple_convar_values = &SendMultipleConVarValues;
     m_ConVarApi.clear_plugin = &ClearPluginConVars;
+
+    m_EntityApi.set_model = &SetEntityModel;
+    m_EntityApi.set_gravity = &SetEntityGravity;
+    m_EntityApi.set_entity_name = &SetEntityName;
+    m_EntityApi.emit_sound_params = &EmitEntitySoundParams;
+    m_EntityApi.is_entity_player_pawn = &IsEntityPlayerPawn;
+    m_EntityApi.is_entity_player_controller = &IsEntityPlayerController;
+    m_EntityApi.set_collision_group = &SetEntityCollisionGroup;
+    m_EntityApi.collision_rules_changed = &EntityCollisionRulesChanged;
 }
 
 }  // namespace source2rust

@@ -21,6 +21,11 @@ pub mod timers;
 
 pub mod convars;
 
+pub mod entities;
+
+pub mod builders;
+
+pub use builders::Sound;
 pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
 pub use source2rust_macros::{error, game_event_handler, info, listener, plugin, register_event, register_listener, warn};
@@ -56,6 +61,8 @@ pub mod prelude {
     pub use crate::timers::{self, TimerFlags, TimerHandle, add_timer};
 
     pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, QueryCvarStatus};
+
+    pub use crate::builders::{self, Sound};
 }
 
 pub use source2rust_macros::{

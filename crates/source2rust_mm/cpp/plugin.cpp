@@ -8,6 +8,7 @@
 #include "core/commands.hpp"
 #include "core/convars.hpp"
 #include "core/gamedata.hpp"
+#include "core/sdk/vscript.hpp"
 #include "core/logger.hpp"
 #include "core/utils/utils.hpp"
 #include "rust_abi_layout.inl"
@@ -116,14 +117,27 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
-    if (!g_Events.Initialize(error, maxlen))
+    if (g_GameData.GetOffset("CollisionRulesChanged") < 0)
+    {
+        utils::SetError(error, maxlen, "Source2Rust gamedata is missing offset 'CollisionRulesChanged'");
         return false;
+    }
+
+    if (!vscript::Initialize(g_SMAPI->GetBaseDir(), error, maxlen))
+        return false;
+
+    if (!g_Events.Initialize(error, maxlen))
+    {
+        vscript::Shutdown();
+        return false;
+    }
 
     g_Commands.Initialize();
     if (!g_ConVars.Initialize(error, maxlen))
     {
         g_Commands.Shutdown();
         g_Events.Shutdown();
+        vscript::Shutdown();
         return false;
     }
 
@@ -134,6 +148,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         ShutdownConsole();
         g_Commands.Shutdown();
         g_Events.Shutdown();
+        vscript::Shutdown();
         utils::SetError(error, maxlen, "Source2Rust Rust core failed to start");
 
         return false;
@@ -161,6 +176,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
     ShutdownConsole();
     g_Commands.Shutdown();
     g_Events.Shutdown();
+    vscript::Shutdown();
 
     return true;
 }

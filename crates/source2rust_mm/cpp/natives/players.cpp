@@ -1,5 +1,7 @@
 #include "players.hpp"
 
+#include "../core/sdk/schema_access.hpp"
+#include "../core/sdk/vscript.hpp"
 #include "entity2/entityinstance.h"
 #include "entity2/entitysystem.h"
 #include "interfaces/interfaces.h"
@@ -21,6 +23,16 @@ int32_t GetPlayerControllerHandle(int32_t slot) noexcept
         return INVALID_EHANDLE_INDEX;
 
     return entity->GetRefEHandle().ToInt();
+}
+
+bool ChangePlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept
+{
+    auto* player = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CCSPlayerController"));
+    if (!player)
+        return false;
+
+    vscript::ChangeTeam(player, team);
+    return true;
 }
 
 }  // namespace source2rust

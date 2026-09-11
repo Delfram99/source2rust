@@ -14,6 +14,14 @@
   },
 
   "Offsets": {
+    "CollisionRulesChanged": {
+      "windows": 186,
+      "linux": 185
+    },
+    "CGameSceneNode::GetSkeletonInstance": {
+      "windows": 12,
+      "linux": 13
+    },
     "CServerSideClient::ProcessRespondCvarValue": {
       "windows": 38,
       "linux": 40

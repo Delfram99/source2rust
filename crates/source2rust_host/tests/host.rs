@@ -130,6 +130,7 @@ unsafe extern "C" fn is_networked(class: *const c_char, field: *const c_char, ou
 
 static PLAYER: S2RPlayerApi = S2RPlayerApi {
     get_player_controller_handle: None,
+    change_team: None,
 };
 
 static LISTENER: S2RListenerApi = S2RListenerApi {
@@ -196,6 +197,10 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
         b"S2RConsoleApi" => (&raw const CONSOLE).cast(),
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"S2REntityApi" => {
+            static ENTITY: LazyLock<source2rust_abi::S2REntityApi> = LazyLock::new(source2rust_abi::S2REntityApi::default);
+            std::ptr::from_ref(&*ENTITY).cast()
+        }
         _ => core::ptr::null(),
     }
 }
@@ -234,6 +239,7 @@ fn lifecycle_and_thread_binding() {
         c"S2RConsoleApi",
         c"S2RTimerApi",
         c"S2RConVarApi",
+        c"S2REntityApi",
     ] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {

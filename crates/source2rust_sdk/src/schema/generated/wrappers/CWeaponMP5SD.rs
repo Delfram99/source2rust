@@ -18,6 +18,10 @@ impl CWeaponMP5SD {
         self.object()
     }
 
+    pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
+        T::read_schema(self.object().clone()).ok()
+    }
+
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CWeaponMP5SD")
     }

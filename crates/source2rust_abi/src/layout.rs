@@ -18,6 +18,8 @@ use crate::S2RTimerApi;
 
 use crate::S2RConVarApi;
 
+use crate::S2REntityApi;
+
 pub struct AbiField {
     pub name: &'static str,
     pub offset: usize,
@@ -69,6 +71,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
     }),
     abi_struct!(S2RPlayerApi {
         get_player_controller_handle,
+        change_team,
     }),
     abi_struct!(S2RListenerApi {
         register_listener,
@@ -181,6 +184,16 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         convar_get_value_ptr,
         send_multiple_convar_values,
         clear_plugin,
+    }),
+    abi_struct!(S2REntityApi {
+        set_model,
+        set_gravity,
+        set_entity_name,
+        emit_sound_params,
+        is_entity_player_pawn,
+        is_entity_player_controller,
+        set_collision_group,
+        collision_rules_changed,
     }),
     abi_struct!(S2REventContext { dont_broadcast }),
     abi_struct!(S2RSchemaField {

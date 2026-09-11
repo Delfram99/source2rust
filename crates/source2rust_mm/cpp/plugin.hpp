@@ -100,6 +100,7 @@ private:
     S2RConsoleApi m_ConsoleApi{};
     S2RTimerApi m_TimerApi{};
     S2RConVarApi m_ConVarApi{};
+    S2REntityApi m_EntityApi{};
 };
 
 extern Source2RustPlugin gPlugin;

@@ -16,11 +16,13 @@ pub const IFACE_COMMAND: &[u8] = b"S2RCommandApi\0";
 pub const IFACE_CONSOLE: &[u8] = b"S2RConsoleApi\0";
 pub const IFACE_TIMER: &[u8] = b"S2RTimerApi\0";
 pub const IFACE_CONVAR: &[u8] = b"S2RConVarApi\0";
+pub const IFACE_ENTITY: &[u8] = b"S2REntityApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct S2RPlayerApi {
     pub get_player_controller_handle: Option<unsafe extern "C" fn(slot: i32) -> i32>,
+    pub change_team: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, team: i32) -> bool>,
 }
 
 #[repr(C)]
@@ -189,7 +191,6 @@ pub enum S2RSchemaCollectionAction {
 pub struct S2RSchemaField {
     pub class_name: *const c_char,
     pub field_name: *const c_char,
-    /// A nonnegative index selects an element; names are null for an index step.
     pub index: i32,
 }
 
@@ -364,4 +365,18 @@ pub struct S2RConVarApi {
     pub send_multiple_convar_values:
         Option<unsafe extern "C" fn(slot: i32, names: *const *const c_char, values: *const *const c_char, count: u32) -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2REntityApi {
+    pub set_model: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, model: *const c_char) -> bool>,
+    pub set_gravity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, scale: f32) -> bool>,
+    pub set_entity_name: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, name: *const c_char) -> bool>,
+    pub emit_sound_params:
+        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, sound: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool>,
+    pub is_entity_player_pawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
+    pub is_entity_player_controller: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
+    pub set_collision_group: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, group: u8) -> bool>,
+    pub collision_rules_changed: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
 }

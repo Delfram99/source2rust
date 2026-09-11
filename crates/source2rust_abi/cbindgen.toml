@@ -21,18 +21,30 @@ parse_deps = false
 include = [
     "API_VERSION",
     "ABI_MAGIC",
+
     "LOG_INFO",
     "LOG_WARN",
     "LOG_ERROR",
-    "EVENT_HOOK_PRE",
-    "EVENT_HOOK_POST",
-    "COMMAND_CONTEXT_CONSOLE",
-    "COMMAND_CONTEXT_CHAT",
+
     "HOOK_CONTINUE",
     "HOOK_CHANGED",
     "HOOK_HANDLED",
     "HOOK_STOP",
+
     "LISTENER_COUNT",
+
+    "SCHEMA_PATH_SKELETON_INSTANCE",
+    "SCHEMA_PATH_VDATA",
+
+    "EVENT_HOOK_PRE",
+    "EVENT_HOOK_POST",
+
+    "COMMAND_CONTEXT_CONSOLE",
+    "COMMAND_CONTEXT_CHAT",
+
+    "TIMER_FLAG_REPEAT",
+    "TIMER_FLAG_STOP_ON_MAP_CHANGE",
+
     "S2RHostApi",
     "S2RPluginInfo",
     "S2RPluginApi",
@@ -44,19 +56,22 @@ include = [
     "S2RConsoleApi",
     "S2RTimerApi",
     "S2RConVarApi",
-    "S2RTimerCallback",
-    "S2RTimerDrop",
-    "TIMER_FLAG_REPEAT",
-    "TIMER_FLAG_STOP_ON_MAP_CHANGE",
-    "S2REventContext",
-    "S2REventCallback",
-    "S2RCommandArgs",
-    "S2RCommandCallback",
-    "S2RCommandListenerCallback",
+    "S2REntityApi",
+
     "S2RSchemaField",
     "S2RSchemaObject",
     "S2RSchemaValueType",
     "S2RSchemaCollectionAction",
+
+    "S2REventContext",
+    "S2REventCallback",
+
+    "S2RCommandArgs",
+    "S2RCommandCallback",
+    "S2RCommandListenerCallback",
+
+    "S2RTimerCallback",
+    "S2RTimerDrop",
 ]
 
 [fn]

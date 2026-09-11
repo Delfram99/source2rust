@@ -4,7 +4,7 @@ use std::ffi::{CStr, c_char};
 
 use crate::{ApiError, host};
 use smallvec::SmallVec;
-use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RSchemaField, S2RSchemaObject};
+use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RSchemaField, S2RSchemaObject, SCHEMA_PATH_SKELETON_INSTANCE, SCHEMA_PATH_VDATA};
 pub use source2rust_abi::{S2RSchemaCollectionAction as CollectionAction, S2RSchemaValueType as ValueType};
 
 const INLINE_PATH_CAPACITY: usize = 4;
@@ -13,6 +13,8 @@ const INLINE_PATH_CAPACITY: usize = 4;
 enum PathStep {
     Field(&'static CStr, &'static CStr),
     Index(i32),
+    SkeletonInstance,
+    VData,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -34,6 +36,18 @@ impl SchemaObject {
     pub fn follow(&self, class: &'static CStr, field: &'static CStr) -> Self {
         let mut result = self.clone();
         result.path.push(PathStep::Field(class, field));
+        result
+    }
+
+    pub fn skeleton_instance(&self) -> Self {
+        let mut result = self.clone();
+        result.path.push(PathStep::SkeletonInstance);
+        result
+    }
+
+    pub fn v_data(&self) -> Self {
+        let mut result = self.clone();
+        result.path.push(PathStep::VData);
         result
     }
 
@@ -152,7 +166,7 @@ impl SchemaObject {
         })
     }
 
-    fn with_object<T>(&self, call: impl FnOnce(&S2RSchemaObject) -> Result<T, ApiError>) -> Result<T, ApiError> {
+    pub(crate) fn with_object<T>(&self, call: impl FnOnce(&S2RSchemaObject) -> Result<T, ApiError>) -> Result<T, ApiError> {
         if let Some(error) = self.error {
             return Err(error);
         }
@@ -169,6 +183,16 @@ impl SchemaObject {
                     class_name: std::ptr::null(),
                     field_name: std::ptr::null(),
                     index: *index,
+                },
+                PathStep::SkeletonInstance => S2RSchemaField {
+                    class_name: std::ptr::null(),
+                    field_name: std::ptr::null(),
+                    index: SCHEMA_PATH_SKELETON_INSTANCE,
+                },
+                PathStep::VData => S2RSchemaField {
+                    class_name: std::ptr::null(),
+                    field_name: std::ptr::null(),
+                    index: SCHEMA_PATH_VDATA,
                 },
             })
             .collect();

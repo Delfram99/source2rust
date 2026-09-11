@@ -84,6 +84,7 @@ unsafe extern "C" fn set_player_slot(_: *mut c_void, _: u32, slot: i32) -> bool 
 
 static PLAYER: S2RPlayerApi = S2RPlayerApi {
     get_player_controller_handle: Some(player_handle),
+    change_team: None,
 };
 
 static LISTENER: S2RListenerApi = S2RListenerApi {
@@ -127,6 +128,10 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"S2REntityApi" => {
+            static ENTITY: LazyLock<source2rust_abi::S2REntityApi> = LazyLock::new(source2rust_abi::S2REntityApi::default);
+            std::ptr::from_ref(&*ENTITY).cast()
+        }
         _ => std::ptr::null(),
     }
 }

@@ -17,6 +17,8 @@ use source2rust_abi::S2RTimerApi;
 
 use source2rust_abi::S2RConVarApi;
 
+use source2rust_abi::S2REntityApi;
+
 #[test]
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
@@ -36,9 +38,10 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RPluginApi, on_load), 40);
     assert_eq!(offset_of!(S2RPluginApi, on_unload), 48);
 
-    assert_eq!(size_of::<S2RPlayerApi>(), 8);
+    assert_eq!(size_of::<S2RPlayerApi>(), 16);
     assert_eq!(align_of::<S2RPlayerApi>(), 8);
     assert_eq!(offset_of!(S2RPlayerApi, get_player_controller_handle), 0);
+    assert_eq!(offset_of!(S2RPlayerApi, change_team), 8);
 
     assert_eq!(size_of::<S2RListenerApi>(), 24);
     assert_eq!(align_of::<S2RListenerApi>(), 8);
@@ -97,4 +100,10 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(size_of::<S2RConVarApi>(), 184);
     assert_eq!(offset_of!(S2RConVarApi, query_client_convar_value), 128);
     assert_eq!(offset_of!(S2RConVarApi, clear_plugin), 176);
+
+    assert_eq!(size_of::<S2REntityApi>(), 64);
+    assert_eq!(offset_of!(S2REntityApi, set_model), 0);
+    assert_eq!(offset_of!(S2REntityApi, is_entity_player_controller), 40);
+    assert_eq!(offset_of!(S2REntityApi, set_collision_group), 48);
+    assert_eq!(offset_of!(S2REntityApi, collision_rules_changed), 56);
 }

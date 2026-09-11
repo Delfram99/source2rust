@@ -56,7 +56,7 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Source: <https://github.com/Source2ZE/CS2Fixes>
 - License: GPL-3.0-only (see `LICENSE`)
 - Copyright: 2023-2026, Source2ZE
-- Components: schema, virtual calls, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround
+- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
 ### ClientCvarValue

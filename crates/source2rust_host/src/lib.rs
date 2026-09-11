@@ -21,6 +21,9 @@ pub mod timers;
 #[allow(unsafe_code)]
 pub mod convars;
 
+#[allow(unsafe_code)]
+pub mod entities;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

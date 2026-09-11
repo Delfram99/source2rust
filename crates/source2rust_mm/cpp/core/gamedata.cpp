@@ -155,16 +155,11 @@ void* CGameData::ResolveSignature(std::string_view name, char* error, std::size_
         return nullptr;
     }
 
-#ifdef _WIN32
-    constexpr auto platformDirectory = "win64";
-#else
-    constexpr auto platformDirectory = "linuxsteamrt64";
-#endif
     const auto& signature = found->second;
     const auto directory = signature.library == "server" || signature.library == "client" ? m_GameDirectory
                                                                                           : (m_GameDirectory / "..").lexically_normal();
     const auto library = signature.library == "engine" ? "engine2" : signature.library;
-    auto path = directory / "bin" / platformDirectory / (MODULE_PREFIX + library + MODULE_EXT);
+    auto path = directory / MODULE_DIR / (MODULE_PREFIX + library + MODULE_EXT);
     const auto modulePath = path.make_preferred().string();
     const utils::CModule module(modulePath.c_str());
     utils::SigError status;

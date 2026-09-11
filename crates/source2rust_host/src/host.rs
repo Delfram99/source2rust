@@ -16,8 +16,11 @@ use source2rust_abi::{IFACE_COMMAND, S2RCommandApi};
 
 use source2rust_abi::{IFACE_CONSOLE, S2RConsoleApi};
 
-use source2rust_abi::{IFACE_CONVAR, S2RConVarApi};
 use source2rust_abi::{IFACE_TIMER, S2RTimerApi};
+
+use source2rust_abi::{IFACE_CONVAR, S2RConVarApi};
+
+use source2rust_abi::{IFACE_ENTITY, S2REntityApi};
 
 use crate::ApiError;
 
@@ -32,6 +35,7 @@ struct InterfaceTable {
     console: S2RConsoleApi,
     timer: S2RTimerApi,
     convar: S2RConVarApi,
+    entity: S2REntityApi,
 }
 
 thread_local! {
@@ -86,6 +90,11 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
+    let pointer = unsafe { (host.get_interface)(IFACE_ENTITY.as_ptr().cast(), API_VERSION as i32) };
+    let Some(entity) = (unsafe { pointer.cast::<S2REntityApi>().as_ref() }).copied() else {
+        return false;
+    };
+
     INTERFACES.with(|interfaces| {
         interfaces.set(Some(InterfaceTable {
             host: *host,
@@ -97,6 +106,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             console,
             timer,
             convar,
+            entity,
         }))
     });
     true
@@ -140,6 +150,10 @@ pub(crate) fn timer_api() -> Result<S2RTimerApi, ApiError> {
 
 pub(crate) fn convar_api() -> Result<S2RConVarApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.convar).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn entity_api() -> Result<S2REntityApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.entity).ok_or(ApiError::NotInitialized))
 }
 
 pub fn log(level: u32, message: &str) -> Result<(), ApiError> {

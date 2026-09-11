@@ -3,10 +3,22 @@ use std::ffi::{CStr, c_char, c_void};
 use std::sync::LazyLock;
 
 use source2rust_sdk::__abi::*;
-use source2rust_sdk::{__host, ApiError, CCSPlayerController};
+use source2rust_sdk::{__host, ApiError, CCSPlayerController, Sound};
 
 const CONTROLLER: i32 = 0x81230002_u32 as i32;
 const PAWN: i32 = 0x92340045_u32 as i32;
+const WEAPON: i32 = 0x94350046_u32 as i32;
+
+#[derive(Default)]
+struct NativeEntityState {
+    gravity: f32,
+    name: String,
+    sound: Option<(String, i32, f32, f32)>,
+    team: i32,
+    calls: usize,
+    collision_group: u8,
+    collision_updates: usize,
+}
 
 thread_local! {
     static PAWN_HANDLE: Cell<i32> = const { Cell::new(PAWN) };
@@ -19,6 +31,11 @@ thread_local! {
     static CALLBACK: Cell<Option<unsafe extern "C" fn(bool, bool, bool)>> = const { Cell::new(None) };
     static COMPLETED: Cell<bool> = const { Cell::new(false) };
     static ERRORS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static MODEL: RefCell<String> = const { RefCell::new(String::new()) };
+    static HAS_SKELETON: Cell<bool> = const { Cell::new(true) };
+    static HAS_VDATA: Cell<bool> = const { Cell::new(true) };
+    static HAS_DERIVED_SERVICES: Cell<bool> = const { Cell::new(true) };
+    static NATIVE_ENTITY: RefCell<NativeEntityState> = RefCell::new(NativeEntityState::default());
 }
 
 unsafe extern "C" fn controller(slot: i32) -> i32 {
@@ -36,6 +53,14 @@ unsafe fn object_path(object: *const S2RSchemaObject) -> i32 {
         *value.borrow_mut() = path
             .iter()
             .map(|field| unsafe {
+                if field.index == SCHEMA_PATH_SKELETON_INSTANCE {
+                    assert!(field.class_name.is_null() && field.field_name.is_null());
+                    return ("CGameSceneNode".to_owned(), "GetSkeletonInstance".to_owned());
+                }
+                if field.index == SCHEMA_PATH_VDATA {
+                    assert!(field.class_name.is_null() && field.field_name.is_null());
+                    return ("CBaseEntity".to_owned(), "GetVData".to_owned());
+                }
                 (
                     CStr::from_ptr(field.class_name).to_str().unwrap().to_owned(),
                     CStr::from_ptr(field.field_name).to_str().unwrap().to_owned(),
@@ -46,9 +71,64 @@ unsafe fn object_path(object: *const S2RSchemaObject) -> i32 {
     object.entity_handle
 }
 
-unsafe extern "C" fn valid(object: *const S2RSchemaObject, _: *const c_char) -> bool {
+unsafe extern "C" fn valid(object: *const S2RSchemaObject, class: *const c_char) -> bool {
     let handle = unsafe { object_path(object) };
-    handle == CONTROLLER || (handle == PAWN && LIVE.get())
+    if unsafe { CStr::from_ptr(class) } == c"CSkeletonInstance" && !HAS_SKELETON.get() {
+        return false;
+    }
+    if unsafe { CStr::from_ptr(class) } == c"CCSPlayer_WeaponServices" {
+        return LIVE.get()
+            && HAS_DERIVED_SERVICES.get()
+            && PATH.with_borrow(|path| path.last().is_some_and(|(_, field)| field == "m_pWeaponServices"));
+    }
+    if unsafe { CStr::from_ptr(class) } == c"CCSWeaponBaseVData" {
+        return LIVE.get() && HAS_VDATA.get() && PATH.with_borrow(|path| path.last().is_some_and(|(_, field)| field == "GetVData"));
+    }
+    handle == CONTROLLER || ((handle == PAWN || handle == WEAPON) && LIVE.get())
+}
+
+unsafe extern "C" fn set_collision_group(object: *const S2RSchemaObject, group: u8) -> bool {
+    if unsafe { object_path(object) } != PAWN || !LIVE.get() {
+        return false;
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| {
+        state.collision_group = group;
+        state.collision_updates += 1;
+    });
+    true
+}
+
+unsafe extern "C" fn collision_rules_changed(object: *const S2RSchemaObject) -> bool {
+    if unsafe { object_path(object) } != PAWN || !LIVE.get() {
+        return false;
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| state.collision_updates += 1);
+    true
+}
+
+unsafe extern "C" fn read_model(object: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
+    assert_eq!(unsafe { object_path(object) }, PAWN);
+    PATH.with_borrow(|path| {
+        let expected = [
+            ("CBaseEntity", "m_CBodyComponent"),
+            ("CBodyComponent", "m_pSceneNode"),
+            ("CGameSceneNode", "GetSkeletonInstance"),
+            ("CSkeletonInstance", "m_modelState"),
+            ("CModelState", "m_ModelName"),
+        ];
+        assert!(path.iter().map(|(class, field)| (class.as_str(), field.as_str())).eq(expected));
+    });
+    if !LIVE.get() || !HAS_SKELETON.get() {
+        return false;
+    }
+    MODEL.with_borrow(|model| {
+        unsafe { length.write(model.len() as u32) };
+        if capacity < model.len() as u32 {
+            return false;
+        }
+        unsafe { std::ptr::copy_nonoverlapping(model.as_ptr(), output, model.len()) };
+        true
+    })
 }
 
 unsafe extern "C" fn get_handle(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, out: *mut i32) -> bool {
@@ -133,7 +213,82 @@ unsafe extern "C" fn set_bool(object: *const S2RSchemaObject, class: *const c_ch
 
 static PLAYER: S2RPlayerApi = S2RPlayerApi {
     get_player_controller_handle: Some(controller),
+    change_team: Some(change_team),
 };
+
+unsafe extern "C" fn set_model(object: *const S2RSchemaObject, model: *const c_char) -> bool {
+    if unsafe { object_path(object) } != PAWN || !LIVE.get() {
+        return false;
+    }
+    PATH.with_borrow(|path| assert!(path.is_empty()));
+    MODEL.set(unsafe { CStr::from_ptr(model) }.to_str().unwrap().to_owned());
+    true
+}
+
+unsafe fn live_entity(object: *const S2RSchemaObject) -> Option<i32> {
+    let handle = unsafe { object_path(object) };
+    (LIVE.get() && matches!(handle, CONTROLLER | PAWN)).then_some(handle)
+}
+
+unsafe extern "C" fn set_gravity(object: *const S2RSchemaObject, scale: f32) -> bool {
+    if unsafe { live_entity(object) }.is_none() {
+        return false;
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| {
+        state.gravity = scale;
+        state.calls += 1;
+    });
+    true
+}
+
+unsafe extern "C" fn set_entity_name(object: *const S2RSchemaObject, name: *const c_char) -> bool {
+    if unsafe { live_entity(object) }.is_none() {
+        return false;
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| {
+        state.name = unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned();
+        state.calls += 1;
+    });
+    true
+}
+
+unsafe extern "C" fn emit_sound_params(object: *const S2RSchemaObject, sound: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool {
+    if unsafe { live_entity(object) }.is_none() {
+        return false;
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| {
+        state.sound = Some((unsafe { CStr::from_ptr(sound) }.to_str().unwrap().to_owned(), pitch, volume, delay));
+        state.calls += 1;
+    });
+    true
+}
+
+unsafe extern "C" fn change_team(object: *const S2RSchemaObject, team: i32) -> bool {
+    if unsafe { live_entity(object) } != Some(CONTROLLER) {
+        return false;
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| {
+        state.team = team;
+        state.calls += 1;
+    });
+    true
+}
+
+unsafe extern "C" fn is_player_pawn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool {
+    let Some(handle) = (unsafe { live_entity(object) }) else {
+        return false;
+    };
+    unsafe { out_value.write(u8::from(handle == PAWN)) };
+    true
+}
+
+unsafe extern "C" fn is_player_controller(object: *const S2RSchemaObject, out_value: *mut u8) -> bool {
+    let Some(handle) = (unsafe { live_entity(object) }) else {
+        return false;
+    };
+    unsafe { out_value.write(u8::from(handle == CONTROLLER)) };
+    true
+}
 
 static LISTENER: S2RListenerApi = S2RListenerApi {
     register_listener: None,
@@ -149,6 +304,7 @@ static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(|| S2RSchemaApi {
     schema_set_bool: Some(set_bool),
     schema_get_handle: Some(get_handle),
     schema_is_valid: Some(valid),
+    schema_read_string: Some(read_model),
     ..S2RSchemaApi::default()
 });
 
@@ -171,6 +327,19 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
         b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"S2REntityApi" => {
+            static ENTITY: S2REntityApi = S2REntityApi {
+                set_model: Some(set_model),
+                set_gravity: Some(set_gravity),
+                set_entity_name: Some(set_entity_name),
+                emit_sound_params: Some(emit_sound_params),
+                is_entity_player_pawn: Some(is_player_pawn),
+                is_entity_player_controller: Some(is_player_controller),
+                set_collision_group: Some(set_collision_group),
+                collision_rules_changed: Some(collision_rules_changed),
+            };
+            (&raw const ENTITY).cast()
+        }
         _ => std::ptr::null(),
     }
 }
@@ -200,6 +369,112 @@ fn schema_callback(read: bool, _: bool, _: bool) {
 }
 
 #[test]
+fn native_entity_operations_preserve_arguments_and_distinguish_false_from_failure() {
+    let host = S2RHostApi {
+        version: 1,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { __host::init_host(&host) });
+    let player = CCSPlayerController::from_slot(1).unwrap();
+    let pawn = player.pawn();
+    assert!(player.is_player_controller());
+    assert!(!player.is_player_pawn());
+    assert!(pawn.is_player_pawn());
+    assert!(!pawn.is_player_controller());
+
+    pawn.set_gravity(0.5);
+    pawn.set_entity_name("named_entity");
+    Sound::new("Player.Jump").pitch(95).volume(0.75).delay(0.25).emit(&pawn);
+    player.change_team(3);
+    NATIVE_ENTITY.with_borrow(|state| {
+        assert_eq!(state.gravity, 0.5);
+        assert_eq!(state.name, "named_entity");
+        assert_eq!(
+            state
+                .sound
+                .as_ref()
+                .map(|(name, pitch, volume, delay)| (name.as_str(), *pitch, *volume, *delay)),
+            Some(("Player.Jump", 95, 0.75, 0.25))
+        );
+        assert_eq!(state.team, 3);
+        assert_eq!(state.calls, 4);
+    });
+    pawn.set_entity_name("");
+    NATIVE_ENTITY.with_borrow(|state| assert!(state.name.is_empty()));
+    assert_eq!(
+        __host::entities::set_entity_name(pawn.schema(), "invalid\0name"),
+        Err(ApiError::InvalidString)
+    );
+    assert_eq!(
+        __host::entities::emit_sound_params(pawn.schema(), "", 100, 1.0, 0.0),
+        Err(ApiError::InvalidString)
+    );
+
+    LIVE.set(false);
+    assert_eq!(
+        __host::entities::is_player_pawn(pawn.schema()),
+        Err(ApiError::EntityOperationFailed)
+    );
+    assert_eq!(
+        __host::entities::is_player_controller(player.schema()),
+        Err(ApiError::EntityOperationFailed)
+    );
+    assert_eq!(
+        __host::entities::set_gravity(pawn.schema(), 1.0),
+        Err(ApiError::EntityOperationFailed)
+    );
+    assert_eq!(
+        __host::players::change_team(player.schema(), 2),
+        Err(ApiError::EntityOperationFailed)
+    );
+    NATIVE_ENTITY.with_borrow(|state| assert_eq!(state.calls, 5));
+    assert_eq!(NOTIFICATIONS.get(), 0);
+    __host::clear_host();
+}
+
+#[test]
+fn derived_components_vdata_and_collision_operations() {
+    use source2rust_sdk::schema::wrappers::{CCSPlayer_WeaponServices, CCSWeaponBase, CCSWeaponBaseVData};
+
+    let host = S2RHostApi {
+        version: 1,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { __host::init_host(&host) });
+    let pawn = CCSPlayerController::from_slot(1).unwrap().pawn();
+    let services = pawn.weapon_services();
+    let derived = services.cast::<CCSPlayer_WeaponServices>().unwrap();
+    HAS_DERIVED_SERVICES.set(false);
+    assert!(services.cast::<CCSPlayer_WeaponServices>().is_none());
+    assert!(!derived.is_valid());
+    HAS_DERIVED_SERVICES.set(true);
+    assert!(derived.is_valid());
+
+    assert!(pawn.cast::<CCSWeaponBaseVData>().is_none());
+    let weapon = CCSWeaponBase::from_handle(WEAPON).unwrap();
+    let data = weapon.v_data().unwrap();
+    HAS_VDATA.set(false);
+    assert!(weapon.v_data().is_none());
+    assert!(!data.is_valid());
+
+    pawn.set_collision_group(5);
+    pawn.collision_rules_changed();
+    NATIVE_ENTITY.with_borrow(|state| {
+        assert_eq!(state.collision_group, 5);
+        assert_eq!(state.collision_updates, 2);
+    });
+    LIVE.set(false);
+    assert_eq!(
+        __host::entities::set_collision_group(pawn.schema(), 8),
+        Err(ApiError::EntityOperationFailed)
+    );
+    NATIVE_ENTITY.with_borrow(|state| assert_eq!(state.collision_updates, 2));
+    __host::clear_host();
+}
+
+#[test]
 fn generated_player_fields_inheritance_and_component_paths() {
     let host = S2RHostApi {
         version: 1,
@@ -219,12 +494,31 @@ fn generated_player_fields_inheritance_and_component_paths() {
     assert_eq!(SCALE.get(), 0.1);
     assert_eq!(NOTIFICATIONS.get(), 3);
 
+    player.pawn().set_model("models/player/example.vmdl");
+    MODEL.with_borrow(|model| assert_eq!(model, "models/player/example.vmdl"));
+    let scene = pawn.c_body_component().scene_node();
+    let skeleton = scene.get_skeleton_instance().unwrap();
+    assert_eq!(skeleton.model_state().model_name(), "models/player/example.vmdl");
+    MODEL.set("models/player/replacement.vmdl".to_owned());
+    assert_eq!(skeleton.model_state().model_name(), "models/player/replacement.vmdl");
+    HAS_SKELETON.set(false);
+    assert!(scene.get_skeleton_instance().is_none());
+    assert_eq!(skeleton.model_state().try_model_name(), Err(ApiError::SchemaAccessFailed));
+    HAS_SKELETON.set(true);
+    MODEL.set("models/player/example.vmdl".to_owned());
+    assert_eq!(
+        __host::entities::set_model(pawn.schema(), "bad\0model"),
+        Err(ApiError::InvalidString)
+    );
+
     PAWN_HANDLE.set(-1);
     assert!(!player.pawn().is_valid());
     assert_eq!(player.pawn().try_health(), Err(ApiError::SchemaAccessFailed));
     assert_eq!(pawn.health(), 0);
     LIVE.set(false);
     assert!(!pawn.is_valid());
+    assert!(std::panic::catch_unwind(|| pawn.set_model("models/player/replacement.vmdl")).is_err());
+    MODEL.with_borrow(|model| assert_eq!(model, "models/player/example.vmdl"));
     assert_eq!(pawn.try_set_health(55), Err(ApiError::SchemaAccessFailed));
     assert_eq!(HEALTH.get(), 0);
     assert_eq!(NOTIFICATIONS.get(), 3);
