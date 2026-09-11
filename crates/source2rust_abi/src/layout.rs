@@ -4,7 +4,7 @@ use crate::{S2RHostApi, S2RPluginApi, S2RPluginInfo};
 
 use crate::S2RPlayerApi;
 
-use crate::S2RListenerApi;
+use crate::{S2RDamageInfo, S2RDamageResult, S2RListenerApi, S2RResourceManifest, S2RTransmitInfo, S2RUserCmd};
 
 use crate::{S2RSchemaApi, S2RSchemaField, S2RSchemaObject};
 
@@ -19,6 +19,8 @@ use crate::S2RTimerApi;
 use crate::S2RConVarApi;
 
 use crate::S2REntityApi;
+
+use crate::S2RTransmitApi;
 
 pub struct AbiField {
     pub name: &'static str,
@@ -195,7 +197,70 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         set_collision_group,
         collision_rules_changed,
     }),
-    abi_struct!(S2REventContext { dont_broadcast }),
+    abi_struct!(S2RTransmitApi {
+        transmit_set_entity,
+        transmit_clear_entity,
+        transmit_is_entity_set,
+        transmit_set_non_players,
+        transmit_clear_non_players,
+        transmit_is_non_players_set,
+        transmit_set_out_of_pvs,
+        transmit_clear_out_of_pvs,
+        transmit_is_out_of_pvs_set,
+        transmit_set_hltv,
+        transmit_clear_hltv,
+        transmit_is_hltv_set,
+        transmit_get_player_slot,
+        transmit_is_full_update,
+    }),
+    abi_struct!(S2RDamageInfo {
+        inflictor,
+        attacker,
+        ability,
+        damage,
+        damage_type,
+        damage_custom,
+        damage_flags,
+        damage_force,
+        damage_position,
+        reported_position,
+        damage_direction,
+        hit_group,
+        objects_penetrated,
+        friendly_fire_reduction,
+    }),
+    abi_struct!(S2RDamageResult {
+        health_lost,
+        health_before,
+        damage_dealt,
+        pre_modified_damage,
+        total_health_lost,
+        total_damage_dealt,
+        was_suppressed,
+    }),
+    abi_struct!(S2RUserCmd {
+        command_number,
+        client_tick,
+        prediction_offset_ticks_x256,
+        buttons,
+        view_angles,
+        forward_move,
+        left_move,
+        up_move,
+        impulse,
+        weapon_select,
+        random_seed,
+        mouse_dx,
+        mouse_dy,
+        pawn_handle,
+        consumed_server_angle_changes,
+        flags,
+        attack1_history_index,
+        attack2_history_index,
+        left_hand_desired,
+    }),
+    abi_struct!(S2RTransmitInfo { info_handle }),
+    abi_struct!(S2RResourceManifest { context, add_resource }),
     abi_struct!(S2RSchemaField {
         class_name,
         field_name,
@@ -206,4 +271,5 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         path,
         path_length
     }),
+    abi_struct!(S2REventContext { dont_broadcast }),
 ];

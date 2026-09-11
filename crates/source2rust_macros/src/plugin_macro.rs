@@ -105,7 +105,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
 
     let map_start = on_map_start.as_ref().map(|_| {
         quote! {
-            ::source2rust_sdk::register_listener!(OnServerStartup, on_map_start);
+            ::source2rust_sdk::register_listener!(OnMapStart, on_map_start);
         }
     });
 

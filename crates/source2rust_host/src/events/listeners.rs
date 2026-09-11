@@ -26,6 +26,30 @@ pub struct ListenerHandle {
     _thread: PhantomData<Rc<()>>,
 }
 
+pub struct ResourceManifest<'a> {
+    raw: &'a source2rust_abi::S2RResourceManifest,
+    _thread: PhantomData<Rc<()>>,
+}
+
+impl<'a> ResourceManifest<'a> {
+    /// # Safety
+    /// The manifest and its callback must remain valid for the entire borrow.
+    pub unsafe fn from_raw(raw: &'a source2rust_abi::S2RResourceManifest) -> Self {
+        Self { raw, _thread: PhantomData }
+    }
+
+    #[track_caller]
+    pub fn add_resource(&self, resource: &str) {
+        crate::expect_api(
+            host::with_c_str(resource, |resource| {
+                unsafe { (self.raw.add_resource)(self.raw.context, resource.as_ptr()) };
+                Ok(())
+            }),
+            "manifest.add_resource",
+        )
+    }
+}
+
 impl ListenerHandle {
     #[track_caller]
     pub fn unregister(self) -> bool {

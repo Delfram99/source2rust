@@ -5,7 +5,7 @@
 [submodule "external/metamod-source"]
 	path = external/metamod-source
 	url = https://github.com/alliedmodders/metamod-source.git
-	branch = k/sourcehook_alternative
+	branch = master
 [submodule "external/khook"]
 	path = external/khook
 	url = https://github.com/Kenzzer/KHook.git

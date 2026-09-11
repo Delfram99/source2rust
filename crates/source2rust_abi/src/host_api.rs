@@ -17,6 +17,7 @@ pub const IFACE_CONSOLE: &[u8] = b"S2RConsoleApi\0";
 pub const IFACE_TIMER: &[u8] = b"S2RTimerApi\0";
 pub const IFACE_CONVAR: &[u8] = b"S2RConVarApi\0";
 pub const IFACE_ENTITY: &[u8] = b"S2REntityApi\0";
+pub const IFACE_TRANSMIT: &[u8] = b"S2RTransmitApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -379,4 +380,23 @@ pub struct S2REntityApi {
     pub is_entity_player_controller: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
     pub set_collision_group: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, group: u8) -> bool>,
     pub collision_rules_changed: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RTransmitApi {
+    pub transmit_set_entity: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_clear_entity: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_is_entity_set: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32) -> bool>,
+    pub transmit_set_non_players: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_clear_non_players: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_is_non_players_set: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32) -> bool>,
+    pub transmit_set_out_of_pvs: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_clear_out_of_pvs: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_is_out_of_pvs_set: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32) -> bool>,
+    pub transmit_set_hltv: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_clear_hltv: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
+    pub transmit_is_hltv_set: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32) -> bool>,
+    pub transmit_get_player_slot: Option<unsafe extern "C" fn(info_handle: u64) -> i32>,
+    pub transmit_is_full_update: Option<unsafe extern "C" fn(info_handle: u64) -> bool>,
 }

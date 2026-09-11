@@ -57,6 +57,13 @@ include = [
     "S2RTimerApi",
     "S2RConVarApi",
     "S2REntityApi",
+    "S2RTransmitApi",
+
+    "S2RDamageInfo",
+    "S2RDamageResult",
+    "S2RUserCmd",
+    "S2RTransmitInfo",
+    "S2RResourceManifest",
 
     "S2RSchemaField",
     "S2RSchemaObject",

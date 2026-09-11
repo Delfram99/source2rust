@@ -44,6 +44,7 @@ struct Value
 };
 
 const SchemaClassInfoData_t* FindClass(const SchemaClassInfoData_t* info, const char* name, size_t& offset);
+bool IsClass(const SchemaClassInfoData_t* info, const char* name);
 bool ResolveEntity(int32_t handle, Object& object);
 bool ResolveValue(const S2RSchemaObject* path, Value& value);
 bool ResolveMember(Value& value, const char* className, const char* fieldName);

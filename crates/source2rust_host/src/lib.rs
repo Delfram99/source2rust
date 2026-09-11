@@ -24,6 +24,9 @@ pub mod convars;
 #[allow(unsafe_code)]
 pub mod entities;
 
+#[allow(unsafe_code)]
+pub mod transmit;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

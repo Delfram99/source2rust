@@ -74,4 +74,24 @@ inline void S2RDispatchListeners(int32_t listenerId, Args... args)
     }
 }
 
+template <typename Fn, typename... Args>
+inline int32_t S2RDispatchHook(int32_t listenerId, Args... args)
+{
+    if (s2r_listener_count(listenerId) == 0)
+        return HOOK_CONTINUE;
+
+    ListenerCollector listeners(listenerId);
+    int32_t result = HOOK_CONTINUE;
+    for (std::size_t index = 0; index < listeners.total; ++index)
+    {
+        ActivePluginScope scope(listeners.owners[index]);
+        const int32_t action = reinterpret_cast<Fn>(listeners.callbacks[index])(args...);
+        if (action > result)
+            result = action;
+        if (action == HOOK_STOP)
+            break;
+    }
+    return result;
+}
+
 }  // namespace source2rust

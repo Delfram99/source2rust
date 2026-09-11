@@ -1,6 +1,7 @@
 #include "../plugin.hpp"
 
 #include "logger.hpp"
+#include "listeners.hpp"
 #include "../natives/players.hpp"
 #include "../natives/schema.hpp"
 #include "../natives/events.hpp"
@@ -8,6 +9,7 @@
 #include "../natives/console.hpp"
 #include "../natives/convars.hpp"
 #include "../natives/entities.hpp"
+#include "../natives/transmit.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -17,7 +19,11 @@ namespace source2rust
 
 static bool RegisterListener(int32_t listenerId, const void* callback)
 {
-    return s2r_listener_register(listenerId, callback);
+    const bool registered = s2r_listener_register(listenerId, callback);
+    if (registered && (listenerId == LISTENER_ON_ENTITY_START_TOUCH || listenerId == LISTENER_ON_ENTITY_END_TOUCH) &&
+        s2r_listener_count(listenerId) == 1)
+        g_ListenerHooks.RefreshEntities();
+    return registered;
 }
 
 static bool UnregisterListener(int32_t listenerId, const void* callback)
@@ -27,7 +33,11 @@ static bool UnregisterListener(int32_t listenerId, const void* callback)
 
 static bool RegisterListenerWithPriority(int32_t listenerId, const void* callback, int32_t priority)
 {
-    return s2r_listener_register_with_priority(listenerId, callback, priority);
+    const bool registered = s2r_listener_register_with_priority(listenerId, callback, priority);
+    if (registered && (listenerId == LISTENER_ON_ENTITY_START_TOUCH || listenerId == LISTENER_ON_ENTITY_END_TOUCH) &&
+        s2r_listener_count(listenerId) == 1)
+        g_ListenerHooks.RefreshEntities();
+    return registered;
 }
 
 struct InterfaceEntry
@@ -45,6 +55,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RPlayerApi", &gPlugin.m_PlayerApi}, {"S2RListenerApi", &gPlugin.m_ListenerApi}, {"S2RSchemaApi", &gPlugin.m_schemaApi},
         {"S2REventApi", &gPlugin.m_EventApi},   {"S2RCommandApi", &gPlugin.m_CommandApi},   {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
         {"S2RTimerApi", &gPlugin.m_TimerApi},   {"S2RConVarApi", &gPlugin.m_ConVarApi},     {"S2REntityApi", &gPlugin.m_EntityApi},
+        {"S2RTransmitApi", &gPlugin.m_TransmitApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -170,6 +181,21 @@ void Source2RustPlugin::InitializeHostApi()
     m_EntityApi.is_entity_player_controller = &IsEntityPlayerController;
     m_EntityApi.set_collision_group = &SetEntityCollisionGroup;
     m_EntityApi.collision_rules_changed = &EntityCollisionRulesChanged;
+
+    m_TransmitApi.transmit_set_entity = &TransmitSetEntity;
+    m_TransmitApi.transmit_clear_entity = &TransmitClearEntity;
+    m_TransmitApi.transmit_is_entity_set = &TransmitIsEntitySet;
+    m_TransmitApi.transmit_set_non_players = &TransmitSetNonPlayers;
+    m_TransmitApi.transmit_clear_non_players = &TransmitClearNonPlayers;
+    m_TransmitApi.transmit_is_non_players_set = &TransmitIsNonPlayersSet;
+    m_TransmitApi.transmit_set_out_of_pvs = &TransmitSetOutOfPVS;
+    m_TransmitApi.transmit_clear_out_of_pvs = &TransmitClearOutOfPVS;
+    m_TransmitApi.transmit_is_out_of_pvs_set = &TransmitIsOutOfPVSSet;
+    m_TransmitApi.transmit_set_hltv = &TransmitSetHLTV;
+    m_TransmitApi.transmit_clear_hltv = &TransmitClearHLTV;
+    m_TransmitApi.transmit_is_hltv_set = &TransmitIsHLTVSet;
+    m_TransmitApi.transmit_get_player_slot = &TransmitGetPlayerSlot;
+    m_TransmitApi.transmit_is_full_update = &TransmitIsFullUpdate;
 }
 
 }  // namespace source2rust

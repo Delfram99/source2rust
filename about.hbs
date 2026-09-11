@@ -24,12 +24,13 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 ### CounterStrikeSharp
 
 - Source: <https://github.com/roflmuffin/CounterStrikeSharp>
-- Components: native event and command handling, client text messages
+- Components: native event and command handling, client text messages, entity damage hooks
 - License: GPL-3.0 with the original SourceMod linking exception for event and command handling
 - Client text messages: GPL-3.0-or-later; adapted from `src/scripting/natives/natives_engine.cpp`
+- Entity damage hooks: GPL-3.0-or-later; adapted from `src/core/managers/entity_manager.cpp`
 
 <details>
-<summary>Original notice for client text messages</summary>
+<summary>Original notice for client text messages and entity damage hooks</summary>
 
 ```text
 /*
@@ -56,7 +57,7 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Source: <https://github.com/Source2ZE/CS2Fixes>
 - License: GPL-3.0-only (see `LICENSE`)
 - Copyright: 2023-2026, Source2ZE
-- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround
+- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround, listener SDK types
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
 ### ClientCvarValue

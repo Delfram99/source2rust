@@ -340,6 +340,11 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
             };
             (&raw const ENTITY).cast()
         }
+        b"S2RTransmitApi" => {
+            static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
+            std::ptr::from_ref(&*TRANSMIT).cast()
+        }
         _ => std::ptr::null(),
     }
 }

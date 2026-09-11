@@ -9,6 +9,8 @@
     "cpp/core/events.cpp",
     "cpp/core/gamedata.cpp",
     "cpp/core/host_api_init.cpp",
+    "cpp/core/input.cpp",
+    "cpp/core/listeners.cpp",
     "cpp/core/logger.cpp",
     "cpp/core/sdk/schema.cpp",
     "cpp/core/sdk/schema_access.cpp",
@@ -16,6 +18,7 @@
     "cpp/core/sdk/schema_metadata.cpp",
     "cpp/core/sdk/schema_values.cpp",
     "cpp/core/sdk/vscript.cpp",
+    "cpp/core/server.cpp",
     "cpp/core/utils/module.cpp",
     "cpp/core/utils/utils.cpp",
     "cpp/core/utils/vscript_function.cpp",
@@ -26,6 +29,7 @@
     "cpp/natives/events.cpp",
     "cpp/natives/players.cpp",
     "cpp/natives/schema.cpp",
+    "cpp/natives/transmit.cpp",
     "cpp/plugin.cpp"
   ],
   "sdk_sources": [
@@ -41,7 +45,9 @@
     "source2_steam_stats.proto",
     "networkbasetypes.proto",
     "valveextensions.proto",
-    "usermessages.proto"
+    "usermessages.proto",
+    "usercmd.proto",
+    "cs/cs_usercmd.proto"
   ],
   "proto_optional_files": [],
   "additional_include_paths": [

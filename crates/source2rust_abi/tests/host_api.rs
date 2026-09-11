@@ -19,6 +19,8 @@ use source2rust_abi::S2RConVarApi;
 
 use source2rust_abi::S2REntityApi;
 
+use source2rust_abi::{S2RTransmitApi, S2RTransmitInfo};
+
 #[test]
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
@@ -106,4 +108,8 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2REntityApi, is_entity_player_controller), 40);
     assert_eq!(offset_of!(S2REntityApi, set_collision_group), 48);
     assert_eq!(offset_of!(S2REntityApi, collision_rules_changed), 56);
+
+    assert_eq!(size_of::<S2RTransmitApi>(), 112);
+    assert_eq!(offset_of!(S2RTransmitApi, transmit_is_full_update), 104);
+    assert_eq!(size_of::<S2RTransmitInfo>(), 8);
 }

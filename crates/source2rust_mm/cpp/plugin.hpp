@@ -5,6 +5,7 @@
 #include <iserver.h>
 
 #include "core/entity_listener.hpp"
+#include <array>
 #include "rust_abi.hpp"
 #include "version_gen.hpp"
 
@@ -24,6 +25,8 @@ public:
 
     bool Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool late) override;
     bool Unload(char* error, size_t max_length) override;
+    void AllPluginsLoaded() override;
+    void OnLevelInit(const char*, const char*, const char*, const char*, bool, bool) override;
     void OnLevelShutdown() override;
 
     const char* GetAuthor() override
@@ -84,11 +87,62 @@ private:
     KHook::Return<void> Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason,
                                               const char* pszName, uint64 xuid, const char* pszNetworkID);
 
+    KHook::Return<void> Hook_ClientActive(IServerGameClients*, CPlayerSlot slot, bool loadGame, const char*, uint64);
+    KHook::Return<void> Hook_ClientFullyConnect(IServerGameClients*, CPlayerSlot slot);
+    KHook::Return<void> Hook_ClientSettingsChanged(IServerGameClients*, CPlayerSlot slot);
+    KHook::Return<void> Hook_ClientVoice(IServerGameClients*, CPlayerSlot slot);
+    KHook::Return<bool> Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid, const char* networkId,
+                                           bool, CBufferString* rejectReason);
+    KHook::Return<void> Hook_PreWorldUpdate(IServerGameDLL*, bool simulating);
+    KHook::Return<void> Hook_UpdateWhenNotInGame(IServerGameDLL*, float frameTime);
+    KHook::Return<void> Hook_OnHostNameChanged(IServerGameDLL*, const char* hostname);
+    KHook::Return<void> Hook_GameServerSteamAPIActivated(IServerGameDLL*);
+    KHook::Return<void> Hook_GameServerSteamAPIDeactivated(IServerGameDLL*);
+    KHook::Return<void> Hook_PreFatalShutdown(const IServerGameDLL*);
+    KHook::Return<void> Hook_ServerHibernationUpdate(IServerGameDLL*, bool hibernating);
+    KHook::Return<bool> Hook_ClientConnectPost(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*, bool,
+                                               CBufferString*);
+    KHook::Return<void> Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*,
+                                                  uint64, const char*);
+    KHook::Return<void> Hook_SpawnServer(INetworkGameServer*, const char* mapName);
+    KHook::Return<bool> Hook_ActivateServer(INetworkGameServer*);
+    void UpdateClientListeners(bool simulating);
+    bool InstallServerHooks(char* error, std::size_t maxlen);
+    void RemoveServerHooks();
+
     KHook::Virtual<IServerGameDLL, void, bool, bool, bool> m_GameFrame;
     KHook::Virtual<INetworkServerService, void, const GameSessionConfiguration_t&, ISource2WorldSession*, const char*> m_StartupServer;
     KHook::Virtual<IServerGameClients, void, CPlayerSlot, const char*, uint64, const char*, const char*, bool> m_OnClientConnected;
     KHook::Virtual<IServerGameClients, void, CPlayerSlot, const char*, int, uint64> m_ClientPutInServer;
     KHook::Virtual<IServerGameClients, void, CPlayerSlot, ENetworkDisconnectionReason, const char*, uint64, const char*> m_ClientDisconnect;
+
+    KHook::Virtual<IServerGameClients, void, CPlayerSlot, bool, const char*, uint64> m_ClientActive;
+    KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientFullyConnect;
+    KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientSettingsChanged;
+    KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientVoice;
+    KHook::Virtual<IServerGameClients, bool, CPlayerSlot, const char*, uint64, const char*, bool, CBufferString*> m_ClientConnect;
+    KHook::Virtual<IServerGameDLL, void, bool> m_PreWorldUpdate;
+    KHook::Virtual<IServerGameDLL, void, float> m_UpdateWhenNotInGame;
+    KHook::Virtual<IServerGameDLL, void, const char*> m_OnHostNameChanged;
+    KHook::Virtual<IServerGameDLL, void> m_GameServerSteamAPIActivated;
+    KHook::Virtual<IServerGameDLL, void> m_GameServerSteamAPIDeactivated;
+    KHook::Virtual<IServerGameDLL, void> m_PreFatalShutdown;
+    KHook::Virtual<IServerGameDLL, void, bool> m_ServerHibernationUpdate;
+    KHook::Virtual<INetworkGameServer, void, const char*> m_SpawnServer;
+    KHook::Virtual<INetworkGameServer, bool> m_ActivateServer;
+    void* m_ServerTable = nullptr;
+    bool m_LevelInitialized = false;
+    bool m_ButtonsPolling = false;
+
+    struct ClientState
+    {
+        bool connected = false;
+        bool pendingAuth = false;
+        int32_t pawn = -1;
+        uint64 buttons = 0;
+    };
+
+    std::array<ClientState, ABSOLUTE_PLAYER_LIMIT> m_Clients{};
 
     CEntityListener m_EntityListener;
     S2RHostApi m_hostApi{};
@@ -101,6 +155,7 @@ private:
     S2RTimerApi m_TimerApi{};
     S2RConVarApi m_ConVarApi{};
     S2REntityApi m_EntityApi{};
+    S2RTransmitApi m_TransmitApi{};
 };
 
 extern Source2RustPlugin gPlugin;

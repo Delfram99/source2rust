@@ -10,7 +10,7 @@ This project is still in an early experimental stage. There are no useful server
 
 ## Requirements
 
-Only works with Metamod:Source built from the `k/sourcehook_alternative` branch.
+[Metamod:Source](https://github.com/alliedmodders/metamod-source/releases) 2.0.0.1467+.
 Supports CS2.
 
 ## Building

@@ -201,6 +201,11 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
             static ENTITY: LazyLock<source2rust_abi::S2REntityApi> = LazyLock::new(source2rust_abi::S2REntityApi::default);
             std::ptr::from_ref(&*ENTITY).cast()
         }
+        b"S2RTransmitApi" => {
+            static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
+            std::ptr::from_ref(&*TRANSMIT).cast()
+        }
         _ => core::ptr::null(),
     }
 }
@@ -240,6 +245,7 @@ fn lifecycle_and_thread_binding() {
         c"S2RTimerApi",
         c"S2RConVarApi",
         c"S2REntityApi",
+        c"S2RTransmitApi",
     ] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {
