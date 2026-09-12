@@ -154,6 +154,11 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                         return false;
                     }
 
+                    if let Err(error) = ::source2rust_sdk::__host::user_messages::register_all() {
+                        ::source2rust_sdk::error!("Cannot register user messages: {error}");
+                        return false;
+                    }
+
                     #map_start
                     #tick
 

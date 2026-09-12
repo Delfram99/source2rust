@@ -12,6 +12,7 @@
     "cpp/core/input.cpp",
     "cpp/core/listeners.cpp",
     "cpp/core/logger.cpp",
+    "cpp/core/sdk/protobuf.cpp",
     "cpp/core/sdk/schema.cpp",
     "cpp/core/sdk/schema_access.cpp",
     "cpp/core/sdk/schema_collections.cpp",
@@ -19,6 +20,7 @@
     "cpp/core/sdk/schema_values.cpp",
     "cpp/core/sdk/vscript.cpp",
     "cpp/core/server.cpp",
+    "cpp/core/user_messages.cpp",
     "cpp/core/utils/module.cpp",
     "cpp/core/utils/utils.cpp",
     "cpp/core/utils/vscript_function.cpp",
@@ -30,6 +32,7 @@
     "cpp/natives/players.cpp",
     "cpp/natives/schema.cpp",
     "cpp/natives/transmit.cpp",
+    "cpp/natives/user_messages.cpp",
     "cpp/plugin.cpp"
   ],
   "sdk_sources": [

@@ -156,6 +156,7 @@ private:
     S2RConVarApi m_ConVarApi{};
     S2REntityApi m_EntityApi{};
     S2RTransmitApi m_TransmitApi{};
+    S2RUserMessageApi m_UserMessageApi{};
 };
 
 extern Source2RustPlugin gPlugin;

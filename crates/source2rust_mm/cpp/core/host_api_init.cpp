@@ -10,6 +10,7 @@
 #include "../natives/convars.hpp"
 #include "../natives/entities.hpp"
 #include "../natives/transmit.hpp"
+#include "../natives/user_messages.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -56,6 +57,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2REventApi", &gPlugin.m_EventApi},   {"S2RCommandApi", &gPlugin.m_CommandApi},   {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
         {"S2RTimerApi", &gPlugin.m_TimerApi},   {"S2RConVarApi", &gPlugin.m_ConVarApi},     {"S2REntityApi", &gPlugin.m_EntityApi},
         {"S2RTransmitApi", &gPlugin.m_TransmitApi},
+        {"S2RUserMessageApi", &gPlugin.m_UserMessageApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -196,6 +198,29 @@ void Source2RustPlugin::InitializeHostApi()
     m_TransmitApi.transmit_is_hltv_set = &TransmitIsHLTVSet;
     m_TransmitApi.transmit_get_player_slot = &TransmitGetPlayerSlot;
     m_TransmitApi.transmit_is_full_update = &TransmitIsFullUpdate;
+
+    m_UserMessageApi.umsg_create = &UserMessageCreate;
+    m_UserMessageApi.umsg_destroy = &UserMessageDestroy;
+    m_UserMessageApi.umsg_send = &UserMessageSend;
+    m_UserMessageApi.umsg_get_name = &UserMessageGetName;
+    m_UserMessageApi.umsg_get_id = &UserMessageGetId;
+    m_UserMessageApi.umsg_get_recipients = &UserMessageGetRecipients;
+    m_UserMessageApi.umsg_set_recipients = &UserMessageSetRecipients;
+    m_UserMessageApi.umsg_get_reliable = &UserMessageGetReliable;
+    m_UserMessageApi.umsg_set_reliable = &UserMessageSetReliable;
+    m_UserMessageApi.umsg_has_field = &UserMessageHasField;
+    m_UserMessageApi.umsg_read = &UserMessageRead;
+    m_UserMessageApi.umsg_write = &UserMessageWrite;
+    m_UserMessageApi.umsg_read_string = &UserMessageReadString;
+    m_UserMessageApi.umsg_write_string = &UserMessageWriteString;
+    m_UserMessageApi.umsg_repeated_count = &UserMessageRepeatedCount;
+    m_UserMessageApi.umsg_remove_repeated = &UserMessageRemoveRepeated;
+    m_UserMessageApi.umsg_add_message = &UserMessageAddMessage;
+    m_UserMessageApi.umsg_clear_field = &UserMessageClearField;
+    m_UserMessageApi.umsg_debug_string = &UserMessageDebugString;
+    m_UserMessageApi.umsg_hook = &UserMessageHook;
+    m_UserMessageApi.umsg_unhook = &UserMessageUnhook;
+    m_UserMessageApi.clear_plugin = &ClearPluginUserMessages;
 }
 
 }  // namespace source2rust

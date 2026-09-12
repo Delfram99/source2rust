@@ -7,6 +7,7 @@
 #include "core/events.hpp"
 #include "core/commands.hpp"
 #include "core/convars.hpp"
+#include "core/user_messages.hpp"
 #include "core/gamedata.hpp"
 #include "core/sdk/vscript.hpp"
 #include "core/logger.hpp"
@@ -198,9 +199,12 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
+    g_UserMessages.Initialize();
+
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
+        g_UserMessages.Shutdown();
         RemoveServerHooks();
         g_ListenerHooks.Shutdown();
         g_ConVars.Shutdown();
@@ -246,6 +250,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
         return false;
     }
 
+    g_UserMessages.Shutdown();
     g_ConVars.Shutdown();
     RemoveHooks();
     g_ListenerHooks.Shutdown();

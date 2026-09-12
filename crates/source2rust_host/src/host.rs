@@ -24,6 +24,8 @@ use source2rust_abi::{IFACE_ENTITY, S2REntityApi};
 
 use source2rust_abi::{IFACE_TRANSMIT, S2RTransmitApi};
 
+use source2rust_abi::{IFACE_USER_MESSAGE, S2RUserMessageApi};
+
 use crate::ApiError;
 
 #[derive(Clone, Copy)]
@@ -39,6 +41,7 @@ struct InterfaceTable {
     convar: S2RConVarApi,
     entity: S2REntityApi,
     transmit: S2RTransmitApi,
+    user_message: S2RUserMessageApi,
 }
 
 thread_local! {
@@ -103,6 +106,11 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
+    let pointer = unsafe { (host.get_interface)(IFACE_USER_MESSAGE.as_ptr().cast(), API_VERSION as i32) };
+    let Some(user_message) = (unsafe { pointer.cast::<S2RUserMessageApi>().as_ref() }).copied() else {
+        return false;
+    };
+
     INTERFACES.with(|interfaces| {
         interfaces.set(Some(InterfaceTable {
             host: *host,
@@ -116,6 +124,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             convar,
             entity,
             transmit,
+            user_message,
         }))
     });
     true
@@ -167,6 +176,10 @@ pub(crate) fn entity_api() -> Result<S2REntityApi, ApiError> {
 
 pub(crate) fn transmit_api() -> Result<S2RTransmitApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.transmit).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn user_message_api() -> Result<S2RUserMessageApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.user_message).ok_or(ApiError::NotInitialized))
 }
 
 pub fn log(level: u32, message: &str) -> Result<(), ApiError> {

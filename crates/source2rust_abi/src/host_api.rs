@@ -18,6 +18,7 @@ pub const IFACE_TIMER: &[u8] = b"S2RTimerApi\0";
 pub const IFACE_CONVAR: &[u8] = b"S2RConVarApi\0";
 pub const IFACE_ENTITY: &[u8] = b"S2REntityApi\0";
 pub const IFACE_TRANSMIT: &[u8] = b"S2RTransmitApi\0";
+pub const IFACE_USER_MESSAGE: &[u8] = b"S2RUserMessageApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -399,4 +400,72 @@ pub struct S2RTransmitApi {
     pub transmit_is_hltv_set: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32) -> bool>,
     pub transmit_get_player_slot: Option<unsafe extern "C" fn(info_handle: u64) -> i32>,
     pub transmit_is_full_update: Option<unsafe extern "C" fn(info_handle: u64) -> bool>,
+}
+
+pub type S2RUserMessageCallback = unsafe extern "C" fn(message: u64) -> i32;
+
+#[repr(u32)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum S2RUserMessageValueType {
+    Int32,
+    Int64,
+    UInt32,
+    UInt64,
+    Float32,
+    Float64,
+    Bool,
+    Vector2D,
+    Vector,
+    QAngle,
+    Color,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RUserMessageApi {
+    pub umsg_create: Option<unsafe extern "C" fn(name: *const c_char) -> u64>,
+    pub umsg_destroy: Option<unsafe extern "C" fn(message: u64) -> bool>,
+    pub umsg_send: Option<unsafe extern "C" fn(message: u64) -> bool>,
+    pub umsg_get_name: Option<unsafe extern "C" fn(message: u64) -> *const c_char>,
+    pub umsg_get_id: Option<unsafe extern "C" fn(message: u64) -> i32>,
+    pub umsg_get_recipients: Option<unsafe extern "C" fn(message: u64, output: *mut u64) -> bool>,
+    pub umsg_set_recipients: Option<unsafe extern "C" fn(message: u64, recipients: u64) -> bool>,
+    pub umsg_get_reliable: Option<unsafe extern "C" fn(message: u64, output: *mut u8) -> bool>,
+    pub umsg_set_reliable: Option<unsafe extern "C" fn(message: u64, reliable: bool) -> bool>,
+    pub umsg_has_field: Option<unsafe extern "C" fn(message: u64, field: *const c_char, output: *mut u8) -> bool>,
+    pub umsg_read: Option<
+        unsafe extern "C" fn(
+            message: u64,
+            field: *const c_char,
+            index: i32,
+            kind: S2RUserMessageValueType,
+            output: *mut u8,
+            size: u32,
+        ) -> bool,
+    >,
+    pub umsg_write: Option<
+        unsafe extern "C" fn(
+            message: u64,
+            field: *const c_char,
+            index: i32,
+            kind: S2RUserMessageValueType,
+            input: *const u8,
+            size: u32,
+        ) -> bool,
+    >,
+    /// Copies bytes without a terminator. A short buffer returns false and sets the required length.
+    /// Other failures leave the length unchanged. Both string and bytes fields use this contract.
+    pub umsg_read_string: Option<
+        unsafe extern "C" fn(message: u64, field: *const c_char, index: i32, output: *mut u8, capacity: u32, length: *mut u32) -> bool,
+    >,
+    pub umsg_write_string:
+        Option<unsafe extern "C" fn(message: u64, field: *const c_char, index: i32, input: *const u8, length: u32) -> bool>,
+    pub umsg_repeated_count: Option<unsafe extern "C" fn(message: u64, field: *const c_char, output: *mut i32) -> bool>,
+    pub umsg_remove_repeated: Option<unsafe extern "C" fn(message: u64, field: *const c_char, index: i32) -> bool>,
+    pub umsg_add_message: Option<unsafe extern "C" fn(message: u64, field: *const c_char, index: *mut i32) -> bool>,
+    pub umsg_clear_field: Option<unsafe extern "C" fn(message: u64, field: *const c_char) -> bool>,
+    pub umsg_debug_string: Option<unsafe extern "C" fn(message: u64, output: *mut u8, capacity: u32, length: *mut u32) -> bool>,
+    pub umsg_hook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool>,
+    pub umsg_unhook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool>,
+    pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
 }

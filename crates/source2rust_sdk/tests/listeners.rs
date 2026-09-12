@@ -97,6 +97,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
         b"S2REntityApi" => std::ptr::from_ref(&*ENTITY).cast(),
         b"S2RTransmitApi" => std::ptr::from_ref(&TRANSMIT).cast(),
+        b"S2RUserMessageApi" => {
+            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RUserMessageApi::default);
+            std::ptr::from_ref(&*USER_MESSAGE).cast()
+        }
         _ => std::ptr::null(),
     }
 }

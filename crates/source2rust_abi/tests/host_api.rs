@@ -21,10 +21,18 @@ use source2rust_abi::S2REntityApi;
 
 use source2rust_abi::{S2RTransmitApi, S2RTransmitInfo};
 
+use source2rust_abi::S2RUserMessageApi;
+
 #[test]
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
     assert_eq!(API_VERSION, 1);
+
+    assert_eq!(size_of::<S2RUserMessageApi>(), 176);
+    assert_eq!(align_of::<S2RUserMessageApi>(), 8);
+    assert_eq!(offset_of!(S2RUserMessageApi, umsg_read), 80);
+    assert_eq!(offset_of!(S2RUserMessageApi, umsg_hook), 152);
+    assert_eq!(offset_of!(S2RUserMessageApi, clear_plugin), 168);
 
     assert_eq!(size_of::<S2RHostApi>(), 24);
     assert_eq!(align_of::<S2RHostApi>(), 8);

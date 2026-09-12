@@ -97,6 +97,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
         }
+        b"S2RUserMessageApi" => {
+            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RUserMessageApi::default);
+            std::ptr::from_ref(&*USER_MESSAGE).cast()
+        }
         _ => std::ptr::null(),
     }
 }

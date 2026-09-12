@@ -8,6 +8,7 @@ mod command_gen;
 mod event_gen;
 mod listener_gen;
 mod plugin_macro;
+mod user_message_gen;
 
 /// Creates a timer: `add_timer!(seconds, callback[, flags])`.
 /// Without flags, the timer runs once and survives map changes.
@@ -140,4 +141,21 @@ fn log(input: TokenStream, level: proc_macro2::TokenStream) -> TokenStream {
         { let _ = ::source2rust_sdk::__host::log(::source2rust_sdk::__abi::#level, &::std::format!(#arguments)); }
     }
     .into()
+}
+
+/// Registers a UserMessage hook by string literal, enum or numeric ID. Defaults to Post; accepts pre/post in any ASCII case.
+#[proc_macro]
+pub fn register_user_message(input: TokenStream) -> TokenStream {
+    user_message_gen::expand(parse_macro_input!(input as user_message_gen::Registration))
+        .map(|registration| quote!(::source2rust_sdk::__host::expect_api(#registration, "register_user_message")))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
+
+/// Registers a UserMessage hook by string literal, enum or numeric ID when the plugin loads. Defaults to Post.
+#[proc_macro_attribute]
+pub fn user_message_handler(attr: TokenStream, item: TokenStream) -> TokenStream {
+    user_message_gen::attribute(attr.into(), parse_macro_input!(item as syn::ItemFn))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
 }

@@ -22,6 +22,8 @@ use crate::S2REntityApi;
 
 use crate::S2RTransmitApi;
 
+use crate::S2RUserMessageApi;
+
 pub struct AbiField {
     pub name: &'static str,
     pub offset: usize,
@@ -212,6 +214,30 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         transmit_is_hltv_set,
         transmit_get_player_slot,
         transmit_is_full_update,
+    }),
+    abi_struct!(S2RUserMessageApi {
+        umsg_create,
+        umsg_destroy,
+        umsg_send,
+        umsg_get_name,
+        umsg_get_id,
+        umsg_get_recipients,
+        umsg_set_recipients,
+        umsg_get_reliable,
+        umsg_set_reliable,
+        umsg_has_field,
+        umsg_read,
+        umsg_write,
+        umsg_read_string,
+        umsg_write_string,
+        umsg_repeated_count,
+        umsg_remove_repeated,
+        umsg_add_message,
+        umsg_clear_field,
+        umsg_debug_string,
+        umsg_hook,
+        umsg_unhook,
+        clear_plugin,
     }),
     abi_struct!(S2RDamageInfo {
         inflictor,

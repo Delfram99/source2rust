@@ -4,15 +4,15 @@
 use source2rust_abi::S2RHostApi;
 use std::path::Path;
 
-pub(crate) fn start(host: S2RHostApi, base_dir: &Path) -> bool {
-    if !logging::initialize(host) {
+pub(crate) fn start(host: &S2RHostApi, base_dir: &Path) -> bool {
+    if !logging::initialize(*host) {
         return false;
     }
 
     log::info!("Rust core loaded successfully.");
 
-    if let Err(error) = plugins::load(&host, base_dir) {
-        log::error!("Cannot initialize plugin directory: {error}");
+    if let Err(error) = plugins::load(host, base_dir) {
+        log::error!("Cannot load Rust plugins: {error}");
         return false;
     }
 

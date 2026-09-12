@@ -23,12 +23,15 @@ pub mod convars;
 
 pub mod entities;
 
+pub mod user_messages;
+
 pub mod builders;
 
 pub use builders::Sound;
 pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
 pub use source2rust_macros::{error, game_event_handler, info, listener, plugin, register_event, register_listener, warn};
+pub use source2rust_macros::{register_user_message, user_message_handler};
 
 #[doc(hidden)]
 pub use source2rust_abi as __abi;
@@ -61,6 +64,9 @@ pub mod prelude {
     pub use crate::timers::{self, TimerFlags, TimerHandle, add_timer};
 
     pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, QueryCvarStatus};
+
+    pub use crate::user_messages::{self, EBaseUserMessages, ECstrike15UserMessages, OwnedUserMessage, UserMessage, UserMessageHook};
+    pub use crate::{register_user_message, user_message_handler};
 
     pub use crate::builders::{self, Sound};
 }

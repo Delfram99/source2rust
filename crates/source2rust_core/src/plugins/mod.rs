@@ -34,6 +34,10 @@ impl Drop for ActivePlugin {
 }
 
 pub(crate) fn load(host: &S2RHostApi, base_dir: &Path) -> std::io::Result<()> {
+    if MANAGER.with(|state| state.borrow().is_some()) {
+        return Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, "plugins are already loaded"));
+    }
+
     let directory = base_dir.join("addons/source2rust/plugins");
     let manager = manager::PluginManager::load(host, &directory)?;
     MANAGER.with(|state| *state.borrow_mut() = Some(manager));

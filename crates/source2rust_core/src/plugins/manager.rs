@@ -27,6 +27,7 @@ impl LoadedPlugin {
         listener_dispatch::clear_plugin(self.id);
         unsafe { source2rust_host::events::commands::clear_plugin(self.id) };
         unsafe { source2rust_host::events::game_events::clear_plugin(self.id) };
+        unsafe { source2rust_host::user_messages::clear_plugin(self.id) };
         match self.library.close() {
             Ok(()) => log::info!("Unloaded plugin '{}'", self.name),
             Err(error) => log::error!("Cannot close plugin '{}': {error}", self.path.display()),

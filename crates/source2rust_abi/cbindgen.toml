@@ -58,6 +58,9 @@ include = [
     "S2RConVarApi",
     "S2REntityApi",
     "S2RTransmitApi",
+    "S2RUserMessageApi",
+    "S2RUserMessageCallback",
+    "S2RUserMessageValueType",
 
     "S2RDamageInfo",
     "S2RDamageResult",
