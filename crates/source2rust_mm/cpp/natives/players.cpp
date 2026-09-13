@@ -1,38 +1,414 @@
 #include "players.hpp"
 
+#include "../plugin.hpp"
+#include "../core/players.hpp"
+#include "../core/utils/virtual.hpp"
 #include "../core/sdk/schema_access.hpp"
 #include "../core/sdk/vscript.hpp"
 #include "entity2/entityinstance.h"
 #include "entity2/entitysystem.h"
 #include "interfaces/interfaces.h"
+#include "inetchannelinfo.h"
+#include "mathlib/vector.h"
+#include <cmath>
 
 namespace source2rust
 {
+namespace
+{
+bool ValidSlot(int32_t slot)
+{
+    return slot >= 0 && slot < ABSOLUTE_PLAYER_LIMIT;
+}
+
+CEntityInstance* Controller(int32_t slot)
+{
+    if (!ValidSlot(slot) || !g_pGameResourceServiceServer)
+        return nullptr;
+    auto* system = GameEntitySystem();
+    return system ? system->GetEntityInstance(CEntityIndex(slot + 1)) : nullptr;
+}
+
+CEntityInstance* Controller(const S2RSchemaObject* object)
+{
+    return static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CCSPlayerController"));
+}
+
+CEntityInstance* Entity(const S2RSchemaObject* object, const char* className)
+{
+    return static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, className));
+}
+
+int32_t Handle(CEntityInstance* entity)
+{
+    return entity && entity->m_pEntity ? entity->GetRefEHandle().ToInt() : INVALID_EHANDLE_INDEX;
+}
+
+INetChannelInfo* NetworkInfo(int32_t slot)
+{
+    return g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot));
+}
+}  // namespace
 
 int32_t GetPlayerControllerHandle(int32_t slot) noexcept
 {
-    if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || !g_pGameResourceServiceServer)
-        return INVALID_EHANDLE_INDEX;
+    return Handle(Controller(slot));
+}
 
-    auto* system = GameEntitySystem();
-    if (!system)
-        return INVALID_EHANDLE_INDEX;
+int32_t GetPlayerPawnHandle(int32_t slot) noexcept
+{
+    return Handle(players::Pawn(Controller(slot)));
+}
 
-    auto* entity = system->GetEntityInstance(CEntityIndex(slot + 1));
-    if (!entity || !entity->m_pEntity)
-        return INVALID_EHANDLE_INDEX;
+int32_t GetCurrentPawnHandle(int32_t slot) noexcept
+{
+    return Handle(players::Pawn(Controller(slot), true));
+}
 
-    return entity->GetRefEHandle().ToInt();
+bool IsPlayerConnected(int32_t slot) noexcept
+{
+    return ValidSlot(slot) && gPlugin.IsClientConnected(slot);
+}
+
+bool IsPlayerInGame(int32_t slot) noexcept
+{
+    return ValidSlot(slot) && gPlugin.IsClientInGame(slot);
+}
+
+bool IsPlayerFakeClient(int32_t slot) noexcept
+{
+    return ValidSlot(slot) && gPlugin.IsClientFake(slot);
+}
+
+bool IsPlayerAuthorized(int32_t slot) noexcept
+{
+    return IsPlayerConnected(slot) && g_pEngineServer->IsClientFullyAuthenticated(CPlayerSlot(slot));
+}
+
+uint64_t GetPlayerSteamId(int32_t slot) noexcept
+{
+    if (!IsPlayerAuthorized(slot))
+        return 0;
+    const auto* steamId = g_pEngineServer->GetClientSteamID(CPlayerSlot(slot));
+    return steamId ? steamId->ConvertToUint64() : 0;
+}
+
+int32_t GetPlayerCount() noexcept
+{
+    int32_t count = 0;
+    for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
+        if (gPlugin.IsClientInGame(slot))
+            ++count;
+    return count;
+}
+
+bool KickPlayer(int32_t slot, const char* reason) noexcept
+{
+    if (!IsPlayerConnected(slot) || !reason)
+        return false;
+    g_pEngineServer->KickClient(CPlayerSlot(slot), reason, NETWORK_DISCONNECT_KICKED);
+    return true;
+}
+
+bool BanPlayer(int32_t slot, float duration, bool kick) noexcept
+{
+    if (!IsPlayerAuthorized(slot) || !std::isfinite(duration) || duration < 0)
+        return false;
+    g_pEngineServer->BanClient(CPlayerSlot(slot), duration, kick);
+    return true;
+}
+
+bool BanIdentity(uint64_t steam_id, float duration, bool kick) noexcept
+{
+    const CSteamID identity(steam_id);
+    if (!identity.IsValid() || !std::isfinite(duration) || duration < 0)
+        return false;
+    g_pEngineServer->BanClient(identity, duration, kick);
+    return true;
+}
+
+int32_t GetPlayerUserId(int32_t slot) noexcept
+{
+    return ValidSlot(slot) ? g_pEngineServer->GetPlayerUserId(CPlayerSlot(slot)).Get() : -1;
+}
+
+const char* GetPlayerIp(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetAddress() : "";
+}
+
+const char* GetPlayerLanguage(int32_t slot) noexcept
+{
+    return IsPlayerConnected(slot) ? g_pEngineServer->GetClientConVarValue(CPlayerSlot(slot), "cl_language") : "";
 }
 
 bool ChangePlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept
 {
-    auto* player = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CCSPlayerController"));
-    if (!player)
+    auto* controller = Controller(object);
+    if (!controller || team < 0 || team > 3)
         return false;
-
-    vscript::ChangeTeam(player, team);
+    vscript::ChangeTeam(controller, team);
     return true;
+}
+
+bool SwitchPlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept
+{
+    auto* controller = Controller(object);
+    if (!controller || team < 1 || team > 3)
+        return false;
+    return players::SwitchTeam(controller, team);
+}
+
+bool RespawnPlayer(const S2RSchemaObject* object) noexcept
+{
+    auto* controller = Controller(object);
+    return controller && players::Respawn(controller);
+}
+
+bool CommitPlayerSuicide(const S2RSchemaObject* object, bool explode, bool force) noexcept
+{
+    auto* controller = Controller(object);
+    return controller && players::CommitSuicide(controller, explode, force);
+}
+
+bool TeleportPlayer(const S2RSchemaObject* object, const float* position, const float* angles, const float* velocity) noexcept
+{
+    auto* controller = Controller(object);
+    if (!controller)
+        return false;
+    Vector pos, vel;
+    QAngle ang;
+    if (position)
+        pos.Init(position[0], position[1], position[2]);
+    if (angles)
+        ang.Init(angles[0], angles[1], angles[2]);
+    if (velocity)
+        vel.Init(velocity[0], velocity[1], velocity[2]);
+    return players::Teleport(controller, position ? &pos : nullptr, angles ? &ang : nullptr, velocity ? &vel : nullptr);
+}
+
+bool SetPlayerPawn(const S2RSchemaObject* object, const S2RSchemaObject* pawn_object) noexcept
+{
+    auto* controller = Controller(object);
+    if (!controller)
+        return false;
+    auto* pawn = pawn_object ? Entity(pawn_object, "CBasePlayerPawn") : nullptr;
+    if (pawn_object && !pawn)
+        return false;
+    players::SetPawn(controller, pawn);
+    return true;
+}
+
+bool DropPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+{
+    auto* controller = Controller(object);
+    auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
+    return controller && weapon && players::DropWeapon(controller, weapon);
+}
+
+bool RemovePlayerWeaponItem(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+{
+    auto* controller = Controller(object);
+    auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
+    return controller && weapon && players::RemoveWeaponItem(controller, weapon);
+}
+
+bool CanPlayerUseWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+{
+    auto* controller = Controller(object);
+    auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
+    return controller && weapon && players::CanUseWeapon(controller, weapon);
+}
+
+bool SelectPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+{
+    auto* controller = Controller(object);
+    auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
+    return controller && weapon && players::SelectWeapon(controller, weapon);
+}
+
+bool SwitchPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+{
+    auto* controller = Controller(object);
+    auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
+    return controller && weapon && players::SwitchWeapon(controller, weapon);
+}
+
+int32_t GivePlayerNamedItem(const S2RSchemaObject* object, const char* name) noexcept
+{
+    auto* controller = Controller(object);
+    if (!controller || !name || !*name)
+        return INVALID_EHANDLE_INDEX;
+    return Handle(players::GiveNamedItem(controller, name));
+}
+
+bool RemoveAllPlayerItems(const S2RSchemaObject* object, bool remove_suit) noexcept
+{
+    auto* controller = Controller(object);
+    return controller && players::RemoveAllItems(controller, remove_suit);
+}
+
+float GetPlayerAvgLatency(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetAvgLatency() : 0;
+}
+
+float GetPlayerEngineLatency(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetEngineLatency() : 0;
+}
+
+float GetPlayerAvgLoss(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetAvgLoss(flow) : 0;
+}
+
+float GetPlayerAvgChoke(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetAvgChoke(flow) : 0;
+}
+
+float GetPlayerAvgData(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetAvgData(flow) : 0;
+}
+
+float GetPlayerAvgPackets(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetAvgPackets(flow) : 0;
+}
+
+float GetPlayerTimeConnected(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetTimeConnected() : 0;
+}
+
+int32_t GetPlayerDataRate(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetDataRate() : 0;
+}
+
+bool IsPlayerTimingOut(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->IsTimingOut() : false;
+}
+
+float GetPlayerAvgPacketBytes(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetAvgPacketBytes(flow) : 0;
+}
+
+uint64_t GetPlayerTotalData(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    auto* info = NetworkInfo(slot);
+    // CS2 returns a 64-bit byte count; INetChannelInfo declares int.
+    static const int offset = KHook::GetVtableIndex(&INetChannelInfo::GetTotalData);
+    return info ? CALL_VIRTUAL(uint64_t, offset, info, flow) : 0;
+}
+
+int32_t GetPlayerTotalPackets(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetTotalPackets(flow) : 0;
+}
+
+int32_t GetPlayerSequenceNr(int32_t slot, int32_t flow) noexcept
+{
+    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
+        return 0;
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetSequenceNr(flow) : 0;
+}
+
+float GetPlayerTimeSinceLastReceived(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetTimeSinceLastReceived() : 0;
+}
+
+float GetPlayerRemoteFrametime(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    if (!info)
+        return 0;
+    float frameTime = 0, deviation = 0, startDeviation = 0;
+    info->GetRemoteFramerate(&frameTime, &deviation, &startDeviation);
+    return frameTime;
+}
+
+float GetPlayerRemoteFrametimeStddev(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    if (!info)
+        return 0;
+    float frameTime = 0, deviation = 0, startDeviation = 0;
+    info->GetRemoteFramerate(&frameTime, &deviation, &startDeviation);
+    return deviation;
+}
+
+float GetPlayerRemoteFrameStartTimeStddev(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    if (!info)
+        return 0;
+    float frameTime = 0, deviation = 0, startDeviation = 0;
+    info->GetRemoteFramerate(&frameTime, &deviation, &startDeviation);
+    return startDeviation;
+}
+
+float GetPlayerTimeoutSeconds(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetTimeoutSeconds() : 0;
+}
+
+float GetPlayerTimeUntilTimeout(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->GetTimeUntilTimeout() : 0;
+}
+
+bool IsPlayerLoopback(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->IsLoopback() : false;
+}
+
+bool IsPlayerLocalHost(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->IsLocalHost() : false;
+}
+
+bool IsPlayerPlayback(int32_t slot) noexcept
+{
+    const auto* info = NetworkInfo(slot);
+    return info ? info->IsPlayback() : false;
 }
 
 }  // namespace source2rust

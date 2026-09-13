@@ -13,7 +13,7 @@ namespace source2rust
 KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*,
                                                               const char*, bool fakePlayer)
 {
-    m_Clients[slot.Get()] = {.connected = true, .pendingAuth = !fakePlayer};
+    m_Clients[slot.Get()] = {.connected = true, .pendingAuth = !fakePlayer, .fake = fakePlayer};
     S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_CONNECTED, slot.Get());
 
     return {KHook::Action::Ignore};
@@ -22,6 +22,7 @@ KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients
 KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients*, CPlayerSlot slot, const char*, int, uint64)
 {
     m_Clients[slot.Get()].connected = true;
+    m_Clients[slot.Get()].inGame = true;
     S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_PUT_IN_SERVER, slot.Get());
 
     return {KHook::Action::Ignore};

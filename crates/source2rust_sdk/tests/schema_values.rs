@@ -107,10 +107,11 @@ unsafe extern "C" fn state_changed(path: *const S2RSchemaObject) -> bool {
     true
 }
 
-static PLAYER: S2RPlayerApi = S2RPlayerApi {
-    get_player_controller_handle: None,
+static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+    get_controller_handle: None,
     change_team: None,
-};
+    ..Default::default()
+});
 
 static LISTENER: S2RListenerApi = S2RListenerApi {
     register_listener: None,
@@ -140,7 +141,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
     static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => (&raw const PLAYER).cast(),
+        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
         b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
         b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),

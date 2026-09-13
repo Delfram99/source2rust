@@ -13,6 +13,7 @@
     "cpp/core/input.cpp",
     "cpp/core/listeners.cpp",
     "cpp/core/logger.cpp",
+    "cpp/core/players.cpp",
     "cpp/core/sdk/protobuf.cpp",
     "cpp/core/sdk/schema.cpp",
     "cpp/core/sdk/schema_access.cpp",

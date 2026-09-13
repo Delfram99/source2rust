@@ -26,6 +26,22 @@ public:
     bool Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool late) override;
     bool Unload(char* error, size_t max_length) override;
     void AllPluginsLoaded() override;
+
+    bool IsClientConnected(int slot) const
+    {
+        return m_Clients[slot].connected;
+    }
+
+    bool IsClientInGame(int slot) const
+    {
+        return m_Clients[slot].inGame;
+    }
+
+    bool IsClientFake(int slot) const
+    {
+        return m_Clients[slot].fake;
+    }
+
     void OnLevelInit(const char*, const char*, const char*, const char*, bool, bool) override;
     void OnLevelShutdown() override;
 
@@ -138,6 +154,8 @@ private:
     {
         bool connected = false;
         bool pendingAuth = false;
+        bool inGame = false;
+        bool fake = false;
         int32_t pawn = -1;
         uint64 buttons = 0;
     };

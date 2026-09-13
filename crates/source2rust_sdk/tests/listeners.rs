@@ -71,8 +71,9 @@ static TRANSMIT: S2RTransmitApi = S2RTransmitApi {
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     static PLAYER: LazyLock<S2RPlayerApi> = LazyLock::new(|| S2RPlayerApi {
-        get_player_controller_handle: Some(player_handle),
+        get_controller_handle: Some(player_handle),
         change_team: None,
+        ..Default::default()
     });
     static LISTENER: LazyLock<S2RListenerApi> = LazyLock::new(|| S2RListenerApi {
         register_listener_with_priority: Some(register),

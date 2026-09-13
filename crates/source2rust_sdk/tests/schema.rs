@@ -211,10 +211,11 @@ unsafe extern "C" fn set_bool(object: *const S2RSchemaObject, class: *const c_ch
     true
 }
 
-static PLAYER: S2RPlayerApi = S2RPlayerApi {
-    get_player_controller_handle: Some(controller),
+static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+    get_controller_handle: Some(controller),
     change_team: Some(change_team),
-};
+    ..Default::default()
+});
 
 unsafe extern "C" fn set_model(object: *const S2RSchemaObject, model: *const c_char) -> bool {
     if unsafe { object_path(object) } != PAWN || !LIVE.get() {
@@ -319,7 +320,7 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
     static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     assert_eq!(version, 1);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => (&raw const PLAYER).cast(),
+        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
         b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
         b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),

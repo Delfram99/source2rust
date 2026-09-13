@@ -64,10 +64,11 @@ unsafe extern "C" fn fake_client_command(slot: i32, command: *const c_char) {
     CLIENT_COMMANDS.with_borrow_mut(|commands| commands.push((true, slot, command)));
 }
 
-static PLAYER_API: S2RPlayerApi = S2RPlayerApi {
-    get_player_controller_handle: Some(player_handle),
+static PLAYER_API: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+    get_controller_handle: Some(player_handle),
     change_team: None,
-};
+    ..Default::default()
+});
 
 static LISTENER_API: S2RListenerApi = S2RListenerApi {
     register_listener: None,
@@ -100,7 +101,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
     static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => (&raw const PLAYER_API).cast(),
+        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER_API).cast(),
         b"S2RListenerApi" => (&raw const LISTENER_API).cast(),
         b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA_API).cast(),
         b"S2REventApi" => std::ptr::from_ref(&*EVENT_API).cast(),

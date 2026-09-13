@@ -8,11 +8,14 @@
 #include "networksystem/inetworksystem.h"
 #include "core/events.hpp"
 #include "core/engine.hpp"
+#include "core/players.hpp"
 #include "core/commands.hpp"
 #include "core/convars.hpp"
 #include "core/user_messages.hpp"
 #include "core/gamedata.hpp"
 #include "core/sdk/vscript.hpp"
+#include "core/sdk/schema.hpp"
+#include "entity2/entityinstance.h"
 #include "core/logger.hpp"
 #include "core/listeners.hpp"
 #include "core/utils/utils.hpp"
@@ -199,7 +202,8 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
-    if (!engine::Initialize(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
+    if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) ||
+        !InstallServerHooks(error, maxlen))
     {
         engine::Shutdown();
         RemoveServerHooks();
@@ -213,9 +217,37 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
     g_UserMessages.Initialize();
 
+    if (late)
+    {
+        auto* server = g_pNetworkServerService->GetIGameServer();
+        m_LevelInitialized = server && server->IsActive();
+        const auto connected = schema::GetOffset("CBasePlayerController", hash_32_fnv1a_const("CBasePlayerController"), "m_iConnected",
+                                                 hash_32_fnv1a_const("m_iConnected"));
+        auto* entitySystem = GameEntitySystem();
+        for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
+        {
+            if (g_pEngineServer->GetPlayerUserId(CPlayerSlot(slot)).Get() == -1)
+                continue;
+
+            const auto* networkId = g_pEngineServer->GetPlayerNetworkIDString(CPlayerSlot(slot));
+            m_Clients[slot].connected = true;
+            const auto* controller = entitySystem ? entitySystem->GetEntityInstance(CEntityIndex(slot + 1)) : nullptr;
+            m_Clients[slot].inGame = controller && connected.field &&
+                                     *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(controller) + connected.offset) == 0;
+            m_Clients[slot].fake = networkId && (!std::strcmp(networkId, "BOT") || !std::strcmp(networkId, "HLTV"));
+            m_Clients[slot].pendingAuth = networkId && std::strcmp(networkId, "BOT") && std::strcmp(networkId, "HLTV");
+        }
+    }
+
+    InstallHooks();
+    if (late)
+        AddEntityListener();
+
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
+        RemoveHooks();
+        RemoveEntityListener();
         g_UserMessages.Shutdown();
         engine::Shutdown();
         RemoveServerHooks();
@@ -230,23 +262,6 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
-    InstallHooks();
-    if (late)
-    {
-        AddEntityListener();
-
-        auto* server = g_pNetworkServerService->GetIGameServer();
-        m_LevelInitialized = server && server->IsActive();
-        for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
-        {
-            if (g_pEngineServer->GetPlayerUserId(CPlayerSlot(slot)).Get() == -1)
-                continue;
-            
-            const auto* networkId = g_pEngineServer->GetPlayerNetworkIDString(CPlayerSlot(slot));
-            m_Clients[slot].connected = true;
-            m_Clients[slot].pendingAuth = networkId && std::strcmp(networkId, "BOT") && std::strcmp(networkId, "HLTV");
-        }
-    }
     return true;
 }
 
@@ -321,6 +336,7 @@ void Source2RustPlugin::OnLevelShutdown()
     S2RDispatchListeners<void (*)()>(LISTENER_ON_MAP_END);
     for (auto& client : m_Clients)
     {
+        client.inGame = false;
         client.pawn = -1;
         client.buttons = 0;
     }

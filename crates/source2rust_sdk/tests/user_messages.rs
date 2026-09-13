@@ -99,17 +99,18 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             std::ptr::from_ref(&*TABLE).cast()
         }};
     }
-    static PLAYER: S2RPlayerApi = S2RPlayerApi {
-        get_player_controller_handle: None,
+    static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+        get_controller_handle: None,
         change_team: None,
-    };
+        ..Default::default()
+    });
     static LISTENER: S2RListenerApi = S2RListenerApi {
         register_listener: None,
         unregister_listener: None,
         register_listener_with_priority: None,
     };
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => std::ptr::from_ref(&PLAYER).cast(),
+        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
         b"S2RListenerApi" => std::ptr::from_ref(&LISTENER).cast(),
         b"S2RSchemaApi" => table!(S2RSchemaApi),
         b"S2REventApi" => table!(S2REventApi),

@@ -54,9 +54,15 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         return nullptr;
 
     static const InterfaceEntry kInterfaces[] = {
-        {"S2RPlayerApi", &gPlugin.m_PlayerApi}, {"S2RListenerApi", &gPlugin.m_ListenerApi}, {"S2RSchemaApi", &gPlugin.m_schemaApi},
-        {"S2REventApi", &gPlugin.m_EventApi},   {"S2RCommandApi", &gPlugin.m_CommandApi},   {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
-        {"S2RTimerApi", &gPlugin.m_TimerApi},   {"S2RConVarApi", &gPlugin.m_ConVarApi},     {"S2REntityApi", &gPlugin.m_EntityApi},
+        {"S2RPlayerApi", &gPlugin.m_PlayerApi},
+        {"S2RListenerApi", &gPlugin.m_ListenerApi},
+        {"S2RSchemaApi", &gPlugin.m_schemaApi},
+        {"S2REventApi", &gPlugin.m_EventApi},
+        {"S2RCommandApi", &gPlugin.m_CommandApi},
+        {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
+        {"S2RTimerApi", &gPlugin.m_TimerApi},
+        {"S2RConVarApi", &gPlugin.m_ConVarApi},
+        {"S2REntityApi", &gPlugin.m_EntityApi},
         {"S2RTransmitApi", &gPlugin.m_TransmitApi},
         {"S2RUserMessageApi", &gPlugin.m_UserMessageApi},
         {"S2REngineApi", &gPlugin.m_EngineApi},
@@ -75,8 +81,57 @@ void Source2RustPlugin::InitializeHostApi()
     m_hostApi.get_interface = &GetInterface;
     m_hostApi.log = &logger::Write;
 
-    m_PlayerApi.get_player_controller_handle = &GetPlayerControllerHandle;
+    m_PlayerApi.get_controller_handle = &GetPlayerControllerHandle;
+    m_PlayerApi.get_pawn_handle = &GetPlayerPawnHandle;
+    m_PlayerApi.get_current_pawn_handle = &GetCurrentPawnHandle;
+    m_PlayerApi.is_connected = &IsPlayerConnected;
+    m_PlayerApi.is_fake_client = &IsPlayerFakeClient;
+    m_PlayerApi.is_authorized = &IsPlayerAuthorized;
+    m_PlayerApi.get_steamid = &GetPlayerSteamId;
+    m_PlayerApi.get_max_players = &GetMaxClients;
+    m_PlayerApi.get_count = &GetPlayerCount;
+    m_PlayerApi.kick = &KickPlayer;
+    m_PlayerApi.switch_team = &SwitchPlayerTeam;
     m_PlayerApi.change_team = &ChangePlayerTeam;
+    m_PlayerApi.respawn = &RespawnPlayer;
+    m_PlayerApi.commit_suicide = &CommitPlayerSuicide;
+    m_PlayerApi.teleport = &TeleportPlayer;
+    m_PlayerApi.set_pawn = &SetPlayerPawn;
+    m_PlayerApi.drop_weapon = &DropPlayerWeapon;
+    m_PlayerApi.remove_weapon_item = &RemovePlayerWeaponItem;
+    m_PlayerApi.can_use_weapon = &CanPlayerUseWeapon;
+    m_PlayerApi.select_weapon = &SelectPlayerWeapon;
+    m_PlayerApi.switch_weapon = &SwitchPlayerWeapon;
+    m_PlayerApi.give_named_item = &GivePlayerNamedItem;
+    m_PlayerApi.remove_all_items = &RemoveAllPlayerItems;
+    m_PlayerApi.get_ip = &GetPlayerIp;
+    m_PlayerApi.is_in_game = &IsPlayerInGame;
+    m_PlayerApi.ban = &BanPlayer;
+    m_PlayerApi.ban_identity = &BanIdentity;
+    m_PlayerApi.get_userid = &GetPlayerUserId;
+    m_PlayerApi.get_client_language = &GetPlayerLanguage;
+    m_PlayerApi.get_avg_latency = &GetPlayerAvgLatency;
+    m_PlayerApi.get_engine_latency = &GetPlayerEngineLatency;
+    m_PlayerApi.get_avg_loss = &GetPlayerAvgLoss;
+    m_PlayerApi.get_avg_choke = &GetPlayerAvgChoke;
+    m_PlayerApi.get_avg_data = &GetPlayerAvgData;
+    m_PlayerApi.get_avg_packets = &GetPlayerAvgPackets;
+    m_PlayerApi.get_time_connected = &GetPlayerTimeConnected;
+    m_PlayerApi.get_data_rate = &GetPlayerDataRate;
+    m_PlayerApi.is_timing_out = &IsPlayerTimingOut;
+    m_PlayerApi.get_avg_packet_bytes = &GetPlayerAvgPacketBytes;
+    m_PlayerApi.get_total_data = &GetPlayerTotalData;
+    m_PlayerApi.get_total_packets = &GetPlayerTotalPackets;
+    m_PlayerApi.get_sequence_nr = &GetPlayerSequenceNr;
+    m_PlayerApi.get_time_since_last_received = &GetPlayerTimeSinceLastReceived;
+    m_PlayerApi.get_remote_frametime = &GetPlayerRemoteFrametime;
+    m_PlayerApi.get_remote_frametime_stddev = &GetPlayerRemoteFrametimeStddev;
+    m_PlayerApi.get_remote_frame_start_time_stddev = &GetPlayerRemoteFrameStartTimeStddev;
+    m_PlayerApi.get_timeout_seconds = &GetPlayerTimeoutSeconds;
+    m_PlayerApi.get_time_until_timeout = &GetPlayerTimeUntilTimeout;
+    m_PlayerApi.is_loopback = &IsPlayerLoopback;
+    m_PlayerApi.is_localhost = &IsPlayerLocalHost;
+    m_PlayerApi.is_playback = &IsPlayerPlayback;
 
     m_ListenerApi.register_listener = &RegisterListener;
     m_ListenerApi.unregister_listener = &UnregisterListener;

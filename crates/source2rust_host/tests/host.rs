@@ -15,7 +15,7 @@ use source2rust_abi::S2REventApi;
 use source2rust_abi::S2RCommandApi;
 
 use source2rust_abi::S2RConsoleApi;
-use source2rust_host::players::get_player_controller_handle;
+use source2rust_host::players::get_controller_handle;
 use source2rust_host::{ApiError, clear_host, init_host, schema::*};
 
 thread_local! {
@@ -27,6 +27,26 @@ thread_local! {
     static FAIL: Cell<bool> = const { Cell::new(false) };
     static MISSING_INTERFACE: Cell<&'static CStr> = const { Cell::new(c"S2RPlayerApi") };
     static ENGINE_TASK_MODE: Cell<u8> = const { Cell::new(0) };
+    static PAWN_HANDLE: Cell<Option<i32>> = const { Cell::new(None) };
+    static TELEPORT: Cell<[Option<[f32; 3]>; 3]> = const { Cell::new([None; 3]) };
+}
+
+unsafe extern "C" fn set_pawn(object: *const S2RSchemaObject, pawn: *const S2RSchemaObject) -> bool {
+    PAWN_HANDLE.set(unsafe { pawn.as_ref() }.map(|pawn| pawn.entity_handle));
+    unsafe { (*object).entity_handle == i32::MIN + 17 && !FAIL.get() }
+}
+
+unsafe extern "C" fn teleport(object: *const S2RSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool {
+    TELEPORT.set([position, angles, velocity].map(|value| unsafe { value.cast::<[f32; 3]>().as_ref() }.copied()));
+    unsafe { (*object).entity_handle == i32::MIN + 17 && !FAIL.get() }
+}
+
+unsafe extern "C" fn total_data(slot: i32, flow: i32) -> u64 {
+    (1 << 40) + (slot * 2 + flow) as u64
+}
+
+unsafe extern "C" fn switch_weapon(_: *const S2RSchemaObject, _: *const S2RSchemaObject) -> bool {
+    false
 }
 
 unsafe extern "C" fn engine_task(
@@ -150,10 +170,15 @@ unsafe extern "C" fn is_networked(class: *const c_char, field: *const c_char, ou
     true
 }
 
-static PLAYER: S2RPlayerApi = S2RPlayerApi {
-    get_player_controller_handle: None,
+static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+    get_controller_handle: None,
     change_team: None,
-};
+    set_pawn: Some(set_pawn),
+    teleport: Some(teleport),
+    get_total_data: Some(total_data),
+    switch_weapon: Some(switch_weapon),
+    ..Default::default()
+});
 
 static LISTENER: S2RListenerApi = S2RListenerApi {
     register_listener: None,
@@ -211,7 +236,7 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
     static TIMER: LazyLock<source2rust_abi::S2RTimerApi> = LazyLock::new(source2rust_abi::S2RTimerApi::default);
     assert_eq!(version, API_VERSION as i32);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => (&raw const PLAYER).cast(),
+        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
         b"S2RListenerApi" => (&raw const LISTENER).cast(),
         b"S2RSchemaApi" => (&raw const SCHEMA).cast(),
         b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
@@ -295,6 +320,38 @@ fn engine_closures_release_on_rejection_cancellation_and_panic() {
 }
 
 #[test]
+fn player_calls_preserve_optional_arguments_and_wide_counters() {
+    use source2rust_host::players;
+
+    clear_host();
+    assert!(unsafe { init_host(&host()) });
+    let controller = SchemaObject::from_entity(i32::MIN + 17);
+    let pawn = SchemaObject::from_entity(i32::MIN + 18);
+    players::set_pawn(&controller, Some(&pawn)).unwrap();
+    assert_eq!(PAWN_HANDLE.get(), Some(i32::MIN + 18));
+    players::set_pawn(&controller, None).unwrap();
+    assert_eq!(PAWN_HANDLE.get(), None);
+
+    let position = [128.0, -64.0, 32.0];
+    let velocity = [0.0; 3];
+    players::teleport(&controller, Some(&position), None, Some(&velocity)).unwrap();
+    assert_eq!(TELEPORT.get(), [Some(position), None, Some(velocity)]);
+    players::teleport(&controller, None, Some(&position), None).unwrap();
+    assert_eq!(TELEPORT.get(), [None, Some(position), None]);
+    assert_eq!(players::get_total_data(5, 1), Ok((1 << 40) + 11));
+    assert_eq!(players::switch_weapon(&controller, &pawn), Ok(false));
+
+    FAIL.set(true);
+    assert_eq!(players::set_pawn(&controller, Some(&pawn)), Err(ApiError::EntityOperationFailed));
+    assert_eq!(
+        players::teleport(&controller, None, None, None),
+        Err(ApiError::EntityOperationFailed)
+    );
+    FAIL.set(false);
+    clear_host();
+}
+
+#[test]
 fn lifecycle_and_thread_binding() {
     clear_host();
     assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
@@ -322,14 +379,14 @@ fn lifecycle_and_thread_binding() {
                 ..host()
             })
         });
-        assert_eq!(get_player_controller_handle(0), Err(ApiError::NotInitialized));
+        assert_eq!(get_controller_handle(0), Err(ApiError::NotInitialized));
         assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
     }
     assert!(unsafe { init_host(&host()) });
-    assert_eq!(get_player_controller_handle(0), Err(ApiError::FunctionNotAvailable));
+    assert_eq!(get_controller_handle(0), Err(ApiError::FunctionNotAvailable));
     assert!(!unsafe { init_host(&host()) });
     std::thread::spawn(|| {
-        assert_eq!(get_player_controller_handle(0), Err(ApiError::NotInitialized));
+        assert_eq!(get_controller_handle(0), Err(ApiError::NotInitialized));
         assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
         assert_eq!(schema_set_bool(0, "C", "f", true, true), Err(ApiError::NotInitialized));
     })
