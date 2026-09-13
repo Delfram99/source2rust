@@ -45,6 +45,26 @@
 namespace source2rust::utils
 {
 
+void* CModule::GetInterface(const char* path, const char* name)
+{
+    using Factory = void* (*)(const char*, int*);
+#ifdef _WIN32
+    auto module = GetModuleHandleA(path);
+    if (!module)
+        return nullptr;
+    auto factory = reinterpret_cast<Factory>(GetProcAddress(module, "CreateInterface"));
+    return factory ? factory(name, nullptr) : nullptr;
+#else
+    void* module = dlopen(path, RTLD_NOW | RTLD_NOLOAD);
+    if (!module)
+        return nullptr;
+    auto factory = reinterpret_cast<Factory>(dlsym(module, "CreateInterface"));
+    void* result = factory ? factory(name, nullptr) : nullptr;
+    dlclose(module);
+    return result;
+#endif
+}
+
 std::string CModule::GetVirtualClassName(const void* table, std::ptrdiff_t& offsetToTop)
 {
     const auto* entries = static_cast<const void* const*>(table);

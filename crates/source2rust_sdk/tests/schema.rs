@@ -332,7 +332,6 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 set_model: Some(set_model),
                 set_gravity: Some(set_gravity),
                 set_entity_name: Some(set_entity_name),
-                emit_sound_params: Some(emit_sound_params),
                 is_entity_player_pawn: Some(is_player_pawn),
                 is_entity_player_controller: Some(is_player_controller),
                 set_collision_group: Some(set_collision_group),
@@ -344,6 +343,14 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
             static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
+        }
+        b"S2REngineApi" => {
+            static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
+                std::sync::LazyLock::new(|| source2rust_abi::S2REngineApi {
+                    emit_sound: Some(emit_sound_params),
+                    ..Default::default()
+                });
+            std::ptr::from_ref(&*ENGINE).cast()
         }
         b"S2RUserMessageApi" => {
             static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
@@ -417,7 +424,7 @@ fn native_entity_operations_preserve_arguments_and_distinguish_false_from_failur
         Err(ApiError::InvalidString)
     );
     assert_eq!(
-        __host::entities::emit_sound_params(pawn.schema(), "", 100, 1.0, 0.0),
+        __host::engine::emit_sound(pawn.schema(), "", 100, 1.0, 0.0),
         Err(ApiError::InvalidString)
     );
 

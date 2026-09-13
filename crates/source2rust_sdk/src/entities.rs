@@ -16,7 +16,7 @@
 //!     let pawn = player.pawn();
 //!     pawn.set_gravity(0.5);
 //!     pawn.set_entity_name("example_player");
-//!     pawn.emit_sound_params("Player.Jump", 100, 1.0, 0.0);
+//!     pawn.emit_sound("Player.Jump", 100, 1.0, 0.0);
 //!     assert!(pawn.is_player_pawn());
 //!     assert!(player.is_player_controller());
 //!     player.change_team(3);
@@ -67,11 +67,16 @@ impl CBaseEntity {
 
     /// Emits a sound event. Normal pitch is 100, full volume is 1.0, and delay is in seconds.
     #[track_caller]
-    pub fn emit_sound_params(&self, sound: &str, pitch: i32, volume: f32, delay: f32) {
+    pub fn emit_sound(&self, sound: &str, pitch: i32, volume: f32, delay: f32) {
         expect_api(
-            host::emit_sound_params(self.schema(), sound, pitch, volume, delay),
-            "CBaseEntity::EmitSoundParams",
+            source2rust_host::engine::emit_sound(self.schema(), sound, pitch, volume, delay),
+            "CBaseEntity::EmitSound",
         );
+    }
+
+    #[track_caller]
+    pub fn stop_sound(&self, sound: &str) {
+        crate::engine::stop_sound(self, sound);
     }
 
     #[track_caller]

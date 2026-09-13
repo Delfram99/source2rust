@@ -128,6 +128,10 @@ fn valid_delay(delay: f64) -> bool {
     delay.is_finite() && delay >= 0.0
 }
 
+pub(crate) fn time() -> f64 {
+    SYSTEM.with_borrow(|system| system.time)
+}
+
 pub(crate) fn on_game_frame(simulating: bool, curtime: f32) {
     let ready: Vec<_> = SYSTEM.with_borrow_mut(|system| {
         if simulating && let Some(previous) = system.last_time {

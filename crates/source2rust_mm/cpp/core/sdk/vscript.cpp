@@ -36,6 +36,7 @@ CVScriptFunction<void, CEntityInstance, const char*> SetModel;
 CVScriptFunction<void, CEntityInstance, float> SetGravity;
 CVScriptFunction<void, CEntityInstance, const char*> SetEntityName;
 CVScriptFunction<void, CEntityInstance, const char*, int, float, float> EmitSoundParams;
+CVScriptFunction<void, CEntityInstance, const char*> StopSound;
 CVScriptFunction<void, CEntityInstance, int> ChangeTeam;
 CVScriptFunction<bool, CEntityInstance> IsPlayerPawn;
 CVScriptFunction<bool, CEntityInstance> IsPlayerController;
@@ -88,6 +89,7 @@ bool Initialize(const char* gameDirectory, char* error, std::size_t maxlen)
     if (!ResolveFunction(model, "SetModel", SetModel, error, maxlen) || !ResolveFunction(entity, "SetGravity", SetGravity, error, maxlen) ||
         !ResolveFunction(entity, "SetEntityName", SetEntityName, error, maxlen) ||
         !ResolveFunction(entity, "EmitSoundParams", EmitSoundParams, error, maxlen) ||
+        !ResolveFunction(entity, "StopSound", StopSound, error, maxlen) ||
         !ResolveFunction(entity, "SetTeam", ChangeTeam, error, maxlen) ||
         !ResolveFunction(entity, "IsPlayerPawn", IsPlayerPawn, error, maxlen) ||
         !ResolveFunction(entity, "IsPlayerController", IsPlayerController, error, maxlen))
@@ -105,6 +107,7 @@ void Shutdown()
     SetGravity = {};
     SetEntityName = {};
     EmitSoundParams = {};
+    StopSound = {};
     ChangeTeam = {};
     IsPlayerPawn = {};
     IsPlayerController = {};

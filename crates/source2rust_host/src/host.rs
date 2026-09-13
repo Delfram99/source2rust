@@ -26,6 +26,8 @@ use source2rust_abi::{IFACE_TRANSMIT, S2RTransmitApi};
 
 use source2rust_abi::{IFACE_USER_MESSAGE, S2RUserMessageApi};
 
+use source2rust_abi::{IFACE_ENGINE, S2REngineApi};
+
 use crate::ApiError;
 
 #[derive(Clone, Copy)]
@@ -42,6 +44,7 @@ struct InterfaceTable {
     entity: S2REntityApi,
     transmit: S2RTransmitApi,
     user_message: S2RUserMessageApi,
+    engine: S2REngineApi,
 }
 
 thread_local! {
@@ -111,6 +114,11 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
+    let pointer = unsafe { (host.get_interface)(IFACE_ENGINE.as_ptr().cast(), API_VERSION as i32) };
+    let Some(engine) = (unsafe { pointer.cast::<S2REngineApi>().as_ref() }).copied() else {
+        return false;
+    };
+
     INTERFACES.with(|interfaces| {
         interfaces.set(Some(InterfaceTable {
             host: *host,
@@ -125,6 +133,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             entity,
             transmit,
             user_message,
+            engine,
         }))
     });
     true
@@ -210,4 +219,8 @@ pub unsafe fn string_from_c_ptr<'a>(pointer: *const c_char) -> Cow<'a, str> {
     } else {
         unsafe { CStr::from_ptr(pointer) }.to_string_lossy()
     }
+}
+
+pub(crate) fn engine_api() -> Result<S2REngineApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.engine).ok_or(ApiError::NotInitialized))
 }

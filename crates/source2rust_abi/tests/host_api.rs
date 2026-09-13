@@ -27,6 +27,8 @@ use source2rust_abi::S2RUserMessageApi;
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
     assert_eq!(API_VERSION, 1);
+    assert_eq!(size_of::<source2rust_abi::S2REngineApi>(), 248);
+    assert_eq!(offset_of!(source2rust_abi::S2REngineApi, clear_plugin_resources), 240);
 
     assert_eq!(size_of::<S2RUserMessageApi>(), 176);
     assert_eq!(align_of::<S2RUserMessageApi>(), 8);
@@ -111,11 +113,11 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RConVarApi, query_client_convar_value), 128);
     assert_eq!(offset_of!(S2RConVarApi, clear_plugin), 176);
 
-    assert_eq!(size_of::<S2REntityApi>(), 64);
+    assert_eq!(size_of::<S2REntityApi>(), 56);
     assert_eq!(offset_of!(S2REntityApi, set_model), 0);
-    assert_eq!(offset_of!(S2REntityApi, is_entity_player_controller), 40);
-    assert_eq!(offset_of!(S2REntityApi, set_collision_group), 48);
-    assert_eq!(offset_of!(S2REntityApi, collision_rules_changed), 56);
+    assert_eq!(offset_of!(S2REntityApi, is_entity_player_controller), 32);
+    assert_eq!(offset_of!(S2REntityApi, set_collision_group), 40);
+    assert_eq!(offset_of!(S2REntityApi, collision_rules_changed), 48);
 
     assert_eq!(size_of::<S2RTransmitApi>(), 112);
     assert_eq!(offset_of!(S2RTransmitApi, transmit_is_full_update), 104);

@@ -1,5 +1,13 @@
 {
   "Signatures": {
+    // search for "land_%s", this is called after that string is referenced (the one with 4 parameters).
+    // (function that calls it also contains "T_Default.SuitLand").
+    "CBaseEntity_EmitSoundFilter": {
+      "library": "server",
+      "windows": "40 53 48 83 EC ? 4C 89 4C 24 ? 48 8B D9 45 8B C8",
+      "linux": "55 48 89 E5 53 48 89 FB 48 83 EC ? E8 ? ? ? ? 48 89 D8 48 8B 5D ? C9 C3 CC CC CC CC CC CC 48 B8"
+    },
+
     // func_pushable inside CTriggerBrush::Use calls CEntityIOOutput::FireOutputInternal.
     "CEntityIOOutput_FireOutputInternal": {
       "library": "server",

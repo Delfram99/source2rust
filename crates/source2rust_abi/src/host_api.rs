@@ -19,6 +19,7 @@ pub const IFACE_CONVAR: &[u8] = b"S2RConVarApi\0";
 pub const IFACE_ENTITY: &[u8] = b"S2REntityApi\0";
 pub const IFACE_TRANSMIT: &[u8] = b"S2RTransmitApi\0";
 pub const IFACE_USER_MESSAGE: &[u8] = b"S2RUserMessageApi\0";
+pub const IFACE_ENGINE: &[u8] = b"S2REngineApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -375,8 +376,6 @@ pub struct S2REntityApi {
     pub set_model: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, model: *const c_char) -> bool>,
     pub set_gravity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, scale: f32) -> bool>,
     pub set_entity_name: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, name: *const c_char) -> bool>,
-    pub emit_sound_params:
-        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, sound: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool>,
     pub is_entity_player_pawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
     pub is_entity_player_controller: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
     pub set_collision_group: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, group: u8) -> bool>,
@@ -468,4 +467,57 @@ pub struct S2RUserMessageApi {
     pub umsg_hook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool>,
     pub umsg_unhook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
+}
+
+pub type S2REngineTaskFn = unsafe extern "C" fn(user_data: *mut c_void);
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2REngineApi {
+    pub get_current_map: Option<unsafe extern "C" fn() -> *const c_char>,
+    pub is_map_valid: Option<unsafe extern "C" fn(map: *const c_char) -> bool>,
+    pub get_game_time: Option<unsafe extern "C" fn() -> f32>,
+    pub get_game_tick_count: Option<unsafe extern "C" fn() -> i32>,
+    pub get_game_frame_time: Option<unsafe extern "C" fn() -> f32>,
+    pub get_max_clients: Option<unsafe extern "C" fn() -> i32>,
+    pub get_engine_time: Option<unsafe extern "C" fn() -> f64>,
+    pub get_game_directory: Option<unsafe extern "C" fn() -> *const c_char>,
+    pub is_server_paused: Option<unsafe extern "C" fn() -> bool>,
+    pub precache_resource: Option<unsafe extern "C" fn(resource: *const c_char) -> bool>,
+    pub is_resource_precached: Option<unsafe extern "C" fn(resource: *const c_char) -> bool>,
+    pub server_command: Option<unsafe extern "C" fn(command: *const c_char)>,
+    pub get_game_rules_proxy: Option<unsafe extern "C" fn() -> i32>,
+    pub get_game_rules: Option<unsafe extern "C" fn() -> i32>,
+    pub get_game_team_manager: Option<unsafe extern "C" fn(team: i32) -> i32>,
+    pub get_game_team_score: Option<unsafe extern "C" fn(team: i32, score: *mut i32) -> bool>,
+    pub get_game_player_count: Option<unsafe extern "C" fn(team: i32, count: *mut i32) -> bool>,
+    pub get_game_total_rounds_played: Option<unsafe extern "C" fn(rounds: *mut i32) -> bool>,
+    pub terminate_round: Option<unsafe extern "C" fn(delay: f32, reason: i32) -> bool>,
+    pub emit_sound: Option<
+        unsafe extern "C" fn(object: *const S2RSchemaObject, sound_name: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool,
+    >,
+    pub stop_sound: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, sound_name: *const c_char) -> bool>,
+    pub emit_sound_to_client: Option<
+        unsafe extern "C" fn(
+            slot: i32,
+            sound_name: *const c_char,
+            volume: f32,
+            flags: i32,
+            pitch: i32,
+            origin_x: f32,
+            origin_y: f32,
+            origin_z: f32,
+            sound_time: f32,
+        ) -> bool,
+    >,
+    pub get_public_address: Option<unsafe extern "C" fn(only_base: bool) -> *const c_char>,
+    pub get_local_address: Option<unsafe extern "C" fn(only_base: bool) -> *const c_char>,
+    pub query_interface: Option<unsafe extern "C" fn(module_name: *const c_char, interface_name: *const c_char) -> *mut c_void>,
+    pub get_tick_interval: Option<unsafe extern "C" fn() -> f64>,
+    pub get_ticked_time: Option<unsafe extern "C" fn() -> f64>,
+    pub is_dedicated_server: Option<unsafe extern "C" fn() -> bool>,
+    pub next_frame: Option<unsafe extern "C" fn(callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
+    pub next_world_update:
+        Option<unsafe extern "C" fn(callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
+    pub clear_plugin_resources: Option<unsafe extern "C" fn(plugin_id: usize)>,
 }

@@ -24,6 +24,8 @@ use crate::S2RTransmitApi;
 
 use crate::S2RUserMessageApi;
 
+use crate::S2REngineApi;
+
 pub struct AbiField {
     pub name: &'static str,
     pub offset: usize,
@@ -193,7 +195,6 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         set_model,
         set_gravity,
         set_entity_name,
-        emit_sound_params,
         is_entity_player_pawn,
         is_entity_player_controller,
         set_collision_group,
@@ -238,6 +239,39 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         umsg_hook,
         umsg_unhook,
         clear_plugin,
+    }),
+    abi_struct!(S2REngineApi {
+        get_current_map,
+        is_map_valid,
+        get_game_time,
+        get_game_tick_count,
+        get_game_frame_time,
+        get_max_clients,
+        get_engine_time,
+        get_game_directory,
+        is_server_paused,
+        precache_resource,
+        is_resource_precached,
+        server_command,
+        get_game_rules_proxy,
+        get_game_rules,
+        get_game_team_manager,
+        get_game_team_score,
+        get_game_player_count,
+        get_game_total_rounds_played,
+        terminate_round,
+        emit_sound,
+        stop_sound,
+        emit_sound_to_client,
+        get_public_address,
+        get_local_address,
+        query_interface,
+        get_tick_interval,
+        get_ticked_time,
+        is_dedicated_server,
+        next_frame,
+        next_world_update,
+        clear_plugin_resources,
     }),
     abi_struct!(S2RDamageInfo {
         inflictor,

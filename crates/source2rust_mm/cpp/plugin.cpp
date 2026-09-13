@@ -2,9 +2,12 @@
 
 #include "core/dispatch.hpp"
 #include "natives/console.hpp"
+#include "natives/engine.hpp"
 #include "engine/igameeventsystem.h"
 #include "networksystem/inetworkmessages.h"
+#include "networksystem/inetworksystem.h"
 #include "core/events.hpp"
+#include "core/engine.hpp"
 #include "core/commands.hpp"
 #include "core/convars.hpp"
 #include "core/user_messages.hpp"
@@ -156,6 +159,13 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkMessages, INetworkMessages, NETWORKMESSAGES_INTERFACE_VERSION);
     GET_V_IFACE_ANY(GetEngineFactory, g_pGameEventSystem, IGameEventSystem, GAMEEVENTSYSTEM_INTERFACE_VERSION);
 
+    g_pNetworkSystem = static_cast<INetworkSystem*>(QueryInterface("networksystem", NETWORKSYSTEM_INTERFACE_VERSION));
+    if (!g_pNetworkSystem)
+    {
+        utils::SetError(error, maxlen, "Source2Rust could not acquire the network system interface");
+        return false;
+    }
+
     if (!g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
         return false;
 
@@ -189,8 +199,10 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
-    if (!g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
+    if (!engine::Initialize(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
     {
+        engine::Shutdown();
+        RemoveServerHooks();
         g_ListenerHooks.Shutdown();
         g_ConVars.Shutdown();
         g_Commands.Shutdown();
@@ -205,6 +217,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     {
         s2r_core_stop();
         g_UserMessages.Shutdown();
+        engine::Shutdown();
         RemoveServerHooks();
         g_ListenerHooks.Shutdown();
         g_ConVars.Shutdown();
@@ -251,6 +264,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
     }
 
     g_UserMessages.Shutdown();
+    engine::Shutdown();
     g_ConVars.Shutdown();
     RemoveHooks();
     g_ListenerHooks.Shutdown();
@@ -270,6 +284,8 @@ KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simu
     auto* globals = g_pEngineServer->GetServerGlobals();
     if (globals)
         s2r_timer_on_game_frame(simulating, globals->curtime);
+
+    s2r_engine_run_tasks(false);
 
     if (simulating)
         UpdateHtmlHudFix();
@@ -310,6 +326,7 @@ void Source2RustPlugin::OnLevelShutdown()
     }
     m_ButtonsPolling = false;
     s2r_timer_on_map_end();
+    engine::OnMapEnd();
     g_ConVars.ClearQueries();
 }
 

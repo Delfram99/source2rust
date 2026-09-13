@@ -11,6 +11,7 @@
 #include "../natives/entities.hpp"
 #include "../natives/transmit.hpp"
 #include "../natives/user_messages.hpp"
+#include "../natives/engine.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -58,6 +59,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RTimerApi", &gPlugin.m_TimerApi},   {"S2RConVarApi", &gPlugin.m_ConVarApi},     {"S2REntityApi", &gPlugin.m_EntityApi},
         {"S2RTransmitApi", &gPlugin.m_TransmitApi},
         {"S2RUserMessageApi", &gPlugin.m_UserMessageApi},
+        {"S2REngineApi", &gPlugin.m_EngineApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -178,7 +180,6 @@ void Source2RustPlugin::InitializeHostApi()
     m_EntityApi.set_model = &SetEntityModel;
     m_EntityApi.set_gravity = &SetEntityGravity;
     m_EntityApi.set_entity_name = &SetEntityName;
-    m_EntityApi.emit_sound_params = &EmitEntitySoundParams;
     m_EntityApi.is_entity_player_pawn = &IsEntityPlayerPawn;
     m_EntityApi.is_entity_player_controller = &IsEntityPlayerController;
     m_EntityApi.set_collision_group = &SetEntityCollisionGroup;
@@ -221,6 +222,38 @@ void Source2RustPlugin::InitializeHostApi()
     m_UserMessageApi.umsg_hook = &UserMessageHook;
     m_UserMessageApi.umsg_unhook = &UserMessageUnhook;
     m_UserMessageApi.clear_plugin = &ClearPluginUserMessages;
+
+    m_EngineApi.get_current_map = &GetCurrentMap;
+    m_EngineApi.is_map_valid = &IsMapValid;
+    m_EngineApi.get_game_time = &GetGameTime;
+    m_EngineApi.get_game_tick_count = &GetGameTickCount;
+    m_EngineApi.get_game_frame_time = &GetGameFrameTime;
+    m_EngineApi.get_max_clients = &GetMaxClients;
+    m_EngineApi.get_engine_time = &GetEngineTime;
+    m_EngineApi.get_game_directory = &GetGameDirectory;
+    m_EngineApi.is_server_paused = &IsServerPaused;
+    m_EngineApi.precache_resource = &PrecacheResource;
+    m_EngineApi.is_resource_precached = &IsResourcePrecached;
+    m_EngineApi.server_command = &ServerCommand;
+    m_EngineApi.get_game_rules_proxy = &GetGameRulesProxy;
+    m_EngineApi.get_game_rules = &GetGameRules;
+    m_EngineApi.get_game_team_manager = &GetGameTeamManager;
+    m_EngineApi.get_game_team_score = &GetGameTeamScore;
+    m_EngineApi.get_game_player_count = &GetGamePlayerCount;
+    m_EngineApi.get_game_total_rounds_played = &GetGameTotalRoundsPlayed;
+    m_EngineApi.terminate_round = &TerminateRound;
+    m_EngineApi.emit_sound = &EmitSound;
+    m_EngineApi.stop_sound = &StopSound;
+    m_EngineApi.emit_sound_to_client = &EmitSoundToClient;
+    m_EngineApi.get_public_address = &GetPublicAddress;
+    m_EngineApi.get_local_address = &GetLocalAddress;
+    m_EngineApi.query_interface = &QueryInterface;
+    m_EngineApi.get_tick_interval = &GetTickInterval;
+    m_EngineApi.get_ticked_time = &s2r_engine_get_ticked_time;
+    m_EngineApi.is_dedicated_server = &IsDedicatedServer;
+    m_EngineApi.next_frame = &s2r_engine_next_frame;
+    m_EngineApi.next_world_update = &s2r_engine_next_world_update;
+    m_EngineApi.clear_plugin_resources = &ClearPluginResources;
 }
 
 }  // namespace source2rust

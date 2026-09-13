@@ -36,6 +36,7 @@ extern CVScriptFunction<void, CEntityInstance, const char*> SetModel;
 extern CVScriptFunction<void, CEntityInstance, float> SetGravity;
 extern CVScriptFunction<void, CEntityInstance, const char*> SetEntityName;
 extern CVScriptFunction<void, CEntityInstance, const char*, int, float, float> EmitSoundParams;
+extern CVScriptFunction<void, CEntityInstance, const char*> StopSound;
 extern CVScriptFunction<void, CEntityInstance, int> ChangeTeam;
 extern CVScriptFunction<bool, CEntityInstance> IsPlayerPawn;
 extern CVScriptFunction<bool, CEntityInstance> IsPlayerController;

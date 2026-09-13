@@ -52,6 +52,6 @@ impl<'a> Sound<'a> {
 
     #[track_caller]
     pub fn emit(self, entity: &CBaseEntity) {
-        entity.emit_sound_params(self.name, self.pitch, self.volume, self.delay);
+        entity.emit_sound(self.name, self.pitch, self.volume, self.delay);
     }
 }

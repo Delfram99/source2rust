@@ -1,4 +1,5 @@
 #include "listeners.hpp"
+#include "engine.hpp"
 
 #include "dispatch.hpp"
 #include "gamedata.hpp"
@@ -108,7 +109,7 @@ void WriteDamage(CTakeDamageInfo& info, const S2RDamageInfo& data)
 
 void AddResource(void* manifest, const char* resource)
 {
-    static_cast<IEntityResourceManifest*>(manifest)->AddResource(resource);
+    engine::AddManifestResource(static_cast<IEntityResourceManifest*>(manifest), resource);
 }
 
 }  // namespace
@@ -125,9 +126,7 @@ bool ListenerHooks::Initialize(char* error, std::size_t maxlen)
     void* acquire = g_GameData.ResolveSignature("CCSPlayer_ItemServices_CanAcquire", error, maxlen);
     if (!acquire)
         return false;
-    void* round = g_GameData.ResolveSignature("CGameRules_TerminateRound", error, maxlen);
-    if (!round)
-        return false;
+    void* round = engine::GetTerminateRoundAddress();
     void* commands = g_GameData.ResolveSignature("ProcessUsercmds", error, maxlen);
     if (!commands)
         return false;
@@ -325,11 +324,16 @@ KHook::Return<void> ListenerHooks::TerminateRound(void*, float delay, int reason
 
 KHook::Return<void> ListenerHooks::BuildManifest(IGameSystem*, const EventBuildGameSessionManifest_t* message)
 {
+    engine::PrecacheRegisteredResources(message->m_pResourceManifest);
+
     if (s2r_listener_count(LISTENER_ON_BUILD_GAME_SESSION_MANIFEST))
     {
+        auto* previous = engine::SetResourceManifest(message->m_pResourceManifest);
         const S2RResourceManifest manifest{message->m_pResourceManifest, &AddResource};
         S2RDispatchListeners<void (*)(const S2RResourceManifest*)>(LISTENER_ON_BUILD_GAME_SESSION_MANIFEST, &manifest);
+        engine::SetResourceManifest(previous);
     }
+
     return {KHook::Action::Ignore};
 }
 

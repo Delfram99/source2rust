@@ -30,6 +30,9 @@ pub mod transmit;
 #[allow(unsafe_code)]
 pub mod user_messages;
 
+#[allow(unsafe_code)]
+pub mod engine;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

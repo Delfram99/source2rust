@@ -1,6 +1,7 @@
 #include "../plugin.hpp"
 
 #include "dispatch.hpp"
+#include "source2rust_ffi.hpp"
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
 #include "interfaces/interfaces.h"
@@ -55,6 +56,7 @@ KHook::Return<bool> Source2RustPlugin::Hook_ActivateServer(INetworkGameServer*)
 
 KHook::Return<void> Source2RustPlugin::Hook_PreWorldUpdate(IServerGameDLL*, bool simulating)
 {
+    s2r_engine_run_tasks(true);
     S2RDispatchListeners<void (*)(bool)>(LISTENER_ON_PRE_WORLD_UPDATE, simulating);
     return {KHook::Action::Ignore};
 }

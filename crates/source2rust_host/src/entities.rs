@@ -22,16 +22,6 @@ pub fn set_entity_name(object: &SchemaObject, name: &str) -> Result<(), ApiError
     })
 }
 
-pub fn emit_sound_params(object: &SchemaObject, sound: &str, pitch: i32, volume: f32, delay: f32) -> Result<(), ApiError> {
-    if sound.is_empty() {
-        return Err(ApiError::InvalidString);
-    }
-    let function = host::entity_api()?.emit_sound_params.ok_or(ApiError::FunctionNotAvailable)?;
-    host::with_c_str(sound, |sound| {
-        object.with_object(|object| check_operation(unsafe { function(object, sound.as_ptr(), pitch, volume, delay) }))
-    })
-}
-
 pub fn is_player_pawn(object: &SchemaObject) -> Result<bool, ApiError> {
     let function = host::entity_api()?.is_entity_player_pawn.ok_or(ApiError::FunctionNotAvailable)?;
     object.with_object(|object| {

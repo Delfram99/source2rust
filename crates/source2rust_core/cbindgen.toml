@@ -37,6 +37,11 @@ include = [
     "s2r_timer_on_game_frame",
     "s2r_timer_on_map_start",
     "s2r_timer_on_map_end",
+    "s2r_engine_next_frame",
+    "s2r_engine_next_world_update",
+    "s2r_engine_run_tasks",
+    "s2r_engine_get_ticked_time",
+
 ]
 
 [fn]

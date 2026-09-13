@@ -26,6 +26,28 @@ thread_local! {
     static CALLS: Cell<usize> = const { Cell::new(0) };
     static FAIL: Cell<bool> = const { Cell::new(false) };
     static MISSING_INTERFACE: Cell<&'static CStr> = const { Cell::new(c"S2RPlayerApi") };
+    static ENGINE_TASK_MODE: Cell<u8> = const { Cell::new(0) };
+}
+
+unsafe extern "C" fn engine_task(
+    call: source2rust_abi::S2REngineTaskFn,
+    data: *mut c_void,
+    release: source2rust_abi::S2REngineTaskFn,
+) -> bool {
+    match ENGINE_TASK_MODE.get() {
+        0 => false,
+        1 => {
+            unsafe { release(data) };
+            true
+        }
+        _ => {
+            unsafe {
+                call(data);
+                release(data)
+            };
+            true
+        }
+    }
 }
 
 unsafe fn check_arguments(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char) {
@@ -206,6 +228,15 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
                 std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
         }
+        b"S2REngineApi" => {
+            static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
+                std::sync::LazyLock::new(|| source2rust_abi::S2REngineApi {
+                    next_frame: Some(engine_task),
+                    next_world_update: Some(engine_task),
+                    ..Default::default()
+                });
+            std::ptr::from_ref(&*ENGINE).cast()
+        }
         b"S2RUserMessageApi" => {
             static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2RUserMessageApi::default);
@@ -234,6 +265,36 @@ fn host() -> S2RHostApi {
 }
 
 #[test]
+fn engine_closures_release_on_rejection_cancellation_and_panic() {
+    struct Captured(std::rc::Rc<Cell<usize>>);
+    impl Drop for Captured {
+        fn drop(&mut self) {
+            self.0.set(self.0.get() + 1);
+        }
+    }
+    clear_host();
+    assert!(unsafe { init_host(&host()) });
+    let dropped = std::rc::Rc::new(Cell::new(0));
+    for mode in 0..=2 {
+        ENGINE_TASK_MODE.set(mode);
+        let value = Captured(dropped.clone());
+        let callback = move || {
+            let _value = value;
+            assert_eq!(mode, 2);
+            panic!("callback panic must stay inside the host trampoline");
+        };
+        let result = if mode == 1 {
+            source2rust_host::engine::next_world_update(callback)
+        } else {
+            source2rust_host::engine::next_frame(callback)
+        };
+        assert_eq!(result, if mode == 0 { Err(ApiError::EngineOperationFailed) } else { Ok(()) });
+        assert_eq!(dropped.get(), mode as usize + 1);
+    }
+    clear_host();
+}
+
+#[test]
 fn lifecycle_and_thread_binding() {
     clear_host();
     assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
@@ -252,6 +313,7 @@ fn lifecycle_and_thread_binding() {
         c"S2REntityApi",
         c"S2RTransmitApi",
         c"S2RUserMessageApi",
+        c"S2REngineApi",
     ] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {

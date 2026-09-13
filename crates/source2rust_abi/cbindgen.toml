@@ -59,6 +59,8 @@ include = [
     "S2REntityApi",
     "S2RTransmitApi",
     "S2RUserMessageApi",
+    "S2REngineApi",
+    "S2REngineTaskFn",
     "S2RUserMessageCallback",
     "S2RUserMessageValueType",
 

@@ -3,6 +3,7 @@ use source2rust_runtime::panic_guard;
 use std::ffi::{CStr, c_char};
 use std::path::Path;
 
+pub(crate) mod engine;
 pub(crate) mod listeners;
 pub(crate) mod timers;
 

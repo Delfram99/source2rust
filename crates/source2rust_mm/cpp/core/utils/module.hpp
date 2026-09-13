@@ -40,6 +40,7 @@ public:
     explicit CModule(const char* path);
     void* FindSignature(const char* signature, SigError& error) const;
     void* FindVirtualTable(const char* name) const;
+    static void* GetInterface(const char* path, const char* name);
     static void* FindVirtualTable(const void* address, const char* name);
     static std::string GetVirtualClassName(const void* table, std::ptrdiff_t& offsetToTop);
 

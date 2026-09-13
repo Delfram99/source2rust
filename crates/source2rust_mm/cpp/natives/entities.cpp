@@ -94,19 +94,6 @@ bool SetEntityName(const S2RSchemaObject* object, const char* name) noexcept
     return true;
 }
 
-bool EmitEntitySoundParams(const S2RSchemaObject* object, const char* sound, int32_t pitch, float volume, float delay) noexcept
-{
-    if (!sound || !*sound)
-        return false;
-
-    auto* entity = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CBaseEntity"));
-    if (!entity)
-        return false;
-
-    vscript::EmitSoundParams(entity, sound, pitch, volume, delay);
-    return true;
-}
-
 bool IsEntityPlayerPawn(const S2RSchemaObject* object, uint8_t* outValue) noexcept
 {
     if (!outValue)
