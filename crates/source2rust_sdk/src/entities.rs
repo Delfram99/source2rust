@@ -79,6 +79,16 @@ pub fn get_next_active_entity(entity_handle: i32) -> Option<CEntityInstance> {
         .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
 }
 
+/// Walks the active entity list without allocating a snapshot.
+/// Saves the next handle before yielding, so the current entity can be removed.
+/// Removing other entities during iteration can interrupt the traversal.
+pub fn iter() -> impl Iterator<Item = CEntityInstance> {
+    std::iter::successors(expect_api(host::get_first_active_entity(), "entities::iter"), |&handle| {
+        expect_api(host::get_next_active_entity(handle), "entities::iter")
+    })
+    .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
+}
+
 #[track_caller]
 pub fn create_entity_by_name(classname: &str) -> Option<CEntityInstance> {
     expect_api(host::create_entity_by_name(classname), "entities::create_entity_by_name")

@@ -1,5 +1,5 @@
 use std::cell::RefCell;
-use std::ffi::{CString, c_char, c_void};
+use std::ffi::{c_char, c_void};
 use std::marker::PhantomData;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::rc::Rc;
@@ -139,18 +139,33 @@ pub fn send_multiple_values(slot: i32, values: &[(&str, &str)]) -> Result<(), Ap
     }
     let function = convar_api()?.send_multiple_convar_values.ok_or(ApiError::FunctionNotAvailable)?;
     let count = u32::try_from(values.len()).map_err(|_| ApiError::ConVarOperationFailed)?;
-    let names = values
-        .iter()
-        .map(|(name, _)| CString::new(*name))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(|_| ApiError::InvalidString)?;
-    let values = values
-        .iter()
-        .map(|(_, value)| CString::new(*value))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(|_| ApiError::InvalidString)?;
-    let names: Vec<_> = names.iter().map(|name| name.as_ptr()).collect();
-    let pointers: Vec<_> = values.iter().map(|value| value.as_ptr()).collect();
+    let size = values.iter().try_fold(0usize, |size, (name, value)| {
+        if name.as_bytes().contains(&0) || value.as_bytes().contains(&0) {
+            return Err(ApiError::InvalidString);
+        }
+        size.checked_add(name.len())
+            .and_then(|size| size.checked_add(value.len()))
+            .and_then(|size| size.checked_add(2))
+            .ok_or(ApiError::ConVarOperationFailed)
+    })?;
+
+    let mut strings = Vec::with_capacity(size);
+    for (name, value) in values {
+        strings.extend_from_slice(name.as_bytes());
+        strings.push(0);
+        strings.extend_from_slice(value.as_bytes());
+        strings.push(0);
+    }
+
+    let mut names = Vec::with_capacity(values.len());
+    let mut pointers = Vec::with_capacity(values.len());
+    let mut offset = 0;
+    for (name, value) in values {
+        names.push(strings.as_ptr().wrapping_add(offset).cast());
+        offset += name.len() + 1;
+        pointers.push(strings.as_ptr().wrapping_add(offset).cast());
+        offset += value.len() + 1;
+    }
     success(unsafe { function(slot, names.as_ptr(), pointers.as_ptr(), count) })
 }
 

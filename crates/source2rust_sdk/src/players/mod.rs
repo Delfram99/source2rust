@@ -40,6 +40,14 @@ pub fn count() -> i32 {
     expect_api(host::get_count(), "players::count")
 }
 
+/// Iterates connected players with a controller, including bots, without allocating a list.
+/// Slots are checked as the iterator advances.
+pub fn iter() -> impl Iterator<Item = CCSPlayerController> {
+    (0..max_players())
+        .filter(|&slot| expect_api(host::is_connected(slot), "players::iter"))
+        .filter_map(CCSPlayerController::from_slot)
+}
+
 /// Uses the engine ban list. Duration is in minutes; zero is permanent.
 #[track_caller]
 pub fn ban_identity(steam_id: u64, duration: f32, kick: bool) {

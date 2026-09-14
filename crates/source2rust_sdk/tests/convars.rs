@@ -8,6 +8,7 @@ use source2rust_sdk::prelude::*;
 
 type Change = (S2RConVarChangeCallback, *mut c_void, S2RConVarDrop);
 type Query = (S2RConVarQueryCallback, *mut c_void, S2RConVarDrop);
+type Batch = (i32, Vec<(String, String)>);
 
 thread_local! {
     static CHANGE: RefCell<Option<Change>> = const { RefCell::new(None) };
@@ -15,6 +16,24 @@ thread_local! {
     static ACCEPT: Cell<bool> = const { Cell::new(true) };
     static ERRORS: Cell<u32> = const { Cell::new(0) };
     static PLAYER: Cell<i32> = const { Cell::new(65) };
+    static BATCH: RefCell<Option<Batch>> = const { RefCell::new(None) };
+}
+
+unsafe extern "C" fn send_batch(slot: i32, names: *const *const c_char, values: *const *const c_char, count: u32) -> bool {
+    let names = unsafe { std::slice::from_raw_parts(names, count as usize) };
+    let values = unsafe { std::slice::from_raw_parts(values, count as usize) };
+    let pairs = names
+        .iter()
+        .zip(values)
+        .map(|(&name, &value)| unsafe {
+            (
+                CStr::from_ptr(name).to_str().unwrap().to_owned(),
+                CStr::from_ptr(value).to_str().unwrap().to_owned(),
+            )
+        })
+        .collect();
+    BATCH.replace(Some((slot, pairs)));
+    ACCEPT.get()
 }
 
 unsafe extern "C" fn hook(_: u64, call: S2RConVarChangeCallback, data: *mut c_void, release: S2RConVarDrop) -> usize {
@@ -78,6 +97,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         hook_convar_change: Some(hook),
         unhook_convar_change: Some(unhook),
         query_client_convar_value: Some(query),
+        send_multiple_convar_values: Some(send_batch),
         ..S2RConVarApi::default()
     });
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
@@ -135,6 +155,33 @@ impl Drop for Capture {
     fn drop(&mut self) {
         self.0.set(self.0.get() + 1);
     }
+}
+
+#[test]
+fn convar_batch_preserves_strings_and_rejects_embedded_nuls() {
+    initialize();
+    BATCH.take();
+    let mut expected: Vec<_> = (0..1024).map(|i| (format!("batch_{i}"), i.to_string())).collect();
+    expected[0].1.clear();
+    expected[1023].1 = "value".repeat(2048);
+    let pairs: Vec<_> = expected.iter().map(|(name, value)| (name.as_str(), value.as_str())).collect();
+    let player = CCSPlayerController::from_slot(0).unwrap();
+    convars::send_multiple_values(&player, &pairs);
+    assert_eq!(BATCH.take(), Some((0, expected)));
+
+    use source2rust_host::convars::send_multiple_values;
+    assert_eq!(send_multiple_values(0, &[]), Ok(()));
+    assert_eq!(
+        send_multiple_values(0, &[("valid", "1"), ("bad\0name", "2")]),
+        Err(ApiError::InvalidString)
+    );
+    assert_eq!(send_multiple_values(0, &[("valid", "bad\0value")]), Err(ApiError::InvalidString));
+    assert!(BATCH.take().is_none());
+
+    ACCEPT.set(false);
+    assert_eq!(send_multiple_values(0, &[("valid", "1")]), Err(ApiError::ConVarOperationFailed));
+    BATCH.take();
+    source2rust_host::clear_host();
 }
 
 #[test]
