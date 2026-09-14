@@ -15,6 +15,7 @@ pub enum ApiError {
     EntityOperationFailed,
     UserMessageOperationFailed,
     EngineOperationFailed,
+    KeyValuesOperationFailed,
 }
 
 impl fmt::Display for ApiError {
@@ -30,6 +31,7 @@ impl fmt::Display for ApiError {
             Self::TimerOperationFailed => "timer operation failed",
             Self::ConVarOperationFailed => "convar operation failed",
             Self::EngineOperationFailed => "engine operation failed",
+            Self::KeyValuesOperationFailed => "KeyValues operation failed",
             Self::EntityOperationFailed => "entity operation failed",
             Self::UserMessageOperationFailed => "user message operation failed (message, field, type, index or hook mode)",
             Self::ListenerRegistrationFailed => "listener registration failed",

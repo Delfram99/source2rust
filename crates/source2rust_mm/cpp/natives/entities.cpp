@@ -221,12 +221,12 @@ int32_t CreateEntityByName(const char* classname) noexcept
     return entities::Handle(entities::Create(classname));
 }
 
-bool DispatchEntitySpawn(const S2RSchemaObject* object) noexcept
+bool DispatchEntitySpawn(const S2RSchemaObject* object, uint64_t keyValues) noexcept
 {
     auto* entity = Instance(object);
     if (!entity)
         return false;
-    entities::DispatchSpawn(entity);
+    entities::DispatchSpawn(entity, reinterpret_cast<CEntityKeyValues*>(keyValues));
     return true;
 }
 

@@ -134,9 +134,10 @@ pub fn get_entity_name(object: &SchemaObject) -> Result<String, ApiError> {
     })
 }
 
-pub fn dispatch_spawn(object: &SchemaObject) -> Result<(), ApiError> {
+pub fn dispatch_spawn(object: &SchemaObject, key_values: Option<&crate::entity_keyvalues::EntityKeyValues>) -> Result<(), ApiError> {
     let function = host::entity_api()?.dispatch_spawn.ok_or(ApiError::FunctionNotAvailable)?;
-    object.with_object(|object| check_operation(unsafe { function(object) }))
+    let handle = key_values.map_or(0, crate::entity_keyvalues::EntityKeyValues::handle);
+    object.with_object(|object| check_operation(unsafe { function(object, handle) }))
 }
 
 pub fn remove_entity(object: &SchemaObject) -> Result<(), ApiError> {

@@ -12,6 +12,8 @@
 #include "../natives/transmit.hpp"
 #include "../natives/user_messages.hpp"
 #include "../natives/engine.hpp"
+#include "../natives/keyvalues.hpp"
+#include "../natives/entity_keyvalues.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -66,6 +68,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RTransmitApi", &gPlugin.m_TransmitApi},
         {"S2RUserMessageApi", &gPlugin.m_UserMessageApi},
         {"S2REngineApi", &gPlugin.m_EngineApi},
+        {"S2RKeyValuesApi", &gPlugin.m_KeyValuesApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -333,6 +336,41 @@ void Source2RustPlugin::InitializeHostApi()
     m_EngineApi.next_frame = &s2r_engine_next_frame;
     m_EngineApi.next_world_update = &s2r_engine_next_world_update;
     m_EngineApi.clear_plugin_resources = &ClearPluginResources;
+
+    m_KeyValuesApi.kv_create = &KeyValuesCreate;
+    m_KeyValuesApi.kv_destroy = &KeyValuesDestroy;
+    m_KeyValuesApi.kv_make_copy = &KeyValuesMakeCopy;
+    m_KeyValuesApi.kv_clear = &KeyValuesClear;
+    m_KeyValuesApi.kv_get_name = &KeyValuesGetName;
+    m_KeyValuesApi.kv_set_name = &KeyValuesSetName;
+    m_KeyValuesApi.kv_find_key = &KeyValuesFindKey;
+    m_KeyValuesApi.kv_find_or_create_key = &KeyValuesFindOrCreateKey;
+    m_KeyValuesApi.kv_create_key = &KeyValuesCreateKey;
+    m_KeyValuesApi.kv_create_new_key = &KeyValuesCreateNewKey;
+    m_KeyValuesApi.kv_add_sub_key = &KeyValuesAddSubKey;
+    m_KeyValuesApi.kv_get_first_sub_key = &KeyValuesGetFirstSubKey;
+    m_KeyValuesApi.kv_get_next_key = &KeyValuesGetNextKey;
+    m_KeyValuesApi.kv_is_empty = &KeyValuesIsEmpty;
+    m_KeyValuesApi.kv_get_int = &KeyValuesGetInt;
+    m_KeyValuesApi.kv_get_float = &KeyValuesGetFloat;
+    m_KeyValuesApi.kv_get_string = &KeyValuesGetString;
+    m_KeyValuesApi.kv_get_bool = &KeyValuesGetBool;
+    m_KeyValuesApi.kv_get_color = &KeyValuesGetColor;
+    m_KeyValuesApi.kv_get_ptr = &KeyValuesGetPtr;
+    m_KeyValuesApi.kv_set_int = &KeyValuesSetInt;
+    m_KeyValuesApi.kv_set_float = &KeyValuesSetFloat;
+    m_KeyValuesApi.kv_set_string = &KeyValuesSetString;
+    m_KeyValuesApi.kv_set_bool = &KeyValuesSetBool;
+    m_KeyValuesApi.kv_set_color = &KeyValuesSetColor;
+    m_KeyValuesApi.kv_set_ptr = &KeyValuesSetPtr;
+
+    m_KeyValuesApi.entity_kv_create = &EntityKeyValuesCreate;
+    m_KeyValuesApi.entity_kv_release = &EntityKeyValuesRelease;
+    m_KeyValuesApi.entity_kv_has_value = &EntityKeyValuesHasValue;
+    m_KeyValuesApi.entity_kv_get_value = &EntityKeyValuesGetValue;
+    m_KeyValuesApi.entity_kv_set_value = &EntityKeyValuesSetValue;
+    m_KeyValuesApi.entity_kv_get_string = &EntityKeyValuesGetString;
+    m_KeyValuesApi.entity_kv_set_string = &EntityKeyValuesSetString;
 }
 
 }  // namespace source2rust

@@ -33,6 +33,8 @@
     "cpp/natives/engine.cpp",
     "cpp/natives/entities.cpp",
     "cpp/natives/events.cpp",
+    "cpp/natives/keyvalues.cpp",
+    "cpp/natives/entity_keyvalues.cpp",
     "cpp/natives/players.cpp",
     "cpp/natives/schema.cpp",
     "cpp/natives/transmit.cpp",
@@ -41,9 +43,11 @@
   ],
   "sdk_sources": [
     "entity2/entityidentity.cpp",
+    "entity2/entitykeyvalues.cpp",
     "entity2/entitysystem.cpp",
     "public/tier0/memoverride.cpp",
-    "tier1/convar.cpp"
+    "tier1/convar.cpp",
+    "tier1/keyvalues3.cpp"
   ],
   "proto_files": [
     "gameevents.proto",

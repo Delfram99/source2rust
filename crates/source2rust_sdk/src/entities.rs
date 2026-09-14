@@ -119,9 +119,13 @@ impl CEntityInstance {
         expect_api(host::entity_classname_matches(self.schema(), name), "entity::classname_matches")
     }
 
+    /// Spawns with optional KV3 parameters. The caller retains ownership of `key_values`.
     #[track_caller]
-    pub fn dispatch_spawn(&self) {
-        expect_api(host::dispatch_spawn(self.schema()), "entity::dispatch_spawn");
+    pub fn dispatch_spawn(&self, key_values: Option<&crate::entity_keyvalues::EntityKeyValues>) {
+        expect_api(
+            host::dispatch_spawn(self.schema(), key_values.map(|values| &values.0)),
+            "entity::dispatch_spawn",
+        );
     }
 
     /// Requests engine removal. This wrapper does not own the entity.

@@ -27,6 +27,10 @@ pub mod user_messages;
 
 pub mod engine;
 
+pub mod keyvalues;
+
+pub mod entity_keyvalues;
+
 pub mod builders;
 
 pub use builders::Sound;
@@ -74,6 +78,9 @@ pub mod prelude {
     pub use crate::{register_user_message, user_message_handler};
 
     pub use crate::engine;
+
+    pub use crate::entity_keyvalues::EntityKeyValues;
+    pub use crate::keyvalues::{KeyValues, KeyValuesRef};
 
     pub use crate::builders::{self, Sound};
 }

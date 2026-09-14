@@ -102,9 +102,9 @@ CEntityInstance* Create(const char* classname)
     return g_Create(classname, -1);
 }
 
-void DispatchSpawn(CEntityInstance* entity)
+void DispatchSpawn(CEntityInstance* entity, CEntityKeyValues* keyValues)
 {
-    g_DispatchSpawn(entity, nullptr);
+    g_DispatchSpawn(entity, keyValues);
 }
 
 bool Remove(CEntityInstance* entity)

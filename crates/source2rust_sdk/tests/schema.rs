@@ -406,6 +406,11 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
         }
+        b"S2RKeyValuesApi" => {
+            static KEYVALUES: std::sync::LazyLock<source2rust_abi::S2RKeyValuesApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
+            (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
+        }
         b"S2REngineApi" => {
             static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
                 std::sync::LazyLock::new(|| source2rust_abi::S2REngineApi {

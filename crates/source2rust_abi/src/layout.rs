@@ -26,6 +26,8 @@ use crate::S2RUserMessageApi;
 
 use crate::S2REngineApi;
 
+use crate::{S2RColor, S2RKeyValuesApi};
+
 pub struct AbiField {
     pub name: &'static str,
     pub offset: usize,
@@ -346,6 +348,42 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         next_world_update,
         clear_plugin_resources,
     }),
+    abi_struct!(S2RKeyValuesApi {
+        kv_create,
+        kv_destroy,
+        kv_make_copy,
+        kv_clear,
+        kv_get_name,
+        kv_set_name,
+        kv_find_key,
+        kv_find_or_create_key,
+        kv_create_key,
+        kv_create_new_key,
+        kv_add_sub_key,
+        kv_get_first_sub_key,
+        kv_get_next_key,
+        kv_is_empty,
+        kv_get_int,
+        kv_get_float,
+        kv_get_string,
+        kv_get_bool,
+        kv_get_color,
+        kv_get_ptr,
+        kv_set_int,
+        kv_set_float,
+        kv_set_string,
+        kv_set_bool,
+        kv_set_color,
+        kv_set_ptr,
+        entity_kv_create,
+        entity_kv_release,
+        entity_kv_has_value,
+        entity_kv_get_value,
+        entity_kv_set_value,
+        entity_kv_get_string,
+        entity_kv_set_string,
+    }),
+    abi_struct!(S2RColor { r, g, b, a }),
     abi_struct!(S2RDamageInfo {
         inflictor,
         attacker,

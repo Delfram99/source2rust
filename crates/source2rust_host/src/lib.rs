@@ -33,6 +33,12 @@ pub mod user_messages;
 #[allow(unsafe_code)]
 pub mod engine;
 
+#[allow(unsafe_code)]
+pub mod keyvalues;
+
+#[allow(unsafe_code)]
+pub mod entity_keyvalues;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

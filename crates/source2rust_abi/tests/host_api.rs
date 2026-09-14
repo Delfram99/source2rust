@@ -27,6 +27,11 @@ use source2rust_abi::S2RUserMessageApi;
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
     assert_eq!(API_VERSION, 1);
+    assert_eq!(size_of::<source2rust_abi::S2RKeyValuesApi>(), 264);
+    assert_eq!(offset_of!(source2rust_abi::S2RKeyValuesApi, kv_set_ptr), 200);
+    assert_eq!(offset_of!(source2rust_abi::S2RKeyValuesApi, entity_kv_set_string), 256);
+    assert_eq!(size_of::<source2rust_abi::S2RColor>(), 4);
+    assert_eq!(align_of::<source2rust_abi::S2RColor>(), 1);
     assert_eq!(size_of::<source2rust_abi::S2REngineApi>(), 248);
     assert_eq!(offset_of!(source2rust_abi::S2REngineApi, clear_plugin_resources), 240);
 

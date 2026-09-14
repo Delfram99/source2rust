@@ -28,6 +28,8 @@ use source2rust_abi::{IFACE_USER_MESSAGE, S2RUserMessageApi};
 
 use source2rust_abi::{IFACE_ENGINE, S2REngineApi};
 
+use source2rust_abi::{IFACE_KEYVALUES, S2RKeyValuesApi};
+
 use crate::ApiError;
 
 #[derive(Clone, Copy)]
@@ -45,6 +47,7 @@ struct InterfaceTable {
     transmit: S2RTransmitApi,
     user_message: S2RUserMessageApi,
     engine: S2REngineApi,
+    keyvalues: S2RKeyValuesApi,
 }
 
 thread_local! {
@@ -119,6 +122,11 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
+    let pointer = unsafe { (host.get_interface)(IFACE_KEYVALUES.as_ptr().cast(), API_VERSION as i32) };
+    let Some(keyvalues) = (unsafe { pointer.cast::<S2RKeyValuesApi>().as_ref() }).copied() else {
+        return false;
+    };
+
     INTERFACES.with(|interfaces| {
         interfaces.set(Some(InterfaceTable {
             host: *host,
@@ -134,6 +142,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             transmit,
             user_message,
             engine,
+            keyvalues,
         }))
     });
     true
@@ -223,4 +232,8 @@ pub unsafe fn string_from_c_ptr<'a>(pointer: *const c_char) -> Cow<'a, str> {
 
 pub(crate) fn engine_api() -> Result<S2REngineApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.engine).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn keyvalues_api() -> Result<S2RKeyValuesApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.keyvalues).ok_or(ApiError::NotInitialized))
 }

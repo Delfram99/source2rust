@@ -176,6 +176,7 @@ private:
     S2RTransmitApi m_TransmitApi{};
     S2RUserMessageApi m_UserMessageApi{};
     S2REngineApi m_EngineApi{};
+    S2RKeyValuesApi m_KeyValuesApi{};
 };
 
 extern Source2RustPlugin gPlugin;

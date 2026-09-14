@@ -24,7 +24,7 @@ int32_t FindEntityByName(int32_t startHandle, const char* name) noexcept;
 int32_t GetFirstActiveEntity() noexcept;
 int32_t GetNextActiveEntity(int32_t entityHandle) noexcept;
 int32_t CreateEntityByName(const char* classname) noexcept;
-bool DispatchEntitySpawn(const S2RSchemaObject* object) noexcept;
+bool DispatchEntitySpawn(const S2RSchemaObject* object, uint64_t keyValues) noexcept;
 bool RemoveEntity(const S2RSchemaObject* object) noexcept;
 bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
                        const S2RSchemaObject* callerObject, const char* value) noexcept;

@@ -120,6 +120,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RConVarApi" => table!(S2RConVarApi),
         b"S2REntityApi" => table!(S2REntityApi),
         b"S2RTransmitApi" => table!(S2RTransmitApi),
+        b"S2RKeyValuesApi" => {
+            static KEYVALUES: std::sync::LazyLock<source2rust_abi::S2RKeyValuesApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
+            (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
+        }
         b"S2REngineApi" => {
             static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2REngineApi::default);
