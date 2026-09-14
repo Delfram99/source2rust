@@ -68,6 +68,8 @@ pub mod prelude {
 
     pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, QueryCvarStatus};
 
+    pub use crate::entities;
+
     pub use crate::user_messages::{self, EBaseUserMessages, ECstrike15UserMessages, OwnedUserMessage, UserMessage, UserMessageHook};
     pub use crate::{register_user_message, user_message_handler};
 

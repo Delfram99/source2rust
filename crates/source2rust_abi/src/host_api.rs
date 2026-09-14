@@ -431,6 +431,41 @@ pub struct S2REntityApi {
     pub is_entity_player_controller: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
     pub set_collision_group: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, group: u8) -> bool>,
     pub collision_rules_changed: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+    pub ent_index_to_handle: Option<unsafe extern "C" fn(entity_index: i32) -> i32>,
+    pub ent_handle_to_index: Option<unsafe extern "C" fn(entity_handle: i32) -> i32>,
+    pub is_valid_entity: Option<unsafe extern "C" fn(entity_handle: i32) -> bool>,
+    pub get_entity_handle: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> i32>,
+    pub get_entity_classname: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *const c_char>,
+    pub get_entity_name: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *const c_char>,
+    pub find_entity_by_classname: Option<unsafe extern "C" fn(start_handle: i32, classname: *const c_char) -> i32>,
+    pub find_entity_by_name: Option<unsafe extern "C" fn(start_handle: i32, name: *const c_char) -> i32>,
+    pub get_first_active_entity: Option<unsafe extern "C" fn() -> i32>,
+    pub get_next_active_entity: Option<unsafe extern "C" fn(entity_handle: i32) -> i32>,
+    pub create_entity_by_name: Option<unsafe extern "C" fn(classname: *const c_char) -> i32>,
+    pub dispatch_spawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+    pub remove_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+    pub accept_entity_input: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            input_name: *const c_char,
+            activator: *const S2RSchemaObject,
+            caller: *const S2RSchemaObject,
+            value: *const c_char,
+        ) -> bool,
+    >,
+    pub set_entity_move_type: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, move_type: i32) -> bool>,
+    pub teleport_entity: Option<
+        unsafe extern "C" fn(object: *const S2RSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool,
+    >,
+    pub is_entity_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
+    pub entity_classname_matches:
+        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, name: *const c_char, out_value: *mut u8) -> bool>,
+    pub entity_get_raw_ptr: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *mut c_void>,
+    pub get_weapon_vdata_from_key: Option<unsafe extern "C" fn(name: *const c_char) -> *mut c_void>,
+    pub get_weapon_vdata: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *mut c_void>,
+    pub get_weapon_type: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
+    pub get_weapon_category: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
+    pub get_weapon_gear_slot: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
 }
 
 #[repr(C)]

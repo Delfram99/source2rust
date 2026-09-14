@@ -6,6 +6,7 @@
     "cpp/core/commands.cpp",
     "cpp/core/convars.cpp",
     "cpp/core/engine.cpp",
+    "cpp/core/entities.cpp",
     "cpp/core/entity_listener.cpp",
     "cpp/core/events.cpp",
     "cpp/core/gamedata.cpp",

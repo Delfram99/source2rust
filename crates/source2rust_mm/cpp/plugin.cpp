@@ -9,6 +9,7 @@
 #include "core/events.hpp"
 #include "core/engine.hpp"
 #include "core/players.hpp"
+#include "core/entities.hpp"
 #include "core/commands.hpp"
 #include "core/convars.hpp"
 #include "core/user_messages.hpp"
@@ -202,8 +203,8 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
-    if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) ||
-        !InstallServerHooks(error, maxlen))
+    if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !entities::Initialize(error, maxlen) ||
+        !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
     {
         engine::Shutdown();
         RemoveServerHooks();

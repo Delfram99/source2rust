@@ -113,7 +113,7 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RConVarApi, query_client_convar_value), 128);
     assert_eq!(offset_of!(S2RConVarApi, clear_plugin), 176);
 
-    assert_eq!(size_of::<S2REntityApi>(), 56);
+    assert_eq!(size_of::<S2REntityApi>(), 248);
     assert_eq!(offset_of!(S2REntityApi, set_model), 0);
     assert_eq!(offset_of!(S2REntityApi, is_entity_player_controller), 32);
     assert_eq!(offset_of!(S2REntityApi, set_collision_group), 40);

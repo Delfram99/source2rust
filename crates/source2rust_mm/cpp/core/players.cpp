@@ -1,6 +1,7 @@
 #include "players.hpp"
 
 #include "gamedata.hpp"
+#include "entities.hpp"
 #include "sdk/schema.hpp"
 #include "sdk/vscript.hpp"
 #include "utils/utils.hpp"
@@ -129,8 +130,7 @@ bool Teleport(CEntityInstance* controller, const Vector* position, const QAngle*
     auto* pawn = Pawn(controller, true);
     if (!pawn)
         return false;
-    static const int offset = g_GameData.GetOffset("Teleport");
-    CALL_VIRTUAL(void, offset, pawn, position, angles, velocity);
+    entities::Teleport(pawn, position, angles, velocity);
     return true;
 }
 

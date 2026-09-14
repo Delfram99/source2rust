@@ -9,6 +9,64 @@ const CONTROLLER: i32 = 0x81230002_u32 as i32;
 const PAWN: i32 = 0x92340045_u32 as i32;
 const WEAPON: i32 = 0x94350046_u32 as i32;
 
+unsafe extern "C" fn accept_entity_input(
+    object: *const S2RSchemaObject,
+    input: *const c_char,
+    activator: *const S2RSchemaObject,
+    caller: *const S2RSchemaObject,
+    value: *const c_char,
+) -> bool {
+    unsafe {
+        assert_eq!(object_path(object), PAWN);
+        assert_eq!(CStr::from_ptr(input), c"SetHealth");
+        assert!(activator.is_null());
+        assert_eq!(object_path(caller), CONTROLLER);
+        assert_eq!(CStr::from_ptr(value), c"42");
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| state.calls += 1);
+    LIVE.get()
+}
+
+unsafe extern "C" fn teleport_entity(
+    object: *const S2RSchemaObject,
+    position: *const f32,
+    angles: *const f32,
+    velocity: *const f32,
+) -> bool {
+    unsafe {
+        assert_eq!(object_path(object), PAWN);
+        assert!(position.is_null() && angles.is_null());
+        assert_eq!(std::slice::from_raw_parts(velocity, 3), [1.0, 2.0, 3.0]);
+    }
+    NATIVE_ENTITY.with_borrow_mut(|state| state.calls += 1);
+    LIVE.get()
+}
+
+#[test]
+fn entity_inputs_keep_optional_objects_and_teleport_components_distinct() {
+    let host = S2RHostApi {
+        version: 1,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { __host::init_host(&host) });
+    let player = CCSPlayerController::from_slot(1).unwrap();
+    let pawn = player.pawn();
+    pawn.accept_input("SetHealth", None, Some(&player), "42");
+    pawn.teleport(None, None, Some(&source2rust_sdk::schema::Vector { x: 1.0, y: 2.0, z: 3.0 }));
+    assert_eq!(
+        __host::entities::accept_entity_input(pawn.schema(), "SetHealth", None, Some(player.schema()), "42\0Kill"),
+        Err(ApiError::InvalidString)
+    );
+    NATIVE_ENTITY.with_borrow(|state| assert_eq!(state.calls, 2));
+    LIVE.set(false);
+    assert_eq!(
+        __host::entities::teleport_entity(pawn.schema(), None, None, Some(&[1.0, 2.0, 3.0])),
+        Err(ApiError::EntityOperationFailed)
+    );
+    __host::clear_host();
+}
+
 #[derive(Default)]
 struct NativeEntityState {
     gravity: f32,
@@ -329,7 +387,7 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
         b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
         b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
         b"S2REntityApi" => {
-            static ENTITY: S2REntityApi = S2REntityApi {
+            static ENTITY: LazyLock<S2REntityApi> = LazyLock::new(|| S2REntityApi {
                 set_model: Some(set_model),
                 set_gravity: Some(set_gravity),
                 set_entity_name: Some(set_entity_name),
@@ -337,8 +395,11 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 is_entity_player_controller: Some(is_player_controller),
                 set_collision_group: Some(set_collision_group),
                 collision_rules_changed: Some(collision_rules_changed),
-            };
-            (&raw const ENTITY).cast()
+                accept_entity_input: Some(accept_entity_input),
+                teleport_entity: Some(teleport_entity),
+                ..Default::default()
+            });
+            std::ptr::from_ref(&*ENTITY).cast()
         }
         b"S2RTransmitApi" => {
             static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =

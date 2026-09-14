@@ -47,6 +47,7 @@ const SchemaClassInfoData_t* FindClass(const SchemaClassInfoData_t* info, const 
 bool IsClass(const SchemaClassInfoData_t* info, const char* name);
 bool ResolveEntity(int32_t handle, Object& object);
 bool ResolveValue(const S2RSchemaObject* path, Value& value);
+bool ResolveVData(Value& value);
 bool ResolveMember(Value& value, const char* className, const char* fieldName);
 bool ValueAsObject(Value& value, Object& object);
 bool CanNotify(const Value& value, bool changeState);

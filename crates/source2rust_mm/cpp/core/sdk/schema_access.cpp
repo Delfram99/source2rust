@@ -339,7 +339,7 @@ static bool ResolveSkeletonInstance(Value& value)
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-static bool ResolveVData(Value& value)
+bool ResolveVData(Value& value)
 {
     Object entity;
     Field subclass;

@@ -4,9 +4,33 @@
 #include "../core/sdk/schema_internal.hpp"
 #include "../core/sdk/vscript.hpp"
 #include "../core/gamedata.hpp"
+#include "../core/entities.hpp"
+#include "entity2/entitysystem.h"
 
 namespace source2rust
 {
+
+namespace
+{
+CEntityInstance* Instance(const S2RSchemaObject* object, const char* className = "CEntityInstance")
+{
+    return static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, className));
+}
+
+bool ResolveWeaponData(const S2RSchemaObject* object, schema_access::detail::Value& value)
+{
+    using namespace schema_access::detail;
+    return ResolveValue(object, value) && ResolveVData(value) && IsClass(value.owner.info, "CCSWeaponBaseVData");
+}
+
+bool ReadWeaponData(const S2RSchemaObject* object, const char* field, int32_t* outValue)
+{
+    using namespace schema_access::detail;
+    Value value;
+    return outValue && ResolveWeaponData(object, value) && ResolveMember(value, "CCSWeaponBaseVData", field) &&
+           ReadResolved(value, S2RSchemaValueType::Enum32, reinterpret_cast<uint8_t*>(outValue), sizeof(*outValue));
+}
+}  // namespace
 
 static int CollisionRulesChangedIndex()
 {
@@ -118,6 +142,186 @@ bool IsEntityPlayerController(const S2RSchemaObject* object, uint8_t* outValue) 
 
     *outValue = vscript::IsPlayerController(entity);
     return true;
+}
+
+int32_t EntityIndexToHandle(int32_t entityIndex) noexcept
+{
+    auto* system = entities::System();
+    return system ? entities::Handle(system->GetEntityInstance(CEntityIndex(entityIndex))) : INVALID_EHANDLE_INDEX;
+}
+
+int32_t EntityHandleToIndex(int32_t entityHandle) noexcept
+{
+    return CEntityHandle(static_cast<uint32_t>(entityHandle)).GetEntryIndex();
+}
+
+bool IsValidEntity(int32_t entityHandle) noexcept
+{
+    auto* entity = entities::FromHandle(entityHandle);
+    return entity && !(entity->m_pEntity->m_flags & (EF_MARKED_FOR_DELETE | EF_DELETE_IN_PROGRESS | EF_IS_CONSTRUCTION_IN_PROGRESS));
+}
+
+int32_t GetEntityHandle(const S2RSchemaObject* object) noexcept
+{
+    return entities::Handle(Instance(object));
+}
+
+const char* GetEntityClassname(const S2RSchemaObject* object) noexcept
+{
+    auto* entity = Instance(object);
+    return entity ? entity->GetClassname() : nullptr;
+}
+
+const char* GetEntityName(const S2RSchemaObject* object) noexcept
+{
+    auto* entity = Instance(object);
+    return entity ? entity->m_pEntity->m_name.String() : nullptr;
+}
+
+int32_t FindEntityByClassname(int32_t startHandle, const char* classname) noexcept
+{
+    auto* system = entities::System();
+    if (!system || !classname || !*classname)
+        return INVALID_EHANDLE_INDEX;
+    auto* start = system->GetEntityInstance(CEntityHandle(static_cast<uint32_t>(startHandle)));
+    if (startHandle != INVALID_ENTITY_HANDLE && !start)
+        return INVALID_EHANDLE_INDEX;
+    return entities::Handle(entities::FindByClassname(system, start, classname));
+}
+
+int32_t FindEntityByName(int32_t startHandle, const char* name) noexcept
+{
+    auto* system = entities::System();
+    if (!system || !name || !*name)
+        return INVALID_EHANDLE_INDEX;
+    auto* start = system->GetEntityInstance(CEntityHandle(static_cast<uint32_t>(startHandle)));
+    if (startHandle != INVALID_ENTITY_HANDLE && !start)
+        return INVALID_EHANDLE_INDEX;
+    return entities::Handle(entities::FindByName(system, start, name));
+}
+
+int32_t GetFirstActiveEntity() noexcept
+{
+    auto* system = entities::System();
+    auto* identity = system ? system->m_EntityList.m_pFirstActiveEntity : nullptr;
+    return identity ? identity->GetRefEHandle().ToInt() : INVALID_EHANDLE_INDEX;
+}
+
+int32_t GetNextActiveEntity(int32_t entityHandle) noexcept
+{
+    auto* entity = entities::FromHandle(entityHandle);
+    auto* next = entity ? entity->m_pEntity->m_pNext : nullptr;
+    return next ? next->GetRefEHandle().ToInt() : INVALID_EHANDLE_INDEX;
+}
+
+int32_t CreateEntityByName(const char* classname) noexcept
+{
+    if (!classname || !*classname || !entities::System())
+        return INVALID_EHANDLE_INDEX;
+    return entities::Handle(entities::Create(classname));
+}
+
+bool DispatchEntitySpawn(const S2RSchemaObject* object) noexcept
+{
+    auto* entity = Instance(object);
+    if (!entity)
+        return false;
+    entities::DispatchSpawn(entity);
+    return true;
+}
+
+bool RemoveEntity(const S2RSchemaObject* object) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    return entity && entities::Remove(entity);
+}
+
+bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
+                       const S2RSchemaObject* callerObject, const char* value) noexcept
+{
+    auto* entity = Instance(object);
+    if (!entity || !inputName || !*inputName || !value)
+        return false;
+    auto* activator = activatorObject ? Instance(activatorObject) : nullptr;
+    auto* caller = callerObject ? Instance(callerObject) : nullptr;
+    if ((activatorObject && !activator) || (callerObject && !caller))
+        return false;
+    entities::AcceptInput(entity, inputName, activator, caller, value);
+    return true;
+}
+
+bool SetEntityMoveType(const S2RSchemaObject* object, int32_t moveType) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    return entity && moveType >= 0 && moveType < MOVETYPE_LAST && entities::SetMoveType(entity, moveType);
+}
+
+bool TeleportEntity(const S2RSchemaObject* object, const float* position, const float* angles, const float* velocity) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    if (!entity)
+        return false;
+    Vector pos, vel;
+    QAngle ang;
+    if (position)
+        pos.Init(position[0], position[1], position[2]);
+    if (angles)
+        ang.Init(angles[0], angles[1], angles[2]);
+    if (velocity)
+        vel.Init(velocity[0], velocity[1], velocity[2]);
+    entities::Teleport(entity, position ? &pos : nullptr, angles ? &ang : nullptr, velocity ? &vel : nullptr);
+    return true;
+}
+
+bool IsEntityWeapon(const S2RSchemaObject* object, uint8_t* outValue) noexcept
+{
+    using namespace schema_access::detail;
+    Value value;
+    Object entity;
+    if (!outValue || !ResolveValue(object, value) || !ValueAsObject(value, entity) || !IsClass(entity.info, "CEntityInstance"))
+        return false;
+    *outValue = IsClass(entity.info, "CBasePlayerWeapon");
+    return true;
+}
+
+bool EntityClassnameMatches(const S2RSchemaObject* object, const char* name, uint8_t* outValue) noexcept
+{
+    auto* entity = Instance(object);
+    if (!entity || !name || !outValue)
+        return false;
+    *outValue = entity->m_pEntity->ClassMatches(name);
+    return true;
+}
+
+void* GetEntityRawPointer(const S2RSchemaObject* object) noexcept
+{
+    return Instance(object);
+}
+
+void* GetWeaponVDataFromKey(const char* name) noexcept
+{
+    return name && *name && entities::System() ? entities::WeaponVDataFromKey(name) : nullptr;
+}
+
+void* GetWeaponVData(const S2RSchemaObject* object) noexcept
+{
+    schema_access::detail::Value value;
+    return ResolveWeaponData(object, value) ? value.address : nullptr;
+}
+
+bool GetWeaponType(const S2RSchemaObject* object, int32_t* outValue) noexcept
+{
+    return ReadWeaponData(object, "m_WeaponType", outValue);
+}
+
+bool GetWeaponCategory(const S2RSchemaObject* object, int32_t* outValue) noexcept
+{
+    return ReadWeaponData(object, "m_WeaponCategory", outValue);
+}
+
+bool GetWeaponGearSlot(const S2RSchemaObject* object, int32_t* outValue) noexcept
+{
+    return ReadWeaponData(object, "m_GearSlot", outValue);
 }
 
 }  // namespace source2rust
