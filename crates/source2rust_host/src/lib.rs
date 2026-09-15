@@ -39,6 +39,9 @@ pub mod keyvalues;
 #[allow(unsafe_code)]
 pub mod entity_keyvalues;
 
+#[allow(unsafe_code)]
+pub mod custom_hud;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

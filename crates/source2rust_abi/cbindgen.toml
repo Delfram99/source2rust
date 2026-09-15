@@ -61,6 +61,7 @@ include = [
     "S2RUserMessageApi",
     "S2REngineApi",
     "S2RKeyValuesApi",
+    "S2RCustomHudApi",
     "S2RColor",
     "S2REntityKeyValueType",
     "S2REngineTaskFn",

@@ -107,6 +107,7 @@ private:
     KHook::Return<void> Hook_ClientFullyConnect(IServerGameClients*, CPlayerSlot slot);
     KHook::Return<void> Hook_ClientSettingsChanged(IServerGameClients*, CPlayerSlot slot);
     KHook::Return<void> Hook_ClientVoice(IServerGameClients*, CPlayerSlot slot);
+    KHook::Return<void> Hook_ClientSvcUserMessage(IServerGameClients*, CPlayerSlot slot, int type, uint32 size, const void* buffer);
     KHook::Return<bool> Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid, const char* networkId,
                                            bool, CBufferString* rejectReason);
     KHook::Return<void> Hook_PreWorldUpdate(IServerGameDLL*, bool simulating);
@@ -136,6 +137,7 @@ private:
     KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientFullyConnect;
     KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientSettingsChanged;
     KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientVoice;
+    KHook::Virtual<IServerGameClients, void, CPlayerSlot, int, uint32, const void*> m_ClientSvcUserMessage;
     KHook::Virtual<IServerGameClients, bool, CPlayerSlot, const char*, uint64, const char*, bool, CBufferString*> m_ClientConnect;
     KHook::Virtual<IServerGameDLL, void, bool> m_PreWorldUpdate;
     KHook::Virtual<IServerGameDLL, void, float> m_UpdateWhenNotInGame;
@@ -177,6 +179,7 @@ private:
     S2RUserMessageApi m_UserMessageApi{};
     S2REngineApi m_EngineApi{};
     S2RKeyValuesApi m_KeyValuesApi{};
+    S2RCustomHudApi m_CustomHudApi{};
 };
 
 extern Source2RustPlugin gPlugin;

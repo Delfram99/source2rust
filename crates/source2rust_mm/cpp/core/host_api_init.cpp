@@ -14,6 +14,7 @@
 #include "../natives/engine.hpp"
 #include "../natives/keyvalues.hpp"
 #include "../natives/entity_keyvalues.hpp"
+#include "../natives/custom_hud.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -69,6 +70,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RUserMessageApi", &gPlugin.m_UserMessageApi},
         {"S2REngineApi", &gPlugin.m_EngineApi},
         {"S2RKeyValuesApi", &gPlugin.m_KeyValuesApi},
+        {"S2RCustomHudApi", &gPlugin.m_CustomHudApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -371,6 +373,12 @@ void Source2RustPlugin::InitializeHostApi()
     m_KeyValuesApi.entity_kv_set_value = &EntityKeyValuesSetValue;
     m_KeyValuesApi.entity_kv_get_string = &EntityKeyValuesGetString;
     m_KeyValuesApi.entity_kv_set_string = &EntityKeyValuesSetString;
+
+    m_CustomHudApi.create = &CreateCustomHud;
+    m_CustomHudApi.set_has_class = &CustomHudSetHasClass;
+    m_CustomHudApi.set_dialog_variable_string = &CustomHudSetDialogVariableString;
+    m_CustomHudApi.set_input_capture_enabled = &CustomHudSetInputCaptureEnabled;
+    m_CustomHudApi.is_input_capture_enabled = &CustomHudIsInputCaptureEnabled;
 }
 
 }  // namespace source2rust

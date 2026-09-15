@@ -103,6 +103,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
             (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
         }
+        b"S2RCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
+            std::ptr::from_ref(&*CUSTOM_HUD).cast()
+        }
         b"S2REngineApi" => {
             static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2REngineApi::default);
@@ -266,6 +271,13 @@ fn on_entity_spawned(_: i32, _: &str) {}
 #[listener(OnClientVoice)]
 fn on_client_voice(_: Option<CCSPlayerController>) {}
 
+#[listener(OnCustomHudClicked)]
+fn on_custom_hud_clicked(player: Option<CCSPlayerController>, layout: Option<CCSCustomHudLayout>, button_id: &str) {
+    assert!(player.is_none());
+    assert!(layout.is_none());
+    assert_eq!(button_id, "Close");
+}
+
 #[listener(OnHostNameChanged)]
 fn on_host_name_changed(_: &str) {}
 
@@ -340,6 +352,9 @@ fn listener_contracts_preserve_returns_and_mutable_data() {
     unsafe { process(0, &mut command, false, 0.0) };
     assert_eq!(command.forward_move, 100.0);
     assert_eq!(command.buttons[0], 2);
+
+    let clicked: unsafe extern "C" fn(i32, i32, *const c_char) = unsafe { std::mem::transmute(callback(LISTENER_ON_CUSTOM_HUD_CLICKED)) };
+    unsafe { clicked(-1, -1, c"Close".as_ptr()) };
 
     let transmit: unsafe extern "C" fn(i32, *mut S2RTransmitInfo) = unsafe { std::mem::transmute(callback(LISTENER_ON_CHECK_TRANSMIT)) };
     let mut context = TestTransmit {

@@ -28,6 +28,8 @@ use crate::S2REngineApi;
 
 use crate::{S2RColor, S2RKeyValuesApi};
 
+use crate::S2RCustomHudApi;
+
 pub struct AbiField {
     pub name: &'static str,
     pub offset: usize,
@@ -382,6 +384,13 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         entity_kv_set_value,
         entity_kv_get_string,
         entity_kv_set_string,
+    }),
+    abi_struct!(S2RCustomHudApi {
+        create,
+        set_has_class,
+        set_dialog_variable_string,
+        set_input_capture_enabled,
+        is_input_capture_enabled,
     }),
     abi_struct!(S2RColor { r, g, b, a }),
     abi_struct!(S2RDamageInfo {

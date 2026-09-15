@@ -106,6 +106,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             });
             std::ptr::from_ref(&*API).cast()
         }
+        b"S2RCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
+            std::ptr::from_ref(&*CUSTOM_HUD).cast()
+        }
         _ => std::ptr::null(),
     }
 }

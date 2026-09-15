@@ -30,6 +30,8 @@ use source2rust_abi::{IFACE_ENGINE, S2REngineApi};
 
 use source2rust_abi::{IFACE_KEYVALUES, S2RKeyValuesApi};
 
+use source2rust_abi::{IFACE_CUSTOM_HUD, S2RCustomHudApi};
+
 use crate::ApiError;
 
 #[derive(Clone, Copy)]
@@ -48,6 +50,7 @@ struct InterfaceTable {
     user_message: S2RUserMessageApi,
     engine: S2REngineApi,
     keyvalues: S2RKeyValuesApi,
+    custom_hud: S2RCustomHudApi,
 }
 
 thread_local! {
@@ -127,6 +130,11 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         return false;
     };
 
+    let pointer = unsafe { (host.get_interface)(IFACE_CUSTOM_HUD.as_ptr().cast(), API_VERSION as i32) };
+    let Some(custom_hud) = (unsafe { pointer.cast::<S2RCustomHudApi>().as_ref() }).copied() else {
+        return false;
+    };
+
     INTERFACES.with(|interfaces| {
         interfaces.set(Some(InterfaceTable {
             host: *host,
@@ -143,6 +151,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             user_message,
             engine,
             keyvalues,
+            custom_hud,
         }))
     });
     true
@@ -236,4 +245,8 @@ pub(crate) fn engine_api() -> Result<S2REngineApi, ApiError> {
 
 pub(crate) fn keyvalues_api() -> Result<S2RKeyValuesApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.keyvalues).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn custom_hud_api() -> Result<S2RCustomHudApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.custom_hud).ok_or(ApiError::NotInitialized))
 }

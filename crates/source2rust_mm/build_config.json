@@ -16,6 +16,7 @@
     "cpp/core/logger.cpp",
     "cpp/core/players.cpp",
     "cpp/core/sdk/protobuf.cpp",
+    "cpp/core/sdk/custom_hud.cpp",
     "cpp/core/sdk/schema.cpp",
     "cpp/core/sdk/schema_access.cpp",
     "cpp/core/sdk/schema_collections.cpp",
@@ -30,6 +31,7 @@
     "cpp/natives/commands.cpp",
     "cpp/natives/console.cpp",
     "cpp/natives/convars.cpp",
+    "cpp/natives/custom_hud.cpp",
     "cpp/natives/engine.cpp",
     "cpp/natives/entities.cpp",
     "cpp/natives/events.cpp",
@@ -57,10 +59,19 @@
     "networkbasetypes.proto",
     "valveextensions.proto",
     "usermessages.proto",
+    "cstrike15_usermessages.proto",
+    "cstrike15_gcmessages.proto",
+    "engine_gcmessages.proto",
+    "gcsdk_gcmessages.proto",
+    "steammessages.proto",
     "usercmd.proto",
     "cs/cs_usercmd.proto"
   ],
   "proto_optional_files": [],
+  "proto_include_paths": [
+    "external/hl2sdk-cs2/game/shared/cstrike15",
+    "external/hl2sdk-cs2/gcsdk"
+  ],
   "additional_include_paths": [
     "external"
   ],

@@ -188,6 +188,10 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
         "OnClientSettingsChanged" => ("LISTENER_ON_CLIENT_SETTINGS_CHANGED", vec![player()]),
         "OnClientFullyConnect" => ("LISTENER_ON_CLIENT_FULLY_CONNECT", vec![player()]),
         "OnClientVoice" => ("LISTENER_ON_CLIENT_VOICE", vec![player()]),
+        "OnCustomHudClicked" => (
+            "LISTENER_ON_CUSTOM_HUD_CLICKED",
+            vec![player(), entity("layout", "CCSCustomHudLayout"), string("button_id")],
+        ),
         "OnClientAuthenticated" => ("LISTENER_ON_CLIENT_AUTHENTICATED", vec![player(), scalar("steam_id", quote!(u64))]),
         "OnClientConnect" => (
             "LISTENER_ON_CLIENT_CONNECT",

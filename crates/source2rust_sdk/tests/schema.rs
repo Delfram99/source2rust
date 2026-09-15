@@ -411,6 +411,17 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
             (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
         }
+        b"S2RCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
+                std::sync::LazyLock::new(|| source2rust_abi::S2RCustomHudApi {
+                    create: Some(custom_hud_test::create),
+                    set_has_class: Some(custom_hud_test::set_class),
+                    set_dialog_variable_string: Some(custom_hud_test::set_variable),
+                    set_input_capture_enabled: Some(custom_hud_test::set_capture),
+                    is_input_capture_enabled: Some(custom_hud_test::get_capture),
+                });
+            std::ptr::from_ref(&*CUSTOM_HUD).cast()
+        }
         b"S2REngineApi" => {
             static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
                 std::sync::LazyLock::new(|| source2rust_abi::S2REngineApi {
@@ -427,6 +438,105 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
         _ => std::ptr::null(),
     }
 }
+mod custom_hud_test {
+    use super::*;
+
+    thread_local! {
+        static CAPTURE: Cell<[bool; 2]> = const { Cell::new([false; 2]) };
+        static TARGETS: RefCell<Vec<i32>> = const { RefCell::new(Vec::new()) };
+        static SUCCESS: Cell<bool> = const { Cell::new(true) };
+    }
+
+    pub(super) unsafe extern "C" fn create(layout: *const c_char, target: *const c_char) -> i32 {
+        assert_eq!(unsafe { CStr::from_ptr(layout) }, c"example");
+        assert_eq!(unsafe { CStr::from_ptr(target) }, c"");
+        WEAPON
+    }
+
+    unsafe fn target(object: *const S2RSchemaObject, player: *const S2RSchemaObject) -> usize {
+        assert_eq!(unsafe { (*object).entity_handle }, WEAPON);
+        let handle = unsafe { player.as_ref() }.map_or(-1, |player| player.entity_handle);
+        assert!(handle == -1 || handle == CONTROLLER);
+        TARGETS.with_borrow_mut(|targets| targets.push(handle));
+        usize::from(!player.is_null())
+    }
+
+    pub(super) unsafe extern "C" fn set_class(
+        object: *const S2RSchemaObject,
+        player: *const S2RSchemaObject,
+        panel: *const c_char,
+        class: *const c_char,
+        enabled: bool,
+    ) -> bool {
+        unsafe { target(object, player) };
+        assert_eq!(unsafe { CStr::from_ptr(panel) }, c"Root");
+        assert_eq!(unsafe { CStr::from_ptr(class) }, c"visible");
+        assert!(enabled);
+        SUCCESS.get()
+    }
+
+    pub(super) unsafe extern "C" fn set_variable(
+        object: *const S2RSchemaObject,
+        player: *const S2RSchemaObject,
+        panel: *const c_char,
+        variable: *const c_char,
+        value: *const c_char,
+    ) -> bool {
+        unsafe { target(object, player) };
+        assert_eq!(unsafe { CStr::from_ptr(panel) }, c"Root");
+        assert_eq!(unsafe { CStr::from_ptr(variable) }, c"title");
+        assert_eq!(unsafe { CStr::from_ptr(value) }, c"Welcome");
+        SUCCESS.get()
+    }
+
+    pub(super) unsafe extern "C" fn set_capture(object: *const S2RSchemaObject, player: *const S2RSchemaObject, enabled: bool) -> bool {
+        let index = unsafe { target(object, player) };
+        let mut states = CAPTURE.get();
+        states[index] = enabled;
+        CAPTURE.set(states);
+        SUCCESS.get()
+    }
+
+    pub(super) unsafe extern "C" fn get_capture(object: *const S2RSchemaObject, player: *const S2RSchemaObject, output: *mut u8) -> bool {
+        let index = unsafe { target(object, player) };
+        if SUCCESS.get() {
+            unsafe { output.write(u8::from(CAPTURE.get()[index])) };
+            true
+        } else {
+            false
+        }
+    }
+
+    #[test]
+    fn global_and_player_hud_state_and_read_failures_stay_distinct() {
+        let host = S2RHostApi {
+            version: 1,
+            get_interface: interface,
+            log,
+        };
+        assert!(unsafe { __host::init_host(&host) });
+        let hud = source2rust_sdk::custom_hud::create("example", None).unwrap();
+        let player = CCSPlayerController::from_slot(1).unwrap();
+        hud.set_has_class("Root", "visible", true);
+        hud.set_has_class_for_player(&player, "Root", "visible", true);
+        hud.set_dialog_variable_string("Root", "title", "Welcome");
+        hud.set_dialog_variable_string_for_player(&player, "Root", "title", "Welcome");
+        TARGETS.with_borrow(|targets| assert_eq!(targets, &[-1, CONTROLLER, -1, CONTROLLER]));
+
+        hud.set_input_capture_enabled(false);
+        hud.set_input_capture_enabled_for_player(&player, true);
+        assert!(!hud.is_input_capture_enabled());
+        assert!(hud.is_input_capture_enabled_for_player(&player));
+        SUCCESS.set(false);
+        assert_eq!(
+            __host::custom_hud::is_input_capture_enabled(hud.schema(), None),
+            Err(ApiError::CustomHudOperationFailed)
+        );
+        assert!(std::panic::catch_unwind(|| hud.is_input_capture_enabled()).is_err());
+        __host::clear_host();
+    }
+}
+
 unsafe extern "C" fn log(level: u32, message: *const c_char) {
     if level == LOG_ERROR {
         ERRORS.with_borrow_mut(|errors| errors.push(unsafe { CStr::from_ptr(message) }.to_string_lossy().into_owned()));

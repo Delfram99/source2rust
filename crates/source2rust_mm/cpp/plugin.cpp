@@ -16,6 +16,7 @@
 #include "core/gamedata.hpp"
 #include "core/sdk/vscript.hpp"
 #include "core/sdk/schema.hpp"
+#include "core/sdk/custom_hud.hpp"
 #include "entity2/entityinstance.h"
 #include "core/logger.hpp"
 #include "core/listeners.hpp"
@@ -56,6 +57,7 @@ Source2RustPlugin::Source2RustPlugin()
       m_ClientFullyConnect(&IServerGameClients::ClientFullyConnect, this, nullptr, &Source2RustPlugin::Hook_ClientFullyConnect),
       m_ClientSettingsChanged(&IServerGameClients::ClientSettingsChanged, this, nullptr, &Source2RustPlugin::Hook_ClientSettingsChanged),
       m_ClientVoice(&IServerGameClients::ClientVoice, this, nullptr, &Source2RustPlugin::Hook_ClientVoice),
+      m_ClientSvcUserMessage(&IServerGameClients::ClientSvcUserMessage, this, &Source2RustPlugin::Hook_ClientSvcUserMessage, nullptr),
       m_ClientConnect(&IServerGameClients::ClientConnect, this, &Source2RustPlugin::Hook_ClientConnect,
                       &Source2RustPlugin::Hook_ClientConnectPost),
       m_PreWorldUpdate(&IServerGameDLL::PreWorldUpdate, this, nullptr, &Source2RustPlugin::Hook_PreWorldUpdate),
@@ -84,6 +86,7 @@ void Source2RustPlugin::InstallHooks()
     m_ClientFullyConnect.Add(g_pSource2GameClients);
     m_ClientSettingsChanged.Add(g_pSource2GameClients);
     m_ClientVoice.Add(g_pSource2GameClients);
+    m_ClientSvcUserMessage.Add(g_pSource2GameClients);
     m_ClientConnect.Add(g_pSource2GameClients);
     m_PreWorldUpdate.Add(g_pSource2Server);
     m_UpdateWhenNotInGame.Add(g_pSource2Server);
@@ -105,6 +108,7 @@ void Source2RustPlugin::RemoveHooks()
     m_ClientFullyConnect.Remove(g_pSource2GameClients);
     m_ClientSettingsChanged.Remove(g_pSource2GameClients);
     m_ClientVoice.Remove(g_pSource2GameClients);
+    m_ClientSvcUserMessage.Remove(g_pSource2GameClients);
     m_ClientConnect.Remove(g_pSource2GameClients);
     m_PreWorldUpdate.Remove(g_pSource2Server);
     m_UpdateWhenNotInGame.Remove(g_pSource2Server);
@@ -204,7 +208,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     }
 
     if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !entities::Initialize(error, maxlen) ||
-        !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
+        !InitializeCustomHud(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
     {
         engine::Shutdown();
         RemoveServerHooks();

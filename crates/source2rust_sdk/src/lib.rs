@@ -31,6 +31,8 @@ pub mod keyvalues;
 
 pub mod entity_keyvalues;
 
+pub mod custom_hud;
+
 pub mod builders;
 
 pub use builders::Sound;
@@ -81,6 +83,8 @@ pub mod prelude {
 
     pub use crate::entity_keyvalues::EntityKeyValues;
     pub use crate::keyvalues::{KeyValues, KeyValuesRef};
+
+    pub use crate::custom_hud::{self, CCSCustomHudLayout};
 
     pub use crate::builders::{self, Sound};
 }

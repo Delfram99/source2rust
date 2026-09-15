@@ -21,6 +21,7 @@ pub const IFACE_TRANSMIT: &[u8] = b"S2RTransmitApi\0";
 pub const IFACE_USER_MESSAGE: &[u8] = b"S2RUserMessageApi\0";
 pub const IFACE_ENGINE: &[u8] = b"S2REngineApi\0";
 pub const IFACE_KEYVALUES: &[u8] = b"S2RKeyValuesApi\0";
+pub const IFACE_CUSTOM_HUD: &[u8] = b"S2RCustomHudApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -651,6 +652,35 @@ pub struct S2RKeyValuesApi {
         Option<unsafe extern "C" fn(handle: u64, key: *const c_char, kind: S2REntityKeyValueType, value: *const c_void) -> bool>,
     pub entity_kv_get_string: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: *const c_char) -> *const c_char>,
     pub entity_kv_set_string: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: *const c_char)>,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RCustomHudApi {
+    pub create: Option<unsafe extern "C" fn(layout: *const c_char, target_name: *const c_char) -> i32>,
+    /// A null `player` selects the global layout state.
+    pub set_has_class: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            player: *const S2RSchemaObject,
+            panel: *const c_char,
+            class_name: *const c_char,
+            enabled: bool,
+        ) -> bool,
+    >,
+    pub set_dialog_variable_string: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            player: *const S2RSchemaObject,
+            panel: *const c_char,
+            variable: *const c_char,
+            value: *const c_char,
+        ) -> bool,
+    >,
+    pub set_input_capture_enabled:
+        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, player: *const S2RSchemaObject, enabled: bool) -> bool>,
+    pub is_input_capture_enabled:
+        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, player: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
 }
 
 #[repr(C)]

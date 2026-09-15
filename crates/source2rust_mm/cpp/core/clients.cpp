@@ -6,6 +6,10 @@
 #include "entity2/entitysystem.h"
 #include "entity2/entityinstance.h"
 #include "interfaces/interfaces.h"
+#include "ehandle.h"
+#include "cstrike15_usermessages.pb.h"
+
+#include <limits>
 
 namespace source2rust
 {
@@ -94,6 +98,25 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientSettingsChanged(IServerGameCli
 KHook::Return<void> Source2RustPlugin::Hook_ClientVoice(IServerGameClients*, CPlayerSlot slot)
 {
     S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_VOICE, slot.Get());
+    return {KHook::Action::Ignore};
+}
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClients*, CPlayerSlot slot, int type, uint32 size,
+                                                               const void* buffer)
+{
+    if (type != CS_UM_CustomHudClicked || !s2r_listener_count(LISTENER_ON_CUSTOM_HUD_CLICKED))
+        return {KHook::Action::Ignore};
+
+    CCSUsrMsg_CustomHudClicked message;
+    if (!buffer || size > (std::numeric_limits<int>::max)() || !message.ParseFromArray(buffer, static_cast<int>(size)))
+        return {KHook::Action::Ignore};
+
+    const auto handle = CEntityHandle::FromPackedInt(message.custom_hud_layout());
+    if (handle.IsValid())
+        S2RDispatchListeners<void (*)(int32_t, int32_t, const char*)>(LISTENER_ON_CUSTOM_HUD_CLICKED, slot.Get(), handle.ToInt(),
+                                                                    message.button_id().c_str());
     return {KHook::Action::Ignore};
 }
 
