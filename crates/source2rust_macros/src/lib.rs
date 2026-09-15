@@ -5,6 +5,7 @@ use quote::quote;
 use syn::parse_macro_input;
 
 mod command_gen;
+mod entity_output_gen;
 mod event_gen;
 mod listener_gen;
 mod plugin_macro;
@@ -42,6 +43,23 @@ pub fn register_event(input: TokenStream) -> TokenStream {
 #[proc_macro_attribute]
 pub fn game_event_handler(attr: TokenStream, item: TokenStream) -> TokenStream {
     event_gen::attribute(attr.into(), parse_macro_input!(item as syn::ItemFn))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
+
+/// Hooks entity outputs automatically. Defaults to Pre; "*" matches any class or output name.
+#[proc_macro_attribute]
+pub fn entity_output_hook(attr: TokenStream, item: TokenStream) -> TokenStream {
+    entity_output_gen::attribute(attr.into(), parse_macro_input!(item as syn::ItemFn))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
+
+/// Registers an entity output handler: `register_entity_output!("*", "OnPressed"[, pre/post], handler)`.
+#[proc_macro]
+pub fn register_entity_output(input: TokenStream) -> TokenStream {
+    entity_output_gen::expand(parse_macro_input!(input as entity_output_gen::Registration))
+        .map(|registration| quote!(::source2rust_sdk::__host::expect_api(#registration, "register_entity_output")))
         .unwrap_or_else(syn::Error::into_compile_error)
         .into()
 }

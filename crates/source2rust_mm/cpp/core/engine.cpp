@@ -8,8 +8,10 @@
 #include "entity2/entitysystem.h"
 #include "entity2/entityinstance.h"
 #include "interfaces/interfaces.h"
+#include "tier1/utlsymbollarge.h"
 
 #include <array>
+#include <bit>
 #include <limits>
 #include <map>
 #include <string>
@@ -26,6 +28,11 @@ std::map<std::string, std::set<uintptr_t>, std::less<>> g_RegisteredResources;
 int32_t g_RulesProxy = INVALID_EHANDLE_INDEX;
 std::array<int32_t, 4> g_Teams{-1, -1, -1, -1};
 void (*g_TerminateRound)(void*, float, unsigned int, int64_t) = nullptr;
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+int (*g_DispatchParticle)(const char*, int, CEntityInstance*, char, CUtlSymbolLarge, bool, int, IRecipientFilter*, uint8_t*) = nullptr;
+
 StartSoundEventInfo (*g_EmitSoundFilter)(IRecipientFilter&, CEntityIndex, const EmitSound_t&) = nullptr;
 
 int32_t FindEntity(int32_t& cached, const char* classname, int team = -1)
@@ -66,7 +73,26 @@ bool Initialize(char* error, std::size_t maxlen)
         return false;
     g_EmitSoundFilter =
         reinterpret_cast<decltype(g_EmitSoundFilter)>(g_GameData.ResolveSignature("CBaseEntity_EmitSoundFilter", error, maxlen));
-    return g_EmitSoundFilter != nullptr;
+    if (!g_EmitSoundFilter)
+        return false;
+    g_DispatchParticle =
+        reinterpret_cast<decltype(g_DispatchParticle)>(g_GameData.ResolveSignature("DispatchParticleEffect", error, maxlen));
+    return g_DispatchParticle != nullptr;
+}
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+void DispatchParticle(CEntityInstance* entity, const char* name, int attachment, int8_t attachmentPoint, const char* attachmentName,
+                      uint64_t recipients)
+{
+    CRecipientFilter filter;
+    while (recipients)
+    {
+        filter.AddRecipient(CPlayerSlot(std::countr_zero(recipients)));
+        recipients &= recipients - 1;
+    }
+    g_DispatchParticle(name, attachment, entity, static_cast<char>(attachmentPoint), CUtlSymbolLarge(attachmentName), false, 0, &filter,
+                       nullptr);
 }
 
 void* GetTerminateRoundAddress()
@@ -79,6 +105,7 @@ void Shutdown()
     OnMapEnd();
     g_RegisteredResources.clear();
     g_TerminateRound = nullptr;
+    g_DispatchParticle = nullptr;
     g_EmitSoundFilter = nullptr;
 }
 

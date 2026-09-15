@@ -57,6 +57,8 @@ include = [
     "S2RTimerApi",
     "S2RConVarApi",
     "S2REntityApi",
+    "S2REntityOutput",
+    "S2REntityOutputCallback",
     "S2RTransmitApi",
     "S2RUserMessageApi",
     "S2REngineApi",

@@ -9,6 +9,7 @@
 #include "../natives/console.hpp"
 #include "../natives/convars.hpp"
 #include "../natives/entities.hpp"
+#include "../natives/entity_outputs.hpp"
 #include "../natives/transmit.hpp"
 #include "../natives/user_messages.hpp"
 #include "../natives/engine.hpp"
@@ -102,6 +103,9 @@ void Source2RustPlugin::InitializeHostApi()
     m_PlayerApi.commit_suicide = &CommitPlayerSuicide;
     m_PlayerApi.teleport = &TeleportPlayer;
     m_PlayerApi.set_pawn = &SetPlayerPawn;
+    m_PlayerApi.find_picker_entity = &FindPlayerPickerEntity;
+    m_PlayerApi.snap_view_angles = &SnapPlayerViewAngles;
+    m_PlayerApi.equip_weapon = &EquipPlayerWeapon;
     m_PlayerApi.drop_weapon = &DropPlayerWeapon;
     m_PlayerApi.remove_weapon_item = &RemovePlayerWeaponItem;
     m_PlayerApi.can_use_weapon = &CanPlayerUseWeapon;
@@ -257,6 +261,14 @@ void Source2RustPlugin::InitializeHostApi()
     m_EntityApi.create_entity_by_name = &CreateEntityByName;
     m_EntityApi.dispatch_spawn = &DispatchEntitySpawn;
     m_EntityApi.remove_entity = &RemoveEntity;
+    m_EntityApi.queue_entity_input = &QueueEntityInput;
+    m_EntityApi.set_entity_owner = &SetEntityOwner;
+    m_EntityApi.set_ground_entity = &SetGroundEntity;
+    m_EntityApi.passes_trigger_filters = &EntityPassesTriggerFilters;
+    m_EntityApi.use_entity = &UseEntity;
+    m_EntityApi.start_touch_entity = &StartTouchEntity;
+    m_EntityApi.touch_entity = &TouchEntity;
+    m_EntityApi.end_touch_entity = &EndTouchEntity;
     m_EntityApi.accept_entity_input = &AcceptEntityInput;
     m_EntityApi.set_entity_move_type = &SetEntityMoveType;
     m_EntityApi.teleport_entity = &TeleportEntity;
@@ -268,6 +280,14 @@ void Source2RustPlugin::InitializeHostApi()
     m_EntityApi.get_weapon_type = &GetWeaponType;
     m_EntityApi.get_weapon_category = &GetWeaponCategory;
     m_EntityApi.get_weapon_gear_slot = &GetWeaponGearSlot;
+    m_EntityApi.hook_entity_output = &HookEntityOutput;
+    m_EntityApi.unhook_entity_output = &UnhookEntityOutput;
+    m_EntityApi.clear_plugin_entity_outputs = &ClearPluginEntityOutputs;
+    m_EntityApi.variant_get_type = &VariantGetType;
+    m_EntityApi.variant_read = &VariantRead;
+    m_EntityApi.variant_write = &VariantWrite;
+    m_EntityApi.variant_get_string = &VariantGetString;
+    m_EntityApi.variant_set_string = &VariantSetString;
 
     m_TransmitApi.transmit_set_entity = &TransmitSetEntity;
     m_TransmitApi.transmit_clear_entity = &TransmitClearEntity;
@@ -328,6 +348,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_EngineApi.terminate_round = &TerminateRound;
     m_EngineApi.emit_sound = &EmitSound;
     m_EngineApi.stop_sound = &StopSound;
+    m_EngineApi.dispatch_particle = &DispatchParticle;
     m_EngineApi.emit_sound_to_client = &EmitSoundToClient;
     m_EngineApi.get_public_address = &GetPublicAddress;
     m_EngineApi.get_local_address = &GetLocalAddress;

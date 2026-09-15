@@ -19,6 +19,15 @@ CEntityInstance* Create(const char* classname);
 void DispatchSpawn(CEntityInstance* entity, CEntityKeyValues* keyValues = nullptr);
 bool Remove(CEntityInstance* entity);
 void AcceptInput(CEntityInstance* entity, const char* input, CEntityInstance* activator, CEntityInstance* caller, const char* value);
+void QueueInput(CGameEntitySystem* system, CEntityInstance* entity, const char* input, CEntityInstance* activator, CEntityInstance* caller,
+                const char* value, float delay);
+void SetOwner(CEntityInstance* entity, CEntityInstance* owner);
+void SetGroundEntity(CEntityInstance* entity, CEntityInstance* ground);
+bool PassesTriggerFilters(CEntityInstance* trigger, CEntityInstance* other);
+void Use(CEntityInstance* entity, CEntityInstance* activator, CEntityInstance* caller, const char* value, int outputId);
+void StartTouch(CEntityInstance* entity, CEntityInstance* other);
+void Touch(CEntityInstance* entity, CEntityInstance* other);
+void EndTouch(CEntityInstance* entity, CEntityInstance* other);
 bool SetMoveType(CEntityInstance* entity, int moveType);
 void Teleport(CEntityInstance* entity, const Vector* position, const QAngle* angles, const Vector* velocity);
 void* WeaponVDataFromKey(const char* name);

@@ -166,6 +166,83 @@ pub fn accept_entity_input(
     })
 }
 
+pub fn queue_entity_input(
+    object: &SchemaObject,
+    input_name: &str,
+    activator: Option<&SchemaObject>,
+    caller: Option<&SchemaObject>,
+    value: &str,
+    delay: f32,
+) -> Result<(), ApiError> {
+    let function = host::entity_api()?.queue_entity_input.ok_or(ApiError::FunctionNotAvailable)?;
+    host::with_c_str(input_name, |input| {
+        host::with_c_str(value, |value| {
+            object.with_object(|object| {
+                with_optional_object(activator, |activator| {
+                    with_optional_object(caller, |caller| {
+                        check_operation(unsafe { function(object, input.as_ptr(), activator, caller, value.as_ptr(), delay) })
+                    })
+                })
+            })
+        })
+    })
+}
+
+pub fn use_entity(
+    object: &SchemaObject,
+    activator: Option<&SchemaObject>,
+    caller: Option<&SchemaObject>,
+    value: &str,
+    output_id: i32,
+) -> Result<(), ApiError> {
+    let function = host::entity_api()?.use_entity.ok_or(ApiError::FunctionNotAvailable)?;
+    host::with_c_str(value, |value| {
+        object.with_object(|object| {
+            with_optional_object(activator, |activator| {
+                with_optional_object(caller, |caller| {
+                    check_operation(unsafe { function(object, activator, caller, value.as_ptr(), output_id) })
+                })
+            })
+        })
+    })
+}
+
+pub fn start_touch_entity(object: &SchemaObject, other: &SchemaObject) -> Result<(), ApiError> {
+    let function = host::entity_api()?.start_touch_entity.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| other.with_object(|other| check_operation(unsafe { function(object, other) })))
+}
+
+pub fn touch_entity(object: &SchemaObject, other: &SchemaObject) -> Result<(), ApiError> {
+    let function = host::entity_api()?.touch_entity.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| other.with_object(|other| check_operation(unsafe { function(object, other) })))
+}
+
+pub fn end_touch_entity(object: &SchemaObject, other: &SchemaObject) -> Result<(), ApiError> {
+    let function = host::entity_api()?.end_touch_entity.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| other.with_object(|other| check_operation(unsafe { function(object, other) })))
+}
+
+pub fn passes_trigger_filters(object: &SchemaObject, other: &SchemaObject) -> Result<bool, ApiError> {
+    let function = host::entity_api()?.passes_trigger_filters.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| {
+        other.with_object(|other| {
+            let mut value = 0;
+            check_operation(unsafe { function(object, other, &mut value) })?;
+            Ok(value != 0)
+        })
+    })
+}
+
+pub fn set_entity_owner(object: &SchemaObject, owner: Option<&SchemaObject>) -> Result<(), ApiError> {
+    let function = host::entity_api()?.set_entity_owner.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| with_optional_object(owner, |owner| check_operation(unsafe { function(object, owner) })))
+}
+
+pub fn set_ground_entity(object: &SchemaObject, ground: Option<&SchemaObject>) -> Result<(), ApiError> {
+    let function = host::entity_api()?.set_ground_entity.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| with_optional_object(ground, |ground| check_operation(unsafe { function(object, ground) })))
+}
+
 pub fn set_entity_move_type(object: &SchemaObject, move_type: i32) -> Result<(), ApiError> {
     let function = host::entity_api()?.set_entity_move_type.ok_or(ApiError::FunctionNotAvailable)?;
     object.with_object(|object| check_operation(unsafe { function(object, move_type) }))

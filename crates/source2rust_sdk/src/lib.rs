@@ -23,6 +23,8 @@ pub mod convars;
 
 pub mod entities;
 
+pub mod entity_outputs;
+
 pub mod user_messages;
 
 pub mod engine;
@@ -35,9 +37,10 @@ pub mod custom_hud;
 
 pub mod builders;
 
-pub use builders::Sound;
+pub use builders::{Particle, Sound};
 pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
+pub use source2rust_macros::{entity_output_hook, register_entity_output};
 pub use source2rust_macros::{error, game_event_handler, info, listener, plugin, register_event, register_listener, warn};
 pub use source2rust_macros::{register_user_message, user_message_handler};
 
@@ -75,6 +78,8 @@ pub mod prelude {
     pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, QueryCvarStatus};
 
     pub use crate::entities;
+    pub use crate::entity_outputs::{CEntityIOOutput, CVariant, EntityOutputHook};
+    pub use crate::{entity_output_hook, register_entity_output};
 
     pub use crate::user_messages::{self, EBaseUserMessages, ECstrike15UserMessages, OwnedUserMessage, UserMessage, UserMessageHook};
     pub use crate::{register_user_message, user_message_handler};
@@ -86,7 +91,7 @@ pub mod prelude {
 
     pub use crate::custom_hud::{self, CCSCustomHudLayout};
 
-    pub use crate::builders::{self, Sound};
+    pub use crate::builders::{self, Particle, Sound};
 }
 
 pub use source2rust_macros::{

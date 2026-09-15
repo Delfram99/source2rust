@@ -24,14 +24,14 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 ### CounterStrikeSharp
 
 - Source: <https://github.com/roflmuffin/CounterStrikeSharp>
-- Components: native event and command handling, client text messages, entity damage hooks, server command submission, player item removal
+- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal
 - License: GPL-3.0 with the original SourceMod linking exception for event and command handling
 - Client text messages and server command submission: GPL-3.0-or-later; adapted from `src/scripting/natives/natives_engine.cpp`
 - Player item removal: GPL-3.0-only; adapted from `managed/CounterStrikeSharp.API/Core/Model/CBasePlayerPawn.cs`
-- Entity damage hooks: GPL-3.0-or-later; adapted from `src/core/managers/entity_manager.cpp`
+- Entity damage and output hooks: GPL-3.0-or-later; adapted from `src/core/managers/entity_manager.cpp`
 
 <details>
-<summary>Original notice for client text messages, server command submission and entity damage hooks</summary>
+<summary>Original notice for client text messages, server command submission and entity damage/output hooks</summary>
 
 ```text
 /*
@@ -58,7 +58,7 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Source: <https://github.com/Source2ZE/CS2Fixes>
 - License: GPL-3.0-only (see `LICENSE`)
 - Copyright: 2023-2026, Source2ZE
-- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround, listener SDK types, sound emission and recipient filters, round termination, player team switching and respawn, entity search and lifecycle operations, custom HUD layouts and click handling
+- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, HTML HUD messages and workaround, listener SDK types, sound emission and recipient filters, round termination, player team switching and respawn, entity search, lifecycle and interaction operations, particle effects, custom HUD layouts and click handling
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
 ### ClientCvarValue

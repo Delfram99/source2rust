@@ -135,6 +135,21 @@ pub fn emit_sound(entity: &CBaseEntity, sound: &str, pitch: i32, volume: f32, de
 }
 
 #[track_caller]
+pub fn dispatch_particle(entity: &CBaseEntity, particle: &crate::builders::Particle<'_>) {
+    expect_api(
+        host::dispatch_particle(
+            entity.schema(),
+            particle.name,
+            particle.attachment.0 as i32,
+            particle.attachment_point,
+            particle.attachment_name,
+            particle.recipients,
+        ),
+        "engine::dispatch_particle",
+    );
+}
+
+#[track_caller]
 pub fn stop_sound(entity: &CBaseEntity, sound: &str) {
     expect_api(host::stop_sound(entity.schema(), sound), "engine::stop_sound");
 }

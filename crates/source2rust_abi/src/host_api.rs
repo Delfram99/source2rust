@@ -44,6 +44,9 @@ pub struct S2RPlayerApi {
         unsafe extern "C" fn(object: *const S2RSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool,
     >,
     pub set_pawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, pawn: *const S2RSchemaObject) -> bool>,
+    pub find_picker_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> i32>,
+    pub snap_view_angles: Option<unsafe extern "C" fn(pawn: *const S2RSchemaObject, angles: *const f32) -> bool>,
+    pub equip_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
     pub drop_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
     pub remove_weapon_item: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
     pub can_use_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
@@ -446,6 +449,32 @@ pub struct S2REntityApi {
     pub create_entity_by_name: Option<unsafe extern "C" fn(classname: *const c_char) -> i32>,
     pub dispatch_spawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, key_values: u64) -> bool>,
     pub remove_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+    pub queue_entity_input: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            input_name: *const c_char,
+            activator: *const S2RSchemaObject,
+            caller: *const S2RSchemaObject,
+            value: *const c_char,
+            delay: f32,
+        ) -> bool,
+    >,
+    pub set_entity_owner: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, owner: *const S2RSchemaObject) -> bool>,
+    pub set_ground_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, ground: *const S2RSchemaObject) -> bool>,
+    pub passes_trigger_filters:
+        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
+    pub use_entity: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            activator: *const S2RSchemaObject,
+            caller: *const S2RSchemaObject,
+            value: *const c_char,
+            output_id: i32,
+        ) -> bool,
+    >,
+    pub start_touch_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool>,
+    pub touch_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool>,
+    pub end_touch_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool>,
     pub accept_entity_input: Option<
         unsafe extern "C" fn(
             object: *const S2RSchemaObject,
@@ -468,7 +497,32 @@ pub struct S2REntityApi {
     pub get_weapon_type: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
     pub get_weapon_category: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
     pub get_weapon_gear_slot: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
+    pub hook_entity_output:
+        Option<unsafe extern "C" fn(classname: *const c_char, output: *const c_char, mode: i32, callback: S2REntityOutputCallback) -> bool>,
+    pub unhook_entity_output:
+        Option<unsafe extern "C" fn(classname: *const c_char, output: *const c_char, mode: i32, callback: S2REntityOutputCallback) -> bool>,
+    pub clear_plugin_entity_outputs: Option<unsafe extern "C" fn(plugin_id: usize)>,
+    pub variant_get_type: Option<unsafe extern "C" fn(value: *const c_void) -> i32>,
+    pub variant_read: Option<unsafe extern "C" fn(value: *const c_void, kind: S2RSchemaValueType, output: *mut u8, size: u32) -> bool>,
+    pub variant_write: Option<unsafe extern "C" fn(value: *mut c_void, kind: S2RSchemaValueType, input: *const u8, size: u32) -> bool>,
+    /// Copies bytes without a terminator. A short buffer returns false and sets the required length.
+    pub variant_get_string:
+        Option<unsafe extern "C" fn(value: *const c_void, output: *mut u8, capacity: usize, length: *mut usize) -> bool>,
+    pub variant_set_string: Option<unsafe extern "C" fn(value: *mut c_void, text: *const c_char) -> bool>,
 }
+
+#[repr(C)]
+pub struct S2REntityOutput {
+    pub output: *mut c_void,
+    pub class_name: *const c_char,
+    pub name: *const c_char,
+    pub activator: i32,
+    pub caller: i32,
+    pub value: *mut c_void,
+    pub delay: f32,
+}
+
+pub type S2REntityOutputCallback = unsafe extern "C" fn(output: *const S2REntityOutput) -> i32;
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -585,6 +639,16 @@ pub struct S2REngineApi {
         unsafe extern "C" fn(object: *const S2RSchemaObject, sound_name: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool,
     >,
     pub stop_sound: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, sound_name: *const c_char) -> bool>,
+    pub dispatch_particle: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            name: *const c_char,
+            attachment: i32,
+            attachment_point: i8,
+            attachment_name: *const c_char,
+            recipients: u64,
+        ) -> bool,
+    >,
     pub emit_sound_to_client: Option<
         unsafe extern "C" fn(
             slot: i32,

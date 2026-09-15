@@ -1,10 +1,12 @@
 #include "listeners.hpp"
 #include "engine.hpp"
+#include "entity_outputs.hpp"
 
 #include "dispatch.hpp"
 #include "gamedata.hpp"
 #include "sdk/check_transmit_info.hpp"
 #include "sdk/damage_info.hpp"
+#include "sdk/entity_io.hpp"
 #include "sdk/resource_manifest.hpp"
 #include "sdk/schema.hpp"
 #include "sdk/schema_access.hpp"
@@ -32,37 +34,29 @@ int32_t Handle(CEntityInstance* entity)
     return entity ? entity->GetRefEHandle().ToInt() : INVALID_EHANDLE_INDEX;
 }
 
-// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
-// GPL-3.0-only; see LICENSE.
-struct EntityIOOutputDesc
-{
-    const char* name;
-    uint32_t flags;
-    uint32_t offset;
-};
-
-struct EntityIOOutput
-{
-    void* vtable;
-    void* connections;
-    EntityIOOutputDesc* description;
-};
-
 int32_t DispatchOutput(int32_t listener, void* output, CEntityInstance* activator, CEntityInstance* caller, const void* value, float delay)
 {
-    if (!s2r_listener_count(listener))
+    const bool generic = s2r_listener_count(listener) != 0;
+    if (!generic && g_EntityOutputs.Empty())
         return HOOK_CONTINUE;
 
-    const char* name = static_cast<EntityIOOutput*>(output)->description->name;
+    const char* name = static_cast<CEntityIOOutput*>(output)->m_pDesc->m_pName;
+    const bool pre = listener == LISTENER_ON_ENTITY_OUTPUT_PRE;
+    const S2REntityOutput context{
+        output, caller ? caller->GetClassname() : "", name, Handle(activator), Handle(caller), const_cast<void*>(value), delay};
+    const auto result = g_EntityOutputs.Dispatch(context, pre ? EVENT_HOOK_PRE : EVENT_HOOK_POST);
+    if (!generic || result >= HOOK_STOP)
+        return result;
+
     CBufferStringN<256> text;
     if (value)
         const_cast<CVariant*>(static_cast<const CVariant*>(value))->AssignTo(text);
 
-    if (listener == LISTENER_ON_ENTITY_OUTPUT_PRE)
-        return S2RDispatchHook<int32_t (*)(int32_t, int32_t, const char*, const char*, float)>(listener, Handle(caller), Handle(activator),
-                                                                                               name, text.Get(), delay);
+    if (pre)
+        return (std::max) (result, S2RDispatchHook<int32_t (*)(int32_t, int32_t, const char*, const char*, float)>(
+                                       listener, context.caller, context.activator, name, text.Get(), delay));
 
-    S2RDispatchListeners<void (*)(int32_t, int32_t, const char*, const char*, float)>(listener, Handle(caller), Handle(activator), name,
+    S2RDispatchListeners<void (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name,
                                                                                       text.Get(), delay);
     return HOOK_CONTINUE;
 }
@@ -180,6 +174,7 @@ void ListenerHooks::Shutdown()
     m_ProcessUsercmds.reset();
     m_TerminateRound.reset();
     m_FireOutput.reset();
+    g_EntityOutputs.Clear();
     m_CanAcquire.reset();
     m_TakeDamage.reset();
     m_PostThink.reset();

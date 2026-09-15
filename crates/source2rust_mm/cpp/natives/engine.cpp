@@ -149,6 +149,16 @@ bool EmitSound(const S2RSchemaObject* object, const char* soundName, int32_t pit
     return true;
 }
 
+bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint,
+                      const char* attachmentName, uint64_t recipients)
+{
+    auto* entity = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CBaseEntity"));
+    if (!entity || !name || !*name || !attachmentName)
+        return false;
+    engine::DispatchParticle(entity, name, attachment, attachmentPoint, attachmentName, recipients);
+    return true;
+}
+
 bool StopSound(const S2RSchemaObject* object, const char* soundName)
 {
     if (!soundName || !*soundName)

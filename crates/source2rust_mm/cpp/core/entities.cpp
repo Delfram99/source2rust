@@ -22,6 +22,8 @@
 
 #include "gamedata.hpp"
 #include "sdk/schema.hpp"
+#include "sdk/entity_io.hpp"
+#include "utils/utils.hpp"
 #include "utils/virtual.hpp"
 #include "entity2/entityclass.h"
 #include "entity2/entitysystem.h"
@@ -38,6 +40,9 @@ CEntityInstance* (*g_FindByName)(CGameEntitySystem*, CEntityInstance*, const cha
 CEntityInstance* (*g_Create)(const char*, int) = nullptr;
 void (*g_DispatchSpawn)(CEntityInstance*, CEntityKeyValues*) = nullptr;
 void (*g_AcceptInput)(CEntityInstance*, const char*, CEntityInstance*, CEntityInstance*, variant_t*) = nullptr;
+void (*g_AddIOEvent)(CGameEntitySystem*, CEntityInstance*, const char*, CEntityInstance*, CEntityInstance*, variant_t*, float, void*,
+                     void*) = nullptr;
+void (*g_SetGroundEntity)(CEntityInstance*, CEntityInstance*, CEntityInstance*) = nullptr;
 void (*g_SetMoveType)(CEntityInstance*, uint8_t, uint8_t) = nullptr;
 void* (*g_WeaponVDataFromKey)(int, const char*) = nullptr;
 }  // namespace
@@ -61,6 +66,12 @@ bool Initialize(char* error, std::size_t maxlen)
     g_AcceptInput = reinterpret_cast<decltype(g_AcceptInput)>(g_GameData.ResolveSignature("CEntityInstance_AcceptInput", error, maxlen));
     if (!g_AcceptInput)
         return false;
+    g_AddIOEvent = reinterpret_cast<decltype(g_AddIOEvent)>(g_GameData.ResolveSignature("CEntitySystem_AddEntityIOEvent", error, maxlen));
+    if (!g_AddIOEvent)
+        return false;
+    g_SetGroundEntity = reinterpret_cast<decltype(g_SetGroundEntity)>(g_GameData.ResolveSignature("SetGroundEntity", error, maxlen));
+    if (!g_SetGroundEntity)
+        return false;
     g_SetMoveType = reinterpret_cast<decltype(g_SetMoveType)>(g_GameData.ResolveSignature("CBaseEntity_SetMoveType", error, maxlen));
     if (!g_SetMoveType)
         return false;
@@ -68,6 +79,13 @@ bool Initialize(char* error, std::size_t maxlen)
         reinterpret_cast<decltype(g_WeaponVDataFromKey)>(g_GameData.ResolveSignature("GetCSWeaponDataFromKey", error, maxlen));
     if (!g_WeaponVDataFromKey)
         return false;
+    for (const char* name : {"CBaseEntity::SetOwner", "CBaseEntity::Use", "CBaseEntity::StartTouch", "CBaseEntity::Touch",
+                             "CBaseEntity::EndTouch", "PassesTriggerFilters"})
+        if (g_GameData.GetOffset(name) < 0)
+        {
+            utils::SetError(error, maxlen, "Source2Rust gamedata is missing an entity operation offset");
+            return false;
+        }
     return true;
 }
 
@@ -120,6 +138,55 @@ void AcceptInput(CEntityInstance* entity, const char* input, CEntityInstance* ac
 {
     variant_t parameter(value, false);
     g_AcceptInput(entity, input, activator, caller, &parameter);
+}
+
+void QueueInput(CGameEntitySystem* system, CEntityInstance* entity, const char* input, CEntityInstance* activator, CEntityInstance* caller,
+                const char* value, float delay)
+{
+    variant_t parameter(value);
+    g_AddIOEvent(system, entity, input, activator, caller, &parameter, delay, nullptr, nullptr);
+}
+
+void SetOwner(CEntityInstance* entity, CEntityInstance* owner)
+{
+    static const int offset = g_GameData.GetOffset("CBaseEntity::SetOwner");
+    CALL_VIRTUAL(void, offset, entity, owner);
+}
+
+void SetGroundEntity(CEntityInstance* entity, CEntityInstance* ground)
+{
+    g_SetGroundEntity(entity, ground, nullptr);
+}
+
+bool PassesTriggerFilters(CEntityInstance* trigger, CEntityInstance* other)
+{
+    static const int offset = g_GameData.GetOffset("PassesTriggerFilters");
+    return CALL_VIRTUAL(bool, offset, trigger, other);
+}
+
+void Use(CEntityInstance* entity, CEntityInstance* activator, CEntityInstance* caller, const char* value, int outputId)
+{
+    InputData_t input{activator, caller, variant_t(value, false), outputId};
+    static const int offset = g_GameData.GetOffset("CBaseEntity::Use");
+    CALL_VIRTUAL(void, offset, entity, &input);
+}
+
+void StartTouch(CEntityInstance* entity, CEntityInstance* other)
+{
+    static const int offset = g_GameData.GetOffset("CBaseEntity::StartTouch");
+    CALL_VIRTUAL(void, offset, entity, other);
+}
+
+void Touch(CEntityInstance* entity, CEntityInstance* other)
+{
+    static const int offset = g_GameData.GetOffset("CBaseEntity::Touch");
+    CALL_VIRTUAL(void, offset, entity, other);
+}
+
+void EndTouch(CEntityInstance* entity, CEntityInstance* other)
+{
+    static const int offset = g_GameData.GetOffset("CBaseEntity::EndTouch");
+    CALL_VIRTUAL(void, offset, entity, other);
 }
 
 bool SetMoveType(CEntityInstance* entity, int moveType)

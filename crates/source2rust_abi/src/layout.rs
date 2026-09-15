@@ -18,7 +18,7 @@ use crate::S2RTimerApi;
 
 use crate::S2RConVarApi;
 
-use crate::S2REntityApi;
+use crate::{S2REntityApi, S2REntityOutput};
 
 use crate::S2RTransmitApi;
 
@@ -96,6 +96,9 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         commit_suicide,
         teleport,
         set_pawn,
+        find_picker_entity,
+        snap_view_angles,
+        equip_weapon,
         drop_weapon,
         remove_weapon_item,
         can_use_weapon,
@@ -265,6 +268,14 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         create_entity_by_name,
         dispatch_spawn,
         remove_entity,
+        queue_entity_input,
+        set_entity_owner,
+        set_ground_entity,
+        passes_trigger_filters,
+        use_entity,
+        start_touch_entity,
+        touch_entity,
+        end_touch_entity,
         accept_entity_input,
         set_entity_move_type,
         teleport_entity,
@@ -276,6 +287,23 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         get_weapon_type,
         get_weapon_category,
         get_weapon_gear_slot,
+        hook_entity_output,
+        unhook_entity_output,
+        clear_plugin_entity_outputs,
+        variant_get_type,
+        variant_read,
+        variant_write,
+        variant_get_string,
+        variant_set_string,
+    }),
+    abi_struct!(S2REntityOutput {
+        output,
+        class_name,
+        name,
+        activator,
+        caller,
+        value,
+        delay
     }),
     abi_struct!(S2RTransmitApi {
         transmit_set_entity,
@@ -339,6 +367,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         terminate_round,
         emit_sound,
         stop_sound,
+        dispatch_particle,
         emit_sound_to_client,
         get_public_address,
         get_local_address,

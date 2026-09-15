@@ -145,6 +145,38 @@ pub fn set_pawn(object: &SchemaObject, pawn: Option<&SchemaObject>) -> Result<()
     })
 }
 
+pub fn find_picker_entity(object: &SchemaObject) -> Result<Option<i32>, ApiError> {
+    let function = host::player_api()?.find_picker_entity.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| {
+        let handle = unsafe { function(object) };
+        Ok((handle != INVALID_ENTITY_HANDLE).then_some(handle))
+    })
+}
+
+pub fn snap_view_angles(pawn: &SchemaObject, angles: &[f32; 3]) -> Result<(), ApiError> {
+    let function = host::player_api()?.snap_view_angles.ok_or(ApiError::FunctionNotAvailable)?;
+    pawn.with_object(|pawn| {
+        if unsafe { function(pawn, angles.as_ptr()) } {
+            Ok(())
+        } else {
+            Err(ApiError::EntityOperationFailed)
+        }
+    })
+}
+
+pub fn equip_weapon(object: &SchemaObject, weapon: &SchemaObject) -> Result<(), ApiError> {
+    let function = host::player_api()?.equip_weapon.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| {
+        weapon.with_object(|weapon| {
+            if unsafe { function(object, weapon) } {
+                Ok(())
+            } else {
+                Err(ApiError::EntityOperationFailed)
+            }
+        })
+    })
+}
+
 pub fn drop_weapon(object: &SchemaObject, weapon: &SchemaObject) -> Result<(), ApiError> {
     let function = host::player_api()?.drop_weapon.ok_or(ApiError::FunctionNotAvailable)?;
     object.with_object(|object| {

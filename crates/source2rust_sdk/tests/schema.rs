@@ -396,6 +396,12 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 set_collision_group: Some(set_collision_group),
                 collision_rules_changed: Some(collision_rules_changed),
                 accept_entity_input: Some(accept_entity_input),
+                queue_entity_input: Some(interaction_tests::queue_input),
+                set_entity_owner: Some(interaction_tests::set_owner),
+                passes_trigger_filters: Some(interaction_tests::passes_filters),
+                start_touch_entity: Some(interaction_tests::touch::<0>),
+                touch_entity: Some(interaction_tests::touch::<1>),
+                end_touch_entity: Some(interaction_tests::touch::<2>),
                 teleport_entity: Some(teleport_entity),
                 ..Default::default()
             });
@@ -426,6 +432,7 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
             static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
                 std::sync::LazyLock::new(|| source2rust_abi::S2REngineApi {
                     emit_sound: Some(emit_sound_params),
+                    dispatch_particle: Some(interaction_tests::particle),
                     ..Default::default()
                 });
             std::ptr::from_ref(&*ENGINE).cast()
@@ -438,6 +445,141 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
         _ => std::ptr::null(),
     }
 }
+mod interaction_tests {
+    use super::*;
+
+    thread_local! {
+        static TOUCH_CALLS: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    }
+
+    pub(super) unsafe extern "C" fn touch<const PHASE: u8>(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool {
+        assert_eq!(unsafe { object_path(object) }, PAWN);
+        assert_eq!(unsafe { object_path(other) }, CONTROLLER);
+        if !LIVE.get() {
+            return false;
+        }
+        TOUCH_CALLS.with_borrow_mut(|calls| calls.push(PHASE));
+        true
+    }
+
+    #[test]
+    fn touch_methods_dispatch_each_phase_once_and_preserve_operand_order() {
+        let host = S2RHostApi {
+            version: 1,
+            get_interface: interface,
+            log,
+        };
+        assert!(unsafe { __host::init_host(&host) });
+        LIVE.set(true);
+        TOUCH_CALLS.with_borrow_mut(Vec::clear);
+        let player = CCSPlayerController::from_slot(1).unwrap();
+        let pawn = player.pawn();
+
+        pawn.start_touch(&player);
+        pawn.touch(&player);
+        pawn.end_touch(&player);
+        TOUCH_CALLS.with_borrow(|calls| assert_eq!(*calls, [0, 1, 2]));
+
+        LIVE.set(false);
+        assert_eq!(
+            __host::entities::start_touch_entity(pawn.schema(), player.schema()),
+            Err(ApiError::EntityOperationFailed)
+        );
+        assert_eq!(
+            __host::entities::end_touch_entity(pawn.schema(), player.schema()),
+            Err(ApiError::EntityOperationFailed)
+        );
+        TOUCH_CALLS.with_borrow(|calls| assert_eq!(*calls, [0, 1, 2]));
+        __host::clear_host();
+    }
+
+    pub(super) unsafe extern "C" fn queue_input(
+        object: *const S2RSchemaObject,
+        input: *const c_char,
+        activator: *const S2RSchemaObject,
+        caller: *const S2RSchemaObject,
+        value: *const c_char,
+        delay: f32,
+    ) -> bool {
+        assert_eq!(delay, 0.25);
+        unsafe { accept_entity_input(object, input, activator, caller, value) }
+    }
+
+    pub(super) unsafe extern "C" fn set_owner(object: *const S2RSchemaObject, owner: *const S2RSchemaObject) -> bool {
+        assert_eq!(unsafe { object_path(object) }, PAWN);
+        if !owner.is_null() {
+            assert_eq!(unsafe { object_path(owner) }, CONTROLLER);
+        }
+        NATIVE_ENTITY.with_borrow_mut(|state| state.calls += 1);
+        LIVE.get()
+    }
+
+    pub(super) unsafe extern "C" fn passes_filters(
+        object: *const S2RSchemaObject,
+        other: *const S2RSchemaObject,
+        out_value: *mut u8,
+    ) -> bool {
+        assert_eq!(unsafe { object_path(object) }, WEAPON);
+        assert_eq!(unsafe { object_path(other) }, PAWN);
+        if !LIVE.get() {
+            return false;
+        }
+        unsafe { out_value.write(0) };
+        true
+    }
+
+    pub(super) unsafe extern "C" fn particle(
+        object: *const S2RSchemaObject,
+        name: *const c_char,
+        attachment: i32,
+        point: i8,
+        attachment_name: *const c_char,
+        recipients: u64,
+    ) -> bool {
+        assert_eq!(unsafe { object_path(object) }, PAWN);
+        assert_eq!(unsafe { CStr::from_ptr(name) }, c"particles/example.vpcf");
+        assert_eq!(unsafe { CStr::from_ptr(attachment_name) }, c"muzzle");
+        assert_eq!((attachment, point, recipients), (5, 0, 1u64 << 63));
+        NATIVE_ENTITY.with_borrow_mut(|state| state.calls += 1);
+        LIVE.get()
+    }
+
+    #[test]
+    fn nullable_owner_queued_input_and_filter_rejection_cross_the_abi() {
+        let host = S2RHostApi {
+            version: 1,
+            get_interface: interface,
+            log,
+        };
+        assert!(unsafe { __host::init_host(&host) });
+        LIVE.set(true);
+        NATIVE_ENTITY.set(NativeEntityState::default());
+        let player = CCSPlayerController::from_slot(1).unwrap();
+        let pawn = player.pawn();
+        pawn.queue_input("SetHealth", None, Some(&player), "42", 0.25);
+        pawn.set_owner(Some(&player));
+        pawn.set_owner(None);
+        source2rust_sdk::Particle::new("particles/example.vpcf")
+            .attachment_name("muzzle")
+            .recipients(1u64 << 63)
+            .emit(&pawn);
+        NATIVE_ENTITY.with_borrow(|state| assert_eq!(state.calls, 4));
+
+        let trigger = __host::schema::SchemaObject::from_entity(WEAPON);
+        assert_eq!(__host::entities::passes_trigger_filters(&trigger, pawn.schema()), Ok(false));
+        LIVE.set(false);
+        assert_eq!(
+            __host::entities::passes_trigger_filters(&trigger, pawn.schema()),
+            Err(ApiError::EntityOperationFailed)
+        );
+        assert_eq!(
+            __host::entities::set_entity_owner(pawn.schema(), None),
+            Err(ApiError::EntityOperationFailed)
+        );
+        __host::clear_host();
+    }
+}
+
 mod custom_hud_test {
     use super::*;
 

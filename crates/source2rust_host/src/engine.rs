@@ -134,6 +134,37 @@ pub fn emit_sound(object: &SchemaObject, sound: &str, pitch: i32, volume: f32, d
     })
 }
 
+pub fn dispatch_particle(
+    object: &SchemaObject,
+    name: &str,
+    attachment: i32,
+    attachment_point: i8,
+    attachment_name: &str,
+    recipients: u64,
+) -> Result<(), ApiError> {
+    let function = host::engine_api()?.dispatch_particle.ok_or(ApiError::FunctionNotAvailable)?;
+    host::with_c_str(name, |name| {
+        host::with_c_str(attachment_name, |attachment_name| {
+            object.with_object(|object| {
+                if unsafe {
+                    function(
+                        object,
+                        name.as_ptr(),
+                        attachment,
+                        attachment_point,
+                        attachment_name.as_ptr(),
+                        recipients,
+                    )
+                } {
+                    Ok(())
+                } else {
+                    Err(ApiError::EntityOperationFailed)
+                }
+            })
+        })
+    })
+}
+
 pub fn stop_sound(object: &SchemaObject, sound: &str) -> Result<(), ApiError> {
     let function = host::engine_api()?.stop_sound.ok_or(ApiError::FunctionNotAvailable)?;
     host::with_c_str(sound, |sound| {

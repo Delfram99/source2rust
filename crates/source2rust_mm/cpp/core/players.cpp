@@ -1,8 +1,10 @@
 #include "players.hpp"
 
 #include "gamedata.hpp"
+#include "engine.hpp"
 #include "entities.hpp"
 #include "sdk/schema.hpp"
+#include "sdk/schema_access.hpp"
 #include "sdk/vscript.hpp"
 #include "utils/utils.hpp"
 #include "utils/virtual.hpp"
@@ -15,6 +17,8 @@ namespace
 {
 void (*g_SwitchTeam)(CEntityInstance*, int) = nullptr;
 void (*g_SetPawn)(CEntityInstance*, CEntityInstance*, bool, bool, bool, bool) = nullptr;
+void (*g_EquipWeapon)(void*, CEntityInstance*) = nullptr;
+void (*g_SnapViewAngles)(CEntityInstance*, QAngle*) = nullptr;
 void (*g_RemoveItem)(CEntityInstance*, CEntityInstance*) = nullptr;
 
 void* WeaponServices(CEntityInstance* controller)
@@ -50,10 +54,19 @@ bool Initialize(char* error, std::size_t maxlen)
     if (!g_RemoveItem)
         return false;
 
+    g_EquipWeapon =
+        reinterpret_cast<decltype(g_EquipWeapon)>(g_GameData.ResolveSignature("CCSPlayer_WeaponServices_EquipWeapon", error, maxlen));
+    if (!g_EquipWeapon)
+        return false;
+    g_SnapViewAngles =
+        reinterpret_cast<decltype(g_SnapViewAngles)>(g_GameData.ResolveSignature("CBasePlayerPawn_SnapViewAngles", error, maxlen));
+    if (!g_SnapViewAngles)
+        return false;
+
     for (const char* name :
-         {"CCSPlayerController_Respawn", "CBasePlayerPawn_CommitSuicide", "Teleport", "CCSPlayer_WeaponServices::CanUse",
-          "CCSPlayer_WeaponServices::DropWeapon", "CCSPlayer_WeaponServices::SelectItem", "CCSPlayer_WeaponServices::SwitchWeapon",
-          "CCSPlayer_ItemServices::GiveNamedItem", "CCSPlayer_ItemServices::RemoveAllItems"})
+         {"CGameRules_FindPickerEntity", "CCSPlayerController_Respawn", "CBasePlayerPawn_CommitSuicide", "Teleport",
+          "CCSPlayer_WeaponServices::CanUse", "CCSPlayer_WeaponServices::DropWeapon", "CCSPlayer_WeaponServices::SelectItem",
+          "CCSPlayer_WeaponServices::SwitchWeapon", "CCSPlayer_ItemServices::GiveNamedItem", "CCSPlayer_ItemServices::RemoveAllItems"})
         if (g_GameData.GetOffset(name) < 0)
         {
             utils::SetError(error, maxlen, "Source2Rust gamedata is missing a player operation offset");
@@ -199,5 +212,35 @@ bool RemoveAllItems(CEntityInstance* controller, bool removeSuit)
     static const int offset = g_GameData.GetOffset("CCSPlayer_ItemServices::RemoveAllItems");
     CALL_VIRTUAL(void, offset, services, removeSuit);
     return true;
+}
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+CEntityInstance* FindPickerEntity(CEntityInstance* controller)
+{
+    auto object = engine::GameRulesObject();
+    auto* rules = schema_access::ResolveObjectPointer(&object, "CCSGameRules");
+    if (!rules)
+        return nullptr;
+    static const int offset = g_GameData.GetOffset("CGameRules_FindPickerEntity");
+    return CALL_VIRTUAL(CEntityInstance*, offset, rules, controller, nullptr);
+}
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+bool EquipWeapon(CEntityInstance* controller, CEntityInstance* weapon)
+{
+    auto* services = WeaponServices(controller);
+    if (!services)
+        return false;
+    g_EquipWeapon(services, weapon);
+    return true;
+}
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+void SnapViewAngles(CEntityInstance* pawn, QAngle* angles)
+{
+    g_SnapViewAngles(pawn, angles);
 }
 }  // namespace source2rust::players

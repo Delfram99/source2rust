@@ -28,6 +28,16 @@ bool DispatchEntitySpawn(const S2RSchemaObject* object, uint64_t keyValues) noex
 bool RemoveEntity(const S2RSchemaObject* object) noexcept;
 bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
                        const S2RSchemaObject* callerObject, const char* value) noexcept;
+bool QueueEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
+                      const S2RSchemaObject* callerObject, const char* value, float delay) noexcept;
+bool SetEntityOwner(const S2RSchemaObject* object, const S2RSchemaObject* ownerObject) noexcept;
+bool SetGroundEntity(const S2RSchemaObject* object, const S2RSchemaObject* groundObject) noexcept;
+bool EntityPassesTriggerFilters(const S2RSchemaObject* object, const S2RSchemaObject* otherObject, uint8_t* outValue) noexcept;
+bool UseEntity(const S2RSchemaObject* object, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject,
+               const char* value, int32_t outputId) noexcept;
+bool StartTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept;
+bool TouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept;
+bool EndTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept;
 bool SetEntityMoveType(const S2RSchemaObject* object, int32_t moveType) noexcept;
 bool TeleportEntity(const S2RSchemaObject* object, const float* position, const float* angles, const float* velocity) noexcept;
 bool IsEntityWeapon(const S2RSchemaObject* object, uint8_t* outValue) noexcept;

@@ -149,6 +149,24 @@ impl crate::schema::wrappers::CCSPlayerController {
         );
     }
 
+    /// Returns the entity selected by the game rules under this player's crosshair.
+    #[track_caller]
+    pub fn find_picker_entity(&self) -> Option<CBaseEntity> {
+        expect_api(host::find_picker_entity(self.schema()), "player::find_picker_entity")
+            .map(|handle| CBaseEntity::new(source2rust_host::schema::SchemaObject::from_entity(handle)))
+    }
+
+    #[track_caller]
+    pub fn snap_view_angles(&self, angles: &QAngle) {
+        self.pawn().snap_view_angles(angles);
+    }
+
+    /// Equips an existing weapon entity through the player's weapon services.
+    #[track_caller]
+    pub fn equip_weapon(&self, weapon: &CBasePlayerWeapon) {
+        expect_api(host::equip_weapon(self.schema(), weapon.schema()), "player::equip_weapon");
+    }
+
     #[track_caller]
     pub fn drop_weapon(&self, weapon: &CBasePlayerWeapon) {
         expect_api(
@@ -201,6 +219,16 @@ impl crate::schema::wrappers::CCSPlayerController {
         expect_api(
             host::remove_all_items(self.schema(), remove_suit),
             "CCSPlayerController::remove_all_items",
+        );
+    }
+}
+
+impl CBasePlayerPawn {
+    #[track_caller]
+    pub fn snap_view_angles(&self, angles: &QAngle) {
+        expect_api(
+            host::snap_view_angles(self.schema(), &[angles.x, angles.y, angles.z]),
+            "pawn::snap_view_angles",
         );
     }
 }

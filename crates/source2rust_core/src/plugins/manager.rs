@@ -28,6 +28,7 @@ impl LoadedPlugin {
         listener_dispatch::clear_plugin(self.id);
         unsafe { source2rust_host::events::commands::clear_plugin(self.id) };
         unsafe { source2rust_host::events::game_events::clear_plugin(self.id) };
+        unsafe { source2rust_host::events::entity_outputs::clear_plugin(self.id) };
         unsafe { source2rust_host::user_messages::clear_plugin(self.id) };
         source2rust_host::engine::clear_plugin_resources(self.id);
         match self.library.close() {

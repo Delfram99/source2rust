@@ -7,6 +7,8 @@
 #include "../core/entities.hpp"
 #include "entity2/entitysystem.h"
 
+#include <cmath>
+
 namespace source2rust
 {
 
@@ -247,6 +249,92 @@ bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, con
     if ((activatorObject && !activator) || (callerObject && !caller))
         return false;
     entities::AcceptInput(entity, inputName, activator, caller, value);
+    return true;
+}
+
+bool QueueEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
+                      const S2RSchemaObject* callerObject, const char* value, float delay) noexcept
+{
+    auto* entity = Instance(object);
+    if (!entity || !inputName || !*inputName || !value || !std::isfinite(delay))
+        return false;
+    auto* activator = activatorObject ? Instance(activatorObject) : nullptr;
+    auto* caller = callerObject ? Instance(callerObject) : nullptr;
+    if ((activatorObject && !activator) || (callerObject && !caller))
+        return false;
+    entities::QueueInput(entities::System(), entity, inputName, activator, caller, value, delay);
+    return true;
+}
+
+bool SetEntityOwner(const S2RSchemaObject* object, const S2RSchemaObject* ownerObject) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    auto* owner = ownerObject ? Instance(ownerObject, "CBaseEntity") : nullptr;
+    if (!entity || (ownerObject && !owner))
+        return false;
+    entities::SetOwner(entity, owner);
+    return true;
+}
+
+bool SetGroundEntity(const S2RSchemaObject* object, const S2RSchemaObject* groundObject) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    auto* ground = groundObject ? Instance(groundObject, "CBaseEntity") : nullptr;
+    if (!entity || (groundObject && !ground))
+        return false;
+    entities::SetGroundEntity(entity, ground);
+    return true;
+}
+
+bool EntityPassesTriggerFilters(const S2RSchemaObject* object, const S2RSchemaObject* otherObject, uint8_t* outValue) noexcept
+{
+    auto* trigger = Instance(object, "CBaseTrigger");
+    auto* other = Instance(otherObject, "CBaseEntity");
+    if (!trigger || !other || !outValue)
+        return false;
+    *outValue = entities::PassesTriggerFilters(trigger, other);
+    return true;
+}
+
+bool UseEntity(const S2RSchemaObject* object, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject,
+               const char* value, int32_t outputId) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    auto* activator = activatorObject ? Instance(activatorObject, "CBaseEntity") : nullptr;
+    auto* caller = callerObject ? Instance(callerObject, "CBaseEntity") : nullptr;
+    if (!entity || !value || (activatorObject && !activator) || (callerObject && !caller))
+        return false;
+    entities::Use(entity, activator, caller, value, outputId);
+    return true;
+}
+
+bool StartTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    auto* other = Instance(otherObject, "CBaseEntity");
+    if (!entity || !other)
+        return false;
+    entities::StartTouch(entity, other);
+    return true;
+}
+
+bool TouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    auto* other = Instance(otherObject, "CBaseEntity");
+    if (!entity || !other)
+        return false;
+    entities::Touch(entity, other);
+    return true;
+}
+
+bool EndTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept
+{
+    auto* entity = Instance(object, "CBaseEntity");
+    auto* other = Instance(otherObject, "CBaseEntity");
+    if (!entity || !other)
+        return false;
+    entities::EndTouch(entity, other);
     return true;
 }
 

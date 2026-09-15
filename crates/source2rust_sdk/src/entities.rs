@@ -1,6 +1,28 @@
 //! Native entity operations.
 //!
 //! ```no_run
+//! use source2rust_sdk::prelude::*;
+//! use schema::{QAngle, wrappers::{CBasePlayerWeapon, CBaseTrigger}};
+//!
+//! fn interact(player: &CCSPlayerController, trigger: &CBaseTrigger, weapon: &CBasePlayerWeapon) {
+//!     let pawn = player.pawn();
+//!     if let Some(target) = player.find_picker_entity() {
+//!         target.set_owner(Some(player));
+//!         target.set_ground(None);
+//!         target.queue_input("Enable", Some(&pawn), Some(player), "", 0.5);
+//!         target.use_entity(Some(&pawn), Some(player), "", 0);
+//!         if trigger.passes_trigger_filters(&pawn) {
+//!             trigger.start_touch(&pawn);
+//!             trigger.touch(&pawn);
+//!             trigger.end_touch(&pawn);
+//!         }
+//!     }
+//!     player.equip_weapon(weapon);
+//!     pawn.snap_view_angles(&QAngle { x: 0.0, y: 90.0, z: 0.0 });
+//! }
+//! ```
+//!
+//! ```no_run
 //! use source2rust_sdk::CCSPlayerController;
 //!
 //! fn change_model(player: &CCSPlayerController, model: &str) {
@@ -29,8 +51,8 @@ use crate::{
         QAngle, SchemaObject, SchemaRead, Vector,
         enums::{CSWeaponCategory, CSWeaponType, MoveType_t, gear_slot_t},
         wrappers::{
-            CBaseEntity, CBaseModelEntity, CBasePlayerWeapon, CBasePlayerWeaponVData, CCSWeaponBase, CCSWeaponBaseVData, CEntityInstance,
-            CGameSceneNode, CSkeletonInstance,
+            CBaseEntity, CBaseModelEntity, CBasePlayerWeapon, CBasePlayerWeaponVData, CBaseTrigger, CCSWeaponBase, CCSWeaponBaseVData,
+            CEntityInstance, CGameSceneNode, CSkeletonInstance,
         },
     },
 };
@@ -159,6 +181,29 @@ impl CEntityInstance {
         );
     }
 
+    /// Queues an input in the engine's entity IO queue. Delay is in seconds; zero runs when the queue is processed.
+    #[track_caller]
+    pub fn queue_input(
+        &self,
+        input_name: &str,
+        activator: Option<&CEntityInstance>,
+        caller: Option<&CEntityInstance>,
+        value: &str,
+        delay: f32,
+    ) {
+        expect_api(
+            host::queue_entity_input(
+                self.schema(),
+                input_name,
+                activator.map(CEntityInstance::schema),
+                caller.map(CEntityInstance::schema),
+                value,
+                delay,
+            ),
+            "entity::queue_input",
+        );
+    }
+
     #[track_caller]
     pub fn is_weapon(&self) -> bool {
         expect_api(host::is_entity_weapon(self.schema()), "entity::is_weapon")
@@ -171,7 +216,74 @@ impl CEntityInstance {
     }
 }
 
+impl CBaseTrigger {
+    #[track_caller]
+    pub fn passes_trigger_filters(&self, other: &CBaseEntity) -> bool {
+        expect_api(
+            host::passes_trigger_filters(self.schema(), other.schema()),
+            "CBaseTrigger::passes_trigger_filters",
+        )
+    }
+}
+
 impl CBaseEntity {
+    /// Calls SetOwner. None removes the owner; `set_owner_entity` only writes the schema field.
+    #[track_caller]
+    pub fn set_owner(&self, owner: Option<&CBaseEntity>) {
+        expect_api(
+            host::set_entity_owner(self.schema(), owner.map(CBaseEntity::schema)),
+            "entity::set_owner",
+        );
+    }
+
+    /// Calls SetGroundEntity. None detaches the ground; `set_ground_entity` only writes the schema field.
+    #[track_caller]
+    pub fn set_ground(&self, ground: Option<&CBaseEntity>) {
+        expect_api(
+            host::set_ground_entity(self.schema(), ground.map(CBaseEntity::schema)),
+            "entity::set_ground",
+        );
+    }
+
+    /// Invokes the entity's virtual Use method with input data.
+    #[track_caller]
+    pub fn use_entity(&self, activator: Option<&CBaseEntity>, caller: Option<&CBaseEntity>, value: &str, output_id: i32) {
+        expect_api(
+            host::use_entity(
+                self.schema(),
+                activator.map(CBaseEntity::schema),
+                caller.map(CBaseEntity::schema),
+                value,
+                output_id,
+            ),
+            "entity::use_entity",
+        );
+    }
+
+    /// Invokes this entity's virtual StartTouch. Existing touch listeners also observe the call.
+    /// This does not create a physical overlap or call StartTouch on the other entity.
+    #[track_caller]
+    pub fn start_touch(&self, other: &CBaseEntity) {
+        expect_api(host::start_touch_entity(self.schema(), other.schema()), "entity::start_touch");
+    }
+
+    /// Invokes Touch on this entity. Does not synthesize StartTouch or EndTouch.
+    #[track_caller]
+    pub fn touch(&self, other: &CBaseEntity) {
+        expect_api(host::touch_entity(self.schema(), other.schema()), "entity::touch");
+    }
+
+    /// Invokes this entity's virtual EndTouch. Existing touch listeners also observe the call.
+    #[track_caller]
+    pub fn end_touch(&self, other: &CBaseEntity) {
+        expect_api(host::end_touch_entity(self.schema(), other.schema()), "entity::end_touch");
+    }
+
+    #[track_caller]
+    pub fn dispatch_particle(&self, particle: &crate::builders::Particle<'_>) {
+        crate::engine::dispatch_particle(self, particle);
+    }
+
     /// Updates both entity and physics collision groups, then refreshes the engine's collision rules.
     #[track_caller]
     pub fn set_collision_group(&self, group: u8) {

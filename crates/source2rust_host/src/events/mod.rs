@@ -5,4 +5,7 @@ pub mod listeners;
 pub mod game_events;
 
 #[allow(unsafe_code)]
+pub mod entity_outputs;
+
+#[allow(unsafe_code)]
 pub mod commands;

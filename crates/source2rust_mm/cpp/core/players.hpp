@@ -23,4 +23,7 @@ bool SelectWeapon(CEntityInstance* controller, CEntityInstance* weapon);
 bool SwitchWeapon(CEntityInstance* controller, CEntityInstance* weapon);
 CEntityInstance* GiveNamedItem(CEntityInstance* controller, const char* name);
 bool RemoveAllItems(CEntityInstance* controller, bool removeSuit);
+CEntityInstance* FindPickerEntity(CEntityInstance* controller);
+bool EquipWeapon(CEntityInstance* controller, CEntityInstance* weapon);
+void SnapViewAngles(CEntityInstance* pawn, QAngle* angles);
 }  // namespace source2rust::players

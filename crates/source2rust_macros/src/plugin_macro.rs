@@ -149,6 +149,11 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                         return false;
                     }
 
+                    if let Err(error) = ::source2rust_sdk::__host::events::entity_outputs::register_all() {
+                        ::source2rust_sdk::error!("Cannot register entity outputs: {error}");
+                        return false;
+                    }
+
                     if let Err(error) = ::source2rust_sdk::__host::events::commands::register_all() {
                         ::source2rust_sdk::error!("Cannot register commands: {error}");
                         return false;

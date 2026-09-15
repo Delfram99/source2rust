@@ -200,6 +200,29 @@ bool SetPlayerPawn(const S2RSchemaObject* object, const S2RSchemaObject* pawn_ob
     return true;
 }
 
+int32_t FindPlayerPickerEntity(const S2RSchemaObject* object) noexcept
+{
+    auto* controller = Controller(object);
+    return controller ? Handle(players::FindPickerEntity(controller)) : INVALID_EHANDLE_INDEX;
+}
+
+bool EquipPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weaponObject) noexcept
+{
+    auto* controller = Controller(object);
+    auto* weapon = Entity(weaponObject, "CBasePlayerWeapon");
+    return controller && weapon && players::EquipWeapon(controller, weapon);
+}
+
+bool SnapPlayerViewAngles(const S2RSchemaObject* object, const float* angles) noexcept
+{
+    auto* pawn = Entity(object, "CBasePlayerPawn");
+    if (!pawn || !angles)
+        return false;
+    QAngle value(angles[0], angles[1], angles[2]);
+    players::SnapViewAngles(pawn, &value);
+    return true;
+}
+
 bool DropPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
 {
     auto* controller = Controller(object);
