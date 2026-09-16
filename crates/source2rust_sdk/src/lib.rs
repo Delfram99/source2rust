@@ -42,6 +42,8 @@ pub mod trace;
 
 pub mod translations;
 
+pub mod menu;
+
 pub mod builders;
 
 pub use builders::{Particle, Sound};
@@ -95,6 +97,7 @@ pub mod prelude {
 
     pub use crate::engine;
 
+    pub use crate::menu::{self, Menu, MenuBuilder, MenuItem};
     pub use crate::translations::{self, Localizer};
 
     pub use crate::entity_keyvalues::EntityKeyValues;

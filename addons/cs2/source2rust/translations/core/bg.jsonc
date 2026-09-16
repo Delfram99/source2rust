@@ -1,5 +1,9 @@
 {
     "command.usage": "Употреба: {0} {1}",
     "command.usage_min_args": "Употреба: {0} (изисква поне {1} аргумента)",
-    "connection.rejected": "Сървърът отхвърли връзката."
+    "connection.rejected": "Сървърът отхвърли връзката.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Интервал=Избор  Ctrl=Изход",
+    "menu.hint_single": "W↑ S↓  Интервал=Избор  Ctrl=Изход",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Избор  R=Изход",
+    "menu.hint_single_obs": "W↑ S↓  E=Избор  R=Изход"
 }

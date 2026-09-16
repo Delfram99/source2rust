@@ -1,5 +1,9 @@
 {
     "command.usage": "Utilisation : {0} {1}",
     "command.usage_min_args": "Utilisation : {0} (au moins {1} arguments requis)",
-    "connection.rejected": "Le serveur a refusé la connexion."
+    "connection.rejected": "Le serveur a refusé la connexion.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Espace=Sélectionner  Ctrl=Quitter",
+    "menu.hint_single": "W↑ S↓  Espace=Sélectionner  Ctrl=Quitter",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Sélectionner  R=Quitter",
+    "menu.hint_single_obs": "W↑ S↓  E=Sélectionner  R=Quitter"
 }

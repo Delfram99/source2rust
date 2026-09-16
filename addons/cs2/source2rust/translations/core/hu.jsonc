@@ -1,5 +1,9 @@
 {
     "command.usage": "Használat: {0} {1}",
     "command.usage_min_args": "Használat: {0} (legalább {1} argumentum szükséges)",
-    "connection.rejected": "A szerver elutasította a kapcsolatot."
+    "connection.rejected": "A szerver elutasította a kapcsolatot.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Szóköz=Kiválaszt  Ctrl=Kilépés",
+    "menu.hint_single": "W↑ S↓  Szóköz=Kiválaszt  Ctrl=Kilépés",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Kiválaszt  R=Kilépés",
+    "menu.hint_single_obs": "W↑ S↓  E=Kiválaszt  R=Kilépés"
 }

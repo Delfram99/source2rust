@@ -1,5 +1,9 @@
 {
     "command.usage": "Gebruik: {0} {1}",
     "command.usage_min_args": "Gebruik: {0} (minimaal {1} argumenten vereist)",
-    "connection.rejected": "De server heeft de verbinding geweigerd."
+    "connection.rejected": "De server heeft de verbinding geweigerd.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Spatie=Kiezen  Ctrl=Afsluiten",
+    "menu.hint_single": "W↑ S↓  Spatie=Kiezen  Ctrl=Afsluiten",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Kiezen  R=Afsluiten",
+    "menu.hint_single_obs": "W↑ S↓  E=Kiezen  R=Afsluiten"
 }

@@ -5,6 +5,7 @@ use std::path::Path;
 
 pub(crate) mod engine;
 pub(crate) mod listeners;
+pub(crate) mod menus;
 pub(crate) mod timers;
 
 #[unsafe(no_mangle)]

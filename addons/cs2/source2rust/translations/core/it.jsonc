@@ -1,5 +1,9 @@
 {
     "command.usage": "Uso: {0} {1}",
     "command.usage_min_args": "Uso: {0} (richiede almeno {1} argomenti)",
-    "connection.rejected": "Il server ha rifiutato la connessione."
+    "connection.rejected": "Il server ha rifiutato la connessione.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Spazio=Seleziona  Ctrl=Esci",
+    "menu.hint_single": "W↑ S↓  Spazio=Seleziona  Ctrl=Esci",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Seleziona  R=Esci",
+    "menu.hint_single_obs": "W↑ S↓  E=Seleziona  R=Esci"
 }

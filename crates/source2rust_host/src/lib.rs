@@ -51,6 +51,9 @@ pub mod nav_mesh;
 #[allow(unsafe_code)]
 pub mod translations;
 
+#[allow(unsafe_code)]
+pub mod menus;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

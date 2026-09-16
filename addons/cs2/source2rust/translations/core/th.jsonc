@@ -1,5 +1,9 @@
 {
     "command.usage": "วิธีใช้: {0} {1}",
     "command.usage_min_args": "วิธีใช้: {0} (ต้องมีอาร์กิวเมนต์อย่างน้อย {1} รายการ)",
-    "connection.rejected": "เซิร์ฟเวอร์ปฏิเสธการเชื่อมต่อ"
+    "connection.rejected": "เซิร์ฟเวอร์ปฏิเสธการเชื่อมต่อ",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  เว้นวรรค=เลือก  Ctrl=ออก",
+    "menu.hint_single": "W↑ S↓  เว้นวรรค=เลือก  Ctrl=ออก",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=เลือก  R=ออก",
+    "menu.hint_single_obs": "W↑ S↓  E=เลือก  R=ออก"
 }

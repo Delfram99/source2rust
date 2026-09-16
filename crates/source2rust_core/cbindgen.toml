@@ -41,6 +41,8 @@ include = [
     "s2r_engine_next_world_update",
     "s2r_engine_run_tasks",
     "s2r_engine_get_ticked_time",
+    "s2r_menu_acquire",
+    "s2r_menu_release",
 
 ]
 

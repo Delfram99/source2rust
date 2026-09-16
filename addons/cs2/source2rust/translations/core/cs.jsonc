@@ -1,5 +1,9 @@
 {
     "command.usage": "Použití: {0} {1}",
     "command.usage_min_args": "Použití: {0} (vyžaduje alespoň {1} argumentů)",
-    "connection.rejected": "Server odmítl připojení."
+    "connection.rejected": "Server odmítl připojení.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Mezerník=Vybrat  Ctrl=Zavřít",
+    "menu.hint_single": "W↑ S↓  Mezerník=Vybrat  Ctrl=Zavřít",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Vybrat  R=Zavřít",
+    "menu.hint_single_obs": "W↑ S↓  E=Vybrat  R=Zavřít"
 }

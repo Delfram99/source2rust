@@ -1,5 +1,9 @@
 {
     "command.usage": "Использование: {0} {1}",
     "command.usage_min_args": "Использование: {0} (требуется не менее {1} аргументов)",
-    "connection.rejected": "Сервер отклонил подключение."
+    "connection.rejected": "Сервер отклонил подключение.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Пробел=Выбор  Ctrl=Выход",
+    "menu.hint_single": "W↑ S↓  Пробел=Выбор  Ctrl=Выход",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Выбор  R=Выход",
+    "menu.hint_single_obs": "W↑ S↓  E=Выбор  R=Выход"
 }

@@ -1,5 +1,9 @@
 {
     "command.usage": "Використання: {0} {1}",
     "command.usage_min_args": "Використання: {0} (потрібно щонайменше {1} аргументів)",
-    "connection.rejected": "Сервер відхилив підключення."
+    "connection.rejected": "Сервер відхилив підключення.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Пробіл=Вибір  Ctrl=Вихід",
+    "menu.hint_single": "W↑ S↓  Пробіл=Вибір  Ctrl=Вихід",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Вибір  R=Вихід",
+    "menu.hint_single_obs": "W↑ S↓  E=Вибір  R=Вихід"
 }

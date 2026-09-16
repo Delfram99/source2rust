@@ -39,6 +39,8 @@ mod exports;
 #[allow(unsafe_code)]
 mod logging;
 #[allow(unsafe_code)]
+mod menus;
+#[allow(unsafe_code)]
 mod plugins;
 #[allow(unsafe_code)]
 mod tasks;

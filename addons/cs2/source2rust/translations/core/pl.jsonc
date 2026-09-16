@@ -1,5 +1,9 @@
 {
     "command.usage": "Użycie: {0} {1}",
     "command.usage_min_args": "Użycie: {0} (wymaga co najmniej {1} argumentów)",
-    "connection.rejected": "Serwer odrzucił połączenie."
+    "connection.rejected": "Serwer odrzucił połączenie.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Spacja=Wybierz  Ctrl=Wyjście",
+    "menu.hint_single": "W↑ S↓  Spacja=Wybierz  Ctrl=Wyjście",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Wybierz  R=Wyjście",
+    "menu.hint_single_obs": "W↑ S↓  E=Wybierz  R=Wyjście"
 }

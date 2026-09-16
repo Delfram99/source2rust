@@ -67,6 +67,7 @@ include = [
     "S2RTraceApi",
     "S2RNavMeshApi",
     "S2RTranslationApi",
+    "S2RMenuApi",
     "S2RNavArea",
     "S2RNavAreaData",
     "S2RTraceOptions",

@@ -1,5 +1,9 @@
 {
     "command.usage": "Verwendung: {0} {1}",
     "command.usage_min_args": "Verwendung: {0} (mindestens {1} Argumente erforderlich)",
-    "connection.rejected": "Der Server hat die Verbindung abgelehnt."
+    "connection.rejected": "Der Server hat die Verbindung abgelehnt.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Leertaste=Auswählen  Ctrl=Beenden",
+    "menu.hint_single": "W↑ S↓  Leertaste=Auswählen  Ctrl=Beenden",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Auswählen  R=Beenden",
+    "menu.hint_single_obs": "W↑ S↓  E=Auswählen  R=Beenden"
 }

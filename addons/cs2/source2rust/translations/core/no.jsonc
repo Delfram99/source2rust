@@ -1,5 +1,9 @@
 {
     "command.usage": "Bruk: {0} {1}",
     "command.usage_min_args": "Bruk: {0} (krever minst {1} argumenter)",
-    "connection.rejected": "Serveren avviste tilkoblingen."
+    "connection.rejected": "Serveren avviste tilkoblingen.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Mellomrom=Velg  Ctrl=Avslutt",
+    "menu.hint_single": "W↑ S↓  Mellomrom=Velg  Ctrl=Avslutt",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Velg  R=Avslutt",
+    "menu.hint_single_obs": "W↑ S↓  E=Velg  R=Avslutt"
 }

@@ -1,5 +1,9 @@
 {
     "command.usage": "Käyttö: {0} {1}",
     "command.usage_min_args": "Käyttö: {0} (vaatii vähintään {1} argumenttia)",
-    "connection.rejected": "Palvelin hylkäsi yhteyden."
+    "connection.rejected": "Palvelin hylkäsi yhteyden.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Välilyönti=Valitse  Ctrl=Poistu",
+    "menu.hint_single": "W↑ S↓  Välilyönti=Valitse  Ctrl=Poistu",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Valitse  R=Poistu",
+    "menu.hint_single_obs": "W↑ S↓  E=Valitse  R=Poistu"
 }

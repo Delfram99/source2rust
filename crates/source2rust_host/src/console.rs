@@ -48,11 +48,14 @@ pub fn print_to_all_clients(destination: i32, message: &str) -> Result<(), ApiEr
 }
 
 pub fn print_center_html(slot: i32, message: &str, duration: i32) -> Result<(), ApiError> {
+    with_c_str(message, |message| print_center_html_cstr(slot, message, duration))
+}
+
+/// Sends an already encoded message without allocating or copying its text at the ABI boundary.
+pub fn print_center_html_cstr(slot: i32, message: &std::ffi::CStr, duration: i32) -> Result<(), ApiError> {
     let function = console_api()?.print_center_html.ok_or(ApiError::FunctionNotAvailable)?;
-    with_c_str(message, |message| {
-        unsafe { function(slot, message.as_ptr(), duration) };
-        Ok(())
-    })
+    unsafe { function(slot, message.as_ptr(), duration) };
+    Ok(())
 }
 
 /// Displays HTML to all clients. Duration is in seconds.

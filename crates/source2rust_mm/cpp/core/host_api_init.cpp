@@ -78,6 +78,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RTraceApi", &gPlugin.m_TraceApi},
         {"S2RNavMeshApi", &gPlugin.m_NavMeshApi},
         {"S2RTranslationApi", &gPlugin.m_TranslationApi},
+        {"S2RMenuApi", &gPlugin.m_MenuApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -422,6 +423,9 @@ void Source2RustPlugin::InitializeHostApi()
 
     m_TranslationApi.find = &FindTranslation;
     m_TranslationApi.find_for_player = &FindPlayerTranslation;
+
+    m_MenuApi.acquire = &s2r_menu_acquire;
+    m_MenuApi.release = &s2r_menu_release;
 }
 
 }  // namespace source2rust

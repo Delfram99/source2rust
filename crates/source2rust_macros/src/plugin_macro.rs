@@ -218,6 +218,9 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                     #unload
                 });
                 ::source2rust_sdk::__runtime::tasks::shutdown();
+                ::source2rust_sdk::__runtime::panic_guard::catch_or_ignore("menu shutdown", || {
+                    ::source2rust_sdk::menu::shutdown();
+                });
             }
 
             const fn __s2r_metadata(value: &'static [u8]) -> *const ::core::ffi::c_char {

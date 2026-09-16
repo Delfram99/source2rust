@@ -25,6 +25,7 @@ pub const IFACE_CUSTOM_HUD: &[u8] = b"S2RCustomHudApi\0";
 pub const IFACE_TRACE: &[u8] = b"S2RTraceApi\0";
 pub const IFACE_NAV_MESH: &[u8] = b"S2RNavMeshApi\0";
 pub const IFACE_TRANSLATION: &[u8] = b"S2RTranslationApi\0";
+pub const IFACE_MENU: &[u8] = b"S2RMenuApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -860,6 +861,14 @@ pub struct S2RTraceResult {
 pub struct S2RTranslationApi {
     pub find: Option<unsafe extern "C" fn(catalog: *const c_char, language: *const c_char, key: *const c_char) -> *const c_char>,
     pub find_for_player: Option<unsafe extern "C" fn(catalog: *const c_char, slot: i32, key: *const c_char) -> *const c_char>,
+}
+
+/// Coordinates menu ownership across plugin libraries. Text and callbacks stay in each SDK.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RMenuApi {
+    pub acquire: Option<unsafe extern "C" fn(slot: i32, controller: i32, close: unsafe extern "C" fn(i32, i32)) -> bool>,
+    pub release: Option<unsafe extern "C" fn(slot: i32, controller: i32)>,
 }
 
 #[repr(C)]
