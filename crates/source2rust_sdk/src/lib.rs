@@ -76,7 +76,7 @@ pub mod prelude {
         register_command,
     };
 
-    pub use crate::console::{self, HudDestination};
+    pub use crate::console::{self, ChatColor, HudDestination};
 
     pub use crate::timers::{self, TimerFlags, TimerHandle, add_timer};
 

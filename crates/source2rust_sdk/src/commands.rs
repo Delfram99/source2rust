@@ -104,7 +104,7 @@ impl<'a> CommandInfo<'a> {
         let result = if self.slot == -1 {
             source2rust_host::console::print_to_server(&format!("{message}\n"))
         } else if self.is_chat() {
-            source2rust_host::console::print_to_client(self.slot, console::HudDestination::Chat as i32, message)
+            source2rust_host::console::print_to_client(self.slot, console::HudDestination::Chat as i32, &console::prepare_chat(message))
         } else {
             source2rust_host::console::print_to_client(self.slot, console::HudDestination::Console as i32, &format!("{message}\n"))
         };

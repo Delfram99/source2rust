@@ -1,19 +1,26 @@
 //! Text and HTML messages for players and the server console.
 //!
 //! ```no_run
-//! use source2rust_sdk::{console, CCSPlayerController};
+//! use source2rust_sdk::{console::{self, ChatColor}, CCSPlayerController};
 //!
 //! fn announce(player: &CCSPlayerController) {
-//!     console::print_to_chat_all("Round started");
+//!     console::print_to_chat_all("{green}Round started{default}");
+//!     console::print_to_chat(player, &format!("{}Ready{}!", ChatColor::GREEN, ChatColor::DEFAULT));
 //!     console::print_center_html(player, "<font color=\"green\">Ready</font>", 5);
 //! }
 //! ```
 //!
+//! Chat destinations accept color tags and raw `ChatColor` codes. Other destinations
+//! pass text through unchanged. In `format!()`, escape tags as `{{green}}`.
 //! HTML output does not enable the global flicker workaround automatically.
 //! Call `enable_html_hud_fix()` explicitly if needed.
 
 use crate::{CCSPlayerController, expect_api};
 use source2rust_host::console as host;
+
+mod colors;
+pub(crate) use colors::prepare_chat;
+pub use colors::{ChatColor, colorize};
 
 #[repr(i32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -33,9 +40,13 @@ pub fn print_to_server(message: &str) {
 #[track_caller]
 pub fn print_to_client(player: &CCSPlayerController, destination: HudDestination, message: &str) {
     expect_api(
-        player
-            .checked_slot()
-            .and_then(|slot| host::print_to_client(slot, destination as i32, message)),
+        player.checked_slot().and_then(|slot| {
+            if destination == HudDestination::Chat {
+                host::print_to_client(slot, destination as i32, &prepare_chat(message))
+            } else {
+                host::print_to_client(slot, destination as i32, message)
+            }
+        }),
         "print_to_client",
     )
 }
@@ -67,7 +78,12 @@ pub fn print_to_alert(player: &CCSPlayerController, message: &str) {
 
 #[track_caller]
 pub fn print_to_all_clients(destination: HudDestination, message: &str) {
-    expect_api(host::print_to_all_clients(destination as i32, message), "print_to_all_clients")
+    let result = if destination == HudDestination::Chat {
+        host::print_to_all_clients(destination as i32, &prepare_chat(message))
+    } else {
+        host::print_to_all_clients(destination as i32, message)
+    };
+    expect_api(result, "print_to_all_clients")
 }
 
 #[track_caller]

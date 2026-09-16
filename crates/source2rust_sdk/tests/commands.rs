@@ -267,6 +267,29 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         )
     });
     ERRORS.with_borrow(|errors| assert!(errors.is_empty(), "unexpected callback errors: {errors:?}"));
+    OUTPUT.with_borrow_mut(Vec::clear);
+    let values = [c"s2r_echo".as_ptr(), c"{GrEeN}Ready{default}".as_ptr()];
+    let colored = S2RCommandArgs {
+        count: 2,
+        values: values.as_ptr(),
+        command_line: c"s2r_echo {GrEeN}Ready{default}".as_ptr(),
+        args_string: values[1],
+    };
+    unsafe {
+        echo(7, COMMAND_CONTEXT_CHAT, &colored);
+        echo(7, COMMAND_CONTEXT_CONSOLE, &colored);
+        echo(-1, COMMAND_CONTEXT_CONSOLE, &colored);
+    }
+    OUTPUT.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[
+                (7, 3, " \x04Ready\x01".into()),
+                (7, 2, "{GrEeN}Ready{default}\n".into()),
+                (-1, 0, "{GrEeN}Ready{default}\n".into()),
+            ]
+        );
+    });
     for (name, expected_mode, expected) in [
         ("jointeam", EVENT_HOOK_PRE, HOOK_HANDLED),
         ("panic", EVENT_HOOK_PRE, HOOK_CONTINUE),
@@ -290,7 +313,27 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     let player = CCSPlayerController::from_slot(7).unwrap();
     console::print_to_chat_all("Hello everyone");
     console::print_to_center(&player, "Ready");
-    OUTPUT.with_borrow(|output| assert_eq!(output.as_slice(), &[(-1, 3, "Hello everyone".into()), (7, 4, "Ready".into())]));
+    console::print_to_chat(&player, "{red}Warning{default}");
+    console::print_to_client(&player, HudDestination::Chat, "\x04Ready");
+    console::print_to_all_clients(HudDestination::Chat, "{Light_Blue}Round{default}");
+    console::print_to_console(&player, "{green}literal");
+    console::print_to_center(&player, "{red}literal");
+    console::print_to_chat_all(" \x04Ready");
+    OUTPUT.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[
+                (-1, 3, "Hello everyone".into()),
+                (7, 4, "Ready".into()),
+                (7, 3, " \x07Warning\x01".into()),
+                (7, 3, " \x04Ready".into()),
+                (-1, 3, " \x0BRound\x01".into()),
+                (7, 2, "{green}literal".into()),
+                (7, 4, "{red}literal".into()),
+                (-1, 3, " \x04Ready".into()),
+            ]
+        );
+    });
 
     console::print_center_html(&player, "<b>100%</b>", 5);
     console::print_center_html_all("<b>Round started</b>", 3);
@@ -335,7 +378,7 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         )))
         .is_err()
     );
-    OUTPUT.with_borrow(|messages| assert_eq!(messages.len(), 2));
+    OUTPUT.with_borrow(|messages| assert_eq!(messages.len(), 8));
     HTML.with_borrow(|messages| assert_eq!(messages.len(), 2));
     CLIENT_COMMANDS.with_borrow(|commands| assert_eq!(commands.len(), 2));
     source2rust_host::clear_host();
