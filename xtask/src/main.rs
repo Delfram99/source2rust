@@ -220,16 +220,22 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
     let addon_source = root.join("addons").join(sdk).join(&metadata.alias);
     for relative in &config.addon_copy_dirs {
         validate_relative_path(relative)?;
+        let preserve_existing = Path::new(relative).starts_with("configs");
         let source = addon_source.join(relative);
         if source.is_dir() {
-            copy_directory(&source, &plugin_directory.join(relative), &addons, &mut managed_files)?;
+            copy_directory(
+                &source,
+                &plugin_directory.join(relative),
+                &addons,
+                &mut managed_files,
+                preserve_existing,
+            )?;
         } else if source.is_file() {
             let destination = plugin_directory.join(relative);
             if let Some(parent) = destination.parent() {
                 fs::create_dir_all(parent)?;
             }
-            fs::copy(source, &destination)?;
-            record_managed_file(&addons, &destination, &mut managed_files)?;
+            copy_addon_file(&source, &destination, &addons, &mut managed_files, preserve_existing)?;
         } else {
             return Err(format!("configured addon path does not exist: {}", source.display()).into());
         }
@@ -269,18 +275,41 @@ fn find_protobuf_license(root: &Path, sdk: &str) -> TaskResult<PathBuf> {
     }
 }
 
-fn copy_directory(source: &Path, destination: &Path, addons: &Path, managed_files: &mut BTreeSet<String>) -> TaskResult<()> {
+fn copy_directory(
+    source: &Path,
+    destination: &Path,
+    addons: &Path,
+    managed_files: &mut BTreeSet<String>,
+    preserve_existing: bool,
+) -> TaskResult<()> {
     fs::create_dir_all(destination)?;
     for entry in fs::read_dir(source)? {
         let entry = entry?;
         let from = entry.path();
         let to = destination.join(entry.file_name());
         if entry.file_type()?.is_dir() {
-            copy_directory(&from, &to, addons, managed_files)?;
+            copy_directory(&from, &to, addons, managed_files, preserve_existing)?;
         } else {
-            fs::copy(from, &to)?;
-            record_managed_file(addons, &to, managed_files)?;
+            copy_addon_file(&from, &to, addons, managed_files, preserve_existing)?;
         }
+    }
+    Ok(())
+}
+
+fn copy_addon_file(
+    source: &Path,
+    destination: &Path,
+    addons: &Path,
+    managed_files: &mut BTreeSet<String>,
+    preserve_existing: bool,
+) -> TaskResult<()> {
+    if preserve_existing && destination.extension().is_none_or(|extension| extension != "example") {
+        if !destination.try_exists()? {
+            fs::copy(source, destination)?;
+        }
+    } else {
+        fs::copy(source, destination)?;
+        record_managed_file(addons, destination, managed_files)?;
     }
     Ok(())
 }

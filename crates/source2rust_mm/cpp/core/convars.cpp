@@ -296,4 +296,45 @@ void ConVarManager::ClearQueries()
     ClearClient(-1);
 }
 
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+static uint64 g_iFlagsToRemove = (FCVAR_HIDDEN | FCVAR_DEVELOPMENTONLY);
+
+void UnlockConVars()
+{
+    if (!g_pCVar)
+        return;
+
+    int iUnhiddenConVars = 0;
+    for (ConVarRefAbstract ref(ConVarRef((uint16) 0)); ref.IsValidRef(); ref = ConVarRefAbstract(ConVarRef(ref.GetAccessIndex() + 1)))
+    {
+        if (!ref.IsFlagSet(g_iFlagsToRemove))
+            continue;
+
+        ref.RemoveFlags(g_iFlagsToRemove);
+        iUnhiddenConVars++;
+    }
+
+    Msg("[Source2Rust] Removed hidden flags from %d convars\n", iUnhiddenConVars);
+}
+
+void UnlockConCommands()
+{
+    if (!g_pCVar)
+        return;
+
+    int iUnhiddenConCommands = 0;
+
+    ConCommandData* data = g_pCVar->GetConCommandData(ConCommandRef());
+    for (ConCommandRef ref = ConCommandRef((uint16) 0); ref.GetRawData() != data; ref = ConCommandRef(ref.GetAccessIndex() + 1))
+    {
+        if (!ref.IsFlagSet(g_iFlagsToRemove))
+            continue;
+        ref.RemoveFlags(g_iFlagsToRemove);
+        iUnhiddenConCommands++;
+    }
+
+    Msg("[Source2Rust] Removed hidden flags from %d commands\n", iUnhiddenConCommands);
+}
+
 }  // namespace source2rust

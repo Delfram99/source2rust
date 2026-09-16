@@ -32,6 +32,7 @@
 
 #include "commands.hpp"
 
+#include "core_config.hpp"
 #include "dispatch.hpp"
 #include "interfaces/interfaces.h"
 
@@ -208,10 +209,12 @@ std::unique_ptr<CCommand> CommandManager::ParseChatCommand(const CCommandContext
     std::string_view message = args.ArgS();
     if (message.size() >= 2 && message.front() == '"' && message.back() == '"')
         message = message.substr(1, message.size() - 2);
-    if (message.empty() || (message.front() != '!' && message.front() != '/'))
+    bool silentTrigger = false;
+    const auto prefixLength = g_CoreConfig.MatchChatTrigger(message, silentTrigger);
+    if (!prefixLength)
         return nullptr;
 
-    const std::string text(message.substr(1));
+    const std::string text(message.substr(prefixLength));
     auto command = std::make_unique<CCommand>();
     if (!command->Tokenize(text.c_str()) || !command->ArgC())
         return nullptr;
@@ -222,7 +225,7 @@ std::unique_ptr<CCommand> CommandManager::ParseChatCommand(const CCommandContext
     if (!m_Commands.contains(CommandName(command->Arg(0))))
         return nullptr;
 
-    silent = message.front() == '/';
+    silent = silentTrigger;
     return command;
 }
 

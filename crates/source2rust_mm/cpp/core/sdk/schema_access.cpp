@@ -95,6 +95,9 @@ bool FindField(Object object, const char* className, const char* fieldName, Fiel
     if (std::strcmp(key.owner->m_pszName, className) != 0 || std::strcmp(key.field->m_pszName, fieldName) != 0)
         return false;
 
+    if (!schema::CanAccessField(key))
+        return false;
+
     if (info->m_nSize < key.size || key.offset > info->m_nSize - key.size)
         return false;
 

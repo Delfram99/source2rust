@@ -42,6 +42,7 @@ struct SchemaKey
 {
     int32 offset;
     bool networked;
+    bool restricted = false;
     int32 size = 0;
     const SchemaClassFieldData_t* field = nullptr;
     const SchemaClassInfoData_t* owner = nullptr;
@@ -68,6 +69,8 @@ void NetworkVarStateChanged(uintptr_t pNetworkVar, uint32_t nOffset, uint32 nNet
 
 namespace schema
 {
+bool IsFieldRestricted(const char* fieldName);
+bool CanAccessField(const SchemaKey& key);
 int16_t FindChainOffset(const char* className, uint32_t classNameHash);
 SchemaKey GetOffset(const char* className, uint32_t classKey, const char* memberName, uint32_t memberKey);
 

@@ -5,6 +5,7 @@
     "cpp/core/clients.cpp",
     "cpp/core/commands.cpp",
     "cpp/core/convars.cpp",
+    "cpp/core/core_config.cpp",
     "cpp/core/engine.cpp",
     "cpp/core/entities.cpp",
     "cpp/core/entity_listener.cpp",
@@ -88,6 +89,7 @@
     "CreateInterface"
   ],
   "addon_copy_dirs": [
+    "configs",
     "gamedata"
   ]
 }

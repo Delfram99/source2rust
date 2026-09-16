@@ -79,4 +79,7 @@ private:
 
 extern ConVarManager g_ConVars;
 
+void UnlockConVars();
+void UnlockConCommands();
+
 }  // namespace source2rust

@@ -1,0 +1,16 @@
+{
+    // Prefixes for commands that remain visible in chat. Use [] to disable.
+    "public_chat_trigger": ["!"],
+
+    // Prefixes for commands hidden from chat. Use [] to disable.
+    "silent_chat_trigger": ["/"],
+
+    // Follow Valve's server guidelines: https://blog.counter-strike.net/server_guidelines/
+    "follow_cs2_server_guidelines": true,
+
+    // Remove hidden and development-only flags from console commands.
+    "unlock_con_commands": true,
+
+    // Remove hidden and development-only flags from console variables.
+    "unlock_con_vars": true
+}

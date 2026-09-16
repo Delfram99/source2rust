@@ -12,6 +12,7 @@
 #include "core/entities.hpp"
 #include "core/commands.hpp"
 #include "core/convars.hpp"
+#include "core/core_config.hpp"
 #include "core/user_messages.hpp"
 #include "core/gamedata.hpp"
 #include "core/sdk/vscript.hpp"
@@ -176,7 +177,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
-    if (!g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
+    if (!g_CoreConfig.Load(g_SMAPI->GetBaseDir(), error, maxlen) || !g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
         return false;
 
     if (g_GameData.GetOffset("GameEntitySystem") < 0)
@@ -250,6 +251,11 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     InstallHooks();
     if (late)
         AddEntityListener();
+
+    if (g_CoreConfig.UnlockConVars())
+        UnlockConVars();
+    if (g_CoreConfig.UnlockConCommands())
+        UnlockConCommands();
 
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {

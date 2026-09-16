@@ -19,6 +19,7 @@
 
 #include "schema.hpp"
 
+#include "../core_config.hpp"
 #include "../memory.hpp"
 #include "entity2/entitysystem.h"
 #include "entity2/entityclass.h"
@@ -26,6 +27,8 @@
 #include "interfaces/interfaces.h"
 
 #include <map>
+#include <algorithm>
+#include <string_view>
 
 #include "tier0/memdbgon.h"
 
@@ -33,6 +36,55 @@ using SchemaKeyValueMap_t = std::map<uint32_t, SchemaKey>;
 using SchemaTableMap_t = std::map<uint32_t, SchemaKeyValueMap_t>;
 
 static constexpr uint32_t g_ChainKey = hash_32_fnv1a_const("__m_pChainEntity");
+
+bool schema::IsFieldRestricted(const char* fieldName)
+{
+    // Field list adapted from CounterStrikeSharp's managed Schema.cs.
+    // GPL-3.0-only; see THIRD_PARTY_NOTICES.md.
+    static constexpr std::string_view fields[] = {
+        "m_bIsValveDS",
+        "m_bIsQuestEligible",
+        "m_iEntityLevel",
+        "m_iItemIDHigh",
+        "m_iItemIDLow",
+        "m_iAccountID",
+        "m_iEntityQuality",
+        "m_bInitialized",
+        "m_szCustomName",
+        "m_iAttributeDefinitionIndex",
+        "m_iRawValue32",
+        "m_iRawInitialValue32",
+        "m_flValue",
+        "m_flInitialValue",
+        "m_bSetBonus",
+        "m_nRefundableCurrency",
+        "m_OriginalOwnerXuidLow",
+        "m_OriginalOwnerXuidHigh",
+        "m_nFallbackPaintKit",
+        "m_nFallbackSeed",
+        "m_flFallbackWear",
+        "m_nFallbackStatTrak",
+        "m_iCompetitiveWins",
+        "m_iCompetitiveRanking",
+        "m_iCompetitiveRankType",
+        "m_iCompetitiveRankingPredicted_Win",
+        "m_iCompetitiveRankingPredicted_Loss",
+        "m_iCompetitiveRankingPredicted_Tie",
+        "m_nActiveCoinRank",
+        "m_nMusicID",
+    };
+    return std::find(std::begin(fields), std::end(fields), fieldName) != std::end(fields);
+}
+
+bool schema::CanAccessField(const SchemaKey& key)
+{
+    if (!key.restricted || !source2rust::g_CoreConfig.FollowCS2ServerGuidelines())
+        return true;
+
+    Warning("[Source2Rust] Schema access to '%s::%s' is blocked by follow_cs2_server_guidelines\n", key.owner->m_pszName,
+            key.field->m_pszName);
+    return false;
+}
 
 static bool IsFieldNetworked(const char* cppName, SchemaClassFieldData_t& field)
 {
@@ -70,6 +122,7 @@ static void InitChainOffset(SchemaClassInfoData_t* pClassInfo, SchemaKeyValueMap
         keyValuePair.first = g_ChainKey;
         keyValuePair.second.offset = field.m_nSingleInheritanceOffset;
         keyValuePair.second.networked = IsFieldNetworked(pClassInfo->m_pszName, field);
+        keyValuePair.second.restricted = schema::IsFieldRestricted(field.m_pszName);
         keyValuePair.second.field = &field;
         keyValuePair.second.owner = pClassInfo;
 
@@ -105,6 +158,7 @@ static void InitSchemaKeyValueMap(SchemaClassInfoData_t* pClassInfo, SchemaKeyVa
         keyValuePair.first = hash_32_fnv1a_const(field.m_pszName);
         keyValuePair.second.offset = field.m_nSingleInheritanceOffset;
         keyValuePair.second.networked = IsFieldNetworked(pClassInfo->m_pszName, field);
+        keyValuePair.second.restricted = schema::IsFieldRestricted(field.m_pszName);
         keyValuePair.second.field = &field;
         keyValuePair.second.owner = pClassInfo;
 

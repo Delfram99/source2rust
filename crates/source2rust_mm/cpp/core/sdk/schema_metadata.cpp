@@ -34,7 +34,7 @@ SchemaKey FindField(const SchemaClassInfoData_t* info, const char* fieldName, in
     {
         const auto& field = info->m_pFields[i];
         if (std::strcmp(field.m_pszName, fieldName) == 0)
-            return {baseOffset + field.m_nSingleInheritanceOffset, false, 0, &field, info};
+            return {baseOffset + field.m_nSingleInheritanceOffset, false, schema::IsFieldRestricted(fieldName), 0, &field, info};
     }
 
     for (uint8_t i = 0; i < info->m_nBaseClassCount; ++i)
@@ -63,7 +63,7 @@ bool LookupField(const char* className, const char* fieldName, SchemaKey& key)
 bool GetOffset(const char* className, const char* fieldName, int32_t* output)
 {
     SchemaKey key;
-    if (!output || !LookupField(className, fieldName, key) || !key.field)
+    if (!output || !LookupField(className, fieldName, key) || !key.field || !schema::CanAccessField(key))
         return false;
 
     *output = key.offset;
