@@ -29,6 +29,9 @@ use crate::S2REngineApi;
 use crate::{S2RColor, S2RKeyValuesApi};
 
 use crate::S2RCustomHudApi;
+use crate::{S2RTraceApi, S2RTraceOptions, S2RTraceResult};
+
+use crate::{S2RNavArea, S2RNavAreaData, S2RNavMeshApi};
 
 pub struct AbiField {
     pub name: &'static str,
@@ -421,6 +424,27 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         set_input_capture_enabled,
         is_input_capture_enabled,
     }),
+    abi_struct!(S2RTraceApi {
+        trace_shape,
+        trace_end_shape,
+        trace_hull_shape,
+        point_contents,
+        check_area_overlapping_entity,
+        get_entity_world_space_aabb
+    }),
+    abi_struct!(S2RNavMeshApi {
+        get_all_nav_areas,
+        get_closest_nav_area,
+        get_nav_area_data
+    }),
+    abi_struct!(S2RNavArea { generation, index, id }),
+    abi_struct!(S2RNavAreaData {
+        id,
+        center,
+        normal,
+        min,
+        max
+    }),
     abi_struct!(S2RColor { r, g, b, a }),
     abi_struct!(S2RDamageInfo {
         inflictor,
@@ -481,4 +505,32 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         path_length
     }),
     abi_struct!(S2REventContext { dont_broadcast }),
+    abi_struct!(S2RTraceOptions {
+        ignore,
+        interacts_as,
+        interacts_with,
+        interacts_exclude
+    }),
+    abi_struct!(S2RTraceResult {
+        start,
+        end,
+        normal,
+        hit_point,
+        fraction,
+        contents,
+        entity_handle,
+        hitbox,
+        hitgroup,
+        bone,
+        start_solid,
+        exact_hit_point,
+        hit_offset,
+        triangle_index,
+        ray_type,
+        surface,
+        entity,
+        hitbox_ptr,
+        body,
+        shape
+    }),
 ];

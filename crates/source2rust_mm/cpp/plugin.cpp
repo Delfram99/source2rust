@@ -17,6 +17,8 @@
 #include "core/sdk/vscript.hpp"
 #include "core/sdk/schema.hpp"
 #include "core/sdk/custom_hud.hpp"
+#include "core/sdk/navphysics.hpp"
+#include "core/sdk/navmesh.hpp"
 #include "entity2/entityinstance.h"
 #include "core/logger.hpp"
 #include "core/listeners.hpp"
@@ -208,7 +210,8 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     }
 
     if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !entities::Initialize(error, maxlen) ||
-        !InitializeCustomHud(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
+        !InitializeCustomHud(error, maxlen) || !INavPhysicsInterface::Initialize(error, maxlen) || !navmesh::Initialize(error, maxlen) ||
+        !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
     {
         engine::Shutdown();
         RemoveServerHooks();
@@ -329,6 +332,7 @@ KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*
 
 void Source2RustPlugin::OnLevelInit(const char*, const char*, const char*, const char*, bool, bool)
 {
+    navmesh::Invalidate();
     m_LevelInitialized = true;
 }
 
@@ -339,6 +343,7 @@ void Source2RustPlugin::OnLevelShutdown()
 
     m_LevelInitialized = false;
     S2RDispatchListeners<void (*)()>(LISTENER_ON_MAP_END);
+    navmesh::Invalidate();
     for (auto& client : m_Clients)
     {
         client.inGame = false;

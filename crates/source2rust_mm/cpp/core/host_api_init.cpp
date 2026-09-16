@@ -16,6 +16,8 @@
 #include "../natives/keyvalues.hpp"
 #include "../natives/entity_keyvalues.hpp"
 #include "../natives/custom_hud.hpp"
+#include "../natives/trace.hpp"
+#include "sdk/navmesh.hpp"
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -72,6 +74,8 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2REngineApi", &gPlugin.m_EngineApi},
         {"S2RKeyValuesApi", &gPlugin.m_KeyValuesApi},
         {"S2RCustomHudApi", &gPlugin.m_CustomHudApi},
+        {"S2RTraceApi", &gPlugin.m_TraceApi},
+        {"S2RNavMeshApi", &gPlugin.m_NavMeshApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -400,6 +404,17 @@ void Source2RustPlugin::InitializeHostApi()
     m_CustomHudApi.set_dialog_variable_string = &CustomHudSetDialogVariableString;
     m_CustomHudApi.set_input_capture_enabled = &CustomHudSetInputCaptureEnabled;
     m_CustomHudApi.is_input_capture_enabled = &CustomHudIsInputCaptureEnabled;
+
+    m_TraceApi.trace_shape = &TraceShape;
+    m_TraceApi.trace_end_shape = &TraceEndShape;
+    m_TraceApi.trace_hull_shape = &TraceHullShape;
+    m_TraceApi.point_contents = &TracePointContents;
+    m_TraceApi.check_area_overlapping_entity = &TraceCheckAreaOverlappingEntity;
+    m_TraceApi.get_entity_world_space_aabb = &TraceGetEntityWorldSpaceAABB;
+
+    m_NavMeshApi.get_all_nav_areas = &navmesh::GetAll;
+    m_NavMeshApi.get_closest_nav_area = &navmesh::GetClosest;
+    m_NavMeshApi.get_nav_area_data = &navmesh::GetData;
 }
 
 }  // namespace source2rust

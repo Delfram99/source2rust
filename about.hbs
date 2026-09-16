@@ -19,19 +19,15 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Components: event and command handling, used directly and through CounterStrikeSharp
 - Copyright: 2004-2016, AlliedModders LLC
 - License: GPL-3.0 with the original linking exception
-- Original notices: `crates/source2rust_mm/cpp/core/events.cpp` and `crates/source2rust_mm/cpp/core/commands.cpp`
 
 ### CounterStrikeSharp
 
 - Source: <https://github.com/roflmuffin/CounterStrikeSharp>
-- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal
-- License: GPL-3.0 with the original SourceMod linking exception for event and command handling
-- Client text messages and server command submission: GPL-3.0-or-later; adapted from `src/scripting/natives/natives_engine.cpp`
-- Player item removal: GPL-3.0-only; adapted from `managed/CounterStrikeSharp.API/Core/Model/CBasePlayerPawn.cs`
-- Entity damage and output hooks: GPL-3.0-or-later; adapted from `src/core/managers/entity_manager.cpp`
+- License: GPL-3.0 with the original SourceMod linking exception for event and command handling; GPL-3.0-only for navigation areas and player item removal; GPL-3.0-or-later for the other listed components
+- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal, trace contents, masks and filtering, directional traces, navigation areas
 
 <details>
-<summary>Original notice for client text messages, server command submission and entity damage/output hooks</summary>
+<summary>Original notice for client text messages, server command submission, entity damage/output hooks and trace filtering</summary>
 
 ```text
 /*
@@ -52,6 +48,13 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 ```
 
 </details>
+
+### Source2Toolkit
+
+- Source: <https://github.com/roflmuffin/CounterStrikeSharp>
+- Components: `CNavPhysicsInterface` wrapper, used through CounterStrikeSharp
+- Copyright: 2025-2026, Michal "Slynx" Prikryl and AlliedModders LLC
+- License: GPL-3.0 with the original Valve linking exception
 
 ### CS2Fixes
 

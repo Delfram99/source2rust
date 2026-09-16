@@ -35,6 +35,9 @@ pub mod entity_keyvalues;
 
 pub mod custom_hud;
 
+pub mod nav_mesh;
+pub mod trace;
+
 pub mod builders;
 
 pub use builders::{Particle, Sound};
@@ -90,6 +93,9 @@ pub mod prelude {
     pub use crate::keyvalues::{KeyValues, KeyValuesRef};
 
     pub use crate::custom_hud::{self, CCSCustomHudLayout};
+
+    pub use crate::nav_mesh::CCSNavArea;
+    pub use crate::trace::{self, TraceOptions, TraceResult};
 
     pub use crate::builders::{self, Particle, Sound};
 }

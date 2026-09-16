@@ -22,6 +22,8 @@ pub const IFACE_USER_MESSAGE: &[u8] = b"S2RUserMessageApi\0";
 pub const IFACE_ENGINE: &[u8] = b"S2REngineApi\0";
 pub const IFACE_KEYVALUES: &[u8] = b"S2RKeyValuesApi\0";
 pub const IFACE_CUSTOM_HUD: &[u8] = b"S2RCustomHudApi\0";
+pub const IFACE_TRACE: &[u8] = b"S2RTraceApi\0";
+pub const IFACE_NAV_MESH: &[u8] = b"S2RNavMeshApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -748,6 +750,41 @@ pub struct S2RCustomHudApi {
 }
 
 #[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RTraceApi {
+    pub trace_shape: Option<
+        unsafe extern "C" fn(start: *const f32, angles: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
+    >,
+    pub trace_end_shape: Option<
+        unsafe extern "C" fn(start: *const f32, end: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
+    >,
+    pub trace_hull_shape: Option<
+        unsafe extern "C" fn(
+            start: *const f32,
+            end: *const f32,
+            mins: *const f32,
+            maxs: *const f32,
+            options: *const S2RTraceOptions,
+            result: *mut S2RTraceResult,
+        ) -> bool,
+    >,
+    pub point_contents: Option<unsafe extern "C" fn(position: *const f32, mask: u64, result: *mut u64) -> bool>,
+    pub check_area_overlapping_entity: Option<
+        unsafe extern "C" fn(area: *const S2RNavArea, entity: *const S2RSchemaObject, extrude_hull_height: bool, result: *mut u8) -> bool,
+    >,
+    pub get_entity_world_space_aabb: Option<unsafe extern "C" fn(entity: *const S2RSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool>,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RNavMeshApi {
+    pub get_all_nav_areas: Option<unsafe extern "C" fn(areas: *mut S2RNavArea, capacity: u32, count: *mut u32) -> bool>,
+    pub get_closest_nav_area:
+        Option<unsafe extern "C" fn(position: *const f32, maximum_distance: f32, area: *mut S2RNavArea, distance: *mut f32) -> bool>,
+    pub get_nav_area_data: Option<unsafe extern "C" fn(area: *const S2RNavArea, data: *mut S2RNavAreaData) -> bool>,
+}
+
+#[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct S2RColor {
     pub r: u8,
@@ -777,4 +814,56 @@ pub enum S2REntityKeyValueType {
     Quaternion,
     QAngle,
     Matrix3x4,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RTraceOptions {
+    pub ignore: *const S2RSchemaObject,
+    pub interacts_as: u64,
+    pub interacts_with: u64,
+    pub interacts_exclude: u64,
+}
+
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct S2RTraceResult {
+    pub start: [f32; 3],
+    pub end: [f32; 3],
+    pub normal: [f32; 3],
+    pub hit_point: [f32; 3],
+    pub fraction: f32,
+    pub contents: u64,
+    pub entity_handle: i32,
+    pub hitbox: i32,
+    pub hitgroup: i32,
+    pub bone: i16,
+    pub start_solid: bool,
+    pub exact_hit_point: bool,
+    pub hit_offset: f32,
+    pub triangle_index: i32,
+    pub ray_type: u8,
+    pub surface: *const c_void,
+    pub entity: *const c_void,
+    pub hitbox_ptr: *const c_void,
+    pub body: *const c_void,
+    pub shape: *const c_void,
+}
+
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct S2RNavArea {
+    pub generation: u64,
+    pub index: u32,
+    pub id: u32,
+}
+
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct S2RNavAreaData {
+    pub id: u32,
+    pub center: [f32; 3],
+    pub normal: [f32; 3],
+    pub min: [f32; 3],
+    pub max: [f32; 3],
 }

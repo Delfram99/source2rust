@@ -163,6 +163,16 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
             (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
         }
+        b"S2RNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+            std::ptr::from_ref(&*API).cast()
+        }
+        b"S2RTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
+            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        }
         b"S2RCustomHudApi" => {
             static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);

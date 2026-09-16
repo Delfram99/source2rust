@@ -42,6 +42,12 @@ pub mod entity_keyvalues;
 #[allow(unsafe_code)]
 pub mod custom_hud;
 
+#[allow(unsafe_code)]
+pub mod trace;
+
+#[allow(unsafe_code)]
+pub mod nav_mesh;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

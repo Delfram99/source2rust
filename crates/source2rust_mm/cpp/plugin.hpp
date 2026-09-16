@@ -180,6 +180,8 @@ private:
     S2REngineApi m_EngineApi{};
     S2RKeyValuesApi m_KeyValuesApi{};
     S2RCustomHudApi m_CustomHudApi{};
+    S2RTraceApi m_TraceApi{};
+    S2RNavMeshApi m_NavMeshApi{};
 };
 
 extern Source2RustPlugin gPlugin;

@@ -17,6 +17,8 @@ pub enum ApiError {
     EngineOperationFailed,
     KeyValuesOperationFailed,
     CustomHudOperationFailed,
+    TraceFailed,
+    NavAreaUnavailable,
 }
 
 impl fmt::Display for ApiError {
@@ -33,6 +35,8 @@ impl fmt::Display for ApiError {
             Self::ConVarOperationFailed => "convar operation failed",
             Self::EngineOperationFailed => "engine operation failed",
             Self::KeyValuesOperationFailed => "KeyValues operation failed",
+            Self::NavAreaUnavailable => "nav area is unavailable or belongs to a previous map",
+            Self::TraceFailed => "trace failed (no active map, invalid entity or geometry)",
             Self::CustomHudOperationFailed => "custom HUD operation failed",
             Self::EntityOperationFailed => "entity operation failed",
             Self::UserMessageOperationFailed => "user message operation failed (message, field, type, index or hook mode)",

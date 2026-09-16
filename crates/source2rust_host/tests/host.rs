@@ -258,6 +258,25 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
                 std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
             (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
         }
+        b"S2RNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> = std::sync::LazyLock::new(|| source2rust_abi::S2RNavMeshApi {
+                get_all_nav_areas: Some(nav_tests::all),
+                get_closest_nav_area: Some(nav_tests::closest),
+                get_nav_area_data: Some(nav_tests::data),
+            });
+            std::ptr::from_ref(&*API).cast()
+        }
+        b"S2RTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> = std::sync::LazyLock::new(|| source2rust_abi::S2RTraceApi {
+                trace_shape: Some(trace_tests::line),
+                trace_end_shape: Some(trace_tests::line),
+                trace_hull_shape: Some(trace_tests::hull),
+                point_contents: Some(trace_tests::contents),
+                check_area_overlapping_entity: Some(trace_tests::overlaps),
+                get_entity_world_space_aabb: Some(trace_tests::bounds),
+            });
+            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        }
         b"S2RCustomHudApi" => {
             static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
@@ -383,6 +402,8 @@ fn lifecycle_and_thread_binding() {
         c"S2REngineApi",
         c"S2RKeyValuesApi",
         c"S2RCustomHudApi",
+        c"S2RTraceApi",
+        c"S2RNavMeshApi",
     ] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {
@@ -502,4 +523,222 @@ fn metadata_distinguishes_missing_fields_zero_offsets_and_query_failures() {
     FAIL.set(false);
     clear_host();
     assert_eq!(schema_get_class_size("Example"), Err(ApiError::NotInitialized));
+}
+
+mod trace_tests {
+    use super::*;
+    use source2rust_abi::{S2RTraceOptions, S2RTraceResult};
+
+    pub(super) unsafe extern "C" fn contents(position: *const f32, mask: u64, result: *mut u64) -> bool {
+        if FAIL.get() {
+            return false;
+        }
+        assert_eq!(unsafe { *position.cast::<[f32; 3]>() }, [10.0, 20.0, 30.0]);
+        unsafe { result.write(mask & (1 << 39)) };
+        true
+    }
+
+    pub(super) unsafe extern "C" fn overlaps(
+        area: *const source2rust_abi::S2RNavArea,
+        entity: *const source2rust_abi::S2RSchemaObject,
+        extrude: bool,
+        result: *mut u8,
+    ) -> bool {
+        assert!(!area.is_null());
+        assert_eq!(unsafe { (*entity).entity_handle }, i32::MIN + 17);
+        unsafe { result.write(u8::from(extrude)) };
+        true
+    }
+
+    pub(super) unsafe extern "C" fn bounds(entity: *const source2rust_abi::S2RSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool {
+        assert_eq!(unsafe { (*entity).entity_handle }, i32::MIN + 17);
+        unsafe {
+            mins.cast::<[f32; 3]>().write([-16.0, -16.0, 10.0]);
+            maxs.cast::<[f32; 3]>().write([16.0, 16.0, 82.0]);
+        }
+        true
+    }
+
+    pub(super) unsafe extern "C" fn line(
+        start: *const f32,
+        end: *const f32,
+        options: *const S2RTraceOptions,
+        result: *mut S2RTraceResult,
+    ) -> bool {
+        if FAIL.get() {
+            return false;
+        }
+        let options = unsafe { &*options };
+        assert_eq!(options.interacts_with, (1 << 39) | 1);
+        assert_eq!(options.interacts_as, 1 << 32);
+        assert_eq!(options.interacts_exclude, 1 << 39);
+        assert!(options.ignore.is_null());
+        unsafe {
+            result.write(S2RTraceResult {
+                start: *start.cast(),
+                end: *end.cast(),
+                fraction: 1.0,
+                entity_handle: -1,
+                ..Default::default()
+            })
+        };
+        true
+    }
+
+    pub(super) unsafe extern "C" fn hull(
+        start: *const f32,
+        end: *const f32,
+        mins: *const f32,
+        maxs: *const f32,
+        options: *const S2RTraceOptions,
+        result: *mut S2RTraceResult,
+    ) -> bool {
+        let options = unsafe { &*options };
+        let ignore = unsafe { &*options.ignore };
+        assert_eq!(ignore.entity_handle, i32::MIN + 17);
+        assert_eq!(ignore.path_length, 0);
+        assert_eq!(unsafe { *mins.cast::<[f32; 3]>() }, [-16.0, -12.0, 0.0]);
+        assert_eq!(unsafe { *maxs.cast::<[f32; 3]>() }, [16.0, 12.0, 72.0]);
+        unsafe {
+            result.write(S2RTraceResult {
+                start: *start.cast(),
+                end: *end.cast(),
+                fraction: 0.0,
+                entity_handle: i32::MIN + 42,
+                start_solid: true,
+                ..Default::default()
+            })
+        };
+        true
+    }
+
+    #[test]
+    fn traces_preserve_misses_solid_starts_bounds_and_handle_bits() {
+        use source2rust_host::trace;
+        clear_host();
+        assert!(unsafe { init_host(&host()) });
+        let start = [10.0, 20.0, 30.0];
+        let end = [40.0, 50.0, 60.0];
+        let miss = trace::trace_end_shape(
+            start,
+            end,
+            None,
+            trace::TraceOptions {
+                interacts_as: 1 << 32,
+                interacts_with: (1 << 39) | 1,
+                interacts_exclude: 1 << 39,
+            },
+        )
+        .unwrap();
+        assert_eq!(miss.start, start);
+        assert_eq!(miss.end, end);
+        assert_eq!(miss.fraction, 1.0);
+        assert_eq!(miss.entity_handle, -1);
+        let ignore = SchemaObject::from_entity(i32::MIN + 17);
+        let hit = trace::trace_hull_shape(
+            start,
+            end,
+            [[-16.0, -12.0, 0.0], [16.0, 12.0, 72.0]],
+            Some(&ignore),
+            trace::TraceOptions::default(),
+        )
+        .unwrap();
+        assert!(hit.start_solid);
+        assert_eq!(hit.fraction, 0.0);
+        assert_eq!(hit.entity_handle, i32::MIN + 42);
+        assert_eq!(trace::point_contents(start, (1 << 39) | 1).unwrap(), 1 << 39);
+        assert_eq!(trace::point_contents(start, 0).unwrap(), 0);
+        assert_eq!(
+            trace::get_entity_world_space_aabb(&ignore).unwrap(),
+            [[-16.0, -16.0, 10.0], [16.0, 16.0, 82.0]]
+        );
+        let direction = trace::trace_shape(
+            start,
+            end,
+            None,
+            trace::TraceOptions {
+                interacts_as: 1 << 32,
+                interacts_with: (1 << 39) | 1,
+                interacts_exclude: 1 << 39,
+            },
+        )
+        .unwrap();
+        assert_eq!(direction.end, end);
+        FAIL.set(true);
+        assert_eq!(trace::point_contents(start, 0), Err(ApiError::TraceFailed));
+        assert!(matches!(
+            trace::trace_end_shape(start, end, None, trace::TraceOptions::default()),
+            Err(ApiError::TraceFailed)
+        ));
+        FAIL.set(false);
+        clear_host();
+    }
+}
+
+mod nav_tests {
+    use super::*;
+    use source2rust_abi::{S2RNavArea, S2RNavAreaData};
+    use source2rust_host::{nav_mesh, trace};
+    const AREA: S2RNavArea = S2RNavArea {
+        generation: 7,
+        index: 1,
+        id: 42,
+    };
+
+    pub(super) unsafe extern "C" fn all(areas: *mut S2RNavArea, capacity: u32, count: *mut u32) -> bool {
+        if areas.is_null() {
+            unsafe { count.write(3) };
+            return true;
+        }
+        assert_eq!(capacity, 3);
+        unsafe {
+            areas.write(AREA);
+            areas.add(1).write(S2RNavArea { index: 3, id: 56, ..AREA });
+            count.write(2);
+        }
+        true
+    }
+    pub(super) unsafe extern "C" fn closest(position: *const f32, maximum: f32, area: *mut S2RNavArea, distance: *mut f32) -> bool {
+        assert_eq!(unsafe { *position.cast::<[f32; 3]>() }, [0.0; 3]);
+        let found = maximum <= 0.0 || maximum >= 3.0;
+        unsafe {
+            area.write(if found { AREA } else { S2RNavArea::default() });
+            distance.write(if found { 3.0 } else { f32::MAX });
+        }
+        true
+    }
+    pub(super) unsafe extern "C" fn data(area: *const S2RNavArea, result: *mut S2RNavAreaData) -> bool {
+        if FAIL.get() || unsafe { (*area).generation } != 7 {
+            return false;
+        }
+        unsafe {
+            result.write(S2RNavAreaData {
+                id: (*area).id,
+                center: [1.0, 2.0, 3.0],
+                ..Default::default()
+            });
+        }
+        true
+    }
+    #[test]
+    fn nav_areas_handle_absence_compacted_lists_and_expired_maps() {
+        clear_host();
+        FAIL.set(false);
+        assert!(unsafe { init_host(&host()) });
+        let all = nav_mesh::get_all_nav_areas().unwrap();
+        assert_eq!(all.len(), 2);
+        assert_eq!(all[1].data().unwrap().id, 56);
+        assert!(nav_mesh::get_closest_nav_area([0.0; 3], 2.0).unwrap().is_none());
+        let (area, distance) = nav_mesh::get_closest_nav_area([0.0; 3], -1.0).unwrap().unwrap();
+        assert_eq!(distance, 3.0);
+        assert_eq!(area.data().unwrap().center, [1.0, 2.0, 3.0]);
+        let entity = SchemaObject::from_entity(i32::MIN + 17);
+        assert!(!trace::check_area_overlapping_entity(&area, &entity, false).unwrap());
+        assert!(trace::check_area_overlapping_entity(&area, &entity, true).unwrap());
+        FAIL.set(true);
+        assert!(!area.is_valid());
+        assert!(matches!(area.data(), Err(ApiError::NavAreaUnavailable)));
+        FAIL.set(false);
+        clear_host();
+    }
 }

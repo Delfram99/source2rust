@@ -417,6 +417,16 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
             (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
         }
+        b"S2RNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+            std::ptr::from_ref(&*API).cast()
+        }
+        b"S2RTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
+            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        }
         b"S2RCustomHudApi" => {
             static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
                 std::sync::LazyLock::new(|| source2rust_abi::S2RCustomHudApi {
@@ -882,4 +892,36 @@ fn generated_player_fields_inheritance_and_component_paths() {
 
     __host::clear_host();
     assert_eq!(pawn.try_health(), Err(ApiError::NotInitialized));
+}
+
+#[test]
+fn trace_result_keeps_shape_body_and_surface_distinct() {
+    use source2rust_sdk::trace::{RayType, TraceResult};
+    let result = TraceResult::from(source2rust_abi::S2RTraceResult {
+        fraction: 0.25,
+        entity_handle: -1,
+        hit_offset: 3.0,
+        triangle_index: 19,
+        bone: 7,
+        ray_type: 2,
+        start_solid: true,
+        exact_hit_point: true,
+        body: std::ptr::without_provenance(0x1000),
+        shape: std::ptr::without_provenance(0x2000),
+        surface: std::ptr::without_provenance(0x3000),
+        hitbox_ptr: std::ptr::without_provenance(0x4000),
+        ..Default::default()
+    });
+    assert!(result.did_hit());
+    assert!(result.is_all_solid());
+    assert!(result.has_exact_hit_point());
+    assert!(result.hit_entity().is_none());
+    assert_eq!(result.ray_type, RayType::HULL);
+    assert_eq!(result.hit_offset, 3.0);
+    assert_eq!(result.triangle_index, 19);
+    assert_eq!(result.hitbox_bone_index, 7);
+    assert_eq!(result.body().addr(), 0x1000);
+    assert_eq!(result.shape().addr(), 0x2000);
+    assert_eq!(result.surface().addr(), 0x3000);
+    assert_eq!(result.hitbox().addr(), 0x4000);
 }
