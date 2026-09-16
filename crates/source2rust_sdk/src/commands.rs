@@ -100,26 +100,31 @@ impl<'a> CommandInfo<'a> {
     }
 
     #[track_caller]
-    pub fn reply(&self, message: &str) {
-        let result = if self.slot == -1 {
-            source2rust_host::console::print_to_server(&format!("{message}\n"))
-        } else if self.is_chat() {
-            source2rust_host::console::print_to_client(self.slot, console::HudDestination::Chat as i32, &console::prepare_chat(message))
-        } else {
-            source2rust_host::console::print_to_client(self.slot, console::HudDestination::Console as i32, &format!("{message}\n"))
-        };
+    pub fn reply<'m>(&self, message: impl Into<console::Message<'m>>) {
+        let result = message.into().with_text(self.slot, |text| {
+            if self.slot == -1 {
+                source2rust_host::console::print_to_server(&format!("{text}\n"))
+            } else if self.is_chat() {
+                source2rust_host::console::print_to_client(self.slot, console::HudDestination::Chat as i32, &console::prepare_chat(text))
+            } else {
+                source2rust_host::console::print_to_client(self.slot, console::HudDestination::Console as i32, &format!("{text}\n"))
+            }
+        });
         expect_api(result, "command.reply");
     }
 
     #[doc(hidden)]
     pub fn validate(&self, usage: CommandUsage, min_args: usize, syntax: &str) -> bool {
         let error = match usage {
-            CommandUsage::ClientOnly if self.slot < 0 => Some("This command can only be executed by clients.".to_owned()),
-            CommandUsage::ServerOnly if self.slot >= 0 => Some("This command can only be executed from the server console.".to_owned()),
+            CommandUsage::ClientOnly if self.slot < 0 => {
+                self.reply("This command can only be executed by clients.");
+                return false;
+            }
+            CommandUsage::ServerOnly if self.slot >= 0 => return false,
             _ if self.arguments.count() < min_args => Some(if syntax.is_empty() {
-                format!("Usage: {} (requires at least {min_args} arguments)", self.command())
+                crate::translations::CORE.for_command(self, "command.usage_min_args", &[&self.command(), &min_args])
             } else {
-                format!("Usage: {} {syntax}", self.command())
+                crate::translations::CORE.for_command(self, "command.usage", &[&self.command(), &syntax])
             }),
             _ => None,
         };
@@ -149,7 +154,7 @@ pub fn fake_client_command(player: &CCSPlayerController, command: &str) {
 }
 
 #[track_caller]
-pub fn reply_to_command(info: &CommandInfo<'_>, message: &str) {
+pub fn reply_to_command<'a>(info: &CommandInfo<'_>, message: impl Into<console::Message<'a>>) {
     info.reply(message);
 }
 

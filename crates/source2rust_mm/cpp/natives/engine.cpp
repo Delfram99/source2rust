@@ -3,6 +3,7 @@
 
 #include "../plugin.hpp"
 #include "../core/engine.hpp"
+#include "../core/core_config.hpp"
 #include "../core/memory.hpp"
 #include "../core/sdk/schema_access.hpp"
 #include "../core/sdk/vscript.hpp"
@@ -16,6 +17,16 @@
 
 namespace source2rust
 {
+const char* GetServerLanguage()
+{
+    return g_CoreConfig.ServerLanguage();
+}
+
+bool GetFollowCS2Guidelines()
+{
+    return g_CoreConfig.FollowCS2ServerGuidelines();
+}
+
 const char* GetCurrentMap()
 {
     auto* globals = g_pEngineServer->GetServerGlobals();

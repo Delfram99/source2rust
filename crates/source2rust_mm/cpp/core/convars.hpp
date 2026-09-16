@@ -38,8 +38,10 @@ public:
     uintptr_t Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release);
     bool Unhook(uintptr_t id);
     bool Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release);
+    bool QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback);
 
 private:
+    bool StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release, uintptr_t owner);
     struct Callback
     {
         uintptr_t owner;

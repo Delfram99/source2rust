@@ -13,6 +13,7 @@
 #include "core/commands.hpp"
 #include "core/convars.hpp"
 #include "core/core_config.hpp"
+#include "core/translations.hpp"
 #include "core/user_messages.hpp"
 #include "core/gamedata.hpp"
 #include "core/sdk/vscript.hpp"
@@ -239,12 +240,14 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
                 continue;
 
             const auto* networkId = g_pEngineServer->GetPlayerNetworkIDString(CPlayerSlot(slot));
+            m_Clients[slot] = {};
             m_Clients[slot].connected = true;
             const auto* controller = entitySystem ? entitySystem->GetEntityInstance(CEntityIndex(slot + 1)) : nullptr;
             m_Clients[slot].inGame = controller && connected.field &&
                                      *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(controller) + connected.offset) == 0;
             m_Clients[slot].fake = networkId && (!std::strcmp(networkId, "BOT") || !std::strcmp(networkId, "HLTV"));
             m_Clients[slot].pendingAuth = networkId && std::strcmp(networkId, "BOT") && std::strcmp(networkId, "HLTV");
+            QueryClientLanguage(slot);
         }
     }
 
@@ -257,9 +260,12 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     if (g_CoreConfig.UnlockConCommands())
         UnlockConCommands();
 
+    g_Translations.Load(std::filesystem::path(g_SMAPI->GetBaseDir()) / "addons/source2rust/translations");
+
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
+        g_Translations.Clear();
         RemoveHooks();
         RemoveEntityListener();
         g_UserMessages.Shutdown();
@@ -292,6 +298,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
         return false;
     }
 
+    g_Translations.Clear();
     g_UserMessages.Shutdown();
     engine::Shutdown();
     g_ConVars.Shutdown();

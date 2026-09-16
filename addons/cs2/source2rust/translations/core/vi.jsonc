@@ -1,0 +1,5 @@
+{
+    "command.usage": "Cách dùng: {0} {1}",
+    "command.usage_min_args": "Cách dùng: {0} (cần ít nhất {1} tham số)",
+    "connection.rejected": "Máy chủ đã từ chối kết nối."
+}

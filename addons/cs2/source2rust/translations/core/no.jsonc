@@ -1,0 +1,5 @@
+{
+    "command.usage": "Bruk: {0} {1}",
+    "command.usage_min_args": "Bruk: {0} (krever minst {1} argumenter)",
+    "connection.rejected": "Serveren avviste tilkoblingen."
+}

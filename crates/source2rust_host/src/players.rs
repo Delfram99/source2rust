@@ -281,8 +281,13 @@ pub fn get_userid(slot: i32) -> Result<i32, ApiError> {
 }
 
 pub fn get_client_language(slot: i32) -> Result<String, ApiError> {
+    with_client_language(slot, str::to_owned)
+}
+
+pub fn with_client_language<T>(slot: i32, read: impl FnOnce(&str) -> T) -> Result<T, ApiError> {
     let function = host::player_api()?.get_client_language.ok_or(ApiError::FunctionNotAvailable)?;
-    Ok(unsafe { host::string_from_c_ptr(function(slot)) }.into_owned())
+    let language = unsafe { host::string_from_c_ptr(function(slot)) };
+    Ok(read(&language))
 }
 
 pub fn get_avg_latency(slot: i32) -> Result<f32, ApiError> {

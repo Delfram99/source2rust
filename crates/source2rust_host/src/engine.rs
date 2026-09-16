@@ -275,3 +275,15 @@ unsafe extern "C" fn release<F>(data: *mut c_void) {
         let _ = host::log(LOG_ERROR, &format!("Engine task cleanup panicked: {message}"));
     }
 }
+
+pub fn get_server_language() -> Result<String, ApiError> {
+    let function = host::engine_api()?.get_server_language.ok_or(ApiError::FunctionNotAvailable)?;
+    Ok(unsafe { host::string_from_c_ptr(function()) }.into_owned())
+}
+
+pub fn get_follow_cs2_guidelines() -> Result<bool, ApiError> {
+    let function = host::engine_api()?
+        .get_follow_cs2_guidelines
+        .ok_or(ApiError::FunctionNotAvailable)?;
+    Ok(unsafe { function() })
+}

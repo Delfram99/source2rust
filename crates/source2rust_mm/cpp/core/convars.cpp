@@ -198,12 +198,23 @@ void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const ch
     }
 }
 
-// Adapted from ClientCvarValue, written by Phoenix (komashchenko), 2026.
-// GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
 bool ConVarManager::Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!m_Initialized || m_CancellingQueries || !owner || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT
+    return owner && StartQuery(slot, name, callback, data, release, owner);
+}
+
+bool ConVarManager::QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback)
+{
+    return StartQuery(slot, "cl_language", callback, nullptr, [](void*) {}, 0);
+}
+
+// Adapted from ClientCvarValue, written by Phoenix (komashchenko), 2026.
+// GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
+bool ConVarManager::StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release,
+                              uintptr_t owner)
+{
+    if (!m_Initialized || m_CancellingQueries || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT
         || !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
         return false;
 

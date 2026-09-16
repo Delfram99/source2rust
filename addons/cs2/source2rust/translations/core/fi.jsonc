@@ -1,0 +1,5 @@
+{
+    "command.usage": "Käyttö: {0} {1}",
+    "command.usage_min_args": "Käyttö: {0} (vaatii vähintään {1} argumenttia)",
+    "connection.rejected": "Palvelin hylkäsi yhteyden."
+}

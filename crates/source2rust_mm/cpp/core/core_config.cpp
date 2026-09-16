@@ -1,6 +1,7 @@
 #include "core_config.hpp"
 
 #include "utils/utils.hpp"
+#include "languages.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -93,6 +94,15 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
         !readBool("unlock_con_commands", config.m_UnlockConCommands) || !readBool("unlock_con_vars", config.m_UnlockConVars))
         return false;
 
+    if (const auto language = data.find("server_language"); language != data.end())
+    {
+        if (!language->is_string())
+            return fail("server_language must be a language code such as en");
+        config.m_ServerLanguage = FindLanguageCode(language->get_ref<const std::string&>());
+        if (!config.m_ServerLanguage)
+            return fail("server_language is not a supported CS2 language");
+    }
+
     *this = std::move(config);
     return true;
 }
@@ -118,6 +128,11 @@ std::size_t CoreConfig::MatchChatTrigger(std::string_view message, bool& silent)
 bool CoreConfig::FollowCS2ServerGuidelines() const
 {
     return m_FollowCS2ServerGuidelines;
+}
+
+const char* CoreConfig::ServerLanguage() const
+{
+    return m_ServerLanguage;
 }
 
 bool CoreConfig::UnlockConCommands() const

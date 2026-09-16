@@ -280,6 +280,7 @@ impl CCSPlayerController {
         expect_api(self.checked_slot().and_then(host::get_userid), "player::userid")
     }
 
+    /// Cached CS2 language code, or the server language until the client query completes.
     #[track_caller]
     pub fn client_language(&self) -> String {
         expect_api(self.checked_slot().and_then(host::get_client_language), "player::client_language")

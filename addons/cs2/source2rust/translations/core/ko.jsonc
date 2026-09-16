@@ -1,0 +1,5 @@
+{
+    "command.usage": "사용법: {0} {1}",
+    "command.usage_min_args": "사용법: {0} (최소 {1}개의 인수가 필요합니다)",
+    "connection.rejected": "서버가 연결을 거부했습니다."
+}

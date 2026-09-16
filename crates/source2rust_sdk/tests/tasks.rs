@@ -78,6 +78,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         S2RCustomHudApi,
         S2RTraceApi,
         S2RNavMeshApi,
+        S2RTranslationApi,
     );
     std::ptr::null()
 }

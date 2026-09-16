@@ -140,7 +140,7 @@ const char* GetPlayerIp(int32_t slot) noexcept
 
 const char* GetPlayerLanguage(int32_t slot) noexcept
 {
-    return IsPlayerConnected(slot) ? g_pEngineServer->GetClientConVarValue(CPlayerSlot(slot), "cl_language") : "";
+    return gPlugin.ClientLanguage(slot);
 }
 
 bool ChangePlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept

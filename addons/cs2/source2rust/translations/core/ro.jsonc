@@ -1,0 +1,5 @@
+{
+    "command.usage": "Utilizare: {0} {1}",
+    "command.usage_min_args": "Utilizare: {0} (necesită cel puțin {1} argumente)",
+    "connection.rejected": "Serverul a refuzat conexiunea."
+}

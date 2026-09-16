@@ -1,6 +1,26 @@
 use crate::ApiError;
 use crate::host::{console_api, with_c_str};
 
+const MAX_TEXT_BYTES: usize = 255;
+
+/// Borrows a bounded prefix of a prepared TextMsg without splitting a UTF-8 character.
+/// Call after formatting and color conversion. Oversized messages emit a warning.
+pub fn truncate_text(message: &str) -> &str {
+    if message.len() <= MAX_TEXT_BYTES {
+        return message;
+    }
+
+    let end = message.floor_char_boundary(MAX_TEXT_BYTES);
+    let _ = crate::host::log(
+        source2rust_abi::LOG_WARN,
+        &format!(
+            "Console TextMsg truncated from {} to {end} UTF-8 bytes (budget: {MAX_TEXT_BYTES}). Shorten the message or send it in separate messages.",
+            message.len(),
+        ),
+    );
+    &message[..end]
+}
+
 pub fn print_to_server(message: &str) -> Result<(), ApiError> {
     let function = console_api()?.print_to_server.ok_or(ApiError::FunctionNotAvailable)?;
     with_c_str(message, |message| {
@@ -11,6 +31,7 @@ pub fn print_to_server(message: &str) -> Result<(), ApiError> {
 
 pub fn print_to_client(slot: i32, destination: i32, message: &str) -> Result<(), ApiError> {
     let function = console_api()?.print_to_client.ok_or(ApiError::FunctionNotAvailable)?;
+    let message = truncate_text(message);
     with_c_str(message, |message| {
         unsafe { function(slot, destination, message.as_ptr()) };
         Ok(())
@@ -19,6 +40,7 @@ pub fn print_to_client(slot: i32, destination: i32, message: &str) -> Result<(),
 
 pub fn print_to_all_clients(destination: i32, message: &str) -> Result<(), ApiError> {
     let function = console_api()?.print_to_all_clients.ok_or(ApiError::FunctionNotAvailable)?;
+    let message = truncate_text(message);
     with_c_str(message, |message| {
         unsafe { function(destination, message.as_ptr()) };
         Ok(())

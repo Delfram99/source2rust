@@ -79,6 +79,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RUserMessageApi" => empty!(S2RUserMessageApi),
         b"S2REngineApi" => empty!(S2REngineApi),
         b"S2RKeyValuesApi" => empty!(S2RKeyValuesApi),
+        b"S2RTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
+            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        }
         b"S2RNavMeshApi" => {
             static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);

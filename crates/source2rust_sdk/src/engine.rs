@@ -227,3 +227,13 @@ pub async fn next_frame_async<T: Send + 'static>(callback: impl FnOnce() -> T + 
 pub async fn next_world_update_async<T: Send + 'static>(callback: impl FnOnce() -> T + Send + 'static) -> T {
     source2rust_runtime::tasks::on_game_thread(true, callback).await
 }
+
+#[track_caller]
+pub fn get_server_language() -> String {
+    expect_api(host::get_server_language(), "engine::get_server_language")
+}
+
+#[track_caller]
+pub fn get_follow_cs2_guidelines() -> bool {
+    expect_api(host::get_follow_cs2_guidelines(), "engine::get_follow_cs2_guidelines")
+}

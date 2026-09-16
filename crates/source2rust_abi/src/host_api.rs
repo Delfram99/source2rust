@@ -24,6 +24,7 @@ pub const IFACE_KEYVALUES: &[u8] = b"S2RKeyValuesApi\0";
 pub const IFACE_CUSTOM_HUD: &[u8] = b"S2RCustomHudApi\0";
 pub const IFACE_TRACE: &[u8] = b"S2RTraceApi\0";
 pub const IFACE_NAV_MESH: &[u8] = b"S2RNavMeshApi\0";
+pub const IFACE_TRANSLATION: &[u8] = b"S2RTranslationApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -670,6 +671,8 @@ pub struct S2REngineApi {
     pub get_tick_interval: Option<unsafe extern "C" fn() -> f64>,
     pub get_ticked_time: Option<unsafe extern "C" fn() -> f64>,
     pub is_dedicated_server: Option<unsafe extern "C" fn() -> bool>,
+    pub get_server_language: Option<unsafe extern "C" fn() -> *const c_char>,
+    pub get_follow_cs2_guidelines: Option<unsafe extern "C" fn() -> bool>,
     pub next_frame: Option<unsafe extern "C" fn(callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
     pub next_world_update:
         Option<unsafe extern "C" fn(callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
@@ -848,6 +851,15 @@ pub struct S2RTraceResult {
     pub hitbox_ptr: *const c_void,
     pub body: *const c_void,
     pub shape: *const c_void,
+}
+
+/// Lookups return UTF-8 text borrowed until core shutdown, or null for a missing key.
+/// A null/empty language selects the server language. No ownership crosses the ABI.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RTranslationApi {
+    pub find: Option<unsafe extern "C" fn(catalog: *const c_char, language: *const c_char, key: *const c_char) -> *const c_char>,
+    pub find_for_player: Option<unsafe extern "C" fn(catalog: *const c_char, slot: i32, key: *const c_char) -> *const c_char>,
 }
 
 #[repr(C)]

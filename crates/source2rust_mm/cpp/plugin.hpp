@@ -42,6 +42,9 @@ public:
         return m_Clients[slot].fake;
     }
 
+    const char* ClientLanguage(int slot) const;
+    void QueryClientLanguage(int slot);
+
     void OnLevelInit(const char*, const char*, const char*, const char*, bool, bool) override;
     void OnLevelShutdown() override;
 
@@ -158,6 +161,8 @@ private:
         bool pendingAuth = false;
         bool inGame = false;
         bool fake = false;
+        bool languagePending = false;
+        const char* language = nullptr;
         int32_t pawn = -1;
         uint64 buttons = 0;
     };
@@ -182,6 +187,7 @@ private:
     S2RCustomHudApi m_CustomHudApi{};
     S2RTraceApi m_TraceApi{};
     S2RNavMeshApi m_NavMeshApi{};
+    S2RTranslationApi m_TranslationApi{};
 };
 
 extern Source2RustPlugin gPlugin;

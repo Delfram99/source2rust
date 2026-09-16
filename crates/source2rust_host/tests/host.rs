@@ -258,6 +258,11 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
                 std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
             (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
         }
+        b"S2RTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
+            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        }
         b"S2RNavMeshApi" => {
             static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> = std::sync::LazyLock::new(|| source2rust_abi::S2RNavMeshApi {
                 get_all_nav_areas: Some(nav_tests::all),

@@ -2,6 +2,9 @@
 
 #include "dispatch.hpp"
 #include "convars.hpp"
+#include "core_config.hpp"
+#include "languages.hpp"
+#include "translations.hpp"
 #include "sdk/schema.hpp"
 #include "entity2/entitysystem.h"
 #include "entity2/entityinstance.h"
@@ -13,6 +16,28 @@
 
 namespace source2rust
 {
+
+const char* Source2RustPlugin::ClientLanguage(int slot) const
+{
+    if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || !m_Clients[slot].language)
+        return g_CoreConfig.ServerLanguage();
+    return m_Clients[slot].language;
+}
+
+void Source2RustPlugin::QueryClientLanguage(int slot)
+{
+    auto& client = m_Clients[slot];
+    if (!client.connected || client.fake || client.languagePending)
+        return;
+    client.languagePending = g_ConVars.QueryClientLanguage(slot,
+        [](int32_t slot, int32_t status, const char*, const char* value, void*)
+        {
+            auto& client = gPlugin.m_Clients[slot];
+            client.languagePending = false;
+            if (status == 0 && client.connected && value)
+                client.language = FindLanguageCode(value);
+        });
+}
 
 KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*,
                                                               const char*, bool fakePlayer)
@@ -56,7 +81,8 @@ KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, C
                                                                                                              networkId))
         {
             rejectReason->Clear();
-            rejectReason->Insert(0, "Connection rejected by a server plugin");
+            const auto* reason = FindTranslation("core", nullptr, "connection.rejected");
+            rejectReason->Insert(0, reason ? reason : "Connection rejected by the server.");
             return {KHook::Action::Supersede, false};
         }
     }
@@ -85,6 +111,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientActive(IServerGameClients*, CP
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientFullyConnect(IServerGameClients*, CPlayerSlot slot)
 {
+    QueryClientLanguage(slot.Get());
     S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_FULLY_CONNECT, slot.Get());
     return {KHook::Action::Ignore};
 }

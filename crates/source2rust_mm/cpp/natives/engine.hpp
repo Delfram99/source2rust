@@ -34,4 +34,6 @@ const char* GetLocalAddress(bool onlyBase);
 void* QueryInterface(const char* moduleName, const char* interfaceName);
 double GetTickInterval();
 bool IsDedicatedServer();
+const char* GetServerLanguage();
+bool GetFollowCS2Guidelines();
 }

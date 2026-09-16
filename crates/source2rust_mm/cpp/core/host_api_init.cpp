@@ -2,6 +2,7 @@
 
 #include "logger.hpp"
 #include "listeners.hpp"
+#include "translations.hpp"
 #include "../natives/players.hpp"
 #include "../natives/schema.hpp"
 #include "../natives/events.hpp"
@@ -76,6 +77,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RCustomHudApi", &gPlugin.m_CustomHudApi},
         {"S2RTraceApi", &gPlugin.m_TraceApi},
         {"S2RNavMeshApi", &gPlugin.m_NavMeshApi},
+        {"S2RTranslationApi", &gPlugin.m_TranslationApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -360,6 +362,8 @@ void Source2RustPlugin::InitializeHostApi()
     m_EngineApi.get_tick_interval = &GetTickInterval;
     m_EngineApi.get_ticked_time = &s2r_engine_get_ticked_time;
     m_EngineApi.is_dedicated_server = &IsDedicatedServer;
+    m_EngineApi.get_server_language = &GetServerLanguage;
+    m_EngineApi.get_follow_cs2_guidelines = &GetFollowCS2Guidelines;
     m_EngineApi.next_frame = &s2r_engine_next_frame;
     m_EngineApi.next_world_update = &s2r_engine_next_world_update;
     m_EngineApi.clear_plugin_resources = &ClearPluginResources;
@@ -415,6 +419,9 @@ void Source2RustPlugin::InitializeHostApi()
     m_NavMeshApi.get_all_nav_areas = &navmesh::GetAll;
     m_NavMeshApi.get_closest_nav_area = &navmesh::GetClosest;
     m_NavMeshApi.get_nav_area_data = &navmesh::GetData;
+
+    m_TranslationApi.find = &FindTranslation;
+    m_TranslationApi.find_for_player = &FindPlayerTranslation;
 }
 
 }  // namespace source2rust

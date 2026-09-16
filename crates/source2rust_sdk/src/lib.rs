@@ -40,6 +40,8 @@ pub mod custom_hud;
 pub mod nav_mesh;
 pub mod trace;
 
+pub mod translations;
+
 pub mod builders;
 
 pub use builders::{Particle, Sound};
@@ -92,6 +94,8 @@ pub mod prelude {
     pub use crate::{register_user_message, user_message_handler};
 
     pub use crate::engine;
+
+    pub use crate::translations::{self, Localizer};
 
     pub use crate::entity_keyvalues::EntityKeyValues;
     pub use crate::keyvalues::{KeyValues, KeyValuesRef};

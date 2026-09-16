@@ -1,4 +1,7 @@
 {
+    // Default translation language. Files are stored in translations/<plugin>/<language>.jsonc.
+    "server_language": "en",
+
     // Prefixes for commands that remain visible in chat. Use [] to disable.
     "public_chat_trigger": ["!"],
 

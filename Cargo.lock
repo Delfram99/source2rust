@@ -403,6 +403,7 @@ name = "source2rust_sdk"
 version = "0.0.1"
 dependencies = [
  "bitflags",
+ "smallvec",
  "source2rust_abi",
  "source2rust_host",
  "source2rust_macros",

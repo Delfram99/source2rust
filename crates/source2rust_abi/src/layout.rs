@@ -31,6 +31,7 @@ use crate::{S2RColor, S2RKeyValuesApi};
 use crate::S2RCustomHudApi;
 use crate::{S2RTraceApi, S2RTraceOptions, S2RTraceResult};
 
+use crate::S2RTranslationApi;
 use crate::{S2RNavArea, S2RNavAreaData, S2RNavMeshApi};
 
 pub struct AbiField {
@@ -378,6 +379,8 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         get_tick_interval,
         get_ticked_time,
         is_dedicated_server,
+        get_server_language,
+        get_follow_cs2_guidelines,
         next_frame,
         next_world_update,
         clear_plugin_resources,
@@ -437,6 +440,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         get_closest_nav_area,
         get_nav_area_data
     }),
+    abi_struct!(S2RTranslationApi { find, find_for_player }),
     abi_struct!(S2RNavArea { generation, index, id }),
     abi_struct!(S2RNavAreaData {
         id,

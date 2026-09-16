@@ -1,0 +1,5 @@
+{
+    "command.usage": "Utilisation : {0} {1}",
+    "command.usage_min_args": "Utilisation : {0} (au moins {1} arguments requis)",
+    "connection.rejected": "Le serveur a refusé la connexion."
+}

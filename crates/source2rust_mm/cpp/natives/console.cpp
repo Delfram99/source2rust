@@ -21,6 +21,7 @@
 #include "console.hpp"
 
 #include "../core/events.hpp"
+#include "../core/logger.hpp"
 #include "../core/sdk/schema_access.hpp"
 #include "engine/igameeventsystem.h"
 #include "entity2/entityinstance.h"
@@ -115,6 +116,8 @@ void PrintHtml(int32_t slot, const char* message, int32_t duration)
     auto data = pNetMsg->AllocateMessage()->ToPB<CMsgSource1LegacyGameEvent>();
     if (manager->SerializeEvent(event, data))
         PostMessage(slot, pNetMsg, data);
+    else
+        logger::Write(LOG_ERROR, "Cannot serialize the center HTML message; it was not sent");
 
     manager->FreeEvent(event);
     delete data;

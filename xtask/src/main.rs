@@ -220,7 +220,7 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
     let addon_source = root.join("addons").join(sdk).join(&metadata.alias);
     for relative in &config.addon_copy_dirs {
         validate_relative_path(relative)?;
-        let preserve_existing = Path::new(relative).starts_with("configs");
+        let preserve_existing = Path::new(relative).starts_with("configs") || Path::new(relative).starts_with("translations");
         let source = addon_source.join(relative);
         if source.is_dir() {
             copy_directory(

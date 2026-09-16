@@ -10,11 +10,34 @@ thread_local! {
     static LISTENERS: RefCell<Vec<(String, i32, S2RCommandListenerCallback)>> = const { RefCell::new(Vec::new()) };
     static CALLS: Cell<usize> = const { Cell::new(0) };
     static ERRORS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static WARNINGS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static OUTPUT: RefCell<Vec<(i32, i32, String)>> = const { RefCell::new(Vec::new()) };
     static HTML: RefCell<Vec<(i32, String, i32)>> = const { RefCell::new(Vec::new()) };
     static HTML_FIX: Cell<bool> = const { Cell::new(false) };
     static PLAYER_HANDLE: Cell<i32> = const { Cell::new(12345) };
     static CLIENT_COMMANDS: RefCell<Vec<(bool, i32, String)>> = const { RefCell::new(Vec::new()) };
+    static LANGUAGE_READS: Cell<usize> = const { Cell::new(0) };
+    static GERMAN: Cell<bool> = const { Cell::new(true) };
+}
+
+unsafe extern "C" fn translate(catalog: *const c_char, slot: i32, key: *const c_char) -> *const c_char {
+    let language = if slot == 7 && GERMAN.get() { c"de" } else { c"en" };
+    unsafe { find_translation(catalog, language.as_ptr(), key) }
+}
+
+unsafe extern "C" fn find_translation(_: *const c_char, language: *const c_char, key: *const c_char) -> *const c_char {
+    match unsafe { CStr::from_ptr(key) }.to_bytes() {
+        b"greeting" => {
+            if unsafe { CStr::from_ptr(language) }.to_bytes() == b"de" {
+                c"{green}Hallo, {0}!".as_ptr()
+            } else {
+                c"{green}Hello, {0}!".as_ptr()
+            }
+        }
+        b"command.usage" => c"Usage: {0} {1}".as_ptr(),
+        b"command.usage_min_args" => c"Usage: {0} (requires at least {1} arguments)".as_ptr(),
+        _ => std::ptr::null(),
+    }
 }
 
 unsafe extern "C" fn register(name: *const c_char, _: *const c_char, callback: S2RCommandCallback) -> bool {
@@ -54,6 +77,24 @@ unsafe extern "C" fn player_handle(slot: i32) -> i32 {
     if slot == 7 { PLAYER_HANDLE.get() } else { -1 }
 }
 
+unsafe extern "C" fn max_players() -> i32 {
+    11
+}
+unsafe extern "C" fn in_game(slot: i32) -> bool {
+    (7..=10).contains(&slot)
+}
+unsafe extern "C" fn fake_client(slot: i32) -> bool {
+    slot == 10
+}
+unsafe extern "C" fn client_language(slot: i32) -> *const c_char {
+    LANGUAGE_READS.set(LANGUAGE_READS.get() + 1);
+    if slot == 7 && GERMAN.get() {
+        c"de".as_ptr()
+    } else {
+        c"en".as_ptr()
+    }
+}
+
 unsafe extern "C" fn client_command(slot: i32, command: *const c_char) {
     let command = unsafe { CStr::from_ptr(command) }.to_str().unwrap().to_owned();
     CLIENT_COMMANDS.with_borrow_mut(|commands| commands.push((false, slot, command)));
@@ -66,6 +107,10 @@ unsafe extern "C" fn fake_client_command(slot: i32, command: *const c_char) {
 
 static PLAYER_API: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
     get_controller_handle: Some(player_handle),
+    get_max_players: Some(max_players),
+    is_in_game: Some(in_game),
+    is_fake_client: Some(fake_client),
+    get_client_language: Some(client_language),
     change_team: None,
     ..Default::default()
 });
@@ -123,6 +168,13 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
             (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
         }
+        b"S2RTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> = std::sync::LazyLock::new(|| S2RTranslationApi {
+                find_for_player: Some(translate),
+                find: Some(find_translation),
+            });
+            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        }
         b"S2RNavMeshApi" => {
             static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
                 std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
@@ -154,6 +206,8 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
 unsafe extern "C" fn log(level: u32, message: *const c_char) {
     if level == LOG_ERROR {
         ERRORS.with_borrow_mut(|errors| errors.push(unsafe { CStr::from_ptr(message) }.to_string_lossy().into_owned()));
+    } else if level == LOG_WARN {
+        WARNINGS.with_borrow_mut(|warnings| warnings.push(unsafe { CStr::from_ptr(message) }.to_string_lossy().into_owned()));
     }
 }
 
@@ -177,6 +231,29 @@ fn client_only(_: CCSPlayerController, _: &str) {
 #[command_helper(min_args = 1, usage = "<message>")]
 fn echo(_: Option<CCSPlayerController>, command: &CommandInfo) {
     command.reply(command.args());
+}
+
+#[console_command("s2r_translated", "Localized reply")]
+fn translated_reply(_: Option<CCSPlayerController>, command: &CommandInfo) {
+    if let Some(language) = command.arguments().get(0) {
+        command.reply(translations::CORE.t("greeting", language, &[&"Player"]));
+    } else {
+        command.reply(translations::CORE.message("greeting", &[&"Player"]));
+    }
+}
+
+#[console_command("s2r_translated_all", "Localized broadcast")]
+fn translated_broadcast(_: Option<CCSPlayerController>, command: &CommandInfo) {
+    if let Some(language) = command.arguments().get(0) {
+        console::print_to_chat_all(translations::CORE.t("greeting", language, &[&"Player"]));
+    } else {
+        console::print_to_chat_all(translations::CORE.message("greeting", &[&"Player"]));
+    }
+}
+
+#[console_command("s2r_invalid_translation", "Check translation failures")]
+fn invalid_translation(_: Option<CCSPlayerController>, command: &CommandInfo) {
+    command.reply(translations::CORE.message(command.args(), &[]));
 }
 
 #[command_listener("jointeam")]
@@ -216,19 +293,27 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         args_string: c"\"quoted value\" 42".as_ptr(),
     };
     let command = |name| COMMANDS.with_borrow(|commands| commands.iter().find(|(registered, _)| registered == name).unwrap().1.unwrap());
+    for slot in [0, 7] {
+        for context in [COMMAND_CONTEXT_CHAT, COMMAND_CONTEXT_CONSOLE] {
+            unsafe {
+                command("s2r_test")(slot, context, &args);
+                command("s2r_test")(slot, context, &S2RCommandArgs { count: 1, ..args });
+            }
+        }
+    }
+    assert_eq!(CALLS.get(), 0);
+    OUTPUT.with_borrow(|messages| assert!(messages.is_empty(), "server-only commands must not reply to players"));
+    ERRORS.with_borrow(|errors| assert!(errors.is_empty(), "server-only callbacks must not run for players"));
     unsafe {
         command("s2r_test")(-1, COMMAND_CONTEXT_CONSOLE, &args);
-        command("s2r_test")(0, COMMAND_CONTEXT_CONSOLE, &args);
         command("s2r_client")(-1, COMMAND_CONTEXT_CONSOLE, &args);
     }
     assert_eq!(CALLS.get(), 1);
     OUTPUT.with_borrow(|messages| {
-        assert!(
-            messages
-                .iter()
-                .any(|(_, _, message)| message.contains("only be executed by clients"))
+        assert_eq!(
+            messages.as_slice(),
+            &[(-1, 0, "This command can only be executed by clients.\n".to_owned())],
         );
-        assert!(messages.iter().any(|(_, _, message)| message.contains("server console")));
     });
 
     OUTPUT.with_borrow_mut(Vec::clear);
@@ -381,5 +466,231 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     OUTPUT.with_borrow(|messages| assert_eq!(messages.len(), 8));
     HTML.with_borrow(|messages| assert_eq!(messages.len(), 2));
     CLIENT_COMMANDS.with_borrow(|commands| assert_eq!(commands.len(), 2));
+    source2rust_host::clear_host();
+}
+
+#[test]
+fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_language() {
+    assert!(unsafe {
+        source2rust_host::init_host(&S2RHostApi {
+            version: 1,
+            get_interface: interface,
+            log,
+        })
+    });
+    source2rust_host::events::commands::register_all().unwrap();
+    let player = CCSPlayerController::from_slot(7).unwrap();
+    let lang = translations::CORE;
+    console::print_to_chat(&player, lang.t("command.usage", "en", &[&"demo", &56]));
+    console::print_to_chat_all(lang.t("command.usage", "5675", &[&"demo", &56]));
+    OUTPUT.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[(7, 3, "Usage: demo 56".into()), (-1, 3, "Usage: demo 56".into()),]
+        )
+    });
+    OUTPUT.with_borrow_mut(Vec::clear);
+    console::print_to_chat(&player, lang.message("greeting", &[&"Player"]));
+    console::print_to_server(lang.message("greeting", &[&"Player"]));
+    console::print_center_html(&player, lang.message("greeting", &[&"Player"]), 3);
+    let command = COMMANDS.with_borrow(|commands| commands.iter().find(|(name, _)| name == "s2r_translated").unwrap().1.unwrap());
+    let values = [c"s2r_translated".as_ptr()];
+    let args = S2RCommandArgs {
+        count: 1,
+        values: values.as_ptr(),
+        command_line: values[0],
+        args_string: c"".as_ptr(),
+    };
+    unsafe {
+        command(7, COMMAND_CONTEXT_CHAT, &args);
+        command(-1, COMMAND_CONTEXT_CONSOLE, &args);
+    }
+    OUTPUT.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[
+                (7, 3, " \x04Hallo, Player!".into()),
+                (-1, 0, "{green}Hello, Player!".into()),
+                (7, 3, " \x04Hallo, Player!".into()),
+                (-1, 0, "{green}Hello, Player!\n".into()),
+            ]
+        )
+    });
+    HTML.with_borrow(|output| assert_eq!(output.as_slice(), &[(7, "{green}Hallo, Player!".into(), 3)]));
+
+    OUTPUT.with_borrow_mut(Vec::clear);
+    let broadcast = COMMANDS.with_borrow(|commands| commands.iter().find(|(name, _)| name == "s2r_translated_all").unwrap().1.unwrap());
+    for language in [c"en", c"de"] {
+        let values = [c"s2r_translated_all".as_ptr(), language.as_ptr()];
+        let explicit = S2RCommandArgs {
+            count: 2,
+            values: values.as_ptr(),
+            command_line: c"s2r_translated_all".as_ptr(),
+            args_string: language.as_ptr(),
+        };
+        unsafe {
+            command(7, COMMAND_CONTEXT_CHAT, &explicit);
+            broadcast(7, COMMAND_CONTEXT_CHAT, &explicit);
+        }
+    }
+    OUTPUT.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[
+                (7, 3, " \x04Hello, Player!".into()),
+                (-1, 3, " \x04Hello, Player!".into()),
+                (7, 3, " \x04Hallo, Player!".into()),
+                (-1, 3, " \x04Hallo, Player!".into()),
+            ]
+        )
+    });
+    OUTPUT.with_borrow_mut(Vec::clear);
+    unsafe {
+        broadcast(7, COMMAND_CONTEXT_CHAT, &args);
+    }
+    OUTPUT.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[
+                (7, 3, " \x04Hallo, Player!".into()),
+                (8, 3, " \x04Hello, Player!".into()),
+                (9, 3, " \x04Hello, Player!".into()),
+            ]
+        )
+    });
+
+    struct Counted(Cell<usize>);
+    impl std::fmt::Display for Counted {
+        fn fmt(&self, output: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            self.0.set(self.0.get() + 1);
+            output.write_str("Player")
+        }
+    }
+    let name = Counted(Cell::new(0));
+    for destination in [
+        HudDestination::Chat,
+        HudDestination::Console,
+        HudDestination::Center,
+        HudDestination::Notify,
+        HudDestination::Alert,
+    ] {
+        OUTPUT.with_borrow_mut(Vec::clear);
+        name.0.set(0);
+        LANGUAGE_READS.set(0);
+        console::print_to_all_clients(destination, lang.message("greeting", &[&name]));
+        assert_eq!(name.0.get(), 2);
+        assert_eq!(LANGUAGE_READS.get(), 3);
+        let prefix = if destination == HudDestination::Chat { " \x04" } else { "{green}" };
+        OUTPUT.with_borrow(|output| {
+            assert_eq!(
+                output.as_slice(),
+                &[
+                    (7, destination as i32, format!("{prefix}Hallo, Player!")),
+                    (8, destination as i32, format!("{prefix}Hello, Player!")),
+                    (9, destination as i32, format!("{prefix}Hello, Player!")),
+                ]
+            )
+        });
+    }
+    HTML.with_borrow_mut(Vec::clear);
+    console::print_center_html_all(lang.message("greeting", &[&"Player"]), 5);
+    HTML.with_borrow(|output| {
+        assert_eq!(
+            output.as_slice(),
+            &[
+                (7, "{green}Hallo, Player!".into(), 5),
+                (8, "{green}Hello, Player!".into(), 5),
+                (9, "{green}Hello, Player!".into(), 5),
+            ]
+        )
+    });
+    GERMAN.set(false);
+    OUTPUT.with_borrow_mut(Vec::clear);
+    name.0.set(0);
+    console::print_to_chat_all(lang.message("greeting", &[&name]));
+    assert_eq!(name.0.get(), 1);
+    OUTPUT.with_borrow(|output| assert!(output.iter().all(|(_, _, text)| text == " \x04Hello, Player!")));
+    ERRORS.with_borrow(|errors| assert!(errors.is_empty(), "unexpected callback errors: {errors:?}"));
+
+    OUTPUT.with_borrow_mut(Vec::clear);
+    let invalid = COMMANDS.with_borrow(|commands| {
+        commands
+            .iter()
+            .find(|(name, _)| name == "s2r_invalid_translation")
+            .unwrap()
+            .1
+            .unwrap()
+    });
+    for key in [c"missing", c"greeting"] {
+        unsafe {
+            invalid(
+                7,
+                COMMAND_CONTEXT_CHAT,
+                &S2RCommandArgs {
+                    args_string: key.as_ptr(),
+                    ..args
+                },
+            )
+        };
+    }
+    OUTPUT.with_borrow(|output| assert!(output.is_empty(), "translation errors must not be sent to the player"));
+    ERRORS.with_borrow(|errors| {
+        assert_eq!(errors.len(), 2);
+        assert!(errors[0].contains("Translation 'core/missing' was not found"));
+        assert!(errors[1].contains("Translation 'core/greeting' requires argument {0}"));
+    });
+    source2rust_host::clear_host();
+}
+
+#[test]
+fn long_client_text_is_bounded_before_ffi_after_formatting_and_colors() {
+    assert!(unsafe {
+        source2rust_host::init_host(&S2RHostApi {
+            version: 1,
+            get_interface: interface,
+            log,
+        })
+    });
+    let player = CCSPlayerController::from_slot(7).unwrap();
+
+    for (text, expected) in [
+        (String::new(), String::new()),
+        ("x".repeat(254), "x".repeat(254)),
+        ("x".repeat(255), "x".repeat(255)),
+        ("{green}".repeat(40), format!(" {}", "\x04".repeat(40))),
+    ] {
+        console::print_to_chat(&player, &text);
+        OUTPUT.with_borrow_mut(|output| assert_eq!(output.pop().unwrap().2, expected));
+    }
+    WARNINGS.with_borrow(|warnings| assert!(warnings.is_empty()));
+
+    for (text, expected) in [
+        ("x".repeat(256), "x".repeat(255)),
+        ("\u{1f3ae}".repeat(64), "\u{1f3ae}".repeat(63)),
+        (format!("{{green}}{}\u{20ac}", "x".repeat(252)), format!(" \x04{}", "x".repeat(252))),
+    ] {
+        console::print_to_chat_all(&text);
+        OUTPUT.with_borrow_mut(|output| assert_eq!(output.pop().unwrap().2, expected));
+    }
+    WARNINGS.with_borrow(|warnings| assert_eq!(warnings.len(), 3));
+
+    WARNINGS.with_borrow_mut(Vec::clear);
+    let argument = "x".repeat(1024);
+    console::print_to_chat_all(translations::CORE.message("greeting", &[&argument]));
+    OUTPUT.with_borrow_mut(|output| {
+        assert_eq!(output.len(), 3);
+        assert!(output.iter().all(|(_, _, text)| text.len() == 255));
+        assert!(output[0].2.starts_with(" \x04Hallo, "));
+        assert!(output[1].2.starts_with(" \x04Hello, "));
+        assert_eq!(output[1].2, output[2].2);
+        output.clear();
+    });
+    WARNINGS.with_borrow(|warnings| assert_eq!(warnings.len(), 2, "warn once per language, not per recipient"));
+
+    let html = format!("<font color=\"green\">{argument}</font>");
+    console::print_center_html_all(&html, 5);
+    HTML.with_borrow(|messages| assert_eq!(messages[0].1, html));
+    console::print_to_server(&argument);
+    OUTPUT.with_borrow(|output| assert_eq!(output[0].2, argument));
     source2rust_host::clear_host();
 }

@@ -1,0 +1,5 @@
+{
+    "command.usage": "Használat: {0} {1}",
+    "command.usage_min_args": "Használat: {0} (legalább {1} argumentum szükséges)",
+    "connection.rejected": "A szerver elutasította a kapcsolatot."
+}
