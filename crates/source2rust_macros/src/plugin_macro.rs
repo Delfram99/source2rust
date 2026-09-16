@@ -129,6 +129,41 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             #on_map_start
             #on_tick
 
+            extern "C" fn __s2r_async_frame(_: bool, _: bool, _: bool) {
+                ::source2rust_sdk::__runtime::panic_guard::catch_or_ignore("async frame", || {
+                    ::source2rust_sdk::__runtime::tasks::dispatch(false);
+                });
+            }
+
+            extern "C" fn __s2r_async_world(_: bool) {
+                ::source2rust_sdk::__runtime::panic_guard::catch_or_ignore("async world update", || {
+                    ::source2rust_sdk::__runtime::tasks::dispatch(true);
+                });
+            }
+
+            #[allow(unsafe_code)]
+            fn __s2r_register_async() -> Result<(), ::source2rust_sdk::ApiError> {
+                let frame = unsafe {
+                    ::source2rust_sdk::__host::events::listeners::register(
+                        ::source2rust_sdk::__abi::LISTENER_ON_GAME_FRAME,
+                        (__s2r_async_frame as *const ()).cast(),
+                        0,
+                    )?
+                };
+                let world = unsafe {
+                    ::source2rust_sdk::__host::events::listeners::register(
+                        ::source2rust_sdk::__abi::LISTENER_ON_PRE_WORLD_UPDATE,
+                        (__s2r_async_world as *const ()).cast(),
+                        0,
+                    )
+                };
+                if let Err(error) = world {
+                    frame.unregister();
+                    return Err(error);
+                }
+                Ok(())
+            }
+
             #[allow(unsafe_code)]
             unsafe extern "C" fn __s2r_on_load(host: *const ::source2rust_sdk::__abi::S2RHostApi) -> bool {
                 ::source2rust_sdk::__runtime::panic_guard::catch_or_default("on_load", || {
@@ -138,6 +173,8 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                     if !unsafe { ::source2rust_sdk::__host::init_host(host) } {
                         return false;
                     }
+
+                    ::source2rust_sdk::__runtime::tasks::initialize(__s2r_register_async);
 
                     if let Err(error) = ::source2rust_sdk::__host::events::listeners::register_all() {
                         ::source2rust_sdk::error!("Cannot register listeners: {error}");
@@ -180,6 +217,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 ::source2rust_sdk::__runtime::panic_guard::catch_or_ignore("on_unload", || {
                     #unload
                 });
+                ::source2rust_sdk::__runtime::tasks::shutdown();
             }
 
             const fn __s2r_metadata(value: &'static [u8]) -> *const ::core::ffi::c_char {

@@ -216,3 +216,14 @@ pub fn next_frame(callback: impl FnOnce() + 'static) {
 pub fn next_world_update(callback: impl FnOnce() + 'static) {
     expect_api(host::next_world_update(callback), "engine::next_world_update");
 }
+
+/// Runs a callback on a game frame and awaits its result. Pauses during hibernation.
+/// Use from `tasks::run`; the async task resumes on its executor after the callback.
+pub async fn next_frame_async<T: Send + 'static>(callback: impl FnOnce() -> T + Send + 'static) -> T {
+    source2rust_runtime::tasks::on_game_thread(false, callback).await
+}
+
+/// Runs a callback on a pre-world update and awaits its result, including during hibernation.
+pub async fn next_world_update_async<T: Send + 'static>(callback: impl FnOnce() -> T + Send + 'static) -> T {
+    source2rust_runtime::tasks::on_game_thread(true, callback).await
+}

@@ -19,6 +19,8 @@ pub mod console;
 
 pub mod timers;
 
+pub mod tasks;
+
 pub mod convars;
 
 pub mod entities;
@@ -77,6 +79,8 @@ pub mod prelude {
     pub use crate::console::{self, HudDestination};
 
     pub use crate::timers::{self, TimerFlags, TimerHandle, add_timer};
+
+    pub use crate::tasks;
 
     pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, QueryCvarStatus};
 
