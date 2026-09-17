@@ -189,6 +189,7 @@ private:
     S2RNavMeshApi m_NavMeshApi{};
     S2RTranslationApi m_TranslationApi{};
     S2RMenuApi m_MenuApi{};
+    S2RGameDataApi m_GameDataApi{};
 };
 
 extern Source2RustPlugin gPlugin;

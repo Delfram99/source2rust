@@ -43,6 +43,7 @@
     "cpp/natives/entity_outputs.cpp",
     "cpp/natives/events.cpp",
     "cpp/natives/keyvalues.cpp",
+    "cpp/natives/gamedata.cpp",
     "cpp/natives/entity_keyvalues.cpp",
     "cpp/natives/players.cpp",
     "cpp/natives/schema.cpp",

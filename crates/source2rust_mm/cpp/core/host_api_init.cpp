@@ -15,6 +15,7 @@
 #include "../natives/user_messages.hpp"
 #include "../natives/engine.hpp"
 #include "../natives/keyvalues.hpp"
+#include "../natives/gamedata.hpp"
 #include "../natives/entity_keyvalues.hpp"
 #include "../natives/custom_hud.hpp"
 #include "../natives/trace.hpp"
@@ -79,6 +80,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RNavMeshApi", &gPlugin.m_NavMeshApi},
         {"S2RTranslationApi", &gPlugin.m_TranslationApi},
         {"S2RMenuApi", &gPlugin.m_MenuApi},
+        {"S2RGameDataApi", &gPlugin.m_GameDataApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -426,6 +428,15 @@ void Source2RustPlugin::InitializeHostApi()
 
     m_MenuApi.acquire = &s2r_menu_acquire;
     m_MenuApi.release = &s2r_menu_release;
+
+    m_GameDataApi.load = &GameDataLoad;
+    m_GameDataApi.close = &GameDataClose;
+    m_GameDataApi.get_offset = &GameDataGetOffset;
+    m_GameDataApi.get_signature = &GameDataGetSignature;
+    m_GameDataApi.get_library = &GameDataGetLibrary;
+    m_GameDataApi.get_key_value = &GameDataGetKeyValue;
+    m_GameDataApi.resolve_signature = &GameDataResolveSignature;
+    m_GameDataApi.clear_plugin = &GameDataClearPlugin;
 }
 
 }  // namespace source2rust

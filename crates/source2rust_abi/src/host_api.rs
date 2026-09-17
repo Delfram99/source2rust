@@ -26,6 +26,7 @@ pub const IFACE_TRACE: &[u8] = b"S2RTraceApi\0";
 pub const IFACE_NAV_MESH: &[u8] = b"S2RNavMeshApi\0";
 pub const IFACE_TRANSLATION: &[u8] = b"S2RTranslationApi\0";
 pub const IFACE_MENU: &[u8] = b"S2RMenuApi\0";
+pub const IFACE_GAMEDATA: &[u8] = b"S2RGameDataApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -869,6 +870,20 @@ pub struct S2RTranslationApi {
 pub struct S2RMenuApi {
     pub acquire: Option<unsafe extern "C" fn(slot: i32, controller: i32, close: unsafe extern "C" fn(i32, i32)) -> bool>,
     pub release: Option<unsafe extern "C" fn(slot: i32, controller: i32)>,
+}
+
+/// Parsed gamedata owned by the calling plugin. Strings remain borrowed until close/unload.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RGameDataApi {
+    pub load: Option<unsafe extern "C" fn(file: *const c_char, error: *mut c_char, maxlen: usize) -> u64>,
+    pub close: Option<unsafe extern "C" fn(handle: u64)>,
+    pub get_offset: Option<unsafe extern "C" fn(handle: u64, name: *const c_char, value: *mut i32) -> bool>,
+    pub get_signature: Option<unsafe extern "C" fn(handle: u64, name: *const c_char) -> *const c_char>,
+    pub get_library: Option<unsafe extern "C" fn(handle: u64, name: *const c_char) -> *const c_char>,
+    pub get_key_value: Option<unsafe extern "C" fn(handle: u64, name: *const c_char) -> *const c_char>,
+    pub resolve_signature: Option<unsafe extern "C" fn(handle: u64, name: *const c_char, error: *mut c_char, maxlen: usize) -> *mut c_void>,
+    pub clear_plugin: Option<unsafe extern "C" fn(plugin: usize)>,
 }
 
 #[repr(C)]

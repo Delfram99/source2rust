@@ -32,6 +32,7 @@ impl LoadedPlugin {
         unsafe { source2rust_host::events::entity_outputs::clear_plugin(self.id) };
         unsafe { source2rust_host::user_messages::clear_plugin(self.id) };
         source2rust_host::engine::clear_plugin_resources(self.id);
+        source2rust_host::gamedata::clear_plugin(self.id);
         match self.library.close() {
             Ok(()) => log::info!("Unloaded plugin '{}'", self.name),
             Err(error) => log::error!("Cannot close plugin '{}': {error}", self.path.display()),

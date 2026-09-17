@@ -31,6 +31,7 @@ use crate::{S2RColor, S2RKeyValuesApi};
 use crate::S2RCustomHudApi;
 use crate::{S2RTraceApi, S2RTraceOptions, S2RTraceResult};
 
+use crate::S2RGameDataApi;
 use crate::{S2RMenuApi, S2RTranslationApi};
 use crate::{S2RNavArea, S2RNavAreaData, S2RNavMeshApi};
 
@@ -442,6 +443,16 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
     }),
     abi_struct!(S2RTranslationApi { find, find_for_player }),
     abi_struct!(S2RMenuApi { acquire, release }),
+    abi_struct!(S2RGameDataApi {
+        load,
+        close,
+        get_offset,
+        get_signature,
+        get_library,
+        get_key_value,
+        resolve_signature,
+        clear_plugin
+    }),
     abi_struct!(S2RNavArea { generation, index, id }),
     abi_struct!(S2RNavAreaData {
         id,

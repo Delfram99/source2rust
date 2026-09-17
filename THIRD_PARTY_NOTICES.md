@@ -159,7 +159,7 @@ Exact dependency versions are recorded in `Cargo.lock`.
 
 ### License overview
 
-- MIT License: 48 package(s)
+- MIT License: 53 package(s)
 - ISC License: 1 package(s)
 - Mozilla Public License 2.0: 1 package(s)
 - Unicode License v3: 1 package(s)
@@ -713,6 +713,24 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
+<summary><strong>keyvalues-parser 0.2.4 and related packages</strong> - MIT License</summary>
+
+Used by:
+
+- [keyvalues-parser 0.2.4](https://codeberg.org/CosmicHarper/vdf-rs)
+- [keyvalues-serde 0.2.4](https://codeberg.org/CosmicHarper/vdf-rs)
+
+<pre>Copyright 2021 The vdf-rs devs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</pre>
+</details>
+
+<details>
 <summary><strong>windows-link 0.2.1 and related packages</strong> - MIT License</summary>
 
 Used by:
@@ -782,6 +800,7 @@ Used by:
 - [itoa 1.0.18](https://github.com/dtolnay/itoa)
 - [linux-raw-sys 0.12.1](https://github.com/sunfishcode/linux-raw-sys)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
+- [pest 2.9.1](https://github.com/pest-parser/pest)
 - [pin-project-lite 0.2.17](https://github.com/taiki-e/pin-project-lite)
 - [proc-macro2 1.0.107](https://github.com/dtolnay/proc-macro2)
 - [quote 1.0.47](https://github.com/dtolnay/quote)
@@ -851,11 +870,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>memchr 2.8.3</strong> - MIT License</summary>
+<summary><strong>memchr 2.8.3 and related packages</strong> - MIT License</summary>
 
 Used by:
 
 - [memchr 2.8.3](https://github.com/BurntSushi/memchr)
+- [ucd-trie 0.1.7](https://github.com/BurntSushi/ucd-generate)
 
 <pre>The MIT License (MIT)
 
@@ -909,6 +929,37 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+</pre>
+</details>
+
+<details>
+<summary><strong>jsonc-parser 0.33.2</strong> - MIT License</summary>
+
+Used by:
+
+- [jsonc-parser 0.33.2](https://github.com/dprint/jsonc-parser)
+
+<pre>The MIT License (MIT)
+
+Copyright (c) 2020 David Sherret
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 </pre>
 </details>
 

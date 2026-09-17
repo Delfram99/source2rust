@@ -33,9 +33,12 @@ class CGameData
 {
 public:
     bool Init(const char* gameDirectory, char* error, std::size_t maxlen);
+    bool LoadFile(const char* gameDirectory, const std::filesystem::path& path, char* error, std::size_t maxlen);
     int GetOffset(std::string_view name) const;
+    bool GetOffset(std::string_view name, int& value) const;
     const char* GetSignature(std::string_view name) const;
     const char* GetLibrary(std::string_view name) const;
+    const char* GetKeyValue(std::string_view name) const;
     void* ResolveSignature(std::string_view name, char* error, std::size_t maxlen) const;
 
 private:
@@ -43,11 +46,13 @@ private:
     {
         std::string library;
         std::string pattern;
+        mutable void* address = nullptr;
     };
 
     std::filesystem::path m_GameDirectory;
     std::map<std::string, int, std::less<>> m_Offsets;
     std::map<std::string, Signature, std::less<>> m_Signatures;
+    std::map<std::string, std::string, std::less<>> m_Keys;
 };
 
 extern CGameData g_GameData;

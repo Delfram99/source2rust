@@ -45,6 +45,21 @@
 namespace source2rust::utils
 {
 
+void* CModule::FindSymbol(const char* path, const char* name)
+{
+#ifdef _WIN32
+    auto module = GetModuleHandleA(path);
+    return module ? reinterpret_cast<void*>(GetProcAddress(module, name)) : nullptr;
+#else
+    void* module = dlopen(path, RTLD_NOW | RTLD_NOLOAD);
+    if (!module)
+        return nullptr;
+    void* address = dlsym(module, name);
+    dlclose(module);
+    return address;
+#endif
+}
+
 void* CModule::GetInterface(const char* path, const char* name)
 {
     using Factory = void* (*)(const char*, int*);

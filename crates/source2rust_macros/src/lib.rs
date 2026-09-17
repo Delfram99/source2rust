@@ -5,11 +5,22 @@ use quote::quote;
 use syn::parse_macro_input;
 
 mod command_gen;
+mod config_gen;
 mod entity_output_gen;
 mod event_gen;
 mod listener_gen;
 mod plugin_macro;
 mod user_message_gen;
+
+/// Declares a typed configuration and its defaults. Generates Serde, Default and
+/// `Settings::load()`. Arguments: `"plugin_folder"[, "config.jsonc"]`.
+/// Fields accept `#[config(default = expression)]`; other fields use Default.
+#[proc_macro_attribute]
+pub fn plugin_config(attr: TokenStream, item: TokenStream) -> TokenStream {
+    config_gen::expand(attr.into(), parse_macro_input!(item as syn::ItemStruct))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
 
 /// Creates a timer: `add_timer!(seconds, callback[, flags])`.
 /// Without flags, the timer runs once and survives map changes.

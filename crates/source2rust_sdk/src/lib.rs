@@ -44,11 +44,17 @@ pub mod translations;
 
 pub mod menu;
 
+pub mod configs;
+pub mod gamedata;
+mod paths;
+pub use serde;
+
 pub mod builders;
 
 pub use builders::{Particle, Sound};
 pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
+pub use source2rust_macros::plugin_config;
 pub use source2rust_macros::{entity_output_hook, register_entity_output};
 pub use source2rust_macros::{error, game_event_handler, info, listener, plugin, register_event, register_listener, warn};
 pub use source2rust_macros::{register_user_message, user_message_handler};
@@ -97,7 +103,10 @@ pub mod prelude {
 
     pub use crate::engine;
 
+    pub use crate::configs::Config;
+    pub use crate::gamedata::GameData;
     pub use crate::menu::{self, Menu, MenuBuilder, MenuItem};
+    pub use crate::plugin_config;
     pub use crate::translations::{self, Localizer};
 
     pub use crate::entity_keyvalues::EntityKeyValues;

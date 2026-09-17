@@ -316,6 +316,7 @@ fn base_build(config: &BuildConfig, target: Target, defines: &[(String, Option<S
             build
                 .static_crt(true)
                 .flag_if_supported("/utf-8")
+                .flag_if_supported("/EHsc")
                 .flag_if_supported("/Zc:__cplusplus")
                 .flag_if_supported("/Oy-");
         }
@@ -522,6 +523,7 @@ fn write_compilation_database(input: CompilationDatabaseInput<'_>) -> BuildResul
         Target::WindowsX64 => common.extend([
             format!("/std:{}", input.standard),
             "/utf-8".to_owned(),
+            "/EHsc".to_owned(),
             "/Zc:__cplusplus".to_owned(),
             "/TP".to_owned(),
             "/W4".to_owned(),
