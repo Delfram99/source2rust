@@ -8,9 +8,19 @@ mod command_gen;
 mod config_gen;
 mod entity_output_gen;
 mod event_gen;
+mod interface_gen;
 mod listener_gen;
 mod plugin_macro;
 mod user_message_gen;
+
+/// Declares a shared plugin contract and generates `NameClient` and
+/// `NameRegistrar`: `#[plugin_interface(name = "my:service", version = 1)]`.
+#[proc_macro_attribute]
+pub fn plugin_interface(attr: TokenStream, item: TokenStream) -> TokenStream {
+    interface_gen::expand(attr.into(), parse_macro_input!(item as syn::ItemTrait))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
+}
 
 /// Declares a typed configuration and its defaults. Generates Serde, Default and
 /// `Settings::load()`. Arguments: `"plugin_folder"[, "config.jsonc"]`.

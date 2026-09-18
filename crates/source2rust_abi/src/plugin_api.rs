@@ -23,3 +23,7 @@ pub struct S2RPluginApi {
 }
 
 pub type S2RGetPluginApi = unsafe extern "C" fn(version: u32) -> *const S2RPluginApi;
+
+/// Optional export, `s2r_get_plugin_dependency`. Returns a required plugin name
+/// for each index, then null. Names remain valid while the library is loaded.
+pub type S2RGetPluginDependency = unsafe extern "C" fn(index: usize) -> *const c_char;

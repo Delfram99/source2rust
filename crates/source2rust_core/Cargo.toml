@@ -24,5 +24,8 @@ source2rust_runtime.workspace = true
 [build-dependencies]
 cbindgen.workspace = true
 
+[dev-dependencies]
+source2rust_sdk.workspace = true
+
 [lints]
 workspace = true

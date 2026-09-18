@@ -25,6 +25,7 @@ pub(crate) fn stop() -> bool {
     }
 
     plugins::unload();
+    interfaces::finish_shutdown();
     tasks::clear_all();
     timers::clear_all();
     dispatch::listener_dispatch::clear_all();
@@ -36,6 +37,8 @@ pub(crate) fn stop() -> bool {
 mod dispatch;
 #[allow(unsafe_code)]
 mod exports;
+#[allow(unsafe_code)]
+mod interfaces;
 #[allow(unsafe_code)]
 mod logging;
 #[allow(unsafe_code)]

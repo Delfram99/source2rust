@@ -4,6 +4,7 @@ use std::ffi::{CStr, c_char};
 use std::path::Path;
 
 pub(crate) mod engine;
+pub(crate) mod interfaces;
 pub(crate) mod listeners;
 pub(crate) mod menus;
 pub(crate) mod timers;

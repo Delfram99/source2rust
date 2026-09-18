@@ -43,6 +43,9 @@ include = [
     "s2r_engine_get_ticked_time",
     "s2r_menu_acquire",
     "s2r_menu_release",
+    "s2r_interface_register",
+    "s2r_interface_find",
+    "s2r_interface_invoke",
 
 ]
 

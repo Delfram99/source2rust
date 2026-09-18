@@ -8,6 +8,7 @@ pub(crate) struct PluginInput {
     version: Expr,
     author: Expr,
     description: Expr,
+    dependencies: Vec<syn::LitStr>,
     on_load: Option<ItemFn>,
     on_unload: Option<ItemFn>,
     on_map_start: Option<ItemFn>,
@@ -27,6 +28,7 @@ impl Parse for PluginInput {
         let mut version = None;
         let mut author = None;
         let mut description = None;
+        let mut dependencies = None;
         let mut on_load = None;
         let mut on_unload = None;
         let mut on_map_start = None;
@@ -42,7 +44,13 @@ impl Parse for PluginInput {
                     "version" => &mut version,
                     "author" => &mut author,
                     "description" => &mut description,
-                    _ => return Err(syn::Error::new_spanned(key, "expected name, version, author or description")),
+                    "dependencies" => &mut dependencies,
+                    _ => {
+                        return Err(syn::Error::new_spanned(
+                            key,
+                            "expected name, version, author, description or dependencies",
+                        ));
+                    }
                 };
                 set_once(slot, value, &key)?;
             } else {
@@ -61,11 +69,30 @@ impl Parse for PluginInput {
             input.parse::<Option<Token![,]>>()?;
         }
 
+        let mut dependency_names = Vec::new();
+        if let Some(dependencies) = dependencies {
+            let Expr::Array(array) = dependencies else {
+                return Err(syn::Error::new_spanned(dependencies, "expected dependencies: [\"Plugin Name\"]"));
+            };
+            for entry in array.elems {
+                let Expr::Lit(syn::ExprLit {
+                    lit: syn::Lit::Str(name), ..
+                }) = entry
+                else {
+                    return Err(syn::Error::new_spanned(entry, "dependency names must be string literals"));
+                };
+                if name.value().trim().is_empty() || name.value().contains('\0') {
+                    return Err(syn::Error::new_spanned(name, "dependency name must be nonempty without null bytes"));
+                }
+                dependency_names.push(name);
+            }
+        }
         Ok(Self {
             name: name.ok_or_else(|| input.error("missing name"))?,
             version: version.ok_or_else(|| input.error("missing version"))?,
             author: author.ok_or_else(|| input.error("missing author"))?,
             description: description.ok_or_else(|| input.error("missing description"))?,
+            dependencies: dependency_names,
             on_load,
             on_unload,
             on_map_start,
@@ -80,6 +107,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
         version,
         author,
         description,
+        dependencies,
         on_load,
         on_unload,
         on_map_start,
@@ -251,6 +279,15 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 } else {
                     ::core::ptr::null()
                 }
+            }
+
+            #[allow(unsafe_code)]
+            #[unsafe(no_mangle)]
+            extern "C" fn s2r_get_plugin_dependency(index: usize) -> *const ::core::ffi::c_char {
+                const NAMES: &[*const ::core::ffi::c_char] = &[
+                    #(__s2r_metadata(concat!(#dependencies, "\0").as_bytes())),*
+                ];
+                NAMES.get(index).copied().unwrap_or(::core::ptr::null())
             }
         };
     }

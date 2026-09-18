@@ -405,6 +405,7 @@ dependencies = [
  "source2rust_abi",
  "source2rust_host",
  "source2rust_runtime",
+ "source2rust_sdk",
 ]
 
 [[package]]

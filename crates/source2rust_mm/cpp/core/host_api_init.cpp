@@ -81,6 +81,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RTranslationApi", &gPlugin.m_TranslationApi},
         {"S2RMenuApi", &gPlugin.m_MenuApi},
         {"S2RGameDataApi", &gPlugin.m_GameDataApi},
+        {"S2RInterfaceApi", &gPlugin.m_InterfaceApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -437,6 +438,10 @@ void Source2RustPlugin::InitializeHostApi()
     m_GameDataApi.get_key_value = &GameDataGetKeyValue;
     m_GameDataApi.resolve_signature = &GameDataResolveSignature;
     m_GameDataApi.clear_plugin = &GameDataClearPlugin;
+
+    m_InterfaceApi.register_interface = &s2r_interface_register;
+    m_InterfaceApi.find = &s2r_interface_find;
+    m_InterfaceApi.invoke = &s2r_interface_invoke;
 }
 
 }  // namespace source2rust

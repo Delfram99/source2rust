@@ -3,6 +3,7 @@ use std::path::Path;
 
 use source2rust_abi::S2RHostApi;
 
+mod dependencies;
 mod discovery;
 mod manager;
 

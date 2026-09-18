@@ -57,6 +57,9 @@ pub mod menus;
 #[allow(unsafe_code)]
 pub mod gamedata;
 
+#[allow(unsafe_code)]
+pub mod interfaces;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

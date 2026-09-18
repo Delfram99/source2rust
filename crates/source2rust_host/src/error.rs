@@ -19,6 +19,8 @@ pub enum ApiError {
     CustomHudOperationFailed,
     TraceFailed,
     NavAreaUnavailable,
+    InterfaceRegistrationFailed,
+    InterfaceCallFailed,
 }
 
 impl fmt::Display for ApiError {
@@ -41,6 +43,8 @@ impl fmt::Display for ApiError {
             Self::EntityOperationFailed => "entity operation failed",
             Self::UserMessageOperationFailed => "user message operation failed (message, field, type, index or hook mode)",
             Self::ListenerRegistrationFailed => "listener registration failed",
+            Self::InterfaceRegistrationFailed => "plugin interface registration failed",
+            Self::InterfaceCallFailed => "plugin interface is unavailable or its callback failed",
         })
     }
 }

@@ -41,6 +41,7 @@ use source2rust_abi::{IFACE_TRANSLATION, S2RTranslationApi};
 use source2rust_abi::{IFACE_MENU, S2RMenuApi};
 
 use source2rust_abi::{IFACE_GAMEDATA, S2RGameDataApi};
+use source2rust_abi::{IFACE_INTERFACE, S2RInterfaceApi};
 
 use crate::ApiError;
 
@@ -66,6 +67,7 @@ struct InterfaceTable {
     translation: S2RTranslationApi,
     menu: S2RMenuApi,
     gamedata: S2RGameDataApi,
+    interface: S2RInterfaceApi,
 }
 
 thread_local! {
@@ -168,6 +170,8 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         let menu = unsafe { pointer.cast::<S2RMenuApi>().as_ref() }.copied().unwrap_or_default();
         let pointer = unsafe { (host.get_interface)(IFACE_GAMEDATA.as_ptr().cast(), API_VERSION as i32) };
         let gamedata = unsafe { pointer.cast::<S2RGameDataApi>().as_ref() }.copied().unwrap_or_default();
+        let pointer = unsafe { (host.get_interface)(IFACE_INTERFACE.as_ptr().cast(), API_VERSION as i32) };
+        let interface = unsafe { pointer.cast::<S2RInterfaceApi>().as_ref() }.copied().unwrap_or_default();
         interfaces.set(Some(InterfaceTable {
             host: *host,
             player,
@@ -189,6 +193,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             translation,
             menu,
             gamedata,
+            interface,
         }))
     });
     true
@@ -306,4 +311,8 @@ pub(crate) fn menu_api() -> Result<S2RMenuApi, ApiError> {
 
 pub(crate) fn gamedata_api() -> Result<S2RGameDataApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.gamedata).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn interface_api() -> Result<S2RInterfaceApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.interface).ok_or(ApiError::NotInitialized))
 }

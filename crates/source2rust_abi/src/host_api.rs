@@ -27,6 +27,7 @@ pub const IFACE_NAV_MESH: &[u8] = b"S2RNavMeshApi\0";
 pub const IFACE_TRANSLATION: &[u8] = b"S2RTranslationApi\0";
 pub const IFACE_MENU: &[u8] = b"S2RMenuApi\0";
 pub const IFACE_GAMEDATA: &[u8] = b"S2RGameDataApi\0";
+pub const IFACE_INTERFACE: &[u8] = b"S2RInterfaceApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
