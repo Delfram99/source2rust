@@ -147,7 +147,8 @@ bool ListenerHooks::Initialize(char* error, std::size_t maxlen)
     m_CanAcquire = std::make_unique<KHook::Function<int, void*, void*, int, uint64_t>>(
         reinterpret_cast<int (*)(void*, void*, int, uint64_t)>(acquire), this, nullptr, &ListenerHooks::CanAcquire);
     m_FireOutput = std::make_unique<OutputHook>(
-        reinterpret_cast<void (*)(void*, CEntityInstance*, CEntityInstance*, const void*, float, void*, void*)>(output), this,
+        reinterpret_cast<void (*)(CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*, float,
+                                  CPulseInputParamMap*, const CVariant*)>(output), this,
         &ListenerHooks::FireOutput, &ListenerHooks::FireOutputPost);
     m_TerminateRound = std::make_unique<KHook::Function<void, void*, float, int, int64_t>>(
         reinterpret_cast<void (*)(void*, float, int, int64_t)>(round), this, nullptr, &ListenerHooks::TerminateRound);
@@ -295,16 +296,19 @@ KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int met
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> ListenerHooks::FireOutput(void* output, CEntityInstance* activator, CEntityInstance* caller, const void* value,
-                                              float delay, void*, void*)
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+// FireOutputInternal passes Pulse arguments fourth and the optional variant last.
+KHook::Return<void> ListenerHooks::FireOutput(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller,
+                                              CPulseArgumentPack*, float delay, CPulseInputParamMap*, const CVariant* value)
 {
     if (DispatchOutput(LISTENER_ON_ENTITY_OUTPUT_PRE, output, activator, caller, value, delay) >= HOOK_HANDLED)
         return {KHook::Action::Supersede};
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> ListenerHooks::FireOutputPost(void* output, CEntityInstance* activator, CEntityInstance* caller, const void* value,
-                                                  float delay, void*, void*)
+KHook::Return<void> ListenerHooks::FireOutputPost(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller,
+                                                  CPulseArgumentPack*, float delay, CPulseInputParamMap*, const CVariant* value)
 {
     if (!KHook::WasOriginalFunctionSkipped())
         DispatchOutput(LISTENER_ON_ENTITY_OUTPUT_POST, output, activator, caller, value, delay);

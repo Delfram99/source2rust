@@ -11,6 +11,7 @@
 class CTakeDamageInfo;
 struct CTakeDamageResult;
 class CUserCmd;
+class CEntityIOOutput;
 
 namespace source2rust
 {
@@ -30,10 +31,10 @@ private:
     KHook::Return<int64_t> TakeDamage(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result);
     KHook::Return<int64_t> TakeDamagePost(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result);
     KHook::Return<int> CanAcquire(void* services, void* item, int method, uint64_t unknown);
-    KHook::Return<void> FireOutput(void* output, CEntityInstance* activator, CEntityInstance* caller, const void* value, float delay, void*,
-                                   void*);
-    KHook::Return<void> FireOutputPost(void* output, CEntityInstance* activator, CEntityInstance* caller, const void* value, float delay,
-                                       void*, void*);
+    KHook::Return<void> FireOutput(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller, CPulseArgumentPack* arguments,
+                                   float delay, CPulseInputParamMap* parameterMap, const CVariant* value);
+    KHook::Return<void> FireOutputPost(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller,
+                                       CPulseArgumentPack* arguments, float delay, CPulseInputParamMap* parameterMap, const CVariant* value);
     KHook::Return<void> TerminateRound(void*, float delay, int reason, int64_t);
     KHook::Return<void*> ProcessUsercmds(CEntityInstance* controller, CUserCmd* commands, int count, bool paused, float margin);
     KHook::Return<void> BuildManifest(IGameSystem*, const EventBuildGameSessionManifest_t* message);
@@ -42,7 +43,8 @@ private:
 
     using TouchHook = KHook::Virtual<CEntityInstance, void, CEntityInstance*>;
     using DamageHook = KHook::Function<int64_t, CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*>;
-    using OutputHook = KHook::Function<void, void*, CEntityInstance*, CEntityInstance*, const void*, float, void*, void*>;
+    using OutputHook = KHook::Function<void, CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*, float,
+                                       CPulseInputParamMap*, const CVariant*>;
     std::unique_ptr<TouchHook> m_StartTouch;
     std::unique_ptr<TouchHook> m_EndTouch;
     std::unordered_set<void*> m_EntityTables;
