@@ -10,7 +10,7 @@ This project is still in an early experimental stage. There are no useful server
 
 ## Requirements
 
-[Metamod:Source](https://github.com/alliedmodders/metamod-source/releases) 2.0.0.1467+.
+[Metamod:Source](https://github.com/alliedmodders/metamod-source/releases) 2.0.0.1481+.
 Supports CS2.
 
 ## Building

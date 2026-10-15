@@ -30,7 +30,7 @@ impl ProjectPaths {
             .ok_or_else(|| format!("cannot resolve workspace root from {}", crate_root.display()))?
             .to_path_buf();
         let external = root.join("external");
-        let sdk = external.join(format!("hl2sdk-{sdk_name}"));
+        let sdk = external.join("s2sdk");
         let metamod = external.join("metamod-source");
         let khook_include = metamod.join("third_party/khook/include");
         let manifests = metamod.join("hl2sdk-manifests/manifests");

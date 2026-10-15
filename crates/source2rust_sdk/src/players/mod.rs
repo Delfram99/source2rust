@@ -372,6 +372,7 @@ impl CCSPlayerController {
         expect_api(self.checked_slot().and_then(host::is_timing_out), "player::is_timing_out")
     }
 
+    /// Average data flow in bytes per second, equivalent to `avg_data`.
     #[track_caller]
     pub fn avg_packet_bytes(&self, flow: NetworkFlow) -> f32 {
         expect_api(
@@ -425,12 +426,19 @@ impl CCSPlayerController {
         )
     }
 
+    /// Unfiltered remote frame time in seconds.
+    #[track_caller]
+    pub fn remote_unfiltered_frametime(&self) -> f32 {
+        expect_api(
+            self.checked_slot().and_then(host::get_remote_unfiltered_frametime),
+            "player::remote_unfiltered_frametime",
+        )
+    }
+
+    #[deprecated(note = "The SDK corrected this metric: use remote_unfiltered_frametime instead.")]
     #[track_caller]
     pub fn remote_frame_start_time_stddev(&self) -> f32 {
-        expect_api(
-            self.checked_slot().and_then(host::get_remote_frame_start_time_stddev),
-            "player::remote_frame_start_time_stddev",
-        )
+        self.remote_unfiltered_frametime()
     }
 
     #[track_caller]

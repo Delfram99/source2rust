@@ -1,12 +1,13 @@
 #include "convars.hpp"
+#include "tier0/icvar.h"
 
 #include "dispatch.hpp"
-#include "gamedata.hpp"
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
 #include "../natives/console.hpp"
-#include "engine/igameeventsystem.h"
+#include "engine2/igameeventsystem.h"
 #include "interfaces/interfaces.h"
+#include "engine2/ivengineserver2.h"
 #include "networksystem/inetworkmessages.h"
 #include <netmessages.pb.h>
 
@@ -27,9 +28,9 @@ ConVarManager::Callback::~Callback()
 
 bool ConVarManager::Initialize(char* error, std::size_t maxlen)
 {
-    const int index = g_GameData.GetOffset("CServerSideClient::ProcessRespondCvarValue");
+    const int index = KHook::GetVtableIndex(&CServerSideClient::ProcessRespondCvarValue);
     auto* vtable = utils::CModule::FindVirtualTable(*reinterpret_cast<void**>(g_pEngineServer), "CServerSideClient");
-    if (index < 0 || !vtable)
+    if (!vtable)
     {
         utils::SetError(error, maxlen, "Source2Rust could not initialize client convar queries");
         return false;
@@ -181,7 +182,7 @@ bool ConVarManager::Unhook(uintptr_t id)
     return true;
 }
 
-void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, void*)
+void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, ConVarUserInfoSet_t*)
 {
     const uint64_t handle = static_cast<uint64_t>(ref->GetAccessIndex()) + 1;
     std::vector<std::shared_ptr<Change>> callbacks;
@@ -250,9 +251,7 @@ bool ConVarManager::StartQuery(int32_t slot, const char* name, S2RConVarQueryCal
 // GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
 KHook::Return<bool> ConVarManager::OnResponse(CServerSideClient* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& message)
 {
-    constexpr std::size_t clientSlotOffset = 72;
-    int32_t slot;
-    std::memcpy(&slot, reinterpret_cast<const char*>(client) + clientSlotOffset, sizeof(slot));
+    const int32_t slot = client->GetPlayerSlot().Get();
     const auto found = m_Queries.find(message.cookie());
     if (found == m_Queries.end() || found->second->slot != slot || V_stricmp(found->second->name.c_str(), message.name().c_str()) != 0)
         return {KHook::Action::Ignore};

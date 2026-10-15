@@ -2,13 +2,14 @@
 
 #include "gamedata.hpp"
 #include "sdk/schema_access.hpp"
-#include "sdk/resource_manifest.hpp"
+#include "gameentitysystem.h"
 #include "sdk/recipient_filters.hpp"
 #include "sdk/sound.hpp"
 #include "entity2/entitysystem.h"
 #include "entity2/entityinstance.h"
 #include "interfaces/interfaces.h"
-#include "tier1/utlsymbollarge.h"
+#include "engine2/ivengineserver2.h"
+#include "tier0/utlsymbollarge.h"
 
 #include <array>
 #include <bit>
@@ -48,7 +49,7 @@ int32_t FindEntity(int32_t& cached, const char* classname, int team = -1)
     EntityInstanceByClassIter_t iterator(classname);
     for (auto* entity = iterator.First(); entity; entity = iterator.Next())
     {
-        const auto handle = entity->GetRefEHandle().ToInt();
+        const auto handle = static_cast<int32_t>(entity->GetRefEHandle().ToInt());
         if (team >= 0)
         {
             const S2RSchemaField path[]{{"CBaseEntity", "m_iTeamNum", -1}};

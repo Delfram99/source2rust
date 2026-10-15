@@ -1,7 +1,8 @@
 #pragma once
 
 #include <ISmmPlugin.h>
-#include <tier1/convar.h>
+#include <tier0/convar.h>
+#include <engine2/serversideclient.h>
 #include "rust_abi.hpp"
 
 #include <map>
@@ -64,7 +65,7 @@ private:
         S2RConVarQueryCallback call;
     };
 
-    static void OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, void*);
+    static void OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, ConVarUserInfoSet_t*);
     KHook::Return<bool> OnResponse(CServerSideClient* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& message);
 
     std::map<uint64_t, ConVarRefAbstract> m_ConVars;

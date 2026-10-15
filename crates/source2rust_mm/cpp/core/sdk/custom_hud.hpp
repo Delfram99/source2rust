@@ -21,8 +21,8 @@
 #pragma once
 
 #include "schema.hpp"
-#include "tier1/utlstring.h"
-#include "tier1/utlvector.h"
+#include "tier0/utlstring.h"
+#include "tier0/utlvector.h"
 
 namespace source2rust
 {

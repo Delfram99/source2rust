@@ -95,8 +95,8 @@ bool EntityKeyValuesGetValue(uint64_t handle, const char* key, S2REntityKeyValue
         case S2REntityKeyValueType::EntityHandle:
         {
             const CEntityHandle defaultValue(static_cast<uint32_t>(LoadValue<int32_t>(value)));
-            const auto handle = values->GetEHandle(key, WorldGroupId_t(), defaultValue);
-            StoreValue(value, static_cast<int32_t>(handle.ToInt()));
+            const auto entityHandle = values->GetEHandle(key, WorldGroupId_t(), defaultValue);
+            StoreValue(value, static_cast<int32_t>(entityHandle.ToInt()));
             return true;
         }
         case S2REntityKeyValueType::Color:

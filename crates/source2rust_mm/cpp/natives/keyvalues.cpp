@@ -1,6 +1,6 @@
 #include "keyvalues.hpp"
 
-#include "tier1/KeyValues.h"
+#include "tier0/keyvalues.h"
 
 namespace source2rust
 {

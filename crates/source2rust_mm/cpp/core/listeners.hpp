@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ISmmPlugin.h>
+#include "engine2/isource2server.h"
 #include "entity2/entityinstance.h"
 #include "igamesystem.h"
 

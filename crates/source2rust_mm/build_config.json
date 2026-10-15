@@ -56,8 +56,8 @@
     "entity2/entitykeyvalues.cpp",
     "entity2/entitysystem.cpp",
     "public/tier0/memoverride.cpp",
-    "tier1/convar.cpp",
-    "tier1/keyvalues3.cpp"
+    "tier0_perproject/convar.cpp",
+    "tier0_perproject/keyvalues3.cpp"
   ],
   "proto_files": [
     "gameevents.proto",
@@ -77,8 +77,8 @@
   ],
   "proto_optional_files": [],
   "proto_include_paths": [
-    "external/hl2sdk-cs2/game/shared/cstrike15",
-    "external/hl2sdk-cs2/gcsdk"
+    "external/s2sdk/game/shared/cstrike15",
+    "external/s2sdk/gcsdk"
   ],
   "additional_include_paths": [
     "external"

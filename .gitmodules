@@ -1,8 +1,8 @@
-[submodule "external/hl2sdk-cs2"]
-	path = external/hl2sdk-cs2
-	url = https://github.com/alliedmodders/hl2sdk.git
-	branch = cs2
 [submodule "external/metamod-source"]
 	path = external/metamod-source
 	url = https://github.com/alliedmodders/metamod-source.git
 	branch = master
+[submodule "external/s2sdk"]
+	path = external/s2sdk
+	url = https://github.com/alliedmodders/s2sdk.git
+	branch = cs2

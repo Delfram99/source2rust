@@ -4,10 +4,10 @@
 
 #include "dispatch.hpp"
 #include "gamedata.hpp"
-#include "sdk/check_transmit_info.hpp"
+#include "engine2/isource2server.h"
 #include "sdk/damage_info.hpp"
 #include "sdk/entity_io.hpp"
-#include "sdk/resource_manifest.hpp"
+#include "gameentitysystem.h"
 #include "sdk/schema.hpp"
 #include "sdk/schema_access.hpp"
 #include "sdk/schema_internal.hpp"
@@ -16,7 +16,7 @@
 #include "utils/utils.hpp"
 #include "interfaces/interfaces.h"
 #include "entity2/entitysystem.h"
-#include "variant.h"
+#include "entity2/variant.h"
 
 #include <algorithm>
 #include <cstring>
@@ -83,7 +83,7 @@ S2RDamageInfo ReadDamage(const CTakeDamageInfo& info)
 
 void WriteDamage(CTakeDamageInfo& info, const S2RDamageInfo& data)
 {
-    if (info.m_hAttacker.ToInt() != data.attacker)
+    if (info.m_hAttacker.ToInt() != static_cast<uint32_t>(data.attacker))
         info.m_AttackerInfo.m_bNeedInit = true;
     info.m_hInflictor = CEntityHandle(static_cast<uint32_t>(data.inflictor));
     info.m_hAttacker = CEntityHandle(static_cast<uint32_t>(data.attacker));
@@ -341,7 +341,7 @@ KHook::Return<void> ListenerHooks::CheckTransmit(ISource2GameEntities*, CCheckTr
     ListenerCollector listeners(LISTENER_ON_CHECK_TRANSMIT);
     for (int i = 0; i < count; ++i)
     {
-        auto* info = reinterpret_cast<CCheckTransmitInfoExtended*>(infos[i]);
+        auto* info = infos[i];
         S2RTransmitInfo data{reinterpret_cast<uint64_t>(info)};
         for (std::size_t j = 0; j < listeners.total; ++j)
         {

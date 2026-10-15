@@ -3,8 +3,8 @@
 #include "entity2/entitysystem.h"
 #include "interfaces/interfaces.h"
 #include "mathlib/transform.h"
-#include "tier1/utlstring.h"
-#include "tier1/utlsymbollarge.h"
+#include "tier0/utlstring.h"
+#include "tier0/utlsymbollarge.h"
 
 #include <cstring>
 #include <limits>

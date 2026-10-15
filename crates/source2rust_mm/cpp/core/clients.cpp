@@ -137,7 +137,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClie
         return {KHook::Action::Ignore};
 
     CCSUsrMsg_CustomHudClicked message;
-    if (!buffer || size > (std::numeric_limits<int>::max)() || !message.ParseFromArray(buffer, static_cast<int>(size)))
+    if (!buffer || size > static_cast<uint32>((std::numeric_limits<int>::max)()) || !message.ParseFromArray(buffer, static_cast<int>(size)))
         return {KHook::Action::Ignore};
 
     const auto handle = CEntityHandle::FromPackedInt(message.custom_hud_layout());
@@ -205,7 +205,7 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
             continue;
         const uint64_t current = *reinterpret_cast<uint64_t*>(movement + buttonsField.offset + statesField.offset);
 
-        const uint64_t previous = m_ButtonsPolling && client.pawn == handle.ToInt() ? client.buttons : current;
+        const uint64_t previous = m_ButtonsPolling && client.pawn == static_cast<int32_t>(handle.ToInt()) ? client.buttons : current;
         client.pawn = handle.ToInt();
         client.buttons = current;
         if (current != previous)

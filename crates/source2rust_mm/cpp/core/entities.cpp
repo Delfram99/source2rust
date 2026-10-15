@@ -28,7 +28,7 @@
 #include "entity2/entityclass.h"
 #include "entity2/entitysystem.h"
 #include "interfaces/interfaces.h"
-#include "variant.h"
+#include "entity2/variant.h"
 
 namespace source2rust::entities
 {
@@ -130,7 +130,7 @@ bool Remove(CEntityInstance* entity)
     static auto remove = entity->m_pEntity->m_pClass->m_NameToThinkFunc("CBaseEntitySUB_Remove");
     if (!remove)
         return false;
-    remove(entity);
+    (entity->*remove)();
     return true;
 }
 

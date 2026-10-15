@@ -1,8 +1,11 @@
 #pragma once
 
 #include <ISmmPlugin.h>
-#include <eiface.h>
-#include <iserver.h>
+#include <engine2/isource2server.h>
+#include <engine2/networkgameserverbase.h>
+#include <engine2/inetworkserverservice.h>
+#include <engine2/ivengineserver2.h>
+#include <engine2/serversideclient.h>
 
 #include "core/entity_listener.hpp"
 #include <array>
@@ -124,7 +127,7 @@ private:
                                                CBufferString*);
     KHook::Return<void> Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*,
                                                   uint64, const char*);
-    KHook::Return<void> Hook_SpawnServer(INetworkGameServer*, const char* mapName);
+    KHook::Return<bool> Hook_SpawnServer(INetworkGameServer*, const char* mapName);
     KHook::Return<bool> Hook_ActivateServer(INetworkGameServer*);
     void UpdateClientListeners(bool simulating);
     bool InstallServerHooks(char* error, std::size_t maxlen);
@@ -149,7 +152,7 @@ private:
     KHook::Virtual<IServerGameDLL, void> m_GameServerSteamAPIDeactivated;
     KHook::Virtual<IServerGameDLL, void> m_PreFatalShutdown;
     KHook::Virtual<IServerGameDLL, void, bool> m_ServerHibernationUpdate;
-    KHook::Virtual<INetworkGameServer, void, const char*> m_SpawnServer;
+    KHook::Virtual<INetworkGameServer, bool, const char*> m_SpawnServer;
     KHook::Virtual<INetworkGameServer, bool> m_ActivateServer;
     void* m_ServerTable = nullptr;
     bool m_LevelInitialized = false;

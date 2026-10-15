@@ -2,6 +2,7 @@
 
 #include "../core/commands.hpp"
 #include "interfaces/interfaces.h"
+#include "engine2/ivengineserver2.h"
 
 namespace source2rust
 {

@@ -2,7 +2,7 @@
 
 #include "../core/entity_outputs.hpp"
 #include "source2rust_ffi.hpp"
-#include "variant.h"
+#include "entity2/variant.h"
 
 #include <cstring>
 
@@ -27,7 +27,7 @@ void ClearPluginEntityOutputs(uintptr_t owner)
 
 int32_t VariantGetType(const void* value)
 {
-    return value ? static_cast<const CVariant*>(value)->m_type : FIELD_VOID;
+    return value ? static_cast<const CVariant*>(value)->GetType() : FIELD_VOID;
 }
 
 namespace
@@ -35,7 +35,7 @@ namespace
 template <typename T>
 bool Read(const CVariant& value, fieldtype_t type, uint8_t* output, uint32_t size)
 {
-    if (value.m_type != type || size != sizeof(T))
+    if (value.GetType() != type || size != sizeof(T))
         return false;
     const T result = static_cast<T>(value);
     std::memcpy(output, &result, sizeof(result));
@@ -45,7 +45,7 @@ bool Read(const CVariant& value, fieldtype_t type, uint8_t* output, uint32_t siz
 template <typename T>
 bool Write(CVariant& value, fieldtype_t type, const uint8_t* input, uint32_t size)
 {
-    if (value.m_type != type || size != sizeof(T))
+    if (value.GetType() != type || size != sizeof(T))
         return false;
     T data;
     std::memcpy(&data, input, sizeof(data));
@@ -68,9 +68,9 @@ bool VariantRead(const void* pointer, S2RSchemaValueType kind, uint8_t* output, 
         case S2RSchemaValueType::Float32:
             return Read<float>(value, FIELD_FLOAT32, output, size);
         case S2RSchemaValueType::Bool:
-            if (value.m_type != FIELD_BOOLEAN || size != 1)
+            if (value.GetType() != FIELD_BOOLEAN || size != 1)
                 return false;
-            *output = value.m_bool ? 1 : 0;
+            *output = static_cast<bool>(value) ? 1 : 0;
             return true;
         default:
             return false;
@@ -91,9 +91,9 @@ bool VariantWrite(void* pointer, S2RSchemaValueType kind, const uint8_t* input, 
         case S2RSchemaValueType::Float32:
             return Write<float>(value, FIELD_FLOAT32, input, size);
         case S2RSchemaValueType::Bool:
-            if (value.m_type != FIELD_BOOLEAN || size != 1)
+            if (value.GetType() != FIELD_BOOLEAN || size != 1)
                 return false;
-            value.m_bool = *input != 0;
+            value = *input != 0;
             return true;
         default:
             return false;
@@ -105,9 +105,9 @@ bool VariantGetString(const void* pointer, uint8_t* output, size_t capacity, siz
     if (!pointer || !length)
         return false;
     const auto& value = *static_cast<const CVariant*>(pointer);
-    if (value.m_type != FIELD_STRING && value.m_type != FIELD_CSTRING)
+    if (value.GetType() != FIELD_STRING && value.GetType() != FIELD_CSTRING)
         return false;
-    const char* text = value.m_type == FIELD_STRING ? value.m_stringt.ToCStr() : value.m_pszString;
+    const char* text = value.GetType() == FIELD_STRING ? static_cast<string_t>(value).ToCStr() : static_cast<const char*>(value);
     *length = text ? std::strlen(text) : 0;
     if (*length > capacity || (*length && !output))
         return false;
@@ -121,15 +121,10 @@ bool VariantSetString(void* pointer, const char* text)
     if (!pointer || !text)
         return false;
     auto& value = *static_cast<CVariant*>(pointer);
-    if (value.m_type != FIELD_STRING && value.m_type != FIELD_CSTRING)
+    if (value.GetType() != FIELD_STRING && value.GetType() != FIELD_CSTRING)
         return false;
-    const auto type = value.m_type;
-    value.CopyData(text, true);
-    if (type == FIELD_STRING)
-    {
-        value.m_stringt = MAKE_STRING(value.m_pszString);
-        value.m_type = type;
-    }
+    value = text;
+    value.ConvertToCopiedData();
     return true;
 }
 }  // namespace source2rust

@@ -115,12 +115,12 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Copyright: 2025, Benoist "Kenzzer" ANDRÉ
 - Local license: `external/metamod-source/third_party/khook/LICENSE`
 
-### Half-Life 2 SDK / Counter-Strike 2 SDK files
+### Source 2 SDK / Counter-Strike 2 SDK files
 
-- Source: <https://github.com/alliedmodders/hl2sdk/tree/cs2>
+- Source: <https://github.com/alliedmodders/s2sdk/tree/cs2>
 - Copyright: Valve Corporation and the respective file authors
 
-The AlliedModders repository is a mirror of Valve SDK materials and does not
+The AlliedModders repository contains Valve SDK materials and does not
 provide a single repository-wide open-source license. Individual files contain
 their applicable copyright and license notices. Use and redistribution remain
 subject to those notices and the applicable Valve terms.
@@ -137,7 +137,7 @@ The upstream repository does not currently provide a standalone license file.
 - Source: <https://github.com/protocolbuffers/protobuf>
 - License: BSD 3-Clause
 - Copyright: 2008, Google Inc.
-- Local license: `external/hl2sdk-cs2/thirdparty/protobuf-3.21.8/LICENSE`
+- Local license: `external/s2sdk/thirdparty/protobuf-3.21.8/LICENSE`
 
 Source2Rust compiles generated Protocol Buffers sources from the CS2 SDK.
 Additional third-party components distributed inside the vendored Protocol

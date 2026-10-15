@@ -21,27 +21,11 @@
 #pragma once
 
 #include "entity2/entityinstance.h"
-#include "variant.h"
+#include "entity2/ientity2_entityio.h"
+#include "entity2/variant.h"
 
 namespace source2rust
 {
-struct EntityIOOutputDesc_t
-{
-    const char* m_pName;
-    uint32 m_nFlags;
-    uint32 m_nOutputOffset;
-};
-
-struct EntityIOConnection_t;
-
-class CEntityIOOutput
-{
-public:
-    void* vtable;
-    EntityIOConnection_t* m_pConnections;
-    EntityIOOutputDesc_t* m_pDesc;
-};
-
 class InputData_t
 {
 public:

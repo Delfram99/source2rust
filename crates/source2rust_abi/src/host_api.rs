@@ -82,6 +82,7 @@ pub struct S2RPlayerApi {
     pub get_time_since_last_received: Option<unsafe extern "C" fn(slot: i32) -> f32>,
     pub get_remote_frametime: Option<unsafe extern "C" fn(slot: i32) -> f32>,
     pub get_remote_frametime_stddev: Option<unsafe extern "C" fn(slot: i32) -> f32>,
+    /// Legacy ABI name for the unfiltered remote frame time.
     pub get_remote_frame_start_time_stddev: Option<unsafe extern "C" fn(slot: i32) -> f32>,
     pub get_timeout_seconds: Option<unsafe extern "C" fn(slot: i32) -> f32>,
     pub get_time_until_timeout: Option<unsafe extern "C" fn(slot: i32) -> f32>,

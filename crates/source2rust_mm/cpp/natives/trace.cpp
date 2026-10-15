@@ -7,8 +7,9 @@
 #include "../core/sdk/schema_access.hpp"
 #include "entity2/entityinstance.h"
 #include "interfaces/interfaces.h"
-#include "eiface.h"
-#include "iserver.h"
+#include "engine2/isource2server.h"
+#include "engine2/networkgameserverbase.h"
+#include "engine2/inetworkserverservice.h"
 #include "ray.h"
 #include "mathlib/mathlib.h"
 

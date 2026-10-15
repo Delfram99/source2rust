@@ -203,7 +203,7 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
 
     let licenses_directory = plugin_directory.join("licenses");
     fs::create_dir_all(&licenses_directory)?;
-    let protobuf_license = find_protobuf_license(root, sdk)?;
+    let protobuf_license = find_protobuf_license(root)?;
     for (source, name) in [
         (root.join("LICENSE"), "LICENSE"),
         (root.join("THIRD_PARTY_NOTICES.md"), "THIRD_PARTY_NOTICES.md"),
@@ -256,8 +256,8 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
     Ok(())
 }
 
-fn find_protobuf_license(root: &Path, sdk: &str) -> TaskResult<PathBuf> {
-    let third_party = root.join("external").join(format!("hl2sdk-{sdk}")).join("thirdparty");
+fn find_protobuf_license(root: &Path) -> TaskResult<PathBuf> {
+    let third_party = root.join("external/s2sdk/thirdparty");
     let mut licenses = Vec::new();
     for entry in fs::read_dir(&third_party)? {
         let entry = entry?;

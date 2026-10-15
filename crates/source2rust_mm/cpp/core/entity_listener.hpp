@@ -1,6 +1,6 @@
 #pragma once
 
-#include "entity2/entitysystem.h"
+#include "gameentitysystem.h"
 
 namespace source2rust
 {

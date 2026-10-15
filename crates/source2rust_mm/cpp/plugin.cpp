@@ -3,7 +3,8 @@
 #include "core/dispatch.hpp"
 #include "natives/console.hpp"
 #include "natives/engine.hpp"
-#include "engine/igameeventsystem.h"
+#include "engine2/igameeventsystem.h"
+#include "engine2/gamesessionconfiguration.h"
 #include "networksystem/inetworkmessages.h"
 #include "networksystem/inetworksystem.h"
 #include "core/events.hpp"
@@ -32,18 +33,6 @@
 
 #include <cstdint>
 #include <cstring>
-
-class GameSessionConfiguration_t
-{
-};
-
-// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
-// GPL-3.0-only; see LICENSE.
-CGameEntitySystem* GameEntitySystem()
-{
-    static const auto offset = source2rust::g_GameData.GetOffset("GameEntitySystem");
-    return *reinterpret_cast<CGameEntitySystem**>(reinterpret_cast<std::uintptr_t>(g_pGameResourceServiceServer) + offset);
-}
 
 namespace source2rust
 {
@@ -180,12 +169,6 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
     if (!g_CoreConfig.Load(g_SMAPI->GetBaseDir(), error, maxlen) || !g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
         return false;
-
-    if (g_GameData.GetOffset("GameEntitySystem") < 0)
-    {
-        utils::SetError(error, maxlen, "Source2Rust gamedata is missing offset 'GameEntitySystem'");
-        return false;
-    }
 
     if (g_GameData.GetOffset("CollisionRulesChanged") < 0)
     {

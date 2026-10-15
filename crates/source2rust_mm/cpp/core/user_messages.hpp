@@ -1,9 +1,9 @@
 #pragma once
 
 #include <ISmmPlugin.h>
-#include <engine/igameeventsystem.h>
+#include <engine2/igameeventsystem.h>
 #include <networksystem/inetworkserializer.h>
-#include <networksystem/netmessage.h>
+#include <networksystem/inetworkmessages.h>
 #include <google/protobuf/message.h>
 #include "rust_abi.hpp"
 

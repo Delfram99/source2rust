@@ -52,7 +52,7 @@ int32_t GetPlayerSequenceNr(int32_t slot, int32_t flow) noexcept;
 float GetPlayerTimeSinceLastReceived(int32_t slot) noexcept;
 float GetPlayerRemoteFrametime(int32_t slot) noexcept;
 float GetPlayerRemoteFrametimeStddev(int32_t slot) noexcept;
-float GetPlayerRemoteFrameStartTimeStddev(int32_t slot) noexcept;
+float GetPlayerRemoteUnfilteredFrametime(int32_t slot) noexcept;
 float GetPlayerTimeoutSeconds(int32_t slot) noexcept;
 float GetPlayerTimeUntilTimeout(int32_t slot) noexcept;
 bool IsPlayerLoopback(int32_t slot) noexcept;

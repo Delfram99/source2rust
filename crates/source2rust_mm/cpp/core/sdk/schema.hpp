@@ -32,6 +32,8 @@
 
 #include <cstddef>
 #include "entity2/entityinstance.h"
+#include "gameentitysystem.h"
+#include "schemalib/schemaclassinfo.h"
 #include "const.h"
 #include "stdint.h"
 #include "tier0/dbg.h"

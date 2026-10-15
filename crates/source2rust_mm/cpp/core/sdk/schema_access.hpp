@@ -1,7 +1,7 @@
 #pragma once
 
 #include "rust_abi.hpp"
-#include "schemasystem/schematypes.h"
+#include "schemalib/schematype.h"
 
 namespace source2rust::schema_access
 {

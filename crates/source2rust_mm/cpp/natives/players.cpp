@@ -339,7 +339,7 @@ float GetPlayerAvgPacketBytes(int32_t slot, int32_t flow) noexcept
     if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
         return 0;
     const auto* info = NetworkInfo(slot);
-    return info ? info->GetAvgPacketBytes(flow) : 0;
+    return info ? info->GetAvgData(flow) : 0;
 }
 
 uint64_t GetPlayerTotalData(int32_t slot, int32_t flow) noexcept
@@ -347,9 +347,7 @@ uint64_t GetPlayerTotalData(int32_t slot, int32_t flow) noexcept
     if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
         return 0;
     auto* info = NetworkInfo(slot);
-    // CS2 returns a 64-bit byte count; INetChannelInfo declares int.
-    static const int offset = KHook::GetVtableIndex(&INetChannelInfo::GetTotalData);
-    return info ? CALL_VIRTUAL(uint64_t, offset, info, flow) : 0;
+    return info ? info->GetTotalData(flow) : 0;
 }
 
 int32_t GetPlayerTotalPackets(int32_t slot, int32_t flow) noexcept
@@ -379,8 +377,8 @@ float GetPlayerRemoteFrametime(int32_t slot) noexcept
     const auto* info = NetworkInfo(slot);
     if (!info)
         return 0;
-    float frameTime = 0, deviation = 0, startDeviation = 0;
-    info->GetRemoteFramerate(&frameTime, &deviation, &startDeviation);
+    float frameTime = 0, deviation = 0, unfilteredFrameTime = 0;
+    info->GetRemoteFramerate(&frameTime, &deviation, &unfilteredFrameTime);
     return frameTime;
 }
 
@@ -389,19 +387,19 @@ float GetPlayerRemoteFrametimeStddev(int32_t slot) noexcept
     const auto* info = NetworkInfo(slot);
     if (!info)
         return 0;
-    float frameTime = 0, deviation = 0, startDeviation = 0;
-    info->GetRemoteFramerate(&frameTime, &deviation, &startDeviation);
+    float frameTime = 0, deviation = 0, unfilteredFrameTime = 0;
+    info->GetRemoteFramerate(&frameTime, &deviation, &unfilteredFrameTime);
     return deviation;
 }
 
-float GetPlayerRemoteFrameStartTimeStddev(int32_t slot) noexcept
+float GetPlayerRemoteUnfilteredFrametime(int32_t slot) noexcept
 {
     const auto* info = NetworkInfo(slot);
     if (!info)
         return 0;
-    float frameTime = 0, deviation = 0, startDeviation = 0;
-    info->GetRemoteFramerate(&frameTime, &deviation, &startDeviation);
-    return startDeviation;
+    float frameTime = 0, deviation = 0, unfilteredFrameTime = 0;
+    info->GetRemoteFramerate(&frameTime, &deviation, &unfilteredFrameTime);
+    return unfilteredFrameTime;
 }
 
 float GetPlayerTimeoutSeconds(int32_t slot) noexcept

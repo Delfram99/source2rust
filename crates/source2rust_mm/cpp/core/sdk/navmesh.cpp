@@ -17,8 +17,9 @@
 #include "navmesh.hpp"
 #include "../gamedata.hpp"
 #include "interfaces/interfaces.h"
-#include "eiface.h"
-#include "iserver.h"
+#include "engine2/isource2server.h"
+#include "engine2/networkgameserverbase.h"
+#include "engine2/inetworkserverservice.h"
 #include "mathlib/vector.h"
 #include <algorithm>
 #include <cmath>

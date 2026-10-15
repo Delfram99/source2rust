@@ -1,7 +1,7 @@
 #pragma once
 
 #include <ISmmPlugin.h>
-#include <eiface.h>
+#include <engine2/isource2server.h>
 #include <icvar.h>
 #include "rust_abi.hpp"
 

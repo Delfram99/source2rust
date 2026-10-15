@@ -1,7 +1,7 @@
 #include "events.hpp"
 
 #include "../core/events.hpp"
-#include "entity2/entitysystem.h"
+#include "gameentitysystem.h"
 #include "entity2/entityinstance.h"
 #include "interfaces/interfaces.h"
 

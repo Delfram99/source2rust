@@ -41,9 +41,10 @@ void Source2RustPlugin::RemoveServerHooks()
     m_ServerTable = nullptr;
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_SpawnServer(INetworkGameServer*, const char* mapName)
+KHook::Return<bool> Source2RustPlugin::Hook_SpawnServer(INetworkGameServer*, const char* mapName)
 {
-    S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_SPAWN, mapName);
+    if (KHook::GetCurrentReturn<bool>())
+        S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_SPAWN, mapName);
     return {KHook::Action::Ignore};
 }
 

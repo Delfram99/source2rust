@@ -2,8 +2,9 @@
 
 #include "../core/convars.hpp"
 #include "console.hpp"
-#include "engine/igameeventsystem.h"
+#include "engine2/igameeventsystem.h"
 #include "interfaces/interfaces.h"
+#include "engine2/ivengineserver2.h"
 #include "networksystem/inetworkmessages.h"
 #include <netmessages.pb.h>
 

@@ -374,7 +374,7 @@ pub fn get_remote_frametime_stddev(slot: i32) -> Result<f32, ApiError> {
     Ok(unsafe { function(slot) })
 }
 
-pub fn get_remote_frame_start_time_stddev(slot: i32) -> Result<f32, ApiError> {
+pub fn get_remote_unfiltered_frametime(slot: i32) -> Result<f32, ApiError> {
     let function = host::player_api()?
         .get_remote_frame_start_time_stddev
         .ok_or(ApiError::FunctionNotAvailable)?;
