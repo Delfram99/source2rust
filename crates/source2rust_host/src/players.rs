@@ -335,11 +335,6 @@ pub fn is_timing_out(slot: i32) -> Result<bool, ApiError> {
     Ok(unsafe { function(slot) })
 }
 
-pub fn get_avg_packet_bytes(slot: i32, flow: i32) -> Result<f32, ApiError> {
-    let function = host::player_api()?.get_avg_packet_bytes.ok_or(ApiError::FunctionNotAvailable)?;
-    Ok(unsafe { function(slot, flow) })
-}
-
 pub fn get_total_data(slot: i32, flow: i32) -> Result<u64, ApiError> {
     let function = host::player_api()?.get_total_data.ok_or(ApiError::FunctionNotAvailable)?;
     Ok(unsafe { function(slot, flow) })
@@ -376,7 +371,7 @@ pub fn get_remote_frametime_stddev(slot: i32) -> Result<f32, ApiError> {
 
 pub fn get_remote_unfiltered_frametime(slot: i32) -> Result<f32, ApiError> {
     let function = host::player_api()?
-        .get_remote_frame_start_time_stddev
+        .get_remote_unfiltered_frametime
         .ok_or(ApiError::FunctionNotAvailable)?;
     Ok(unsafe { function(slot) })
 }

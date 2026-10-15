@@ -334,14 +334,6 @@ bool IsPlayerTimingOut(int32_t slot) noexcept
     return info ? info->IsTimingOut() : false;
 }
 
-float GetPlayerAvgPacketBytes(int32_t slot, int32_t flow) noexcept
-{
-    if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)
-        return 0;
-    const auto* info = NetworkInfo(slot);
-    return info ? info->GetAvgData(flow) : 0;
-}
-
 uint64_t GetPlayerTotalData(int32_t slot, int32_t flow) noexcept
 {
     if (flow != FLOW_OUTGOING && flow != FLOW_INCOMING)

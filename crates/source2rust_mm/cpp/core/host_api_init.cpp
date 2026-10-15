@@ -138,14 +138,13 @@ void Source2RustPlugin::InitializeHostApi()
     m_PlayerApi.get_time_connected = &GetPlayerTimeConnected;
     m_PlayerApi.get_data_rate = &GetPlayerDataRate;
     m_PlayerApi.is_timing_out = &IsPlayerTimingOut;
-    m_PlayerApi.get_avg_packet_bytes = &GetPlayerAvgPacketBytes;
     m_PlayerApi.get_total_data = &GetPlayerTotalData;
     m_PlayerApi.get_total_packets = &GetPlayerTotalPackets;
     m_PlayerApi.get_sequence_nr = &GetPlayerSequenceNr;
     m_PlayerApi.get_time_since_last_received = &GetPlayerTimeSinceLastReceived;
     m_PlayerApi.get_remote_frametime = &GetPlayerRemoteFrametime;
     m_PlayerApi.get_remote_frametime_stddev = &GetPlayerRemoteFrametimeStddev;
-    m_PlayerApi.get_remote_frame_start_time_stddev = &GetPlayerRemoteUnfilteredFrametime;
+    m_PlayerApi.get_remote_unfiltered_frametime = &GetPlayerRemoteUnfilteredFrametime;
     m_PlayerApi.get_timeout_seconds = &GetPlayerTimeoutSeconds;
     m_PlayerApi.get_time_until_timeout = &GetPlayerTimeUntilTimeout;
     m_PlayerApi.is_loopback = &IsPlayerLoopback;

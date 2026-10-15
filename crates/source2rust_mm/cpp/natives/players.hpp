@@ -45,7 +45,6 @@ float GetPlayerAvgPackets(int32_t slot, int32_t flow) noexcept;
 float GetPlayerTimeConnected(int32_t slot) noexcept;
 int32_t GetPlayerDataRate(int32_t slot) noexcept;
 bool IsPlayerTimingOut(int32_t slot) noexcept;
-float GetPlayerAvgPacketBytes(int32_t slot, int32_t flow) noexcept;
 uint64_t GetPlayerTotalData(int32_t slot, int32_t flow) noexcept;
 int32_t GetPlayerTotalPackets(int32_t slot, int32_t flow) noexcept;
 int32_t GetPlayerSequenceNr(int32_t slot, int32_t flow) noexcept;

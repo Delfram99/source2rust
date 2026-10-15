@@ -68,7 +68,7 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RPluginApi, on_load), 40);
     assert_eq!(offset_of!(S2RPluginApi, on_unload), 48);
 
-    assert_eq!(size_of::<S2RPlayerApi>(), 432);
+    assert_eq!(size_of::<S2RPlayerApi>(), 424);
     assert_eq!(align_of::<S2RPlayerApi>(), 8);
     assert_eq!(offset_of!(S2RPlayerApi, get_controller_handle), 0);
     assert_eq!(offset_of!(S2RPlayerApi, change_team), 88);
