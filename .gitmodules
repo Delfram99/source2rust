@@ -6,11 +6,3 @@
 	path = external/metamod-source
 	url = https://github.com/alliedmodders/metamod-source.git
 	branch = master
-[submodule "external/khook"]
-	path = external/khook
-	url = https://github.com/Kenzzer/KHook.git
-	branch = master
-[submodule "external/hl2sdk-manifests"]
-	path = external/hl2sdk-manifests
-	url = https://github.com/alliedmodders/hl2sdk-manifests.git
-	branch = master

@@ -208,7 +208,7 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
         (root.join("LICENSE"), "LICENSE"),
         (root.join("THIRD_PARTY_NOTICES.md"), "THIRD_PARTY_NOTICES.md"),
         (root.join("external/metamod-source/LICENSE.txt"), "metamod-source-LICENSE.txt"),
-        (root.join("external/khook/LICENSE"), "khook-LICENSE.txt"),
+        (root.join("external/metamod-source/third_party/khook/LICENSE"), "khook-LICENSE.txt"),
         (root.join("external/nlohmann/LICENSE.MIT"), "nlohmann-json-LICENSE.txt"),
         (protobuf_license, "protobuf-LICENSE.txt"),
     ] {

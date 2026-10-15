@@ -32,8 +32,8 @@ impl ProjectPaths {
         let external = root.join("external");
         let sdk = external.join(format!("hl2sdk-{sdk_name}"));
         let metamod = external.join("metamod-source");
-        let khook_include = external.join("khook/include");
-        let manifests = external.join("hl2sdk-manifests/manifests");
+        let khook_include = metamod.join("third_party/khook/include");
+        let manifests = metamod.join("hl2sdk-manifests/manifests");
 
         let paths = Self {
             root,

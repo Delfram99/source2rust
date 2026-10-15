@@ -108,14 +108,12 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Copyright: 2004-2008, MetaMod:Source Development Team
 - Local license: `external/metamod-source/LICENSE.txt`
 
-Source2Rust currently requires the `k/sourcehook_alternative` branch.
-
 ### KHook
 
 - Source: <https://github.com/Kenzzer/KHook>
 - License: zlib
 - Copyright: 2025, Benoist "Kenzzer" ANDRÉ
-- Local license: `external/khook/LICENSE`
+- Local license: `external/metamod-source/third_party/khook/LICENSE`
 
 ### Half-Life 2 SDK / Counter-Strike 2 SDK files
 
