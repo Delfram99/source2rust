@@ -21,6 +21,8 @@ pub struct BuildConfig {
     #[serde(default)]
     pub proto_optional_files: Vec<String>,
     #[serde(default)]
+    pub proto_include_paths: Vec<String>,
+    #[serde(default)]
     pub additional_include_paths: Vec<String>,
     #[serde(default)]
     pub defines: Vec<String>,

@@ -1,0 +1,9 @@
+{
+    "command.usage": "Kullanım: {0} {1}",
+    "command.usage_min_args": "Kullanım: {0} (en az {1} argüman gerektirir)",
+    "connection.rejected": "Sunucu bağlantıyı reddetti.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Boşluk=Seç  Ctrl=Çıkış",
+    "menu.hint_single": "W↑ S↓  Boşluk=Seç  Ctrl=Çıkış",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Seç  R=Çıkış",
+    "menu.hint_single_obs": "W↑ S↓  E=Seç  R=Çıkış"
+}

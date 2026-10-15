@@ -1,0 +1,75 @@
+#pragma once
+
+#include <ISmmPlugin.h>
+#include <igameevents.h>
+
+#include "rust_abi.hpp"
+
+#include <map>
+#include <memory>
+#include <string>
+#include <vector>
+
+namespace source2rust
+{
+
+class EventManager final : public IGameEventListener2
+{
+public:
+    EventManager();
+    bool Initialize(char* error, std::size_t maxlen);
+    void Shutdown();
+    bool Hook(const char* name, int32_t mode, S2REventCallback callback);
+    bool Unhook(const char* name, int32_t mode, S2REventCallback callback);
+    void ClearPlugin(uintptr_t pluginId);
+
+    IGameEvent* Create(const char* name, bool force);
+    bool Fire(IGameEvent* event, bool dontBroadcast);
+    bool Cancel(IGameEvent* event);
+    bool FireToClient(IGameEvent* event, int32_t slot);
+    int LoadFromFile(const char* path, bool searchAll);
+
+    IGameEventManager2* GetManager() const
+    {
+        return m_Manager;
+    }
+
+    void FireGameEvent(IGameEvent*) override
+    {
+    }
+
+private:
+    struct Subscription
+    {
+        uintptr_t owner;
+        int32_t mode;
+        S2REventCallback callback;
+        bool operator==(const Subscription&) const = default;
+    };
+
+    struct PendingEvent
+    {
+        IGameEvent* copy;
+        S2REventContext context;
+    };
+
+    bool AddListener(const char* name);
+    void RegisterListeners();
+    bool TakeOwned(IGameEvent* event);
+    int32_t Dispatch(IGameEvent* event, S2REventContext& context, int32_t mode);
+    KHook::Return<bool> Hook_Init(IGameEventManager2* manager);
+    KHook::Return<bool> Hook_FireEvent(IGameEventManager2*, IGameEvent* event, bool dontBroadcast);
+    KHook::Return<bool> Hook_FireEventPost(IGameEventManager2*, IGameEvent*, bool);
+
+    IGameEventManager2* m_Manager = nullptr;
+    IGameEventListener2* (*m_GetClientListener)(CPlayerSlot) = nullptr;
+    std::unique_ptr<KHook::Function<bool, IGameEventManager2*>> m_InitHook;
+    KHook::Virtual<IGameEventManager2, bool, IGameEvent*, bool> m_FireHook;
+    std::map<std::string, std::vector<Subscription>, std::less<>> m_Subscriptions;
+    std::map<IGameEvent*, uintptr_t> m_OwnedEvents;
+    std::vector<PendingEvent> m_Pending;
+};
+
+extern EventManager g_Events;
+
+}  // namespace source2rust

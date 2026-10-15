@@ -1,0 +1,9 @@
+{
+    "command.usage": "Χρήση: {0} {1}",
+    "command.usage_min_args": "Χρήση: {0} (απαιτούνται τουλάχιστον {1} ορίσματα)",
+    "connection.rejected": "Ο διακομιστής απέρριψε τη σύνδεση.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Διάστημα=Επιλογή  Ctrl=Έξοδος",
+    "menu.hint_single": "W↑ S↓  Διάστημα=Επιλογή  Ctrl=Έξοδος",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Επιλογή  R=Έξοδος",
+    "menu.hint_single_obs": "W↑ S↓  E=Επιλογή  R=Έξοδος"
+}

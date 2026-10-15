@@ -16,11 +16,16 @@ doctest = false
 
 [dependencies]
 log.workspace = true
+libloading.workspace = true
 source2rust_abi.workspace = true
+source2rust_host.workspace = true
 source2rust_runtime.workspace = true
 
 [build-dependencies]
 cbindgen.workspace = true
+
+[dev-dependencies]
+source2rust_sdk.workspace = true
 
 [lints]
 workspace = true

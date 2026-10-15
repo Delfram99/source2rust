@@ -1,0 +1,147 @@
+#include "user_messages.hpp"
+
+#include "../core/user_messages.hpp"
+#include "../core/sdk/protobuf.hpp"
+
+namespace source2rust
+{
+
+uint64_t UserMessageCreate(const char* name)
+{
+    return g_UserMessages.Create(name);
+}
+
+bool UserMessageDestroy(uint64_t handle)
+{
+    return g_UserMessages.Destroy(handle);
+}
+
+bool UserMessageSend(uint64_t handle)
+{
+    return g_UserMessages.Send(handle);
+}
+
+const char* UserMessageGetName(uint64_t handle)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message ? message->type->GetUnscopedName() : nullptr;
+}
+
+int32_t UserMessageGetId(uint64_t handle)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message ? message->type->GetNetMessageInfo()->m_MessageId : -1;
+}
+
+bool UserMessageGetRecipients(uint64_t handle, uint64_t* output)
+{
+    auto* message = g_UserMessages.Find(handle);
+    if (!message || !output)
+        return false;
+    *output = message->recipients;
+    return true;
+}
+
+bool UserMessageSetRecipients(uint64_t handle, uint64_t recipients)
+{
+    auto* message = g_UserMessages.Find(handle, true);
+    if (!message)
+        return false;
+    message->recipients = recipients;
+    return true;
+}
+
+bool UserMessageGetReliable(uint64_t handle, uint8_t* output)
+{
+    auto* message = g_UserMessages.Find(handle);
+    if (!message || !output)
+        return false;
+    *output = message->buffer == BUF_RELIABLE;
+    return true;
+}
+
+bool UserMessageSetReliable(uint64_t handle, bool reliable)
+{
+    auto* message = g_UserMessages.Find(handle, true);
+    if (!message)
+        return false;
+    message->buffer = reliable ? BUF_RELIABLE : BUF_UNRELIABLE;
+    return true;
+}
+
+bool UserMessageHasField(uint64_t handle, const char* field, uint8_t* output)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message && protobuf::HasField(message->Proto(), field, output);
+}
+
+bool UserMessageRead(uint64_t handle, const char* field, int32_t index, S2RUserMessageValueType kind, uint8_t* output, uint32_t size)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message && protobuf::Read(message->Proto(), field, index, kind, output, size);
+}
+
+bool UserMessageWrite(uint64_t handle, const char* field, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
+{
+    auto* message = g_UserMessages.Find(handle, true);
+    return message && protobuf::Write(message->Proto(), field, index, kind, input, size);
+}
+
+bool UserMessageReadString(uint64_t handle, const char* field, int32_t index, uint8_t* output, uint32_t capacity, uint32_t* length)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message && protobuf::ReadString(message->Proto(), field, index, output, capacity, length);
+}
+
+bool UserMessageWriteString(uint64_t handle, const char* field, int32_t index, const uint8_t* input, uint32_t length)
+{
+    auto* message = g_UserMessages.Find(handle, true);
+    return message && protobuf::WriteString(message->Proto(), field, index, input, length);
+}
+
+bool UserMessageRepeatedCount(uint64_t handle, const char* field, int32_t* output)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message && protobuf::RepeatedCount(message->Proto(), field, output);
+}
+
+bool UserMessageRemoveRepeated(uint64_t handle, const char* field, int32_t index)
+{
+    auto* message = g_UserMessages.Find(handle, true);
+    return message && protobuf::RemoveRepeated(message->Proto(), field, index);
+}
+
+bool UserMessageAddMessage(uint64_t handle, const char* field, int32_t* index)
+{
+    auto* message = g_UserMessages.Find(handle, true);
+    return message && protobuf::AddMessage(message->Proto(), field, index);
+}
+
+bool UserMessageClearField(uint64_t handle, const char* field)
+{
+    auto* message = g_UserMessages.Find(handle, true);
+    return message && protobuf::ClearField(message->Proto(), field);
+}
+
+bool UserMessageDebugString(uint64_t handle, uint8_t* output, uint32_t capacity, uint32_t* length)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message && protobuf::CopyBytes(message->Proto().DebugString(), output, capacity, length);
+}
+
+bool UserMessageHook(int32_t messageId, int32_t mode, S2RUserMessageCallback callback)
+{
+    return g_UserMessages.Hook(messageId, mode, callback);
+}
+
+bool UserMessageUnhook(int32_t messageId, int32_t mode, S2RUserMessageCallback callback)
+{
+    return g_UserMessages.Unhook(messageId, mode, callback);
+}
+
+void ClearPluginUserMessages(uintptr_t owner)
+{
+    g_UserMessages.ClearPlugin(owner);
+}
+
+}  // namespace source2rust

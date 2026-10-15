@@ -1,0 +1,9 @@
+{
+    "command.usage": "Utilizare: {0} {1}",
+    "command.usage_min_args": "Utilizare: {0} (necesită cel puțin {1} argumente)",
+    "connection.rejected": "Serverul a refuzat conexiunea.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Spațiu=Selectează  Ctrl=Ieșire",
+    "menu.hint_single": "W↑ S↓  Spațiu=Selectează  Ctrl=Ieșire",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Selectează  R=Ieșire",
+    "menu.hint_single_obs": "W↑ S↓  E=Selectează  R=Ieșire"
+}

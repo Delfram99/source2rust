@@ -3,8 +3,12 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 pub fn catch_or_default<T: Default>(context: &str, operation: impl FnOnce() -> T) -> T {
     match catch_unwind(AssertUnwindSafe(operation)) {
         Ok(value) => value,
-        Err(_) => {
-            log::error!("panic caught at the Rust FFI boundary: {context}");
+        Err(payload) => {
+            let message = source2rust_host::panic_message(payload.as_ref());
+            let _ = source2rust_host::log(
+                source2rust_abi::LOG_ERROR,
+                &format!("panic caught at the Rust FFI boundary: {context}: {message}"),
+            );
             T::default()
         }
     }

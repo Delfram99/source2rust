@@ -1,0 +1,9 @@
+{
+    "command.usage": "Brug: {0} {1}",
+    "command.usage_min_args": "Brug: {0} (kræver mindst {1} argumenter)",
+    "connection.rejected": "Serveren afviste forbindelsen.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Mellemrum=Vælg  Ctrl=Afslut",
+    "menu.hint_single": "W↑ S↓  Mellemrum=Vælg  Ctrl=Afslut",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Vælg  R=Afslut",
+    "menu.hint_single_obs": "W↑ S↓  E=Vælg  R=Afslut"
+}

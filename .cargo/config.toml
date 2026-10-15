@@ -2,6 +2,8 @@
 licenses = "about generate --output-file THIRD_PARTY_NOTICES.md about.hbs"
 xtask = "run --package xtask --"
 fmt-cpp = "run --package xtask -- fmt-cpp"
+schema = "run --package generate-schema --"
+events = "run --package generate-events --"
 
 [build]
 warnings = "deny"

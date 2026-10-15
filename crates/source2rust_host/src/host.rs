@@ -1,0 +1,318 @@
+use std::borrow::Cow;
+use std::cell::Cell;
+use std::ffi::{CStr, CString, c_char};
+
+use source2rust_abi::{API_VERSION, S2RHostApi};
+
+use source2rust_abi::{IFACE_PLAYER, S2RPlayerApi};
+
+use source2rust_abi::{IFACE_LISTENER, S2RListenerApi};
+
+use source2rust_abi::{IFACE_SCHEMA, S2RSchemaApi};
+
+use source2rust_abi::{IFACE_EVENT, S2REventApi};
+
+use source2rust_abi::{IFACE_COMMAND, S2RCommandApi};
+
+use source2rust_abi::{IFACE_CONSOLE, S2RConsoleApi};
+
+use source2rust_abi::{IFACE_TIMER, S2RTimerApi};
+
+use source2rust_abi::{IFACE_CONVAR, S2RConVarApi};
+
+use source2rust_abi::{IFACE_ENTITY, S2REntityApi};
+
+use source2rust_abi::{IFACE_TRANSMIT, S2RTransmitApi};
+
+use source2rust_abi::{IFACE_USER_MESSAGE, S2RUserMessageApi};
+
+use source2rust_abi::{IFACE_ENGINE, S2REngineApi};
+
+use source2rust_abi::{IFACE_KEYVALUES, S2RKeyValuesApi};
+
+use source2rust_abi::{IFACE_CUSTOM_HUD, S2RCustomHudApi};
+
+use source2rust_abi::{IFACE_TRACE, S2RTraceApi};
+
+use source2rust_abi::{IFACE_NAV_MESH, S2RNavMeshApi};
+
+use source2rust_abi::{IFACE_TRANSLATION, S2RTranslationApi};
+
+use source2rust_abi::{IFACE_MENU, S2RMenuApi};
+
+use source2rust_abi::{IFACE_GAMEDATA, S2RGameDataApi};
+use source2rust_abi::{IFACE_INTERFACE, S2RInterfaceApi};
+
+use crate::ApiError;
+
+#[derive(Clone, Copy)]
+struct InterfaceTable {
+    host: S2RHostApi,
+    player: S2RPlayerApi,
+    listener: S2RListenerApi,
+    schema: S2RSchemaApi,
+    event: S2REventApi,
+    command: S2RCommandApi,
+    console: S2RConsoleApi,
+    timer: S2RTimerApi,
+    convar: S2RConVarApi,
+    entity: S2REntityApi,
+    transmit: S2RTransmitApi,
+    user_message: S2RUserMessageApi,
+    engine: S2REngineApi,
+    keyvalues: S2RKeyValuesApi,
+    custom_hud: S2RCustomHudApi,
+    trace: S2RTraceApi,
+    nav_mesh: S2RNavMeshApi,
+    translation: S2RTranslationApi,
+    menu: S2RMenuApi,
+    gamedata: S2RGameDataApi,
+    interface: S2RInterfaceApi,
+}
+
+thread_local! {
+    static INTERFACES: Cell<Option<InterfaceTable>> = const { Cell::new(None) };
+}
+
+/// # Safety
+///
+/// `host` must provide valid ABI tables and callbacks until `clear_host`.
+pub unsafe fn init_host(host: &S2RHostApi) -> bool {
+    if host.version != API_VERSION as i32 || INTERFACES.with(|interfaces| interfaces.get().is_some()) {
+        return false;
+    }
+
+    let pointer = unsafe { (host.get_interface)(IFACE_PLAYER.as_ptr().cast(), API_VERSION as i32) };
+    let Some(player) = (unsafe { pointer.cast::<S2RPlayerApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_LISTENER.as_ptr().cast(), API_VERSION as i32) };
+    let Some(listener) = (unsafe { pointer.cast::<S2RListenerApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_SCHEMA.as_ptr().cast(), API_VERSION as i32) };
+    let Some(schema) = (unsafe { pointer.cast::<S2RSchemaApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_EVENT.as_ptr().cast(), API_VERSION as i32) };
+    let Some(event) = (unsafe { pointer.cast::<S2REventApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_COMMAND.as_ptr().cast(), API_VERSION as i32) };
+    let Some(command) = (unsafe { pointer.cast::<S2RCommandApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_CONSOLE.as_ptr().cast(), API_VERSION as i32) };
+    let Some(console) = (unsafe { pointer.cast::<S2RConsoleApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_TIMER.as_ptr().cast(), API_VERSION as i32) };
+    let Some(timer) = (unsafe { pointer.cast::<S2RTimerApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_CONVAR.as_ptr().cast(), API_VERSION as i32) };
+    let Some(convar) = (unsafe { pointer.cast::<S2RConVarApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_ENTITY.as_ptr().cast(), API_VERSION as i32) };
+    let Some(entity) = (unsafe { pointer.cast::<S2REntityApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_TRANSMIT.as_ptr().cast(), API_VERSION as i32) };
+    let Some(transmit) = (unsafe { pointer.cast::<S2RTransmitApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_USER_MESSAGE.as_ptr().cast(), API_VERSION as i32) };
+    let Some(user_message) = (unsafe { pointer.cast::<S2RUserMessageApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_ENGINE.as_ptr().cast(), API_VERSION as i32) };
+    let Some(engine) = (unsafe { pointer.cast::<S2REngineApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_KEYVALUES.as_ptr().cast(), API_VERSION as i32) };
+    let Some(keyvalues) = (unsafe { pointer.cast::<S2RKeyValuesApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_CUSTOM_HUD.as_ptr().cast(), API_VERSION as i32) };
+    let Some(custom_hud) = (unsafe { pointer.cast::<S2RCustomHudApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_TRACE.as_ptr().cast(), API_VERSION as i32) };
+    let Some(trace) = (unsafe { pointer.cast::<S2RTraceApi>().as_ref() }).copied() else {
+        return false;
+    };
+
+    let pointer = unsafe { (host.get_interface)(IFACE_NAV_MESH.as_ptr().cast(), API_VERSION as i32) };
+    let Some(nav_mesh) = (unsafe { pointer.cast::<S2RNavMeshApi>().as_ref() }).copied() else {
+        return false;
+    };
+    let pointer = unsafe { (host.get_interface)(IFACE_TRANSLATION.as_ptr().cast(), API_VERSION as i32) };
+    let Some(translation) = (unsafe { pointer.cast::<S2RTranslationApi>().as_ref() }).copied() else {
+        return false;
+    };
+    INTERFACES.with(|interfaces| {
+        let pointer = unsafe { (host.get_interface)(IFACE_MENU.as_ptr().cast(), API_VERSION as i32) };
+        let menu = unsafe { pointer.cast::<S2RMenuApi>().as_ref() }.copied().unwrap_or_default();
+        let pointer = unsafe { (host.get_interface)(IFACE_GAMEDATA.as_ptr().cast(), API_VERSION as i32) };
+        let gamedata = unsafe { pointer.cast::<S2RGameDataApi>().as_ref() }.copied().unwrap_or_default();
+        let pointer = unsafe { (host.get_interface)(IFACE_INTERFACE.as_ptr().cast(), API_VERSION as i32) };
+        let interface = unsafe { pointer.cast::<S2RInterfaceApi>().as_ref() }.copied().unwrap_or_default();
+        interfaces.set(Some(InterfaceTable {
+            host: *host,
+            player,
+            listener,
+            schema,
+            event,
+            command,
+            console,
+            timer,
+            convar,
+            entity,
+            transmit,
+            user_message,
+            engine,
+            keyvalues,
+            custom_hud,
+            trace,
+            nav_mesh,
+            translation,
+            menu,
+            gamedata,
+            interface,
+        }))
+    });
+    true
+}
+
+pub fn clear_host() {
+    INTERFACES.with(|interfaces| interfaces.set(None));
+}
+
+pub fn is_initialized() -> bool {
+    INTERFACES.with(|interfaces| interfaces.get().is_some())
+}
+
+pub(crate) fn player_api() -> Result<S2RPlayerApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.player).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn listener_api() -> Result<S2RListenerApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.listener).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn schema_api() -> Result<S2RSchemaApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.schema).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn event_api() -> Result<S2REventApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.event).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn command_api() -> Result<S2RCommandApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.command).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn console_api() -> Result<S2RConsoleApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.console).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn timer_api() -> Result<S2RTimerApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.timer).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn convar_api() -> Result<S2RConVarApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.convar).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn entity_api() -> Result<S2REntityApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.entity).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn transmit_api() -> Result<S2RTransmitApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.transmit).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn user_message_api() -> Result<S2RUserMessageApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.user_message).ok_or(ApiError::NotInitialized))
+}
+
+pub fn log(level: u32, message: &str) -> Result<(), ApiError> {
+    let api = INTERFACES.with(|interfaces| interfaces.get().map(|table| table.host).ok_or(ApiError::NotInitialized))?;
+    with_c_str(message, |message| {
+        unsafe { (api.log)(level, message.as_ptr()) };
+        Ok(())
+    })
+}
+
+pub fn with_c_str<T>(text: &str, call: impl FnOnce(&CStr) -> Result<T, ApiError>) -> Result<T, ApiError> {
+    let mut buffer = [0; 512];
+    if text.len() < buffer.len() {
+        buffer[..text.len()].copy_from_slice(text.as_bytes());
+        let text = CStr::from_bytes_with_nul(&buffer[..=text.len()]).map_err(|_| ApiError::InvalidString)?;
+        call(text)
+    } else {
+        let text = CString::new(text).map_err(|_| ApiError::InvalidString)?;
+        call(&text)
+    }
+}
+
+/// # Safety
+/// A non-null `pointer` must reference a C string valid for `'a`.
+pub unsafe fn string_from_c_ptr<'a>(pointer: *const c_char) -> Cow<'a, str> {
+    if pointer.is_null() {
+        Cow::Borrowed("")
+    } else {
+        unsafe { CStr::from_ptr(pointer) }.to_string_lossy()
+    }
+}
+
+pub(crate) fn engine_api() -> Result<S2REngineApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.engine).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn keyvalues_api() -> Result<S2RKeyValuesApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.keyvalues).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn custom_hud_api() -> Result<S2RCustomHudApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.custom_hud).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn trace_api() -> Result<S2RTraceApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.trace).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn nav_mesh_api() -> Result<S2RNavMeshApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.nav_mesh).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn translation_api() -> Result<S2RTranslationApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.translation).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn menu_api() -> Result<S2RMenuApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.menu).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn gamedata_api() -> Result<S2RGameDataApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.gamedata).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn interface_api() -> Result<S2RInterfaceApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.interface).ok_or(ApiError::NotInitialized))
+}

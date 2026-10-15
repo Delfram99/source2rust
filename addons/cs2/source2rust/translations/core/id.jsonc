@@ -1,0 +1,9 @@
+{
+    "command.usage": "Penggunaan: {0} {1}",
+    "command.usage_min_args": "Penggunaan: {0} (memerlukan setidaknya {1} argumen)",
+    "connection.rejected": "Server menolak koneksi.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Spasi=Pilih  Ctrl=Keluar",
+    "menu.hint_single": "W↑ S↓  Spasi=Pilih  Ctrl=Keluar",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Pilih  R=Keluar",
+    "menu.hint_single_obs": "W↑ S↓  E=Pilih  R=Keluar"
+}

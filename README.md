@@ -10,7 +10,7 @@ This project is still in an early experimental stage. There are no useful server
 
 ## Requirements
 
-Only works with Metamod:Source built from the `k/sourcehook_alternative` branch.
+[Metamod:Source](https://github.com/alliedmodders/metamod-source/releases) 2.0.0.1467+.
 Supports CS2.
 
 ## Building
@@ -28,3 +28,14 @@ cargo xtask build --release
 ```
 
 For a debug build, run `cargo xtask build` without `--release`.
+
+## Credits
+
+Parts of this project are based on code from [CS2Fixes](https://github.com/Source2ZE/CS2Fixes). Thanks to Source2ZE and its contributors for their work.
+
+Parts of the event system and schema generator are based on [CounterStrikeSharp](https://github.com/roflmuffin/CounterStrikeSharp). The schema generator also uses work from [demofile-net](https://github.com/saul/demofile-net).
+
+## License
+
+Copyright (c) 2026 Delfram99. Licensed under [GPL-3.0-only](LICENSE).
+Third-party components retain their own licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md).

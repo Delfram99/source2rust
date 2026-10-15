@@ -1,0 +1,25 @@
+[package]
+name = "source2rust_sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+bitflags.workspace = true
+smallvec.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+jsonc-parser.workspace = true
+keyvalues-serde.workspace = true
+tempfile.workspace = true
+source2rust_abi.workspace = true
+source2rust_host.workspace = true
+source2rust_macros.workspace = true
+source2rust_runtime.workspace = true
+
+[lints]
+workspace = true

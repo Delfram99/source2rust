@@ -2,19 +2,87 @@
   "sdk": "cs2",
   "cxx_standard": "c++20",
   "project_sources": [
+    "cpp/core/clients.cpp",
+    "cpp/core/commands.cpp",
+    "cpp/core/convars.cpp",
+    "cpp/core/core_config.cpp",
+    "cpp/core/engine.cpp",
+    "cpp/core/entities.cpp",
+    "cpp/core/entity_listener.cpp",
+    "cpp/core/entity_outputs.cpp",
+    "cpp/core/events.cpp",
+    "cpp/core/gamedata.cpp",
     "cpp/core/host_api_init.cpp",
+    "cpp/core/input.cpp",
+    "cpp/core/listeners.cpp",
     "cpp/core/logger.cpp",
+    "cpp/core/players.cpp",
+    "cpp/core/sdk/protobuf.cpp",
+    "cpp/core/sdk/custom_hud.cpp",
+    "cpp/core/sdk/navphysics.cpp",
+    "cpp/core/sdk/navmesh.cpp",
+    "cpp/core/sdk/schema.cpp",
+    "cpp/core/sdk/schema_access.cpp",
+    "cpp/core/sdk/schema_collections.cpp",
+    "cpp/core/sdk/schema_metadata.cpp",
+    "cpp/core/sdk/schema_values.cpp",
+    "cpp/core/sdk/vscript.cpp",
+    "cpp/core/server.cpp",
+    "cpp/core/user_messages.cpp",
+    "cpp/core/translations.cpp",
+    "cpp/core/utils/module.cpp",
+    "cpp/core/utils/utils.cpp",
+    "cpp/core/utils/vscript_function.cpp",
+    "cpp/natives/commands.cpp",
+    "cpp/natives/console.cpp",
+    "cpp/natives/convars.cpp",
+    "cpp/natives/custom_hud.cpp",
+    "cpp/natives/trace.cpp",
+    "cpp/natives/engine.cpp",
+    "cpp/natives/entities.cpp",
+    "cpp/natives/entity_outputs.cpp",
+    "cpp/natives/events.cpp",
+    "cpp/natives/keyvalues.cpp",
+    "cpp/natives/gamedata.cpp",
+    "cpp/natives/entity_keyvalues.cpp",
+    "cpp/natives/players.cpp",
+    "cpp/natives/schema.cpp",
+    "cpp/natives/transmit.cpp",
+    "cpp/natives/user_messages.cpp",
     "cpp/plugin.cpp"
   ],
   "sdk_sources": [
+    "entity2/entityidentity.cpp",
+    "entity2/entitykeyvalues.cpp",
+    "entity2/entitysystem.cpp",
     "public/tier0/memoverride.cpp",
-    "tier1/convar.cpp"
+    "tier1/convar.cpp",
+    "tier1/keyvalues3.cpp"
   ],
   "proto_files": [
-    "network_connection.proto"
+    "gameevents.proto",
+    "network_connection.proto",
+    "netmessages.proto",
+    "source2_steam_stats.proto",
+    "networkbasetypes.proto",
+    "valveextensions.proto",
+    "usermessages.proto",
+    "cstrike15_usermessages.proto",
+    "cstrike15_gcmessages.proto",
+    "engine_gcmessages.proto",
+    "gcsdk_gcmessages.proto",
+    "steammessages.proto",
+    "usercmd.proto",
+    "cs/cs_usercmd.proto"
   ],
   "proto_optional_files": [],
-  "additional_include_paths": [],
+  "proto_include_paths": [
+    "external/hl2sdk-cs2/game/shared/cstrike15",
+    "external/hl2sdk-cs2/gcsdk"
+  ],
+  "additional_include_paths": [
+    "external"
+  ],
   "defines": [],
   "windows_exports": [
     "CreateInterface"
@@ -22,5 +90,9 @@
   "linux_exports": [
     "CreateInterface"
   ],
-  "addon_copy_dirs": []
+  "addon_copy_dirs": [
+    "configs",
+    "gamedata",
+    "translations"
+  ]
 }

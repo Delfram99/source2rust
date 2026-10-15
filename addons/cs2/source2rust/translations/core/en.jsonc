@@ -1,0 +1,9 @@
+{
+    "command.usage": "Usage: {0} {1}",
+    "command.usage_min_args": "Usage: {0} (requires at least {1} arguments)",
+    "connection.rejected": "Connection rejected by the server.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Space=Select  Ctrl=Exit",
+    "menu.hint_single": "W↑ S↓  Space=Select  Ctrl=Exit",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Select  R=Exit",
+    "menu.hint_single_obs": "W↑ S↓  E=Select  R=Exit"
+}

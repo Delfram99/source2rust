@@ -1,0 +1,9 @@
+{
+    "command.usage": "사용법: {0} {1}",
+    "command.usage_min_args": "사용법: {0} (최소 {1}개의 인수가 필요합니다)",
+    "connection.rejected": "서버가 연결을 거부했습니다.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  스페이스=선택  Ctrl=나가기",
+    "menu.hint_single": "W↑ S↓  스페이스=선택  Ctrl=나가기",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=선택  R=나가기",
+    "menu.hint_single_obs": "W↑ S↓  E=선택  R=나가기"
+}

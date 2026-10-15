@@ -1,0 +1,9 @@
+{
+    "command.usage": "Uso: {0} {1}",
+    "command.usage_min_args": "Uso: {0} (requer pelo menos {1} argumentos)",
+    "connection.rejected": "O servidor rejeitou a conexão.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Espaço=Selecionar  Ctrl=Sair",
+    "menu.hint_single": "W↑ S↓  Espaço=Selecionar  Ctrl=Sair",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Selecionar  R=Sair",
+    "menu.hint_single_obs": "W↑ S↓  E=Selecionar  R=Sair"
+}

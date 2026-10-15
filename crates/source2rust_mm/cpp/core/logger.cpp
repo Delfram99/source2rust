@@ -47,15 +47,11 @@ void EnableConsoleColors() noexcept
 #ifdef _WIN32
     const HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
     if (output == nullptr || output == INVALID_HANDLE_VALUE)
-    {
         return;
-    }
 
     DWORD mode = 0;
     if (GetConsoleMode(output, &mode))
-    {
         SetConsoleMode(output, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
-    }
 #endif
 }
 

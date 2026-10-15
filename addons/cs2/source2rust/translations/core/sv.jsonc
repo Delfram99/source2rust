@@ -1,0 +1,9 @@
+{
+    "command.usage": "Användning: {0} {1}",
+    "command.usage_min_args": "Användning: {0} (kräver minst {1} argument)",
+    "connection.rejected": "Servern nekade anslutningen.",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  Mellanslag=Välj  Ctrl=Avsluta",
+    "menu.hint_single": "W↑ S↓  Mellanslag=Välj  Ctrl=Avsluta",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=Välj  R=Avsluta",
+    "menu.hint_single_obs": "W↑ S↓  E=Välj  R=Avsluta"
+}

@@ -1,40 +1,153 @@
 #include "plugin.hpp"
 
+#include "core/dispatch.hpp"
+#include "natives/console.hpp"
+#include "natives/engine.hpp"
+#include "engine/igameeventsystem.h"
+#include "networksystem/inetworkmessages.h"
+#include "networksystem/inetworksystem.h"
+#include "core/events.hpp"
+#include "core/engine.hpp"
+#include "core/players.hpp"
+#include "core/entities.hpp"
+#include "core/commands.hpp"
+#include "core/convars.hpp"
+#include "core/core_config.hpp"
+#include "core/translations.hpp"
+#include "core/user_messages.hpp"
+#include "core/gamedata.hpp"
+#include "core/sdk/vscript.hpp"
+#include "core/sdk/schema.hpp"
+#include "core/sdk/custom_hud.hpp"
+#include "core/sdk/navphysics.hpp"
+#include "core/sdk/navmesh.hpp"
+#include "entity2/entityinstance.h"
 #include "core/logger.hpp"
+#include "core/listeners.hpp"
+#include "core/utils/utils.hpp"
 #include "rust_abi_layout.inl"
 #include "source2rust_ffi.hpp"
+#include "interfaces/interfaces.h"
+#include "entity2/entitysystem.h"
 
-#include <cstdio>
+#include <cstdint>
+#include <cstring>
+
+class GameSessionConfiguration_t
+{
+};
+
+// Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
+// GPL-3.0-only; see LICENSE.
+CGameEntitySystem* GameEntitySystem()
+{
+    static const auto offset = source2rust::g_GameData.GetOffset("GameEntitySystem");
+    return *reinterpret_cast<CGameEntitySystem**>(reinterpret_cast<std::uintptr_t>(g_pGameResourceServiceServer) + offset);
+}
 
 namespace source2rust
 {
 
-namespace
-{
-
-void SetLoadError(char* error, size_t max_length, const char* message)
-{
-    if (error != nullptr && max_length > 0)
-    {
-        std::snprintf(error, max_length, "%s", message);
-    }
-}
-
-}  // namespace
-
 Source2RustPlugin gPlugin;
 
 Source2RustPlugin::Source2RustPlugin()
+    : m_GameFrame(&IServerGameDLL::GameFrame, this, nullptr, &Source2RustPlugin::Hook_GameFrame),
+      m_StartupServer(&INetworkServerService::StartupServer, this, nullptr, &Source2RustPlugin::Hook_StartupServer),
+      m_OnClientConnected(&IServerGameClients::OnClientConnected, this, nullptr, &Source2RustPlugin::Hook_OnClientConnected),
+      m_ClientPutInServer(&IServerGameClients::ClientPutInServer, this, nullptr, &Source2RustPlugin::Hook_ClientPutInServer),
+      m_ClientDisconnect(&IServerGameClients::ClientDisconnect, this, &Source2RustPlugin::Hook_ClientDisconnect,
+                         &Source2RustPlugin::Hook_ClientDisconnectPost),
+      m_ClientActive(&IServerGameClients::ClientActive, this, nullptr, &Source2RustPlugin::Hook_ClientActive),
+      m_ClientFullyConnect(&IServerGameClients::ClientFullyConnect, this, nullptr, &Source2RustPlugin::Hook_ClientFullyConnect),
+      m_ClientSettingsChanged(&IServerGameClients::ClientSettingsChanged, this, nullptr, &Source2RustPlugin::Hook_ClientSettingsChanged),
+      m_ClientVoice(&IServerGameClients::ClientVoice, this, nullptr, &Source2RustPlugin::Hook_ClientVoice),
+      m_ClientSvcUserMessage(&IServerGameClients::ClientSvcUserMessage, this, &Source2RustPlugin::Hook_ClientSvcUserMessage, nullptr),
+      m_ClientConnect(&IServerGameClients::ClientConnect, this, &Source2RustPlugin::Hook_ClientConnect,
+                      &Source2RustPlugin::Hook_ClientConnectPost),
+      m_PreWorldUpdate(&IServerGameDLL::PreWorldUpdate, this, nullptr, &Source2RustPlugin::Hook_PreWorldUpdate),
+      m_UpdateWhenNotInGame(&IServerGameDLL::UpdateWhenNotInGame, this, nullptr, &Source2RustPlugin::Hook_UpdateWhenNotInGame),
+      m_OnHostNameChanged(&IServerGameDLL::OnHostNameChanged, this, nullptr, &Source2RustPlugin::Hook_OnHostNameChanged),
+      m_GameServerSteamAPIActivated(&IServerGameDLL::GameServerSteamAPIActivated, this, nullptr,
+                                    &Source2RustPlugin::Hook_GameServerSteamAPIActivated),
+      m_GameServerSteamAPIDeactivated(&IServerGameDLL::GameServerSteamAPIDeactivated, this, nullptr,
+                                      &Source2RustPlugin::Hook_GameServerSteamAPIDeactivated),
+      m_PreFatalShutdown(&IServerGameDLL::PreFatalShutdown, this, nullptr, &Source2RustPlugin::Hook_PreFatalShutdown),
+      m_ServerHibernationUpdate(&IServerGameDLL::ServerHibernationUpdate, this, nullptr, &Source2RustPlugin::Hook_ServerHibernationUpdate),
+      m_SpawnServer(&INetworkGameServer::SpawnServer, this, nullptr, &Source2RustPlugin::Hook_SpawnServer),
+      m_ActivateServer(&INetworkGameServer::ActivateServer, this, nullptr, &Source2RustPlugin::Hook_ActivateServer)
 {
     InitializeHostApi();
 }
 
-const void* Source2RustPlugin::GetInterface(const char*, int) noexcept
+void Source2RustPlugin::InstallHooks()
 {
-    return nullptr;
+    m_GameFrame.Add(g_pSource2Server);
+    m_StartupServer.Add(g_pNetworkServerService);
+    m_OnClientConnected.Add(g_pSource2GameClients);
+    m_ClientPutInServer.Add(g_pSource2GameClients);
+    m_ClientDisconnect.Add(g_pSource2GameClients);
+    m_ClientActive.Add(g_pSource2GameClients);
+    m_ClientFullyConnect.Add(g_pSource2GameClients);
+    m_ClientSettingsChanged.Add(g_pSource2GameClients);
+    m_ClientVoice.Add(g_pSource2GameClients);
+    m_ClientSvcUserMessage.Add(g_pSource2GameClients);
+    m_ClientConnect.Add(g_pSource2GameClients);
+    m_PreWorldUpdate.Add(g_pSource2Server);
+    m_UpdateWhenNotInGame.Add(g_pSource2Server);
+    m_OnHostNameChanged.Add(g_pSource2Server);
+    m_GameServerSteamAPIActivated.Add(g_pSource2Server);
+    m_GameServerSteamAPIDeactivated.Add(g_pSource2Server);
+    m_PreFatalShutdown.Add(g_pSource2Server);
+    m_ServerHibernationUpdate.Add(g_pSource2Server);
 }
 
-bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max_length, bool /*late*/)
+void Source2RustPlugin::RemoveHooks()
+{
+    m_GameFrame.Remove(g_pSource2Server);
+    m_StartupServer.Remove(g_pNetworkServerService);
+    m_OnClientConnected.Remove(g_pSource2GameClients);
+    m_ClientPutInServer.Remove(g_pSource2GameClients);
+    m_ClientDisconnect.Remove(g_pSource2GameClients);
+    m_ClientActive.Remove(g_pSource2GameClients);
+    m_ClientFullyConnect.Remove(g_pSource2GameClients);
+    m_ClientSettingsChanged.Remove(g_pSource2GameClients);
+    m_ClientVoice.Remove(g_pSource2GameClients);
+    m_ClientSvcUserMessage.Remove(g_pSource2GameClients);
+    m_ClientConnect.Remove(g_pSource2GameClients);
+    m_PreWorldUpdate.Remove(g_pSource2Server);
+    m_UpdateWhenNotInGame.Remove(g_pSource2Server);
+    m_OnHostNameChanged.Remove(g_pSource2Server);
+    m_GameServerSteamAPIActivated.Remove(g_pSource2Server);
+    m_GameServerSteamAPIDeactivated.Remove(g_pSource2Server);
+    m_PreFatalShutdown.Remove(g_pSource2Server);
+    m_ServerHibernationUpdate.Remove(g_pSource2Server);
+    RemoveServerHooks();
+}
+
+void Source2RustPlugin::AddEntityListener()
+{
+    CGameEntitySystem* pEntitySystem = GameEntitySystem();
+    if (!pEntitySystem)
+    {
+        Warning("[Source2Rust] Cannot add entity listener: entity system is unavailable\n");
+        return;
+    }
+
+    pEntitySystem->AddListenerEntity(&m_EntityListener);
+    g_ListenerHooks.RefreshEntities();
+}
+
+void Source2RustPlugin::RemoveEntityListener()
+{
+    if (!g_pGameResourceServiceServer)
+        return;
+
+    CGameEntitySystem* pEntitySystem = GameEntitySystem();
+    if (pEntitySystem)
+        pEntitySystem->RemoveListenerEntity(&m_EntityListener);
+}
+
+bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool late)
 {
     PLUGIN_SAVEVARS();
     g_SMAPI->AddListener(this, this);
@@ -43,25 +156,217 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     const std::uint64_t abi_fingerprint = (static_cast<std::uint64_t>(ABI_MAGIC) << 32u) | API_VERSION;
     if (s2r_abi_fingerprint() != abi_fingerprint)
     {
-        SetLoadError(error, max_length, "Source2Rust ABI mismatch");
+        utils::SetError(error, maxlen, "Source2Rust ABI mismatch");
         return false;
     }
 
-    if (!s2r_core_start(&m_hostApi))
+    GET_V_IFACE_CURRENT(GetEngineFactory, g_pGameResourceServiceServer, IGameResourceService, GAMERESOURCESERVICESERVER_INTERFACE_VERSION);
+    GET_V_IFACE_CURRENT(GetEngineFactory, g_pSchemaSystem, ISchemaSystem, SCHEMASYSTEM_INTERFACE_VERSION);
+    GET_V_IFACE_CURRENT(GetEngineFactory, g_pEngineServer, IVEngineServer2, SOURCE2ENGINETOSERVER_INTERFACE_VERSION);
+    GET_V_IFACE_CURRENT(GetEngineFactory, g_pCVar, ICvar, CVAR_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetServerFactory, g_pSource2Server, ISource2Server, SOURCE2SERVER_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetServerFactory, g_pSource2GameClients, IServerGameClients, SOURCE2GAMECLIENTS_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetServerFactory, g_pSource2GameEntities, ISource2GameEntities, SOURCE2GAMEENTITIES_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkServerService, INetworkServerService, NETWORKSERVERSERVICE_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetEngineFactory, g_pNetworkMessages, INetworkMessages, NETWORKMESSAGES_INTERFACE_VERSION);
+    GET_V_IFACE_ANY(GetEngineFactory, g_pGameEventSystem, IGameEventSystem, GAMEEVENTSYSTEM_INTERFACE_VERSION);
+
+    g_pNetworkSystem = static_cast<INetworkSystem*>(QueryInterface("networksystem", NETWORKSYSTEM_INTERFACE_VERSION));
+    if (!g_pNetworkSystem)
+    {
+        utils::SetError(error, maxlen, "Source2Rust could not acquire the network system interface");
+        return false;
+    }
+
+    if (!g_CoreConfig.Load(g_SMAPI->GetBaseDir(), error, maxlen) || !g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
+        return false;
+
+    if (g_GameData.GetOffset("GameEntitySystem") < 0)
+    {
+        utils::SetError(error, maxlen, "Source2Rust gamedata is missing offset 'GameEntitySystem'");
+        return false;
+    }
+
+    if (g_GameData.GetOffset("CollisionRulesChanged") < 0)
+    {
+        utils::SetError(error, maxlen, "Source2Rust gamedata is missing offset 'CollisionRulesChanged'");
+        return false;
+    }
+
+    if (!vscript::Initialize(g_SMAPI->GetBaseDir(), error, maxlen))
+        return false;
+
+    if (!g_Events.Initialize(error, maxlen))
+    {
+        vscript::Shutdown();
+        return false;
+    }
+
+    g_Commands.Initialize();
+    if (!g_ConVars.Initialize(error, maxlen))
+    {
+        g_Commands.Shutdown();
+        g_Events.Shutdown();
+        vscript::Shutdown();
+        return false;
+    }
+
+    if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !entities::Initialize(error, maxlen) ||
+        !InitializeCustomHud(error, maxlen) || !INavPhysicsInterface::Initialize(error, maxlen) || !navmesh::Initialize(error, maxlen) ||
+        !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
+    {
+        engine::Shutdown();
+        RemoveServerHooks();
+        g_ListenerHooks.Shutdown();
+        g_ConVars.Shutdown();
+        g_Commands.Shutdown();
+        g_Events.Shutdown();
+        vscript::Shutdown();
+        return false;
+    }
+
+    g_UserMessages.Initialize();
+
+    if (late)
+    {
+        auto* server = g_pNetworkServerService->GetIGameServer();
+        m_LevelInitialized = server && server->IsActive();
+        const auto connected = schema::GetOffset("CBasePlayerController", hash_32_fnv1a_const("CBasePlayerController"), "m_iConnected",
+                                                 hash_32_fnv1a_const("m_iConnected"));
+        auto* entitySystem = GameEntitySystem();
+        for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
+        {
+            if (g_pEngineServer->GetPlayerUserId(CPlayerSlot(slot)).Get() == -1)
+                continue;
+
+            const auto* networkId = g_pEngineServer->GetPlayerNetworkIDString(CPlayerSlot(slot));
+            m_Clients[slot] = {};
+            m_Clients[slot].connected = true;
+            const auto* controller = entitySystem ? entitySystem->GetEntityInstance(CEntityIndex(slot + 1)) : nullptr;
+            m_Clients[slot].inGame = controller && connected.field &&
+                                     *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(controller) + connected.offset) == 0;
+            m_Clients[slot].fake = networkId && (!std::strcmp(networkId, "BOT") || !std::strcmp(networkId, "HLTV"));
+            m_Clients[slot].pendingAuth = networkId && std::strcmp(networkId, "BOT") && std::strcmp(networkId, "HLTV");
+            QueryClientLanguage(slot);
+        }
+    }
+
+    InstallHooks();
+    if (late)
+        AddEntityListener();
+
+    if (g_CoreConfig.UnlockConVars())
+        UnlockConVars();
+    if (g_CoreConfig.UnlockConCommands())
+        UnlockConCommands();
+
+    g_Translations.Load(std::filesystem::path(g_SMAPI->GetBaseDir()) / "addons/source2rust/translations");
+
+    if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
-        SetLoadError(error, max_length, "Source2Rust Rust core failed to start");
+        g_Translations.Clear();
+        RemoveHooks();
+        RemoveEntityListener();
+        g_UserMessages.Shutdown();
+        engine::Shutdown();
+        RemoveServerHooks();
+        g_ListenerHooks.Shutdown();
+        g_ConVars.Shutdown();
+        ShutdownConsole();
+        g_Commands.Shutdown();
+        g_Events.Shutdown();
+        vscript::Shutdown();
+        utils::SetError(error, maxlen, "Source2Rust Rust core failed to start");
+
         return false;
     }
 
     return true;
 }
 
-bool Source2RustPlugin::Unload(char* /*error*/, size_t /*max_length*/)
+void Source2RustPlugin::AllPluginsLoaded()
 {
-    s2r_core_stop();
+    S2RDispatchListeners<void (*)()>(LISTENER_ON_ALL_PLUGINS_LOADED);
+}
+
+bool Source2RustPlugin::Unload(char* error, size_t max_length)
+{
+    if (!s2r_core_stop())
+    {
+        utils::SetError(error, max_length, "Source2Rust cannot unload while a plugin callback is running");
+        return false;
+    }
+
+    g_Translations.Clear();
+    g_UserMessages.Shutdown();
+    engine::Shutdown();
+    g_ConVars.Shutdown();
+    RemoveHooks();
+    g_ListenerHooks.Shutdown();
+    RemoveEntityListener();
+    ShutdownConsole();
+    g_Commands.Shutdown();
+    g_Events.Shutdown();
+    vscript::Shutdown();
 
     return true;
+}
+
+KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
+{
+    g_ConVars.Update();
+    UpdateClientListeners(simulating);
+    auto* globals = g_pEngineServer->GetServerGlobals();
+    if (globals)
+        s2r_timer_on_game_frame(simulating, globals->curtime);
+
+    s2r_engine_run_tasks(false);
+
+    if (simulating)
+        UpdateHtmlHudFix();
+
+    S2RDispatchListeners<void (*)(bool, bool, bool)>(LISTENER_ON_GAME_FRAME, simulating, bFirstTick, bLastTick);
+
+    return {KHook::Action::Ignore};
+}
+
+KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t&, ISource2WorldSession*,
+                                                          const char* pszMapName)
+{
+    s2r_timer_on_map_start();
+    ResetHtmlHudFix();
+    AddEntityListener();
+    S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_STARTUP, pszMapName);
+    S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_MAP_START, pszMapName);
+
+    return {KHook::Action::Ignore};
+}
+
+void Source2RustPlugin::OnLevelInit(const char*, const char*, const char*, const char*, bool, bool)
+{
+    navmesh::Invalidate();
+    m_LevelInitialized = true;
+}
+
+void Source2RustPlugin::OnLevelShutdown()
+{
+    if (!m_LevelInitialized)
+        return;
+
+    m_LevelInitialized = false;
+    S2RDispatchListeners<void (*)()>(LISTENER_ON_MAP_END);
+    navmesh::Invalidate();
+    for (auto& client : m_Clients)
+    {
+        client.inGame = false;
+        client.pawn = -1;
+        client.buttons = 0;
+    }
+    m_ButtonsPolling = false;
+    s2r_timer_on_map_end();
+    engine::OnMapEnd();
+    g_ConVars.ClearQueries();
 }
 
 }  // namespace source2rust

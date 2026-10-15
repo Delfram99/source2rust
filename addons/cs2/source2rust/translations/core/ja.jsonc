@@ -1,0 +1,9 @@
+{
+    "command.usage": "使用方法: {0} {1}",
+    "command.usage_min_args": "使用方法: {0} (最低 {1} 個の引数が必要です)",
+    "connection.rejected": "サーバーに接続を拒否されました。",
+    "menu.hint_paged": "A◄  W↑ S↓  ►D  スペース=決定  Ctrl=終了",
+    "menu.hint_single": "W↑ S↓  スペース=決定  Ctrl=終了",
+    "menu.hint_paged_obs": "A◄  W↑ S↓  ►D  E=決定  R=終了",
+    "menu.hint_single_obs": "W↑ S↓  E=決定  R=終了"
+}

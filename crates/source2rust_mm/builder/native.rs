@@ -49,10 +49,16 @@ pub fn build(paths: &ProjectPaths, config: &BuildConfig, sdk: &SdkManifest, engi
     let architecture = target.architecture(platform, &sdk.name)?;
     let project_sources = resolve_sources(&paths.crate_root, &config.project_sources, "project source")?;
     let sdk_sources = resolve_sources(&paths.sdk, &config.sdk_sources, "SDK source")?;
-    let proto_inputs = resolve_proto_sources(paths, sdk, &config.proto_files, false)?;
-    let optional_proto_inputs = resolve_proto_sources(paths, sdk, &config.proto_optional_files, true)?;
+    let mut proto_roots = config
+        .proto_include_paths
+        .iter()
+        .map(|path| paths.resolve_workspace_path(path))
+        .collect::<BuildResult<Vec<_>>>()?;
+    proto_roots.extend(sdk.include_paths.iter().map(|include| paths.sdk.join(include)));
+    let proto_inputs = resolve_proto_sources(&proto_roots, &config.proto_files, false)?;
+    let optional_proto_inputs = resolve_proto_sources(&proto_roots, &config.proto_optional_files, true)?;
     let all_proto_inputs = proto_inputs.into_iter().chain(optional_proto_inputs).collect::<Vec<_>>();
-    let protobuf_sources = generate_protobuf(paths, sdk, platform, &all_proto_inputs)?;
+    let protobuf_sources = generate_protobuf(paths, sdk, platform, &proto_roots, &all_proto_inputs)?;
 
     let mut dependency_sources = sdk_sources;
     dependency_sources.extend(protobuf_sources);
@@ -71,8 +77,7 @@ struct ProtoInput {
     relative: PathBuf,
 }
 
-fn resolve_proto_sources(paths: &ProjectPaths, sdk: &SdkManifest, sources: &[String], optional: bool) -> BuildResult<Vec<ProtoInput>> {
-    let roots = sdk.include_paths.iter().map(|include| paths.sdk.join(include)).collect::<Vec<_>>();
+fn resolve_proto_sources(roots: &[PathBuf], sources: &[String], optional: bool) -> BuildResult<Vec<ProtoInput>> {
     let mut resolved = Vec::new();
     for source in sources {
         validate_relative(source)?;
@@ -86,7 +91,13 @@ fn resolve_proto_sources(paths: &ProjectPaths, sdk: &SdkManifest, sources: &[Str
     Ok(resolved)
 }
 
-fn generate_protobuf(paths: &ProjectPaths, sdk: &SdkManifest, platform: &PlatformSdk, inputs: &[ProtoInput]) -> BuildResult<Vec<PathBuf>> {
+fn generate_protobuf(
+    paths: &ProjectPaths,
+    sdk: &SdkManifest,
+    platform: &PlatformSdk,
+    roots: &[PathBuf],
+    inputs: &[ProtoInput],
+) -> BuildResult<Vec<PathBuf>> {
     if inputs.is_empty() {
         return Ok(Vec::new());
     }
@@ -110,7 +121,7 @@ fn generate_protobuf(paths: &ProjectPaths, sdk: &SdkManifest, platform: &Platfor
         .find(|include| include.join("google/protobuf/descriptor.proto").is_file())
         .ok_or_else(|| format!("SDK {} does not expose a protobuf include directory", sdk.name))?;
     let mut command = Command::new(&protoc);
-    for include in sdk.include_paths.iter().map(|include| paths.sdk.join(include)) {
+    for include in roots {
         command.arg(format!("--proto_path={}", include.display()));
     }
     let status = command
@@ -305,6 +316,7 @@ fn base_build(config: &BuildConfig, target: Target, defines: &[(String, Option<S
             build
                 .static_crt(true)
                 .flag_if_supported("/utf-8")
+                .flag_if_supported("/EHsc")
                 .flag_if_supported("/Zc:__cplusplus")
                 .flag_if_supported("/Oy-");
         }
@@ -466,6 +478,7 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
     println!("cargo::rerun-if-changed={}", paths.metamod.join("core").display());
     println!("cargo::rerun-if-changed={}", paths.khook_include.display());
     println!("cargo::rerun-if-changed={}", paths.manifests.display());
+    println!("cargo::rerun-if-changed={}", paths.root.join("external/nlohmann").display());
     println!("cargo::rerun-if-env-changed=SOURCE2RUST_SDK");
     println!("cargo::rerun-if-env-changed=CC");
     println!("cargo::rerun-if-env-changed=CXX");
@@ -510,6 +523,7 @@ fn write_compilation_database(input: CompilationDatabaseInput<'_>) -> BuildResul
         Target::WindowsX64 => common.extend([
             format!("/std:{}", input.standard),
             "/utf-8".to_owned(),
+            "/EHsc".to_owned(),
             "/Zc:__cplusplus".to_owned(),
             "/TP".to_owned(),
             "/W4".to_owned(),

@@ -1,0 +1,21 @@
+[package]
+name = "keyvalues-serde"
+version = "0.2.4"
+edition = "2021"
+rust-version = "1.81.0"
+authors = ["Cosmic <CosmicHorrorDev@pm.me>"]
+description = "(De)serialize VDF text with serde"
+license = "MIT OR Apache-2.0"
+repository = "https://codeberg.org/CosmicHarper/vdf-rs"
+publish = false
+
+[dependencies]
+keyvalues-parser = { version = "0.2.4", features = ["serde"] }
+serde_core = "1.0.226"
+
+[dev-dependencies]
+pretty_assertions = "1.4.0"
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ["cfg(fuzzing)"]

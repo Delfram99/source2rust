@@ -15,7 +15,8 @@ LambdaBodyIndentation: Signature
 ColumnLimit: 140
 
 BreakBeforeBraces: Allman
-InsertBraces: true
+InsertBraces: false
+RemoveBracesLLVM: true
 Cpp11BracedListStyle: true
 RemoveSemicolon: true
 
