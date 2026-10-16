@@ -187,7 +187,7 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
         if (!pawnField.field || !movementField.field || !buttonsField.field || !statesField.field)
             continue;
 
-        auto* controller = system->GetEntityInstance(CEntityIndex(slot + 1));
+        auto* controller = system->GetPlayerController(CPlayerSlot(slot));
         if (!controller)
             continue;
 

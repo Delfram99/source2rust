@@ -286,7 +286,7 @@ KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int met
     if (!chain.field || !definition.field)
         return {KHook::Action::Ignore};
 
-    auto* pawn = reinterpret_cast<CNetworkVarChainer*>(static_cast<char*>(services) + chain.offset)->m_pEntity;
+    auto* pawn = reinterpret_cast<CNetworkVarChainer*>(static_cast<char*>(services) + chain.offset)->GetObject();
     const uint16_t itemDefinition = *reinterpret_cast<uint16_t*>(static_cast<char*>(item) + definition.offset);
     int32_t result = KHook::GetCurrentReturn<int>();
     const auto action = S2RDispatchHook<int32_t (*)(int32_t, uint16_t, int32_t, int32_t*)>(LISTENER_ON_CAN_ACQUIRE, Handle(pawn),

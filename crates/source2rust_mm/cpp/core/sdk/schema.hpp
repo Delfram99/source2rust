@@ -33,6 +33,7 @@
 #include <cstddef>
 #include "entity2/entityinstance.h"
 #include "gameentitysystem.h"
+#include "networksystem/networkvar.h"
 #include "schemalib/schemaclassinfo.h"
 #include "const.h"
 #include "stdint.h"
@@ -48,21 +49,6 @@ struct SchemaKey
     int32 size = 0;
     const SchemaClassFieldData_t* field = nullptr;
     const SchemaClassInfoData_t* owner = nullptr;
-};
-
-class CNetworkVarChainer
-{
-public:
-    CEntityInstance* m_pEntity;
-
-private:
-    uint8 pad_0000[24];
-
-public:
-    ChangeAccessorFieldPathIndex_t m_PathIndex;
-
-private:
-    uint8 pad_0024[4];
 };
 
 void EntityNetworkStateChanged(uintptr_t pEntity, uint nOffset);

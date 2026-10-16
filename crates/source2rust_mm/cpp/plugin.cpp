@@ -225,7 +225,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
             const auto* networkId = g_pEngineServer->GetPlayerNetworkIDString(CPlayerSlot(slot));
             m_Clients[slot] = {};
             m_Clients[slot].connected = true;
-            const auto* controller = entitySystem ? entitySystem->GetEntityInstance(CEntityIndex(slot + 1)) : nullptr;
+            const auto* controller = entitySystem ? entitySystem->GetPlayerController(CPlayerSlot(slot)) : nullptr;
             m_Clients[slot].inGame = controller && connected.field &&
                                      *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(controller) + connected.offset) == 0;
             m_Clients[slot].fake = networkId && (!std::strcmp(networkId, "BOT") || !std::strcmp(networkId, "HLTV"));

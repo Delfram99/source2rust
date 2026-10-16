@@ -3,7 +3,7 @@
 #include "gamedata.hpp"
 #include "sdk/schema_access.hpp"
 #include "gameentitysystem.h"
-#include "sdk/recipient_filters.hpp"
+#include "recipientfilter.h"
 #include "sdk/sound.hpp"
 #include "entity2/entitysystem.h"
 #include "entity2/entityinstance.h"
@@ -87,6 +87,7 @@ void DispatchParticle(CEntityInstance* entity, const char* name, int attachment,
                       uint64_t recipients)
 {
     CRecipientFilter filter;
+    filter.MakeReliable();
     while (recipients)
     {
         filter.AddRecipient(CPlayerSlot(std::countr_zero(recipients)));
@@ -199,7 +200,7 @@ bool EmitSoundToClient(int32_t slot, const char* name, float volume, int32_t fla
     if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || !name || !*name || pitch < (std::numeric_limits<int16_t>::min)() ||
         pitch > (std::numeric_limits<int16_t>::max)() || flags < 0 || flags > 255)
         return false;
-    CSingleRecipientFilter filter{CPlayerSlot(slot)};
+    CReliableSingleUserRecipientFilter filter{CPlayerSlot(slot)};
     EmitSound_t params;
     params.m_pSoundName = name;
     params.m_flVolume = volume;

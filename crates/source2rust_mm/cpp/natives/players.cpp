@@ -23,10 +23,10 @@ bool ValidSlot(int32_t slot)
 
 CEntityInstance* Controller(int32_t slot)
 {
-    if (!ValidSlot(slot) || !g_pGameResourceServiceServer)
+    if (!g_pGameResourceServiceServer)
         return nullptr;
     auto* system = GameEntitySystem();
-    return system ? system->GetEntityInstance(CEntityIndex(slot + 1)) : nullptr;
+    return system ? system->GetPlayerController(CPlayerSlot(slot)) : nullptr;
 }
 
 CEntityInstance* Controller(const S2RSchemaObject* object)
