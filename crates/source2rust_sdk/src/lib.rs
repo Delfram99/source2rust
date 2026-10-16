@@ -11,6 +11,8 @@ pub mod listeners;
 
 pub mod schema;
 
+pub mod math;
+
 pub mod events;
 
 pub mod commands;
@@ -76,6 +78,7 @@ pub mod prelude {
 
     pub use crate::{listener, listeners, register_listener};
 
+    pub use crate::math::{QAngle, Vector, Vector2D, Vector4D};
     pub use crate::schema;
     pub use crate::schema::wrappers;
 
