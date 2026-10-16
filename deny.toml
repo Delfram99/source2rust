@@ -18,9 +18,12 @@ yanked = "warn"
 allow = [
     "MIT",
     "Apache-2.0",
+    "ISC",
     "Unicode-3.0",
 ]
 confidence-threshold = 0.8
+# Workspace crates use the project's GPL license; check third-party dependencies.
+private = { ignore = true }
 
 # cbindgen is an MPL-2.0 build-time tool. Its code is not linked into the
 # Source2Rust binary.

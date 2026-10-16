@@ -168,6 +168,9 @@ fn parse<T: DeserializeOwned>(text: &str, format: Format, path: &Path) -> (T, St
                 allow_single_quoted_strings: false,
                 allow_hexadecimal_numbers: false,
                 allow_unary_plus_numbers: false,
+                allow_bare_decimal_point_numbers: false,
+                allow_non_finite_numbers: false,
+                allow_extended_string_escapes: false,
             };
             (
                 jsonc_parser::parse_to_serde_value(text, &options).unwrap_or_else(|error| fail(path, error)),
@@ -287,6 +290,26 @@ mod tests {
         std::fs::remove_file(&path).unwrap();
         assert!(std::panic::catch_unwind(|| Config::<Settings>::read_or_create(path.clone(), "TestPlugin")).is_err());
         assert!(!path.exists());
+    }
+
+    #[test]
+    fn jsonc_does_not_accept_json5_extensions() {
+        let path = Path::new("settings.jsonc");
+        for text in [
+            r#"{"delay": .5}"#,
+            r#"{"delay": 5.}"#,
+            r#"{"delay": Infinity}"#,
+            r#"{"delay": -Infinity}"#,
+            r#"{"delay": NaN}"#,
+            r#"{"message": "\x41"}"#,
+            r#"{"message": "\v"}"#,
+            "{\"message\": \"line\\\ncontinuation\"}",
+        ] {
+            assert!(
+                std::panic::catch_unwind(|| parse::<Settings>(text, Format::Json, path)).is_err(),
+                "{text}"
+            );
+        }
     }
 
     #[test]

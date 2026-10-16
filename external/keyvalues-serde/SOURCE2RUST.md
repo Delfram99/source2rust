@@ -13,6 +13,7 @@ Changes:
 - Keep the original rejection of non-finite KV floats.
 - Use an `f64` in the non-finite-float error to preserve diagnostic values.
 - Limit the manifest to the library and its source-level tests.
+- Include Serde's derive macros for the library documentation test.
 
 Source2Rust checks typed configuration round trips before persisting files.
 KV1 cannot distinguish an omitted field from an empty repeated-key sequence or

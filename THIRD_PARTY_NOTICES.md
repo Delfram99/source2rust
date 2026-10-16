@@ -61,7 +61,7 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Source: <https://github.com/Source2ZE/CS2Fixes>
 - License: GPL-3.0-only (see `LICENSE`)
 - Copyright: 2023-2026, Source2ZE
-- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, ConVar and command unlocking, HTML HUD messages and workaround, listener SDK types, sound emission and recipient filters, round termination, player team switching and respawn, entity search, lifecycle and interaction operations, particle effects, custom HUD layouts and click handling
+- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, ConVar and command unlocking, HTML HUD messages and workaround, listener SDK types, sound emission, round termination, player team switching and respawn, entity search, lifecycle and interaction operations, particle effects, custom HUD layouts and click handling
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
 ### ClientCvarValue
@@ -155,9 +155,32 @@ Buffers tree retain the license files stored alongside their sources.
 
 Exact dependency versions are recorded in `Cargo.lock`.
 
+### Vendored keyvalues-serde
+
+The local `keyvalues-serde` 0.2.4 dependency is adapted from
+[vdf-rs](https://codeberg.org/CosmicHarper/vdf-rs). Its changes are documented in
+`external/keyvalues-serde/SOURCE2RUST.md`. The original MIT OR Apache-2.0 license
+is preserved; the MIT notice is reproduced here because unpublished local
+crates are excluded from the generated list below.
+
+<details>
+<summary><strong>keyvalues-serde 0.2.4</strong> - MIT License</summary>
+
+```text
+Copyright 2021 The vdf-rs devs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+</details>
+
 ### License overview
 
-- MIT License: 53 package(s)
+- MIT License: 54 package(s)
 - ISC License: 1 package(s)
 - Mozilla Public License 2.0: 1 package(s)
 - Unicode License v3: 1 package(s)
@@ -187,14 +210,15 @@ THIS SOFTWARE.
 </details>
 
 <details>
-<summary><strong>cc 1.4.5 and related packages</strong> - MIT License</summary>
+<summary><strong>cc 1.8.0 and related packages</strong> - MIT License</summary>
 
 Used by:
 
-- [cc 1.4.5](https://github.com/rust-lang/cc-rs)
-- [cfg-if 1.0.4](https://github.com/rust-lang/cfg-if)
-- [find-msvc-tools 0.1.12](https://github.com/rust-lang/cc-rs)
+- [cc 1.8.0](https://github.com/rust-lang/cc-rs)
+- [cfg-if 1.0.5](https://github.com/rust-lang/cfg-if)
+- [find-msvc-tools 0.1.14](https://github.com/rust-lang/cc-rs)
 - [socket2 0.6.5](https://github.com/rust-lang/socket2)
+- [stacker 0.1.25](https://github.com/rust-lang/stacker)
 
 <pre>Copyright (c) 2014 Alex Crichton
 
@@ -225,11 +249,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>mio 1.2.3</strong> - MIT License</summary>
+<summary><strong>mio 1.2.4</strong> - MIT License</summary>
 
 Used by:
 
-- [mio 1.2.3](https://github.com/tokio-rs/mio)
+- [mio 1.2.4](https://github.com/tokio-rs/mio)
 
 <pre>Copyright (c) 2014 Carl Lerche and other MIO contributors
 
@@ -289,11 +313,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>bitflags 2.13.1 and related packages</strong> - MIT License</summary>
+<summary><strong>bitflags 2.13.2 and related packages</strong> - MIT License</summary>
 
 Used by:
 
-- [bitflags 2.13.1](https://github.com/bitflags/bitflags)
+- [bitflags 2.13.2](https://github.com/bitflags/bitflags)
 - [log 0.4.34](https://github.com/rust-lang/log)
 
 <pre>Copyright (c) 2014 The Rust Project Developers
@@ -468,11 +492,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>indexmap 2.14.1</strong> - MIT License</summary>
+<summary><strong>indexmap 2.14.2</strong> - MIT License</summary>
 
 Used by:
 
-- [indexmap 2.14.1](https://github.com/indexmap-rs/indexmap)
+- [indexmap 2.14.2](https://github.com/indexmap-rs/indexmap)
 
 <pre>Copyright (c) 2016--2017
 
@@ -503,11 +527,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>equivalent 1.0.2</strong> - MIT License</summary>
+<summary><strong>equivalent 1.0.3</strong> - MIT License</summary>
 
 Used by:
 
-- [equivalent 1.0.2](https://github.com/indexmap-rs/equivalent)
+- [equivalent 1.0.3](https://github.com/indexmap-rs/equivalent)
 
 <pre>Copyright (c) 2016--2023
 
@@ -538,11 +562,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>smallvec 1.16.0</strong> - MIT License</summary>
+<summary><strong>smallvec 1.16.3</strong> - MIT License</summary>
 
 Used by:
 
-- [smallvec 1.16.0](https://github.com/servo/rust-smallvec)
+- [smallvec 1.16.3](https://github.com/servo/rust-smallvec)
 
 <pre>Copyright (c) 2018 The Servo Project Developers
 
@@ -644,14 +668,14 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>serde_spanned 1.1.1 and related packages</strong> - MIT License</summary>
+<summary><strong>serde_spanned 1.1.2 and related packages</strong> - MIT License</summary>
 
 Used by:
 
-- [serde_spanned 1.1.1](https://github.com/toml-rs/toml)
+- [serde_spanned 1.1.2](https://github.com/toml-rs/toml)
 - [toml 0.9.12+spec-1.1.0](https://github.com/toml-rs/toml)
 - [toml_datetime 0.7.5+spec-1.1.0](https://github.com/toml-rs/toml)
-- [toml_parser 1.1.3+spec-1.1.0](https://github.com/toml-rs/toml)
+- [toml_parser 1.1.5+spec-1.1.0](https://github.com/toml-rs/toml)
 
 <pre>Copyright (c) Individual contributors
 
@@ -676,11 +700,11 @@ SOFTWARE.
 </details>
 
 <details>
-<summary><strong>libc 0.2.189</strong> - MIT License</summary>
+<summary><strong>libc 0.2.190</strong> - MIT License</summary>
 
 Used by:
 
-- [libc 0.2.189](https://github.com/rust-lang/libc)
+- [libc 0.2.190](https://github.com/rust-lang/libc)
 
 <pre>Copyright (c) The Rust Project Developers
 
@@ -711,12 +735,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>keyvalues-parser 0.2.4 and related packages</strong> - MIT License</summary>
+<summary><strong>keyvalues-parser 0.2.4</strong> - MIT License</summary>
 
 Used by:
 
 - [keyvalues-parser 0.2.4](https://codeberg.org/CosmicHarper/vdf-rs)
-- [keyvalues-serde 0.2.4](https://codeberg.org/CosmicHarper/vdf-rs)
 
 <pre>Copyright 2021 The vdf-rs devs
 
@@ -725,6 +748,32 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</pre>
+</details>
+
+<details>
+<summary><strong>psm 0.1.24</strong> - MIT License</summary>
+
+Used by:
+
+- [psm 0.1.24](https://github.com/rust-lang/stacker/)
+
+<pre>Copyright © 2018, Simonas Kazlauskas
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </pre>
 </details>
 
@@ -758,11 +807,11 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>tokio 1.53.1</strong> - MIT License</summary>
+<summary><strong>tokio 1.53.3</strong> - MIT License</summary>
 
 Used by:
 
-- [tokio 1.53.1](https://github.com/tokio-rs/tokio)
+- [tokio 1.53.3](https://github.com/tokio-rs/tokio)
 
 <pre>MIT License
 
@@ -794,22 +843,22 @@ SOFTWARE.
 Used by:
 
 - [fastrand 2.5.0](https://github.com/smol-rs/fastrand)
-- [inventory 0.3.24](https://github.com/dtolnay/inventory)
+- [inventory 0.3.25](https://github.com/dtolnay/inventory)
 - [itoa 1.0.18](https://github.com/dtolnay/itoa)
 - [linux-raw-sys 0.12.1](https://github.com/sunfishcode/linux-raw-sys)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
-- [pest 2.9.1](https://github.com/pest-parser/pest)
+- [pest 2.9.4](https://github.com/pest-parser/pest)
 - [pin-project-lite 0.2.17](https://github.com/taiki-e/pin-project-lite)
 - [proc-macro2 1.0.107](https://github.com/dtolnay/proc-macro2)
 - [quote 1.0.47](https://github.com/dtolnay/quote)
-- [rustix 1.1.4](https://github.com/bytecodealliance/rustix)
+- [rustix 1.1.5](https://github.com/bytecodealliance/rustix)
 - [serde 1.0.229](https://github.com/serde-rs/serde)
 - [serde_core 1.0.229](https://github.com/serde-rs/serde)
 - [serde_derive 1.0.229](https://github.com/serde-rs/serde)
-- [serde_json 1.0.151](https://github.com/serde-rs/json)
+- [serde_json 1.0.154](https://github.com/serde-rs/json)
 - [syn 2.0.119](https://github.com/dtolnay/syn)
-- [syn 3.0.5](https://github.com/dtolnay/syn)
-- [unicode-ident 1.0.24](https://github.com/dtolnay/unicode-ident)
+- [syn 3.0.9](https://github.com/dtolnay/syn)
+- [unicode-ident 1.0.27](https://github.com/dtolnay/unicode-ident)
 - [zmij 1.0.23](https://github.com/dtolnay/zmij)
 
 <pre>Permission is hereby granted, free of charge, to any
@@ -931,11 +980,11 @@ THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>jsonc-parser 0.33.2</strong> - MIT License</summary>
+<summary><strong>jsonc-parser 0.34.0</strong> - MIT License</summary>
 
 Used by:
 
-- [jsonc-parser 0.33.2](https://github.com/dprint/jsonc-parser)
+- [jsonc-parser 0.34.0](https://github.com/dprint/jsonc-parser)
 
 <pre>The MIT License (MIT)
 
@@ -1345,11 +1394,11 @@ Exhibit B - &quot;Incompatible With Secondary Licenses&quot; Notice
 </details>
 
 <details>
-<summary><strong>unicode-ident 1.0.24</strong> - Unicode License v3</summary>
+<summary><strong>unicode-ident 1.0.27</strong> - Unicode License v3</summary>
 
 Used by:
 
-- [unicode-ident 1.0.24](https://github.com/dtolnay/unicode-ident)
+- [unicode-ident 1.0.27](https://github.com/dtolnay/unicode-ident)
 
 <pre>UNICODE LICENSE V3
 
