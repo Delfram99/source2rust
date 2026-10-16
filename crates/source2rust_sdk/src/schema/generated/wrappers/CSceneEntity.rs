@@ -554,6 +554,27 @@ impl CSceneEntity {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// `CSceneEntity::m_bRemoveOnCompletion`.
+    #[track_caller]
+    pub fn remove_on_completion(&self) -> bool {
+        crate::schema::expect_access(self.try_remove_on_completion(), "CSceneEntity::m_bRemoveOnCompletion")
+    }
+
+    pub fn try_remove_on_completion(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_REMOVE_ON_COMPLETION;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_remove_on_completion(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_remove_on_completion(value), "CSceneEntity::m_bRemoveOnCompletion");
+    }
+
+    pub fn try_set_remove_on_completion(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_REMOVE_ON_COMPLETION;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CSceneEntity::m_fPitch`.
     #[track_caller]
     pub fn pitch(&self) -> f32 {
@@ -937,6 +958,48 @@ impl CSceneEntity {
     pub fn try_set_interrupt_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERRUPT_COUNT;
         self.object().set_int(field.class, field.field, value, true)
+    }
+
+    /// `CSceneEntity::m_responseConcept`.
+    #[track_caller]
+    pub fn response_concept(&self) -> String {
+        crate::schema::expect_access(self.try_response_concept(), "CSceneEntity::m_responseConcept")
+    }
+
+    pub fn try_response_concept(&self) -> Result<String, crate::ApiError> {
+        let field = &fields::RESPONSE_CONCEPT;
+        self.object().follow(field.class, field.field).read_string()
+    }
+
+    #[track_caller]
+    pub fn set_response_concept(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_response_concept(value), "CSceneEntity::m_responseConcept");
+    }
+
+    pub fn try_set_response_concept(&self, value: &str) -> Result<(), crate::ApiError> {
+        let field = &fields::RESPONSE_CONCEPT;
+        self.object().follow(field.class, field.field).write_string(value, true)
+    }
+
+    /// `CSceneEntity::m_responseCriteria`.
+    #[track_caller]
+    pub fn response_criteria(&self) -> String {
+        crate::schema::expect_access(self.try_response_criteria(), "CSceneEntity::m_responseCriteria")
+    }
+
+    pub fn try_response_criteria(&self) -> Result<String, crate::ApiError> {
+        let field = &fields::RESPONSE_CRITERIA;
+        self.object().follow(field.class, field.field).read_string()
+    }
+
+    #[track_caller]
+    pub fn set_response_criteria(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_response_criteria(value), "CSceneEntity::m_responseCriteria");
+    }
+
+    pub fn try_set_response_criteria(&self, value: &str) -> Result<(), crate::ApiError> {
+        let field = &fields::RESPONSE_CRITERIA;
+        self.object().follow(field.class, field.field).write_string(value, true)
     }
 
     /// `CSceneEntity::m_bSceneMissing`.

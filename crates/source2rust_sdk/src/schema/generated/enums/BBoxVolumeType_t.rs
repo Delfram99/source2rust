@@ -10,6 +10,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "BBOX_DIMENSIONS", value: 0x1 },
         SchemaEnumItem { name: "BBOX_MINS_MAXS", value: 0x2 },
         SchemaEnumItem { name: "BBOX_RADIUS", value: 0x3 },
+        SchemaEnumItem { name: "BBOX_SURFACE_AREA", value: 0x4 },
     ],
 };
 
@@ -23,6 +24,7 @@ impl BBoxVolumeType_t {
     pub const BBOX_DIMENSIONS: Self = Self(1i64 as u32);
     pub const BBOX_MINS_MAXS: Self = Self(2i64 as u32);
     pub const BBOX_RADIUS: Self = Self(3i64 as u32);
+    pub const BBOX_SURFACE_AREA: Self = Self(4i64 as u32);
 }
 
 impl crate::schema::SchemaRead for BBoxVolumeType_t {

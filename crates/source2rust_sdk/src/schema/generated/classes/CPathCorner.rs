@@ -6,17 +6,35 @@ pub const CLASS: SchemaClass = SchemaClass {
     name: "CPathCorner",
     parent: Some("CPointEntity"),
     fields: &[
-        SchemaFieldInfo { name: "m_flSpeed", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bTriggerLocomotionStop", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bSmoothArrival", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bExactPositioning", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flWait", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flRadius", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flWaypointSuccessRadiusWhenBlocked", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flWaypointSuccessRadius", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flPathEndDistanceFromGoal", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flSpeed", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_OnPass", ty: SchemaType { name: "CEntityIOOutput", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
     ],
 };
 
-pub const FL_SPEED: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPathCorner", c"m_flSpeed");
+pub const B_TRIGGER_LOCOMOTION_STOP: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPathCorner", c"m_bTriggerLocomotionStop");
+
+pub const B_SMOOTH_ARRIVAL: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPathCorner", c"m_bSmoothArrival");
+
+pub const B_EXACT_POSITIONING: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPathCorner", c"m_bExactPositioning");
 
 pub const FL_WAIT: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPathCorner", c"m_flWait");
 
 pub const FL_RADIUS: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPathCorner", c"m_flRadius");
+
+pub const FL_WAYPOINT_SUCCESS_RADIUS_WHEN_BLOCKED: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPathCorner", c"m_flWaypointSuccessRadiusWhenBlocked");
+
+pub const FL_WAYPOINT_SUCCESS_RADIUS: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPathCorner", c"m_flWaypointSuccessRadius");
+
+pub const FL_PATH_END_DISTANCE_FROM_GOAL: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPathCorner", c"m_flPathEndDistanceFromGoal");
+
+pub const FL_SPEED: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPathCorner", c"m_flSpeed");
 
 pub const ON_PASS: crate::schema::SchemaField<crate::schema::wrappers::CEntityIOOutput> = crate::schema::SchemaField::new(c"CPathCorner", c"m_OnPass");

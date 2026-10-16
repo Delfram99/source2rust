@@ -2015,6 +2015,27 @@ impl CCSPlayerPawn {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// `CCSPlayerPawn::m_flModifier0`.
+    #[track_caller]
+    pub fn modifier0(&self) -> f32 {
+        crate::schema::expect_access(self.try_modifier0(), "CCSPlayerPawn::m_flModifier0")
+    }
+
+    pub fn try_modifier0(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_MODIFIER0;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_modifier0(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_modifier0(value), "CCSPlayerPawn::m_flModifier0");
+    }
+
+    pub fn try_set_modifier0(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_MODIFIER0;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
     /// `CCSPlayerPawn::m_fMolotovDamageTime`.
     #[track_caller]
     pub fn molotov_damage_time(&self) -> f32 {

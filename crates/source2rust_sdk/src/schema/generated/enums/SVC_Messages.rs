@@ -37,6 +37,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "svc_HltvFixupOperatorStatus", value: 0x4B },
         SchemaEnumItem { name: "svc_UserCmds", value: 0x4C },
         SchemaEnumItem { name: "svc_NextMsgPredicted", value: 0x4D },
+        SchemaEnumItem { name: "svc_EncryptedData", value: 0x4E },
     ],
 };
 
@@ -77,6 +78,7 @@ impl SVC_Messages {
     pub const svc_HltvFixupOperatorStatus: Self = Self(75i64 as u32);
     pub const svc_UserCmds: Self = Self(76i64 as u32);
     pub const svc_NextMsgPredicted: Self = Self(77i64 as u32);
+    pub const svc_EncryptedData: Self = Self(78i64 as u32);
 }
 
 impl crate::schema::SchemaRead for SVC_Messages {

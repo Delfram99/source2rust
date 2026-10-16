@@ -19,6 +19,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_RagdollPose", ty: SchemaType { name: "PhysicsRagdollPose_t", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bRagdollEnabled", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bRagdollClientSide", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bShouldUpdateTransformations", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_xParentedRagdollRootInEntitySpace", ty: SchemaType { name: "CTransform", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
     ],
 };
@@ -48,5 +49,7 @@ pub const RAGDOLL_POSE: crate::schema::SchemaField<crate::schema::wrappers::Phys
 pub const B_RAGDOLL_ENABLED: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBaseAnimGraph", c"m_bRagdollEnabled");
 
 pub const B_RAGDOLL_CLIENT_SIDE: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBaseAnimGraph", c"m_bRagdollClientSide");
+
+pub const B_SHOULD_UPDATE_TRANSFORMATIONS: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBaseAnimGraph", c"m_bShouldUpdateTransformations");
 
 pub const X_PARENTED_RAGDOLL_ROOT_IN_ENTITY_SPACE: crate::schema::SchemaField<crate::schema::Transform> = crate::schema::SchemaField::new(c"CBaseAnimGraph", c"m_xParentedRagdollRootInEntitySpace");

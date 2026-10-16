@@ -185,6 +185,27 @@ impl CSmokeGrenadeProjectile {
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// `CSmokeGrenadeProjectile::m_nSmokeLightProbeRegen`.
+    #[track_caller]
+    pub fn smoke_light_probe_regen(&self) -> u8 {
+        crate::schema::expect_access(self.try_smoke_light_probe_regen(), "CSmokeGrenadeProjectile::m_nSmokeLightProbeRegen")
+    }
+
+    pub fn try_smoke_light_probe_regen(&self) -> Result<u8, crate::ApiError> {
+        let field = &fields::N_SMOKE_LIGHT_PROBE_REGEN;
+        <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_smoke_light_probe_regen(&self, value: u8) {
+        crate::schema::expect_access(self.try_set_smoke_light_probe_regen(value), "CSmokeGrenadeProjectile::m_nSmokeLightProbeRegen");
+    }
+
+    pub fn try_set_smoke_light_probe_regen(&self, value: u8) -> Result<(), crate::ApiError> {
+        let field = &fields::N_SMOKE_LIGHT_PROBE_REGEN;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
     /// `CSmokeGrenadeProjectile::m_flLastBounce`.
     #[track_caller]
     pub fn last_bounce(&self) -> f32 {

@@ -155,6 +155,12 @@ impl CCSGO_TeamPreviewCharacterPosition {
         super::CEconItemView::new(self.object().follow(field.class, field.field))
     }
 
+    /// `CCSGO_TeamPreviewCharacterPosition::m_petItem`.
+    pub fn pet_item(&self) -> super::CEconItemView {
+        let field = &fields::PET_ITEM;
+        super::CEconItemView::new(self.object().follow(field.class, field.field))
+    }
+
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

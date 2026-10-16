@@ -10,6 +10,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "eCenter", value: 0x1 },
         SchemaEnumItem { name: "eEyes", value: 0x2 },
         SchemaEnumItem { name: "eAttachment", value: 0x3 },
+        SchemaEnumItem { name: "eLocalOffset", value: 0x4 },
     ],
 };
 
@@ -23,6 +24,7 @@ impl EntityAttachmentType_t {
     pub const eCenter: Self = Self(1i64 as u32);
     pub const eEyes: Self = Self(2i64 as u32);
     pub const eAttachment: Self = Self(3i64 as u32);
+    pub const eLocalOffset: Self = Self(4i64 as u32);
 }
 
 impl crate::schema::SchemaRead for EntityAttachmentType_t {

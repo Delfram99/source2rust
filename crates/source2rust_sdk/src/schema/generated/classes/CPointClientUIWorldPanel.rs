@@ -12,6 +12,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flWidth", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flHeight", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flDPI", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flWindowUIScale", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flInteractDistance", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flDepthOffset", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_unOwnerContext", ty: SchemaType { name: "uint32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -45,6 +46,8 @@ pub const FL_WIDTH: crate::schema::SchemaField<f32> = crate::schema::SchemaField
 pub const FL_HEIGHT: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPointClientUIWorldPanel", c"m_flHeight");
 
 pub const FL_DPI: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPointClientUIWorldPanel", c"m_flDPI");
+
+pub const FL_WINDOW_UI_SCALE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPointClientUIWorldPanel", c"m_flWindowUIScale");
 
 pub const FL_INTERACT_DISTANCE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPointClientUIWorldPanel", c"m_flInteractDistance");
 

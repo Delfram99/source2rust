@@ -10,8 +10,11 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "CURSOR_ADD_TAG", value: 0x1 },
         SchemaEnumItem { name: "CURSOR_REMOVE_TAG", value: 0x2 },
         SchemaEnumItem { name: "CURSOR_RETIRED", value: 0x4 },
-        SchemaEnumItem { name: "REQUIREMENT_PASS", value: 0x8 },
-        SchemaEnumItem { name: "REQUIREMENT_FAIL", value: 0x10 },
+        SchemaEnumItem { name: "CURSOR_CREATE_CHILD", value: 0x8 },
+        SchemaEnumItem { name: "REQUIREMENT_PASS", value: 0x10 },
+        SchemaEnumItem { name: "REQUIREMENT_FAIL", value: 0x20 },
+        SchemaEnumItem { name: "CALL_TO_PULSE", value: 0x40 },
+        SchemaEnumItem { name: "RETURN", value: 0x80 },
     ],
 };
 
@@ -25,8 +28,11 @@ impl EPulseGraphExecutionHistoryFlag {
     pub const CURSOR_ADD_TAG: Self = Self(1i64 as u32);
     pub const CURSOR_REMOVE_TAG: Self = Self(2i64 as u32);
     pub const CURSOR_RETIRED: Self = Self(4i64 as u32);
-    pub const REQUIREMENT_PASS: Self = Self(8i64 as u32);
-    pub const REQUIREMENT_FAIL: Self = Self(16i64 as u32);
+    pub const CURSOR_CREATE_CHILD: Self = Self(8i64 as u32);
+    pub const REQUIREMENT_PASS: Self = Self(16i64 as u32);
+    pub const REQUIREMENT_FAIL: Self = Self(32i64 as u32);
+    pub const CALL_TO_PULSE: Self = Self(64i64 as u32);
+    pub const RETURN: Self = Self(128i64 as u32);
 }
 
 impl crate::schema::SchemaRead for EPulseGraphExecutionHistoryFlag {

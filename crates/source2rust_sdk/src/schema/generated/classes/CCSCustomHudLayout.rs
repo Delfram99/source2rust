@@ -7,6 +7,7 @@ pub const CLASS: SchemaClass = SchemaClass {
     parent: Some("CBaseEntity"),
     fields: &[
         SchemaFieldInfo { name: "m_strLayout", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bObservable", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vecPlayerLayoutStates", ty: SchemaType { name: "CUtlVectorEmbeddedNetworkVar< CCSCustomHudLayoutState >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "CCSCustomHudLayoutState", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_globalLayoutState", ty: SchemaType { name: "CCSCustomHudLayoutState", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vecPanelIds", ty: SchemaType { name: "CNetworkUtlVectorBase< CUtlString >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "CUtlString", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None }), array_size: None } },
@@ -16,6 +17,8 @@ pub const CLASS: SchemaClass = SchemaClass {
 };
 
 pub const STR_LAYOUT: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CCSCustomHudLayout", c"m_strLayout");
+
+pub const B_OBSERVABLE: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSCustomHudLayout", c"m_bObservable");
 
 pub const VEC_PLAYER_LAYOUT_STATES: crate::schema::SchemaField<crate::schema::SchemaVector<crate::schema::wrappers::CCSCustomHudLayoutState>> = crate::schema::SchemaField::new(c"CCSCustomHudLayout", c"m_vecPlayerLayoutStates");
 

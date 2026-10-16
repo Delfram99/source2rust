@@ -32,25 +32,67 @@ impl CPathCorner {
         value.is_valid().then_some(value)
     }
 
-    /// `CPathCorner::m_flSpeed`.
+    /// `CPathCorner::m_bTriggerLocomotionStop`.
     #[track_caller]
-    pub fn speed(&self) -> f32 {
-        crate::schema::expect_access(self.try_speed(), "CPathCorner::m_flSpeed")
+    pub fn trigger_locomotion_stop(&self) -> bool {
+        crate::schema::expect_access(self.try_trigger_locomotion_stop(), "CPathCorner::m_bTriggerLocomotionStop")
     }
 
-    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
-        let field = &fields::FL_SPEED;
-        self.object().get_float(field.class, field.field)
+    pub fn try_trigger_locomotion_stop(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_TRIGGER_LOCOMOTION_STOP;
+        self.object().get_bool(field.class, field.field)
     }
 
     #[track_caller]
-    pub fn set_speed(&self, value: f32) {
-        crate::schema::expect_access(self.try_set_speed(value), "CPathCorner::m_flSpeed");
+    pub fn set_trigger_locomotion_stop(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_trigger_locomotion_stop(value), "CPathCorner::m_bTriggerLocomotionStop");
     }
 
-    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
-        let field = &fields::FL_SPEED;
-        self.object().set_float(field.class, field.field, value, true)
+    pub fn try_set_trigger_locomotion_stop(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_TRIGGER_LOCOMOTION_STOP;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CPathCorner::m_bSmoothArrival`.
+    #[track_caller]
+    pub fn smooth_arrival(&self) -> bool {
+        crate::schema::expect_access(self.try_smooth_arrival(), "CPathCorner::m_bSmoothArrival")
+    }
+
+    pub fn try_smooth_arrival(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_SMOOTH_ARRIVAL;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_smooth_arrival(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_smooth_arrival(value), "CPathCorner::m_bSmoothArrival");
+    }
+
+    pub fn try_set_smooth_arrival(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_SMOOTH_ARRIVAL;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CPathCorner::m_bExactPositioning`.
+    #[track_caller]
+    pub fn exact_positioning(&self) -> bool {
+        crate::schema::expect_access(self.try_exact_positioning(), "CPathCorner::m_bExactPositioning")
+    }
+
+    pub fn try_exact_positioning(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_EXACT_POSITIONING;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_exact_positioning(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_exact_positioning(value), "CPathCorner::m_bExactPositioning");
+    }
+
+    pub fn try_set_exact_positioning(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_EXACT_POSITIONING;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CPathCorner::m_flWait`.
@@ -92,6 +134,90 @@ impl CPathCorner {
 
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CPathCorner::m_flWaypointSuccessRadiusWhenBlocked`.
+    #[track_caller]
+    pub fn waypoint_success_radius_when_blocked(&self) -> f32 {
+        crate::schema::expect_access(self.try_waypoint_success_radius_when_blocked(), "CPathCorner::m_flWaypointSuccessRadiusWhenBlocked")
+    }
+
+    pub fn try_waypoint_success_radius_when_blocked(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS_WHEN_BLOCKED;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_waypoint_success_radius_when_blocked(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_waypoint_success_radius_when_blocked(value), "CPathCorner::m_flWaypointSuccessRadiusWhenBlocked");
+    }
+
+    pub fn try_set_waypoint_success_radius_when_blocked(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS_WHEN_BLOCKED;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CPathCorner::m_flWaypointSuccessRadius`.
+    #[track_caller]
+    pub fn waypoint_success_radius(&self) -> f32 {
+        crate::schema::expect_access(self.try_waypoint_success_radius(), "CPathCorner::m_flWaypointSuccessRadius")
+    }
+
+    pub fn try_waypoint_success_radius(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_waypoint_success_radius(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_waypoint_success_radius(value), "CPathCorner::m_flWaypointSuccessRadius");
+    }
+
+    pub fn try_set_waypoint_success_radius(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CPathCorner::m_flPathEndDistanceFromGoal`.
+    #[track_caller]
+    pub fn path_end_distance_from_goal(&self) -> f32 {
+        crate::schema::expect_access(self.try_path_end_distance_from_goal(), "CPathCorner::m_flPathEndDistanceFromGoal")
+    }
+
+    pub fn try_path_end_distance_from_goal(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_PATH_END_DISTANCE_FROM_GOAL;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_path_end_distance_from_goal(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_path_end_distance_from_goal(value), "CPathCorner::m_flPathEndDistanceFromGoal");
+    }
+
+    pub fn try_set_path_end_distance_from_goal(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_PATH_END_DISTANCE_FROM_GOAL;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CPathCorner::m_flSpeed`.
+    #[track_caller]
+    pub fn speed(&self) -> f32 {
+        crate::schema::expect_access(self.try_speed(), "CPathCorner::m_flSpeed")
+    }
+
+    pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_SPEED;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_speed(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_speed(value), "CPathCorner::m_flSpeed");
+    }
+
+    pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 

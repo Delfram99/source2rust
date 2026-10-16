@@ -6,7 +6,10 @@ pub const CLASS: SchemaClass = SchemaClass {
     name: "CPathMoverEntitySpawner",
     parent: Some("CLogicalEntity"),
     fields: &[
+        SchemaFieldInfo { name: "m_eTemplateChoiceStrategy", ty: SchemaType { name: "CPathMoverEntitySpawner::TemplateChoiceStrategy_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_szSpawnTemplates", ty: SchemaType { name: "CUtlSymbolLarge[4]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None }), array_size: Some(4) } },
+        SchemaFieldInfo { name: "m_szSpawnTemplateParams", ty: SchemaType { name: "int32[4]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(4) } },
+        SchemaFieldInfo { name: "m_szSpawnTemplateCount", ty: SchemaType { name: "int32[4]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(4) } },
         SchemaFieldInfo { name: "m_nSpawnIndex", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_hPathMover", ty: SchemaType { name: "CHandle< CPathMover >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CPathMover", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_flSpawnFrequencySeconds", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -21,10 +24,19 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_OnTemplateGroupSpawned", ty: SchemaType { name: "CEntityIOOutput", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iszPathMoverName", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bPrepopulateOnSpawn", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_iszPathNodeStartName", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_vMoverSpawnPos", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bRunningDebugThink", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
 
+pub const E_TEMPLATE_CHOICE_STRATEGY: crate::schema::SchemaField<crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_eTemplateChoiceStrategy");
+
 pub const SZ_SPAWN_TEMPLATES: crate::schema::SchemaField<crate::schema::SchemaArray<String>> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_szSpawnTemplates");
+
+pub const SZ_SPAWN_TEMPLATE_PARAMS: crate::schema::SchemaField<crate::schema::SchemaArray<i32>> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_szSpawnTemplateParams");
+
+pub const SZ_SPAWN_TEMPLATE_COUNT: crate::schema::SchemaField<crate::schema::SchemaArray<i32>> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_szSpawnTemplateCount");
 
 pub const N_SPAWN_INDEX: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_nSpawnIndex");
 
@@ -53,3 +65,9 @@ pub const ON_TEMPLATE_GROUP_SPAWNED: crate::schema::SchemaField<crate::schema::w
 pub const ISZ_PATH_MOVER_NAME: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_iszPathMoverName");
 
 pub const B_PREPOPULATE_ON_SPAWN: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_bPrepopulateOnSpawn");
+
+pub const ISZ_PATH_NODE_START_NAME: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_iszPathNodeStartName");
+
+pub const V_MOVER_SPAWN_POS: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_vMoverSpawnPos");
+
+pub const B_RUNNING_DEBUG_THINK: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPathMoverEntitySpawner", c"m_bRunningDebugThink");

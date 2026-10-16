@@ -16,29 +16,30 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "PF_TYPE_CONTROL_POINT_COMPONENT", value: 0x6 },
         SchemaEnumItem { name: "PF_TYPE_CONTROL_POINT_CHANGE_AGE", value: 0x7 },
         SchemaEnumItem { name: "PF_TYPE_CONTROL_POINT_SPEED", value: 0x8 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_DETAIL_LEVEL", value: 0x9 },
-        SchemaEnumItem { name: "PF_TYPE_CONCURRENT_DEF_COUNT", value: 0xA },
-        SchemaEnumItem { name: "PF_TYPE_CLOSEST_CAMERA_DISTANCE", value: 0xB },
-        SchemaEnumItem { name: "PF_TYPE_SNAPSHOT_COUNT", value: 0xC },
-        SchemaEnumItem { name: "PF_TYPE_SNAPSHOT_CHANGED", value: 0xD },
-        SchemaEnumItem { name: "PF_TYPE_CONTROL_POINT_IS_SET", value: 0xE },
-        SchemaEnumItem { name: "PF_TYPE_RENDERER_CAMERA_DISTANCE", value: 0xF },
-        SchemaEnumItem { name: "PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT", value: 0x10 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_NOISE", value: 0x11 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_AGE", value: 0x12 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_AGE_NORMALIZED", value: 0x13 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_FLOAT", value: 0x14 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_INITIAL_FLOAT", value: 0x15 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_VECTOR_COMPONENT", value: 0x16 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT", value: 0x17 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_SPEED", value: 0x18 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_NUMBER", value: 0x19 },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_NUMBER_NORMALIZED", value: 0x1A },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_ROPE_SEGMENT", value: 0x1B },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED", value: 0x1C },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE", value: 0x1D },
-        SchemaEnumItem { name: "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT", value: 0x1E },
-        SchemaEnumItem { name: "PF_TYPE_COUNT", value: 0x1F },
+        SchemaEnumItem { name: "PF_TYPE_CONTROL_POINT_DISTANCE", value: 0x9 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_DETAIL_LEVEL", value: 0xA },
+        SchemaEnumItem { name: "PF_TYPE_CONCURRENT_DEF_COUNT", value: 0xB },
+        SchemaEnumItem { name: "PF_TYPE_CLOSEST_CAMERA_DISTANCE", value: 0xC },
+        SchemaEnumItem { name: "PF_TYPE_SNAPSHOT_COUNT", value: 0xD },
+        SchemaEnumItem { name: "PF_TYPE_SNAPSHOT_CHANGED", value: 0xE },
+        SchemaEnumItem { name: "PF_TYPE_CONTROL_POINT_IS_SET", value: 0xF },
+        SchemaEnumItem { name: "PF_TYPE_RENDERER_CAMERA_DISTANCE", value: 0x10 },
+        SchemaEnumItem { name: "PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT", value: 0x11 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_NOISE", value: 0x12 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_AGE", value: 0x13 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_AGE_NORMALIZED", value: 0x14 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_FLOAT", value: 0x15 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_INITIAL_FLOAT", value: 0x16 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_VECTOR_COMPONENT", value: 0x17 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT", value: 0x18 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_SPEED", value: 0x19 },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_NUMBER", value: 0x1A },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_NUMBER_NORMALIZED", value: 0x1B },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_ROPE_SEGMENT", value: 0x1C },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED", value: 0x1D },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE", value: 0x1E },
+        SchemaEnumItem { name: "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT", value: 0x1F },
+        SchemaEnumItem { name: "PF_TYPE_COUNT", value: 0x20 },
     ],
 };
 
@@ -58,29 +59,30 @@ impl ParticleFloatType_t {
     pub const PF_TYPE_CONTROL_POINT_COMPONENT: Self = Self(6i64 as u32);
     pub const PF_TYPE_CONTROL_POINT_CHANGE_AGE: Self = Self(7i64 as u32);
     pub const PF_TYPE_CONTROL_POINT_SPEED: Self = Self(8i64 as u32);
-    pub const PF_TYPE_PARTICLE_DETAIL_LEVEL: Self = Self(9i64 as u32);
-    pub const PF_TYPE_CONCURRENT_DEF_COUNT: Self = Self(10i64 as u32);
-    pub const PF_TYPE_CLOSEST_CAMERA_DISTANCE: Self = Self(11i64 as u32);
-    pub const PF_TYPE_SNAPSHOT_COUNT: Self = Self(12i64 as u32);
-    pub const PF_TYPE_SNAPSHOT_CHANGED: Self = Self(13i64 as u32);
-    pub const PF_TYPE_CONTROL_POINT_IS_SET: Self = Self(14i64 as u32);
-    pub const PF_TYPE_RENDERER_CAMERA_DISTANCE: Self = Self(15i64 as u32);
-    pub const PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT: Self = Self(16i64 as u32);
-    pub const PF_TYPE_PARTICLE_NOISE: Self = Self(17i64 as u32);
-    pub const PF_TYPE_PARTICLE_AGE: Self = Self(18i64 as u32);
-    pub const PF_TYPE_PARTICLE_AGE_NORMALIZED: Self = Self(19i64 as u32);
-    pub const PF_TYPE_PARTICLE_FLOAT: Self = Self(20i64 as u32);
-    pub const PF_TYPE_PARTICLE_INITIAL_FLOAT: Self = Self(21i64 as u32);
-    pub const PF_TYPE_PARTICLE_VECTOR_COMPONENT: Self = Self(22i64 as u32);
-    pub const PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT: Self = Self(23i64 as u32);
-    pub const PF_TYPE_PARTICLE_SPEED: Self = Self(24i64 as u32);
-    pub const PF_TYPE_PARTICLE_NUMBER: Self = Self(25i64 as u32);
-    pub const PF_TYPE_PARTICLE_NUMBER_NORMALIZED: Self = Self(26i64 as u32);
-    pub const PF_TYPE_PARTICLE_ROPE_SEGMENT: Self = Self(27i64 as u32);
-    pub const PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED: Self = Self(28i64 as u32);
-    pub const PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE: Self = Self(29i64 as u32);
-    pub const PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT: Self = Self(30i64 as u32);
-    pub const PF_TYPE_COUNT: Self = Self(31i64 as u32);
+    pub const PF_TYPE_CONTROL_POINT_DISTANCE: Self = Self(9i64 as u32);
+    pub const PF_TYPE_PARTICLE_DETAIL_LEVEL: Self = Self(10i64 as u32);
+    pub const PF_TYPE_CONCURRENT_DEF_COUNT: Self = Self(11i64 as u32);
+    pub const PF_TYPE_CLOSEST_CAMERA_DISTANCE: Self = Self(12i64 as u32);
+    pub const PF_TYPE_SNAPSHOT_COUNT: Self = Self(13i64 as u32);
+    pub const PF_TYPE_SNAPSHOT_CHANGED: Self = Self(14i64 as u32);
+    pub const PF_TYPE_CONTROL_POINT_IS_SET: Self = Self(15i64 as u32);
+    pub const PF_TYPE_RENDERER_CAMERA_DISTANCE: Self = Self(16i64 as u32);
+    pub const PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT: Self = Self(17i64 as u32);
+    pub const PF_TYPE_PARTICLE_NOISE: Self = Self(18i64 as u32);
+    pub const PF_TYPE_PARTICLE_AGE: Self = Self(19i64 as u32);
+    pub const PF_TYPE_PARTICLE_AGE_NORMALIZED: Self = Self(20i64 as u32);
+    pub const PF_TYPE_PARTICLE_FLOAT: Self = Self(21i64 as u32);
+    pub const PF_TYPE_PARTICLE_INITIAL_FLOAT: Self = Self(22i64 as u32);
+    pub const PF_TYPE_PARTICLE_VECTOR_COMPONENT: Self = Self(23i64 as u32);
+    pub const PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT: Self = Self(24i64 as u32);
+    pub const PF_TYPE_PARTICLE_SPEED: Self = Self(25i64 as u32);
+    pub const PF_TYPE_PARTICLE_NUMBER: Self = Self(26i64 as u32);
+    pub const PF_TYPE_PARTICLE_NUMBER_NORMALIZED: Self = Self(27i64 as u32);
+    pub const PF_TYPE_PARTICLE_ROPE_SEGMENT: Self = Self(28i64 as u32);
+    pub const PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED: Self = Self(29i64 as u32);
+    pub const PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE: Self = Self(30i64 as u32);
+    pub const PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT: Self = Self(31i64 as u32);
+    pub const PF_TYPE_COUNT: Self = Self(32i64 as u32);
 }
 
 impl crate::schema::SchemaRead for ParticleFloatType_t {

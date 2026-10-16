@@ -59,6 +59,48 @@ impl CPathWithDynamicNodes {
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// `CPathWithDynamicNodes::m_eDesiredDirection`.
+    #[track_caller]
+    pub fn desired_direction(&self) -> crate::schema::enums::DirectionAlongSimplePath_t {
+        crate::schema::expect_access(self.try_desired_direction(), "CPathWithDynamicNodes::m_eDesiredDirection")
+    }
+
+    pub fn try_desired_direction(&self) -> Result<crate::schema::enums::DirectionAlongSimplePath_t, crate::ApiError> {
+        let field = &fields::E_DESIRED_DIRECTION;
+        <crate::schema::enums::DirectionAlongSimplePath_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_desired_direction(&self, value: crate::schema::enums::DirectionAlongSimplePath_t) {
+        crate::schema::expect_access(self.try_set_desired_direction(value), "CPathWithDynamicNodes::m_eDesiredDirection");
+    }
+
+    pub fn try_set_desired_direction(&self, value: crate::schema::enums::DirectionAlongSimplePath_t) -> Result<(), crate::ApiError> {
+        let field = &fields::E_DESIRED_DIRECTION;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// `CPathWithDynamicNodes::m_bIgnoreParentRotation`.
+    #[track_caller]
+    pub fn ignore_parent_rotation(&self) -> bool {
+        crate::schema::expect_access(self.try_ignore_parent_rotation(), "CPathWithDynamicNodes::m_bIgnoreParentRotation")
+    }
+
+    pub fn try_ignore_parent_rotation(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_IGNORE_PARENT_ROTATION;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_ignore_parent_rotation(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_ignore_parent_rotation(value), "CPathWithDynamicNodes::m_bIgnoreParentRotation");
+    }
+
+    pub fn try_set_ignore_parent_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_IGNORE_PARENT_ROTATION;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     pub fn parent(&self) -> super::CPathSimple {
         self.0.clone()
     }

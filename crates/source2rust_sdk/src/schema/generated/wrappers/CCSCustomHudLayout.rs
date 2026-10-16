@@ -53,6 +53,27 @@ impl CCSCustomHudLayout {
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// `CCSCustomHudLayout::m_bObservable`.
+    #[track_caller]
+    pub fn observable(&self) -> bool {
+        crate::schema::expect_access(self.try_observable(), "CCSCustomHudLayout::m_bObservable")
+    }
+
+    pub fn try_observable(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_OBSERVABLE;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_observable(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_observable(value), "CCSCustomHudLayout::m_bObservable");
+    }
+
+    pub fn try_set_observable(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_OBSERVABLE;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CCSCustomHudLayout::m_vecPlayerLayoutStates`.
     pub fn player_layout_states(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CCSCustomHudLayoutState> {
         let field = &fields::VEC_PLAYER_LAYOUT_STATES;

@@ -215,6 +215,27 @@ impl CBaseAnimGraph {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// `CBaseAnimGraph::m_bShouldUpdateTransformations`.
+    #[track_caller]
+    pub fn should_update_transformations(&self) -> bool {
+        crate::schema::expect_access(self.try_should_update_transformations(), "CBaseAnimGraph::m_bShouldUpdateTransformations")
+    }
+
+    pub fn try_should_update_transformations(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_SHOULD_UPDATE_TRANSFORMATIONS;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_should_update_transformations(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_update_transformations(value), "CBaseAnimGraph::m_bShouldUpdateTransformations");
+    }
+
+    pub fn try_set_should_update_transformations(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_SHOULD_UPDATE_TRANSFORMATIONS;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace`.
     #[track_caller]
     pub fn x_parented_ragdoll_root_in_entity_space(&self) -> crate::schema::Transform {

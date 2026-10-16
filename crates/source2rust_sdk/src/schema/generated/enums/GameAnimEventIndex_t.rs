@@ -20,42 +20,40 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "AE_SV_STOP_PARTICLE_EFFECT", value: 0xB },
         SchemaEnumItem { name: "AE_FOOTSTEP", value: 0xC },
         SchemaEnumItem { name: "AE_CL_STOP_RAGDOLL_CONTROL", value: 0xD },
-        SchemaEnumItem { name: "AE_CL_ENABLE_BODYGROUP", value: 0xE },
-        SchemaEnumItem { name: "AE_CL_DISABLE_BODYGROUP", value: 0xF },
-        SchemaEnumItem { name: "AE_BODYGROUP_SET_VALUE", value: 0x10 },
-        SchemaEnumItem { name: "AE_WEAPON_PERFORM_ATTACK", value: 0x11 },
-        SchemaEnumItem { name: "AE_FIRE_INPUT", value: 0x12 },
-        SchemaEnumItem { name: "AE_CL_CLOTH_ATTR", value: 0x13 },
-        SchemaEnumItem { name: "AE_CL_CLOTH_GROUND_OFFSET", value: 0x14 },
-        SchemaEnumItem { name: "AE_CL_CLOTH_STIFFEN", value: 0x15 },
-        SchemaEnumItem { name: "AE_CL_CLOTH_EFFECT", value: 0x16 },
-        SchemaEnumItem { name: "AE_CL_CREATE_ANIM_SCOPE_PROP", value: 0x17 },
-        SchemaEnumItem { name: "AE_SV_IKLOCK", value: 0x18 },
-        SchemaEnumItem { name: "AE_PULSE_GRAPH", value: 0x19 },
-        SchemaEnumItem { name: "AE_DISABLE_PLATFORM", value: 0x1A },
-        SchemaEnumItem { name: "AE_ENABLE_PLATFORM_PLAYER_FOLLOWS_YAW", value: 0x1B },
-        SchemaEnumItem { name: "AE_ENABLE_PLATFORM_PLAYER_IGNORES_YAW", value: 0x1C },
-        SchemaEnumItem { name: "AE_DESTRUCTIBLE_PART_DESTROY", value: 0x1D },
-        SchemaEnumItem { name: "AE_VEHICLE_ENTER_FINISHED", value: 0x1E },
-        SchemaEnumItem { name: "AE_VEHICLE_EXIT_FINISHED", value: 0x1F },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_01", value: 0x20 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_02", value: 0x21 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_03", value: 0x22 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_04", value: 0x23 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_05", value: 0x24 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_06", value: 0x25 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_07", value: 0x26 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_08", value: 0x27 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_09", value: 0x28 },
-        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_10", value: 0x29 },
-        SchemaEnumItem { name: "AE_CL_WEAPON_TRANSITION_INTO_HAND", value: 0x2A },
-        SchemaEnumItem { name: "AE_SV_ATTACH_SILENCER_COMPLETE", value: 0x2B },
-        SchemaEnumItem { name: "AE_SV_DETACH_SILENCER_COMPLETE", value: 0x2C },
-        SchemaEnumItem { name: "AE_CL_EJECT_MAG", value: 0x2D },
-        SchemaEnumItem { name: "AE_WPN_COMPLETE_RELOAD", value: 0x2E },
-        SchemaEnumItem { name: "AE_WPN_HEALTHSHOT_INJECT", value: 0x2F },
-        SchemaEnumItem { name: "AE_GRENADE_THROW_COMPLETE", value: 0x30 },
-        SchemaEnumItem { name: "AE_COUNT", value: 0x31 },
+        SchemaEnumItem { name: "AE_BODYGROUP_SET_VALUE", value: 0xE },
+        SchemaEnumItem { name: "AE_WEAPON_PERFORM_ATTACK", value: 0xF },
+        SchemaEnumItem { name: "AE_FIRE_INPUT", value: 0x10 },
+        SchemaEnumItem { name: "AE_CL_CLOTH_ATTR", value: 0x11 },
+        SchemaEnumItem { name: "AE_CL_CLOTH_GROUND_OFFSET", value: 0x12 },
+        SchemaEnumItem { name: "AE_CL_CLOTH_STIFFEN", value: 0x13 },
+        SchemaEnumItem { name: "AE_CL_CLOTH_EFFECT", value: 0x14 },
+        SchemaEnumItem { name: "AE_CL_CREATE_ANIM_SCOPE_PROP", value: 0x15 },
+        SchemaEnumItem { name: "AE_SV_IKLOCK", value: 0x16 },
+        SchemaEnumItem { name: "AE_PULSE_GRAPH", value: 0x17 },
+        SchemaEnumItem { name: "AE_DISABLE_PLATFORM", value: 0x18 },
+        SchemaEnumItem { name: "AE_ENABLE_PLATFORM_PLAYER_FOLLOWS_YAW", value: 0x19 },
+        SchemaEnumItem { name: "AE_ENABLE_PLATFORM_PLAYER_IGNORES_YAW", value: 0x1A },
+        SchemaEnumItem { name: "AE_DESTRUCTIBLE_PART_DESTROY", value: 0x1B },
+        SchemaEnumItem { name: "AE_VEHICLE_ENTER_FINISHED", value: 0x1C },
+        SchemaEnumItem { name: "AE_VEHICLE_EXIT_FINISHED", value: 0x1D },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_01", value: 0x1E },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_02", value: 0x1F },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_03", value: 0x20 },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_04", value: 0x21 },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_05", value: 0x22 },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_06", value: 0x23 },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_07", value: 0x24 },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_08", value: 0x25 },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_09", value: 0x26 },
+        SchemaEnumItem { name: "AE_SCRIPT_FIRE_EVENT_10", value: 0x27 },
+        SchemaEnumItem { name: "AE_CL_WEAPON_TRANSITION_INTO_HAND", value: 0x28 },
+        SchemaEnumItem { name: "AE_SV_ATTACH_SILENCER_COMPLETE", value: 0x29 },
+        SchemaEnumItem { name: "AE_SV_DETACH_SILENCER_COMPLETE", value: 0x2A },
+        SchemaEnumItem { name: "AE_CL_EJECT_MAG", value: 0x2B },
+        SchemaEnumItem { name: "AE_WPN_COMPLETE_RELOAD", value: 0x2C },
+        SchemaEnumItem { name: "AE_WPN_HEALTHSHOT_INJECT", value: 0x2D },
+        SchemaEnumItem { name: "AE_GRENADE_THROW_COMPLETE", value: 0x2E },
+        SchemaEnumItem { name: "AE_COUNT", value: 0x2F },
     ],
 };
 
@@ -79,42 +77,40 @@ impl GameAnimEventIndex_t {
     pub const AE_SV_STOP_PARTICLE_EFFECT: Self = Self(11i64 as u32);
     pub const AE_FOOTSTEP: Self = Self(12i64 as u32);
     pub const AE_CL_STOP_RAGDOLL_CONTROL: Self = Self(13i64 as u32);
-    pub const AE_CL_ENABLE_BODYGROUP: Self = Self(14i64 as u32);
-    pub const AE_CL_DISABLE_BODYGROUP: Self = Self(15i64 as u32);
-    pub const AE_BODYGROUP_SET_VALUE: Self = Self(16i64 as u32);
-    pub const AE_WEAPON_PERFORM_ATTACK: Self = Self(17i64 as u32);
-    pub const AE_FIRE_INPUT: Self = Self(18i64 as u32);
-    pub const AE_CL_CLOTH_ATTR: Self = Self(19i64 as u32);
-    pub const AE_CL_CLOTH_GROUND_OFFSET: Self = Self(20i64 as u32);
-    pub const AE_CL_CLOTH_STIFFEN: Self = Self(21i64 as u32);
-    pub const AE_CL_CLOTH_EFFECT: Self = Self(22i64 as u32);
-    pub const AE_CL_CREATE_ANIM_SCOPE_PROP: Self = Self(23i64 as u32);
-    pub const AE_SV_IKLOCK: Self = Self(24i64 as u32);
-    pub const AE_PULSE_GRAPH: Self = Self(25i64 as u32);
-    pub const AE_DISABLE_PLATFORM: Self = Self(26i64 as u32);
-    pub const AE_ENABLE_PLATFORM_PLAYER_FOLLOWS_YAW: Self = Self(27i64 as u32);
-    pub const AE_ENABLE_PLATFORM_PLAYER_IGNORES_YAW: Self = Self(28i64 as u32);
-    pub const AE_DESTRUCTIBLE_PART_DESTROY: Self = Self(29i64 as u32);
-    pub const AE_VEHICLE_ENTER_FINISHED: Self = Self(30i64 as u32);
-    pub const AE_VEHICLE_EXIT_FINISHED: Self = Self(31i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_01: Self = Self(32i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_02: Self = Self(33i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_03: Self = Self(34i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_04: Self = Self(35i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_05: Self = Self(36i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_06: Self = Self(37i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_07: Self = Self(38i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_08: Self = Self(39i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_09: Self = Self(40i64 as u32);
-    pub const AE_SCRIPT_FIRE_EVENT_10: Self = Self(41i64 as u32);
-    pub const AE_CL_WEAPON_TRANSITION_INTO_HAND: Self = Self(42i64 as u32);
-    pub const AE_SV_ATTACH_SILENCER_COMPLETE: Self = Self(43i64 as u32);
-    pub const AE_SV_DETACH_SILENCER_COMPLETE: Self = Self(44i64 as u32);
-    pub const AE_CL_EJECT_MAG: Self = Self(45i64 as u32);
-    pub const AE_WPN_COMPLETE_RELOAD: Self = Self(46i64 as u32);
-    pub const AE_WPN_HEALTHSHOT_INJECT: Self = Self(47i64 as u32);
-    pub const AE_GRENADE_THROW_COMPLETE: Self = Self(48i64 as u32);
-    pub const AE_COUNT: Self = Self(49i64 as u32);
+    pub const AE_BODYGROUP_SET_VALUE: Self = Self(14i64 as u32);
+    pub const AE_WEAPON_PERFORM_ATTACK: Self = Self(15i64 as u32);
+    pub const AE_FIRE_INPUT: Self = Self(16i64 as u32);
+    pub const AE_CL_CLOTH_ATTR: Self = Self(17i64 as u32);
+    pub const AE_CL_CLOTH_GROUND_OFFSET: Self = Self(18i64 as u32);
+    pub const AE_CL_CLOTH_STIFFEN: Self = Self(19i64 as u32);
+    pub const AE_CL_CLOTH_EFFECT: Self = Self(20i64 as u32);
+    pub const AE_CL_CREATE_ANIM_SCOPE_PROP: Self = Self(21i64 as u32);
+    pub const AE_SV_IKLOCK: Self = Self(22i64 as u32);
+    pub const AE_PULSE_GRAPH: Self = Self(23i64 as u32);
+    pub const AE_DISABLE_PLATFORM: Self = Self(24i64 as u32);
+    pub const AE_ENABLE_PLATFORM_PLAYER_FOLLOWS_YAW: Self = Self(25i64 as u32);
+    pub const AE_ENABLE_PLATFORM_PLAYER_IGNORES_YAW: Self = Self(26i64 as u32);
+    pub const AE_DESTRUCTIBLE_PART_DESTROY: Self = Self(27i64 as u32);
+    pub const AE_VEHICLE_ENTER_FINISHED: Self = Self(28i64 as u32);
+    pub const AE_VEHICLE_EXIT_FINISHED: Self = Self(29i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_01: Self = Self(30i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_02: Self = Self(31i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_03: Self = Self(32i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_04: Self = Self(33i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_05: Self = Self(34i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_06: Self = Self(35i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_07: Self = Self(36i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_08: Self = Self(37i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_09: Self = Self(38i64 as u32);
+    pub const AE_SCRIPT_FIRE_EVENT_10: Self = Self(39i64 as u32);
+    pub const AE_CL_WEAPON_TRANSITION_INTO_HAND: Self = Self(40i64 as u32);
+    pub const AE_SV_ATTACH_SILENCER_COMPLETE: Self = Self(41i64 as u32);
+    pub const AE_SV_DETACH_SILENCER_COMPLETE: Self = Self(42i64 as u32);
+    pub const AE_CL_EJECT_MAG: Self = Self(43i64 as u32);
+    pub const AE_WPN_COMPLETE_RELOAD: Self = Self(44i64 as u32);
+    pub const AE_WPN_HEALTHSHOT_INJECT: Self = Self(45i64 as u32);
+    pub const AE_GRENADE_THROW_COMPLETE: Self = Self(46i64 as u32);
+    pub const AE_COUNT: Self = Self(47i64 as u32);
 }
 
 impl crate::schema::SchemaRead for GameAnimEventIndex_t {

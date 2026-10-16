@@ -174,6 +174,27 @@ impl CEnvExplosion {
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// `CEnvExplosion::m_bHasCustomDamageType`.
+    #[track_caller]
+    pub fn has_custom_damage_type(&self) -> bool {
+        crate::schema::expect_access(self.try_has_custom_damage_type(), "CEnvExplosion::m_bHasCustomDamageType")
+    }
+
+    pub fn try_has_custom_damage_type(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_HAS_CUSTOM_DAMAGE_TYPE;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_has_custom_damage_type(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_has_custom_damage_type(value), "CEnvExplosion::m_bHasCustomDamageType");
+    }
+
+    pub fn try_set_has_custom_damage_type(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_HAS_CUSTOM_DAMAGE_TYPE;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CEnvExplosion::m_bCreateDebris`.
     #[track_caller]
     pub fn create_debris(&self) -> bool {

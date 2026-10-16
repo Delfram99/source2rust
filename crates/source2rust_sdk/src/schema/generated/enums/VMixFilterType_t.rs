@@ -4,9 +4,9 @@ use crate::schema::{SchemaEnum, SchemaEnumItem};
 
 pub const ENUM: SchemaEnum = SchemaEnum {
     name: "VMixFilterType_t",
-    size: 2,
+    size: 1,
     items: &[
-        SchemaEnumItem { name: "FILTER_UNKNOWN", value: 0xFFFF },
+        SchemaEnumItem { name: "FILTER_UNKNOWN", value: 0xFF },
         SchemaEnumItem { name: "FILTER_LOWPASS", value: 0x0 },
         SchemaEnumItem { name: "FILTER_HIGHPASS", value: 0x1 },
         SchemaEnumItem { name: "FILTER_BANDPASS", value: 0x2 },
@@ -21,33 +21,33 @@ pub const ENUM: SchemaEnum = SchemaEnum {
 
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
-pub struct VMixFilterType_t(pub u16);
+pub struct VMixFilterType_t(pub u8);
 
 #[allow(non_upper_case_globals)]
 impl VMixFilterType_t {
-    pub const FILTER_UNKNOWN: Self = Self(-1i64 as u16);
-    pub const FILTER_LOWPASS: Self = Self(0i64 as u16);
-    pub const FILTER_HIGHPASS: Self = Self(1i64 as u16);
-    pub const FILTER_BANDPASS: Self = Self(2i64 as u16);
-    pub const FILTER_NOTCH: Self = Self(3i64 as u16);
-    pub const FILTER_PEAKING_EQ: Self = Self(4i64 as u16);
-    pub const FILTER_LOW_SHELF: Self = Self(5i64 as u16);
-    pub const FILTER_HIGH_SHELF: Self = Self(6i64 as u16);
-    pub const FILTER_ALLPASS: Self = Self(7i64 as u16);
-    pub const FILTER_PASSTHROUGH: Self = Self(8i64 as u16);
+    pub const FILTER_UNKNOWN: Self = Self(-1i64 as u8);
+    pub const FILTER_LOWPASS: Self = Self(0i64 as u8);
+    pub const FILTER_HIGHPASS: Self = Self(1i64 as u8);
+    pub const FILTER_BANDPASS: Self = Self(2i64 as u8);
+    pub const FILTER_NOTCH: Self = Self(3i64 as u8);
+    pub const FILTER_PEAKING_EQ: Self = Self(4i64 as u8);
+    pub const FILTER_LOW_SHELF: Self = Self(5i64 as u8);
+    pub const FILTER_HIGH_SHELF: Self = Self(6i64 as u8);
+    pub const FILTER_ALLPASS: Self = Self(7i64 as u8);
+    pub const FILTER_PASSTHROUGH: Self = Self(8i64 as u8);
 }
 
 impl crate::schema::SchemaRead for VMixFilterType_t {
     fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
         use source2rust_host::schema::ValueType;
-        Ok(Self(u16::from_ne_bytes(object.read_value::<2>(ValueType::Enum16)?)))
+        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
     }
 }
 
 impl crate::schema::SchemaWrite for VMixFilterType_t {
     fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
         use source2rust_host::schema::ValueType;
-        object.write_value(ValueType::Enum16, &self.0.to_ne_bytes(), change_state)
+        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
     }
 }
 

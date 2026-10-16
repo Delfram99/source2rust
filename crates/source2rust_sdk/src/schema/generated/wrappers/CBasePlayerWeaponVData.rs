@@ -174,6 +174,27 @@ impl CBasePlayerWeaponVData {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// `CBasePlayerWeaponVData::m_bShouldAnimateInWorld`.
+    #[track_caller]
+    pub fn should_animate_in_world(&self) -> bool {
+        crate::schema::expect_access(self.try_should_animate_in_world(), "CBasePlayerWeaponVData::m_bShouldAnimateInWorld")
+    }
+
+    pub fn try_should_animate_in_world(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_SHOULD_ANIMATE_IN_WORLD;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_should_animate_in_world(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_should_animate_in_world(value), "CBasePlayerWeaponVData::m_bShouldAnimateInWorld");
+    }
+
+    pub fn try_set_should_animate_in_world(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_SHOULD_ANIMATE_IN_WORLD;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CBasePlayerWeaponVData::m_bLinkedCooldowns`.
     #[track_caller]
     pub fn linked_cooldowns(&self) -> bool {

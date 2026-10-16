@@ -6,6 +6,7 @@ pub const CLASS: SchemaClass = SchemaClass {
     name: "CDynamicProp",
     parent: Some("CBreakableProp"),
     fields: &[
+        SchemaFieldInfo { name: "m_bGraphControllerEnabled", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bCreateNavObstacle", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bNavObstacleUpdatesOverridden", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bUseHitboxesForRenderBox", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -31,6 +32,8 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_nGlowTeam", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
+
+pub const B_GRAPH_CONTROLLER_ENABLED: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CDynamicProp", c"m_bGraphControllerEnabled");
 
 pub const B_CREATE_NAV_OBSTACLE: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CDynamicProp", c"m_bCreateNavObstacle");
 

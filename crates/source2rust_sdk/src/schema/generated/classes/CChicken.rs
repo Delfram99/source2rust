@@ -21,6 +21,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_startleTimer", ty: SchemaType { name: "CountdownTimer", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vocalizeTimer", ty: SchemaType { name: "CountdownTimer", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_leader", ty: SchemaType { name: "CHandle< CCSPlayerPawn >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CCSPlayerPawn", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
+        SchemaFieldInfo { name: "m_owner", ty: SchemaType { name: "CHandle< CCSPlayerController >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CCSPlayerController", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_reuseTimer", ty: SchemaType { name: "CountdownTimer", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_jumpTimer", ty: SchemaType { name: "CountdownTimer", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flLastJumpTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -29,6 +30,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flActiveFollowStartTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_followMinuteTimer", ty: SchemaType { name: "CountdownTimer", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_BlockDirectionTimer", ty: SchemaType { name: "CountdownTimer", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bSpawnDyingParticles", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
 
@@ -62,6 +64,8 @@ pub const VOCALIZE_TIMER: crate::schema::SchemaField<crate::schema::wrappers::Co
 
 pub const LEADER: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CCSPlayerPawn>> = crate::schema::SchemaField::new(c"CChicken", c"m_leader");
 
+pub const OWNER: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CCSPlayerController>> = crate::schema::SchemaField::new(c"CChicken", c"m_owner");
+
 pub const REUSE_TIMER: crate::schema::SchemaField<crate::schema::wrappers::CountdownTimer> = crate::schema::SchemaField::new(c"CChicken", c"m_reuseTimer");
 
 pub const JUMP_TIMER: crate::schema::SchemaField<crate::schema::wrappers::CountdownTimer> = crate::schema::SchemaField::new(c"CChicken", c"m_jumpTimer");
@@ -77,3 +81,5 @@ pub const FL_ACTIVE_FOLLOW_START_TIME: crate::schema::SchemaField<f32> = crate::
 pub const FOLLOW_MINUTE_TIMER: crate::schema::SchemaField<crate::schema::wrappers::CountdownTimer> = crate::schema::SchemaField::new(c"CChicken", c"m_followMinuteTimer");
 
 pub const BLOCK_DIRECTION_TIMER: crate::schema::SchemaField<crate::schema::wrappers::CountdownTimer> = crate::schema::SchemaField::new(c"CChicken", c"m_BlockDirectionTimer");
+
+pub const B_SPAWN_DYING_PARTICLES: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CChicken", c"m_bSpawnDyingParticles");

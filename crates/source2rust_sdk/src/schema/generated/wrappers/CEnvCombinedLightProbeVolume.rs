@@ -139,36 +139,14 @@ impl CEnvCombinedLightProbeVolume {
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_R`.
+    /// `CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_L1`.
     #[track_caller]
-    pub fn entity_h_light_probe_texture_sh2_r(&self) -> crate::schema::ResourceHandle {
-        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_r(), "CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_R")
+    pub fn entity_h_light_probe_texture_sh2_l1(&self) -> crate::schema::ResourceHandle {
+        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_l1(), "CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_L1")
     }
 
-    pub fn try_entity_h_light_probe_texture_sh2_r(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
-        let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_R;
-        <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
-    }
-
-    /// `CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_G`.
-    #[track_caller]
-    pub fn entity_h_light_probe_texture_sh2_g(&self) -> crate::schema::ResourceHandle {
-        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_g(), "CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_G")
-    }
-
-    pub fn try_entity_h_light_probe_texture_sh2_g(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
-        let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_G;
-        <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
-    }
-
-    /// `CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_B`.
-    #[track_caller]
-    pub fn entity_h_light_probe_texture_sh2_b(&self) -> crate::schema::ResourceHandle {
-        crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_b(), "CEnvCombinedLightProbeVolume::m_Entity_hLightProbeTexture_SH2_B")
-    }
-
-    pub fn try_entity_h_light_probe_texture_sh2_b(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
-        let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_B;
+    pub fn try_entity_h_light_probe_texture_sh2_l1(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
+        let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_L1;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 

@@ -434,6 +434,27 @@ impl CCSPlayerController {
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// `CCSPlayerController::m_unClanId32bit`.
+    #[track_caller]
+    pub fn clan_id32bit(&self) -> u32 {
+        crate::schema::expect_access(self.try_clan_id32bit(), "CCSPlayerController::m_unClanId32bit")
+    }
+
+    pub fn try_clan_id32bit(&self) -> Result<u32, crate::ApiError> {
+        let field = &fields::UN_CLAN_ID32BIT;
+        <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_clan_id32bit(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_clan_id32bit(value), "CCSPlayerController::m_unClanId32bit");
+    }
+
+    pub fn try_set_clan_id32bit(&self, value: u32) -> Result<(), crate::ApiError> {
+        let field = &fields::UN_CLAN_ID32BIT;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
     /// `CCSPlayerController::m_iCoachingTeam`.
     #[track_caller]
     pub fn coaching_team(&self) -> i32 {

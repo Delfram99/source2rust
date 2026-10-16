@@ -14,6 +14,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_VoxelFrameData", ty: SchemaType { name: "CNetworkUtlVectorBase< uint8 >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "uint8", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_nVoxelFrameDataSize", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nVoxelUpdate", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_nSmokeLightProbeRegen", ty: SchemaType { name: "uint8", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flLastBounce", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_fllastSimulationTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bExplodeFromInferno", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -36,6 +37,8 @@ pub const VOXEL_FRAME_DATA: crate::schema::SchemaField<crate::schema::SchemaVect
 pub const N_VOXEL_FRAME_DATA_SIZE: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CSmokeGrenadeProjectile", c"m_nVoxelFrameDataSize");
 
 pub const N_VOXEL_UPDATE: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CSmokeGrenadeProjectile", c"m_nVoxelUpdate");
+
+pub const N_SMOKE_LIGHT_PROBE_REGEN: crate::schema::SchemaField<u8> = crate::schema::SchemaField::new(c"CSmokeGrenadeProjectile", c"m_nSmokeLightProbeRegen");
 
 pub const FL_LAST_BOUNCE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CSmokeGrenadeProjectile", c"m_flLastBounce");
 

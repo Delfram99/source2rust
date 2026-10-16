@@ -11,15 +11,15 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCCraft", value: 0x3EA },
         SchemaEnumItem { name: "k_EMsgGCCraftResponse", value: 0x3EB },
         SchemaEnumItem { name: "k_EMsgGCDelete", value: 0x3EC },
-        SchemaEnumItem { name: "k_EMsgGCVerifyCacheSubscription", value: 0x3ED },
+        SchemaEnumItem { name: "k_EMsgGCVerifyCacheSubscription_DEPRECATED", value: 0x3ED },
         SchemaEnumItem { name: "k_EMsgGCNameItem", value: 0x3EE },
         SchemaEnumItem { name: "k_EMsgGCUnlockCrate_DEPRECATED", value: 0x3EF },
         SchemaEnumItem { name: "k_EMsgGCUnlockCrateResponse", value: 0x3F0 },
-        SchemaEnumItem { name: "k_EMsgGCPaintItem", value: 0x3F1 },
-        SchemaEnumItem { name: "k_EMsgGCPaintItemResponse", value: 0x3F2 },
-        SchemaEnumItem { name: "k_EMsgGCGoldenWrenchBroadcast", value: 0x3F3 },
-        SchemaEnumItem { name: "k_EMsgGCMOTDRequest", value: 0x3F4 },
-        SchemaEnumItem { name: "k_EMsgGCMOTDRequestResponse", value: 0x3F5 },
+        SchemaEnumItem { name: "k_EMsgGCPaintItem_DEPRECATED", value: 0x3F1 },
+        SchemaEnumItem { name: "k_EMsgGCPaintItemResponse_DEPRECATED", value: 0x3F2 },
+        SchemaEnumItem { name: "k_EMsgGCGoldenWrenchBroadcast_DEPRECATED", value: 0x3F3 },
+        SchemaEnumItem { name: "k_EMsgGCMOTDRequest_DEPRECATED", value: 0x3F4 },
+        SchemaEnumItem { name: "k_EMsgGCMOTDRequestResponse_DEPRECATED", value: 0x3F5 },
         SchemaEnumItem { name: "k_EMsgGCAddItemToSocket_DEPRECATED", value: 0x3F6 },
         SchemaEnumItem { name: "k_EMsgGCAddItemToSocketResponse_DEPRECATED", value: 0x3F7 },
         SchemaEnumItem { name: "k_EMsgGCAddSocketToBaseItem_DEPRECATED", value: 0x3F8 },
@@ -29,59 +29,59 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCNameBaseItemResponse", value: 0x3FC },
         SchemaEnumItem { name: "k_EMsgGCRemoveSocketItem_DEPRECATED", value: 0x3FD },
         SchemaEnumItem { name: "k_EMsgGCRemoveSocketItemResponse_DEPRECATED", value: 0x3FE },
-        SchemaEnumItem { name: "k_EMsgGCCustomizeItemTexture", value: 0x3FF },
-        SchemaEnumItem { name: "k_EMsgGCCustomizeItemTextureResponse", value: 0x400 },
+        SchemaEnumItem { name: "k_EMsgGCCustomizeItemTexture_DEPRECATED", value: 0x3FF },
+        SchemaEnumItem { name: "k_EMsgGCCustomizeItemTextureResponse_DEPRECATED", value: 0x400 },
         SchemaEnumItem { name: "k_EMsgGCUseItemRequest", value: 0x401 },
         SchemaEnumItem { name: "k_EMsgGCUseItemResponse", value: 0x402 },
         SchemaEnumItem { name: "k_EMsgGCGiftedItems_DEPRECATED", value: 0x403 },
         SchemaEnumItem { name: "k_EMsgGCRemoveItemName", value: 0x406 },
-        SchemaEnumItem { name: "k_EMsgGCRemoveItemPaint", value: 0x407 },
-        SchemaEnumItem { name: "k_EMsgGCGiftWrapItem", value: 0x408 },
-        SchemaEnumItem { name: "k_EMsgGCGiftWrapItemResponse", value: 0x409 },
-        SchemaEnumItem { name: "k_EMsgGCDeliverGift", value: 0x40A },
-        SchemaEnumItem { name: "k_EMsgGCDeliverGiftResponseGiver", value: 0x40B },
-        SchemaEnumItem { name: "k_EMsgGCDeliverGiftResponseReceiver", value: 0x40C },
-        SchemaEnumItem { name: "k_EMsgGCUnwrapGiftRequest", value: 0x40D },
-        SchemaEnumItem { name: "k_EMsgGCUnwrapGiftResponse", value: 0x40E },
-        SchemaEnumItem { name: "k_EMsgGCSetItemStyle", value: 0x40F },
-        SchemaEnumItem { name: "k_EMsgGCUsedClaimCodeItem", value: 0x410 },
+        SchemaEnumItem { name: "k_EMsgGCRemoveItemPaint_DEPRECATED", value: 0x407 },
+        SchemaEnumItem { name: "k_EMsgGCGiftWrapItem_DEPRECATED", value: 0x408 },
+        SchemaEnumItem { name: "k_EMsgGCGiftWrapItemResponse_DEPRECATED", value: 0x409 },
+        SchemaEnumItem { name: "k_EMsgGCDeliverGift_DEPRECATED", value: 0x40A },
+        SchemaEnumItem { name: "k_EMsgGCDeliverGiftResponseGiver_DEPRECATED", value: 0x40B },
+        SchemaEnumItem { name: "k_EMsgGCDeliverGiftResponseReceiver_DEPRECATED", value: 0x40C },
+        SchemaEnumItem { name: "k_EMsgGCUnwrapGiftRequest_DEPRECATED", value: 0x40D },
+        SchemaEnumItem { name: "k_EMsgGCUnwrapGiftResponse_DEPRECATED", value: 0x40E },
+        SchemaEnumItem { name: "k_EMsgGCSetItemStyle_DEPRECATED", value: 0x40F },
+        SchemaEnumItem { name: "k_EMsgGCUsedClaimCodeItem_DEPRECATED", value: 0x410 },
         SchemaEnumItem { name: "k_EMsgGCSortItems", value: 0x411 },
         SchemaEnumItem { name: "k_EMsgGC_RevolvingLootList_DEPRECATED", value: 0x412 },
-        SchemaEnumItem { name: "k_EMsgGCLookupAccount", value: 0x413 },
-        SchemaEnumItem { name: "k_EMsgGCLookupAccountResponse", value: 0x414 },
-        SchemaEnumItem { name: "k_EMsgGCLookupAccountName", value: 0x415 },
-        SchemaEnumItem { name: "k_EMsgGCLookupAccountNameResponse", value: 0x416 },
+        SchemaEnumItem { name: "k_EMsgGCLookupAccount_DEPRECATED", value: 0x413 },
+        SchemaEnumItem { name: "k_EMsgGCLookupAccountResponse_DEPRECATED", value: 0x414 },
+        SchemaEnumItem { name: "k_EMsgGCLookupAccountName_DEPRECATED", value: 0x415 },
+        SchemaEnumItem { name: "k_EMsgGCLookupAccountNameResponse_DEPRECATED", value: 0x416 },
         SchemaEnumItem { name: "k_EMsgGCUpdateItemSchema", value: 0x419 },
-        SchemaEnumItem { name: "k_EMsgGCRemoveCustomTexture", value: 0x41B },
-        SchemaEnumItem { name: "k_EMsgGCRemoveCustomTextureResponse", value: 0x41C },
-        SchemaEnumItem { name: "k_EMsgGCRemoveMakersMark", value: 0x41D },
-        SchemaEnumItem { name: "k_EMsgGCRemoveMakersMarkResponse", value: 0x41E },
-        SchemaEnumItem { name: "k_EMsgGCRemoveUniqueCraftIndex", value: 0x41F },
-        SchemaEnumItem { name: "k_EMsgGCRemoveUniqueCraftIndexResponse", value: 0x420 },
+        SchemaEnumItem { name: "k_EMsgGCRemoveCustomTexture_DEPRECATED", value: 0x41B },
+        SchemaEnumItem { name: "k_EMsgGCRemoveCustomTextureResponse_DEPRECATED", value: 0x41C },
+        SchemaEnumItem { name: "k_EMsgGCRemoveMakersMark_DEPRECATED", value: 0x41D },
+        SchemaEnumItem { name: "k_EMsgGCRemoveMakersMarkResponse_DEPRECATED", value: 0x41E },
+        SchemaEnumItem { name: "k_EMsgGCRemoveUniqueCraftIndex_DEPRECATED", value: 0x41F },
+        SchemaEnumItem { name: "k_EMsgGCRemoveUniqueCraftIndexResponse_DEPRECATED", value: 0x420 },
         SchemaEnumItem { name: "k_EMsgGCSaxxyBroadcast", value: 0x421 },
         SchemaEnumItem { name: "k_EMsgGCBackpackSortFinished", value: 0x422 },
-        SchemaEnumItem { name: "k_EMsgGCCollectItem", value: 0x425 },
+        SchemaEnumItem { name: "k_EMsgGCCollectItem_DEPRECATED", value: 0x425 },
         SchemaEnumItem { name: "k_EMsgGCItemAcknowledged__DEPRECATED", value: 0x426 },
         SchemaEnumItem { name: "k_EMsgGC_ReportAbuse", value: 0x429 },
         SchemaEnumItem { name: "k_EMsgGC_ReportAbuseResponse", value: 0x42A },
         SchemaEnumItem { name: "k_EMsgGCNameItemNotification", value: 0x42C },
-        SchemaEnumItem { name: "k_EMsgGCApplyConsumableEffects", value: 0x42D },
+        SchemaEnumItem { name: "k_EMsgGCApplyConsumableEffects_DEPRECATED", value: 0x42D },
         SchemaEnumItem { name: "k_EMsgGCConsumableExhausted", value: 0x42E },
         SchemaEnumItem { name: "k_EMsgGCShowItemsPickedUp", value: 0x42F },
-        SchemaEnumItem { name: "k_EMsgGCClientDisplayNotification", value: 0x430 },
-        SchemaEnumItem { name: "k_EMsgGCApplyStrangePart", value: 0x431 },
+        SchemaEnumItem { name: "k_EMsgGCClientDisplayNotification_DEPRECATED", value: 0x430 },
+        SchemaEnumItem { name: "k_EMsgGCApplyStrangePart_DEPRECATED", value: 0x431 },
         SchemaEnumItem { name: "k_EMsgGC_IncrementKillCountAttribute", value: 0x432 },
         SchemaEnumItem { name: "k_EMsgGC_IncrementKillCountResponse", value: 0x433 },
-        SchemaEnumItem { name: "k_EMsgGCApplyPennantUpgrade", value: 0x434 },
+        SchemaEnumItem { name: "k_EMsgGCApplyPennantUpgrade_DEPRECATED", value: 0x434 },
         SchemaEnumItem { name: "k_EMsgGCSetItemPositions", value: 0x435 },
-        SchemaEnumItem { name: "k_EMsgGCApplyEggEssence", value: 0x436 },
-        SchemaEnumItem { name: "k_EMsgGCNameEggEssenceResponse", value: 0x437 },
-        SchemaEnumItem { name: "k_EMsgGCPaintKitItem", value: 0x438 },
-        SchemaEnumItem { name: "k_EMsgGCPaintKitBaseItem", value: 0x439 },
-        SchemaEnumItem { name: "k_EMsgGCPaintKitItemResponse", value: 0x43A },
+        SchemaEnumItem { name: "k_EMsgGCApplyEggEssence_DEPRECATED", value: 0x436 },
+        SchemaEnumItem { name: "k_EMsgGCNameEggEssenceResponse_DEPRECATED", value: 0x437 },
+        SchemaEnumItem { name: "k_EMsgGCPaintKitItem_DEPRECATED", value: 0x438 },
+        SchemaEnumItem { name: "k_EMsgGCPaintKitBaseItem_DEPRECATED", value: 0x439 },
+        SchemaEnumItem { name: "k_EMsgGCPaintKitItemResponse_DEPRECATED", value: 0x43A },
         SchemaEnumItem { name: "k_EMsgGCGiftedItems", value: 0x43B },
-        SchemaEnumItem { name: "k_EMsgGCUnlockItemStyle", value: 0x43C },
-        SchemaEnumItem { name: "k_EMsgGCUnlockItemStyleResponse", value: 0x43D },
+        SchemaEnumItem { name: "k_EMsgGCUnlockItemStyle_DEPRECATED", value: 0x43C },
+        SchemaEnumItem { name: "k_EMsgGCUnlockItemStyleResponse_DEPRECATED", value: 0x43D },
         SchemaEnumItem { name: "k_EMsgGCApplySticker", value: 0x43E },
         SchemaEnumItem { name: "k_EMsgGCItemAcknowledged", value: 0x43F },
         SchemaEnumItem { name: "k_EMsgGCStatTrakSwap", value: 0x440 },
@@ -91,19 +91,19 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCCasketItemAdd", value: 0x444 },
         SchemaEnumItem { name: "k_EMsgGCCasketItemExtract", value: 0x445 },
         SchemaEnumItem { name: "k_EMsgGCCasketItemLoadContents", value: 0x446 },
-        SchemaEnumItem { name: "k_EMsgGCServerBrowser_FavoriteServer", value: 0x641 },
-        SchemaEnumItem { name: "k_EMsgGCServerBrowser_BlacklistServer", value: 0x642 },
-        SchemaEnumItem { name: "k_EMsgGCServerRentalsBase", value: 0x6A4 },
-        SchemaEnumItem { name: "k_EMsgGCItemPreviewCheckStatus", value: 0x6A5 },
-        SchemaEnumItem { name: "k_EMsgGCItemPreviewStatusResponse", value: 0x6A6 },
-        SchemaEnumItem { name: "k_EMsgGCItemPreviewRequest", value: 0x6A7 },
-        SchemaEnumItem { name: "k_EMsgGCItemPreviewRequestResponse", value: 0x6A8 },
-        SchemaEnumItem { name: "k_EMsgGCItemPreviewExpire", value: 0x6A9 },
-        SchemaEnumItem { name: "k_EMsgGCItemPreviewExpireNotification", value: 0x6AA },
-        SchemaEnumItem { name: "k_EMsgGCItemPreviewItemBoughtNotification", value: 0x6AB },
+        SchemaEnumItem { name: "k_EMsgGCServerBrowser_FavoriteServer_DEPRECATED", value: 0x641 },
+        SchemaEnumItem { name: "k_EMsgGCServerBrowser_BlacklistServer_DEPRECATED", value: 0x642 },
+        SchemaEnumItem { name: "k_EMsgGCServerRentalsBase_DEPRECATED", value: 0x6A4 },
+        SchemaEnumItem { name: "k_EMsgGCItemPreviewCheckStatus_DEPRECATED", value: 0x6A5 },
+        SchemaEnumItem { name: "k_EMsgGCItemPreviewStatusResponse_DEPRECATED", value: 0x6A6 },
+        SchemaEnumItem { name: "k_EMsgGCItemPreviewRequest_DEPRECATED", value: 0x6A7 },
+        SchemaEnumItem { name: "k_EMsgGCItemPreviewRequestResponse_DEPRECATED", value: 0x6A8 },
+        SchemaEnumItem { name: "k_EMsgGCItemPreviewExpire_DEPRECATED", value: 0x6A9 },
+        SchemaEnumItem { name: "k_EMsgGCItemPreviewExpireNotification_DEPRECATED", value: 0x6AA },
+        SchemaEnumItem { name: "k_EMsgGCItemPreviewItemBoughtNotification_DEPRECATED", value: 0x6AB },
         SchemaEnumItem { name: "k_EMsgGCDev_NewItemRequest", value: 0x7D1 },
         SchemaEnumItem { name: "k_EMsgGCDev_NewItemRequestResponse", value: 0x7D2 },
-        SchemaEnumItem { name: "k_EMsgGCDev_PaintKitDropItem", value: 0x7D3 },
+        SchemaEnumItem { name: "k_EMsgGCDev_PaintKitDropItem_DEPRECATED", value: 0x7D3 },
         SchemaEnumItem { name: "k_EMsgGCDev_SchemaReservationRequest", value: 0x7D4 },
         SchemaEnumItem { name: "k_EMsgGCStoreGetUserData", value: 0x9C4 },
         SchemaEnumItem { name: "k_EMsgGCStoreGetUserDataResponse", value: 0x9C5 },
@@ -113,8 +113,8 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCStorePurchaseFinalizeResponse", value: 0x9C9 },
         SchemaEnumItem { name: "k_EMsgGCStorePurchaseCancel", value: 0x9CA },
         SchemaEnumItem { name: "k_EMsgGCStorePurchaseCancelResponse", value: 0x9CB },
-        SchemaEnumItem { name: "k_EMsgGCStorePurchaseQueryTxn", value: 0x9CC },
-        SchemaEnumItem { name: "k_EMsgGCStorePurchaseQueryTxnResponse", value: 0x9CD },
+        SchemaEnumItem { name: "k_EMsgGCStorePurchaseQueryTxn_DEPRECATED", value: 0x9CC },
+        SchemaEnumItem { name: "k_EMsgGCStorePurchaseQueryTxnResponse_DEPRECATED", value: 0x9CD },
         SchemaEnumItem { name: "k_EMsgGCStorePurchaseInit", value: 0x9CE },
         SchemaEnumItem { name: "k_EMsgGCStorePurchaseInitResponse", value: 0x9CF },
         SchemaEnumItem { name: "k_EMsgGCBannedWordListRequest", value: 0x9D0 },
@@ -153,15 +153,15 @@ impl EGCItemMsg {
     pub const k_EMsgGCCraft: Self = Self(1002i64 as u32);
     pub const k_EMsgGCCraftResponse: Self = Self(1003i64 as u32);
     pub const k_EMsgGCDelete: Self = Self(1004i64 as u32);
-    pub const k_EMsgGCVerifyCacheSubscription: Self = Self(1005i64 as u32);
+    pub const k_EMsgGCVerifyCacheSubscription_DEPRECATED: Self = Self(1005i64 as u32);
     pub const k_EMsgGCNameItem: Self = Self(1006i64 as u32);
     pub const k_EMsgGCUnlockCrate_DEPRECATED: Self = Self(1007i64 as u32);
     pub const k_EMsgGCUnlockCrateResponse: Self = Self(1008i64 as u32);
-    pub const k_EMsgGCPaintItem: Self = Self(1009i64 as u32);
-    pub const k_EMsgGCPaintItemResponse: Self = Self(1010i64 as u32);
-    pub const k_EMsgGCGoldenWrenchBroadcast: Self = Self(1011i64 as u32);
-    pub const k_EMsgGCMOTDRequest: Self = Self(1012i64 as u32);
-    pub const k_EMsgGCMOTDRequestResponse: Self = Self(1013i64 as u32);
+    pub const k_EMsgGCPaintItem_DEPRECATED: Self = Self(1009i64 as u32);
+    pub const k_EMsgGCPaintItemResponse_DEPRECATED: Self = Self(1010i64 as u32);
+    pub const k_EMsgGCGoldenWrenchBroadcast_DEPRECATED: Self = Self(1011i64 as u32);
+    pub const k_EMsgGCMOTDRequest_DEPRECATED: Self = Self(1012i64 as u32);
+    pub const k_EMsgGCMOTDRequestResponse_DEPRECATED: Self = Self(1013i64 as u32);
     pub const k_EMsgGCAddItemToSocket_DEPRECATED: Self = Self(1014i64 as u32);
     pub const k_EMsgGCAddItemToSocketResponse_DEPRECATED: Self = Self(1015i64 as u32);
     pub const k_EMsgGCAddSocketToBaseItem_DEPRECATED: Self = Self(1016i64 as u32);
@@ -171,59 +171,59 @@ impl EGCItemMsg {
     pub const k_EMsgGCNameBaseItemResponse: Self = Self(1020i64 as u32);
     pub const k_EMsgGCRemoveSocketItem_DEPRECATED: Self = Self(1021i64 as u32);
     pub const k_EMsgGCRemoveSocketItemResponse_DEPRECATED: Self = Self(1022i64 as u32);
-    pub const k_EMsgGCCustomizeItemTexture: Self = Self(1023i64 as u32);
-    pub const k_EMsgGCCustomizeItemTextureResponse: Self = Self(1024i64 as u32);
+    pub const k_EMsgGCCustomizeItemTexture_DEPRECATED: Self = Self(1023i64 as u32);
+    pub const k_EMsgGCCustomizeItemTextureResponse_DEPRECATED: Self = Self(1024i64 as u32);
     pub const k_EMsgGCUseItemRequest: Self = Self(1025i64 as u32);
     pub const k_EMsgGCUseItemResponse: Self = Self(1026i64 as u32);
     pub const k_EMsgGCGiftedItems_DEPRECATED: Self = Self(1027i64 as u32);
     pub const k_EMsgGCRemoveItemName: Self = Self(1030i64 as u32);
-    pub const k_EMsgGCRemoveItemPaint: Self = Self(1031i64 as u32);
-    pub const k_EMsgGCGiftWrapItem: Self = Self(1032i64 as u32);
-    pub const k_EMsgGCGiftWrapItemResponse: Self = Self(1033i64 as u32);
-    pub const k_EMsgGCDeliverGift: Self = Self(1034i64 as u32);
-    pub const k_EMsgGCDeliverGiftResponseGiver: Self = Self(1035i64 as u32);
-    pub const k_EMsgGCDeliverGiftResponseReceiver: Self = Self(1036i64 as u32);
-    pub const k_EMsgGCUnwrapGiftRequest: Self = Self(1037i64 as u32);
-    pub const k_EMsgGCUnwrapGiftResponse: Self = Self(1038i64 as u32);
-    pub const k_EMsgGCSetItemStyle: Self = Self(1039i64 as u32);
-    pub const k_EMsgGCUsedClaimCodeItem: Self = Self(1040i64 as u32);
+    pub const k_EMsgGCRemoveItemPaint_DEPRECATED: Self = Self(1031i64 as u32);
+    pub const k_EMsgGCGiftWrapItem_DEPRECATED: Self = Self(1032i64 as u32);
+    pub const k_EMsgGCGiftWrapItemResponse_DEPRECATED: Self = Self(1033i64 as u32);
+    pub const k_EMsgGCDeliverGift_DEPRECATED: Self = Self(1034i64 as u32);
+    pub const k_EMsgGCDeliverGiftResponseGiver_DEPRECATED: Self = Self(1035i64 as u32);
+    pub const k_EMsgGCDeliverGiftResponseReceiver_DEPRECATED: Self = Self(1036i64 as u32);
+    pub const k_EMsgGCUnwrapGiftRequest_DEPRECATED: Self = Self(1037i64 as u32);
+    pub const k_EMsgGCUnwrapGiftResponse_DEPRECATED: Self = Self(1038i64 as u32);
+    pub const k_EMsgGCSetItemStyle_DEPRECATED: Self = Self(1039i64 as u32);
+    pub const k_EMsgGCUsedClaimCodeItem_DEPRECATED: Self = Self(1040i64 as u32);
     pub const k_EMsgGCSortItems: Self = Self(1041i64 as u32);
     pub const k_EMsgGC_RevolvingLootList_DEPRECATED: Self = Self(1042i64 as u32);
-    pub const k_EMsgGCLookupAccount: Self = Self(1043i64 as u32);
-    pub const k_EMsgGCLookupAccountResponse: Self = Self(1044i64 as u32);
-    pub const k_EMsgGCLookupAccountName: Self = Self(1045i64 as u32);
-    pub const k_EMsgGCLookupAccountNameResponse: Self = Self(1046i64 as u32);
+    pub const k_EMsgGCLookupAccount_DEPRECATED: Self = Self(1043i64 as u32);
+    pub const k_EMsgGCLookupAccountResponse_DEPRECATED: Self = Self(1044i64 as u32);
+    pub const k_EMsgGCLookupAccountName_DEPRECATED: Self = Self(1045i64 as u32);
+    pub const k_EMsgGCLookupAccountNameResponse_DEPRECATED: Self = Self(1046i64 as u32);
     pub const k_EMsgGCUpdateItemSchema: Self = Self(1049i64 as u32);
-    pub const k_EMsgGCRemoveCustomTexture: Self = Self(1051i64 as u32);
-    pub const k_EMsgGCRemoveCustomTextureResponse: Self = Self(1052i64 as u32);
-    pub const k_EMsgGCRemoveMakersMark: Self = Self(1053i64 as u32);
-    pub const k_EMsgGCRemoveMakersMarkResponse: Self = Self(1054i64 as u32);
-    pub const k_EMsgGCRemoveUniqueCraftIndex: Self = Self(1055i64 as u32);
-    pub const k_EMsgGCRemoveUniqueCraftIndexResponse: Self = Self(1056i64 as u32);
+    pub const k_EMsgGCRemoveCustomTexture_DEPRECATED: Self = Self(1051i64 as u32);
+    pub const k_EMsgGCRemoveCustomTextureResponse_DEPRECATED: Self = Self(1052i64 as u32);
+    pub const k_EMsgGCRemoveMakersMark_DEPRECATED: Self = Self(1053i64 as u32);
+    pub const k_EMsgGCRemoveMakersMarkResponse_DEPRECATED: Self = Self(1054i64 as u32);
+    pub const k_EMsgGCRemoveUniqueCraftIndex_DEPRECATED: Self = Self(1055i64 as u32);
+    pub const k_EMsgGCRemoveUniqueCraftIndexResponse_DEPRECATED: Self = Self(1056i64 as u32);
     pub const k_EMsgGCSaxxyBroadcast: Self = Self(1057i64 as u32);
     pub const k_EMsgGCBackpackSortFinished: Self = Self(1058i64 as u32);
-    pub const k_EMsgGCCollectItem: Self = Self(1061i64 as u32);
+    pub const k_EMsgGCCollectItem_DEPRECATED: Self = Self(1061i64 as u32);
     pub const k_EMsgGCItemAcknowledged__DEPRECATED: Self = Self(1062i64 as u32);
     pub const k_EMsgGC_ReportAbuse: Self = Self(1065i64 as u32);
     pub const k_EMsgGC_ReportAbuseResponse: Self = Self(1066i64 as u32);
     pub const k_EMsgGCNameItemNotification: Self = Self(1068i64 as u32);
-    pub const k_EMsgGCApplyConsumableEffects: Self = Self(1069i64 as u32);
+    pub const k_EMsgGCApplyConsumableEffects_DEPRECATED: Self = Self(1069i64 as u32);
     pub const k_EMsgGCConsumableExhausted: Self = Self(1070i64 as u32);
     pub const k_EMsgGCShowItemsPickedUp: Self = Self(1071i64 as u32);
-    pub const k_EMsgGCClientDisplayNotification: Self = Self(1072i64 as u32);
-    pub const k_EMsgGCApplyStrangePart: Self = Self(1073i64 as u32);
+    pub const k_EMsgGCClientDisplayNotification_DEPRECATED: Self = Self(1072i64 as u32);
+    pub const k_EMsgGCApplyStrangePart_DEPRECATED: Self = Self(1073i64 as u32);
     pub const k_EMsgGC_IncrementKillCountAttribute: Self = Self(1074i64 as u32);
     pub const k_EMsgGC_IncrementKillCountResponse: Self = Self(1075i64 as u32);
-    pub const k_EMsgGCApplyPennantUpgrade: Self = Self(1076i64 as u32);
+    pub const k_EMsgGCApplyPennantUpgrade_DEPRECATED: Self = Self(1076i64 as u32);
     pub const k_EMsgGCSetItemPositions: Self = Self(1077i64 as u32);
-    pub const k_EMsgGCApplyEggEssence: Self = Self(1078i64 as u32);
-    pub const k_EMsgGCNameEggEssenceResponse: Self = Self(1079i64 as u32);
-    pub const k_EMsgGCPaintKitItem: Self = Self(1080i64 as u32);
-    pub const k_EMsgGCPaintKitBaseItem: Self = Self(1081i64 as u32);
-    pub const k_EMsgGCPaintKitItemResponse: Self = Self(1082i64 as u32);
+    pub const k_EMsgGCApplyEggEssence_DEPRECATED: Self = Self(1078i64 as u32);
+    pub const k_EMsgGCNameEggEssenceResponse_DEPRECATED: Self = Self(1079i64 as u32);
+    pub const k_EMsgGCPaintKitItem_DEPRECATED: Self = Self(1080i64 as u32);
+    pub const k_EMsgGCPaintKitBaseItem_DEPRECATED: Self = Self(1081i64 as u32);
+    pub const k_EMsgGCPaintKitItemResponse_DEPRECATED: Self = Self(1082i64 as u32);
     pub const k_EMsgGCGiftedItems: Self = Self(1083i64 as u32);
-    pub const k_EMsgGCUnlockItemStyle: Self = Self(1084i64 as u32);
-    pub const k_EMsgGCUnlockItemStyleResponse: Self = Self(1085i64 as u32);
+    pub const k_EMsgGCUnlockItemStyle_DEPRECATED: Self = Self(1084i64 as u32);
+    pub const k_EMsgGCUnlockItemStyleResponse_DEPRECATED: Self = Self(1085i64 as u32);
     pub const k_EMsgGCApplySticker: Self = Self(1086i64 as u32);
     pub const k_EMsgGCItemAcknowledged: Self = Self(1087i64 as u32);
     pub const k_EMsgGCStatTrakSwap: Self = Self(1088i64 as u32);
@@ -233,19 +233,19 @@ impl EGCItemMsg {
     pub const k_EMsgGCCasketItemAdd: Self = Self(1092i64 as u32);
     pub const k_EMsgGCCasketItemExtract: Self = Self(1093i64 as u32);
     pub const k_EMsgGCCasketItemLoadContents: Self = Self(1094i64 as u32);
-    pub const k_EMsgGCServerBrowser_FavoriteServer: Self = Self(1601i64 as u32);
-    pub const k_EMsgGCServerBrowser_BlacklistServer: Self = Self(1602i64 as u32);
-    pub const k_EMsgGCServerRentalsBase: Self = Self(1700i64 as u32);
-    pub const k_EMsgGCItemPreviewCheckStatus: Self = Self(1701i64 as u32);
-    pub const k_EMsgGCItemPreviewStatusResponse: Self = Self(1702i64 as u32);
-    pub const k_EMsgGCItemPreviewRequest: Self = Self(1703i64 as u32);
-    pub const k_EMsgGCItemPreviewRequestResponse: Self = Self(1704i64 as u32);
-    pub const k_EMsgGCItemPreviewExpire: Self = Self(1705i64 as u32);
-    pub const k_EMsgGCItemPreviewExpireNotification: Self = Self(1706i64 as u32);
-    pub const k_EMsgGCItemPreviewItemBoughtNotification: Self = Self(1707i64 as u32);
+    pub const k_EMsgGCServerBrowser_FavoriteServer_DEPRECATED: Self = Self(1601i64 as u32);
+    pub const k_EMsgGCServerBrowser_BlacklistServer_DEPRECATED: Self = Self(1602i64 as u32);
+    pub const k_EMsgGCServerRentalsBase_DEPRECATED: Self = Self(1700i64 as u32);
+    pub const k_EMsgGCItemPreviewCheckStatus_DEPRECATED: Self = Self(1701i64 as u32);
+    pub const k_EMsgGCItemPreviewStatusResponse_DEPRECATED: Self = Self(1702i64 as u32);
+    pub const k_EMsgGCItemPreviewRequest_DEPRECATED: Self = Self(1703i64 as u32);
+    pub const k_EMsgGCItemPreviewRequestResponse_DEPRECATED: Self = Self(1704i64 as u32);
+    pub const k_EMsgGCItemPreviewExpire_DEPRECATED: Self = Self(1705i64 as u32);
+    pub const k_EMsgGCItemPreviewExpireNotification_DEPRECATED: Self = Self(1706i64 as u32);
+    pub const k_EMsgGCItemPreviewItemBoughtNotification_DEPRECATED: Self = Self(1707i64 as u32);
     pub const k_EMsgGCDev_NewItemRequest: Self = Self(2001i64 as u32);
     pub const k_EMsgGCDev_NewItemRequestResponse: Self = Self(2002i64 as u32);
-    pub const k_EMsgGCDev_PaintKitDropItem: Self = Self(2003i64 as u32);
+    pub const k_EMsgGCDev_PaintKitDropItem_DEPRECATED: Self = Self(2003i64 as u32);
     pub const k_EMsgGCDev_SchemaReservationRequest: Self = Self(2004i64 as u32);
     pub const k_EMsgGCStoreGetUserData: Self = Self(2500i64 as u32);
     pub const k_EMsgGCStoreGetUserDataResponse: Self = Self(2501i64 as u32);
@@ -255,8 +255,8 @@ impl EGCItemMsg {
     pub const k_EMsgGCStorePurchaseFinalizeResponse: Self = Self(2505i64 as u32);
     pub const k_EMsgGCStorePurchaseCancel: Self = Self(2506i64 as u32);
     pub const k_EMsgGCStorePurchaseCancelResponse: Self = Self(2507i64 as u32);
-    pub const k_EMsgGCStorePurchaseQueryTxn: Self = Self(2508i64 as u32);
-    pub const k_EMsgGCStorePurchaseQueryTxnResponse: Self = Self(2509i64 as u32);
+    pub const k_EMsgGCStorePurchaseQueryTxn_DEPRECATED: Self = Self(2508i64 as u32);
+    pub const k_EMsgGCStorePurchaseQueryTxnResponse_DEPRECATED: Self = Self(2509i64 as u32);
     pub const k_EMsgGCStorePurchaseInit: Self = Self(2510i64 as u32);
     pub const k_EMsgGCStorePurchaseInitResponse: Self = Self(2511i64 as u32);
     pub const k_EMsgGCBannedWordListRequest: Self = Self(2512i64 as u32);

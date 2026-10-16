@@ -6,11 +6,5 @@ pub const CLASS: SchemaClass = SchemaClass {
     name: "CRotatorTarget",
     parent: Some("CPointEntity"),
     fields: &[
-        SchemaFieldInfo { name: "m_OnArrivedAt", ty: SchemaType { name: "CEntityIOOutput", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_eSpace", ty: SchemaType { name: "RotatorTargetSpace_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
     ],
 };
-
-pub const ON_ARRIVED_AT: crate::schema::SchemaField<crate::schema::wrappers::CEntityIOOutput> = crate::schema::SchemaField::new(c"CRotatorTarget", c"m_OnArrivedAt");
-
-pub const E_SPACE: crate::schema::SchemaField<crate::schema::enums::RotatorTargetSpace_t> = crate::schema::SchemaField::new(c"CRotatorTarget", c"m_eSpace");

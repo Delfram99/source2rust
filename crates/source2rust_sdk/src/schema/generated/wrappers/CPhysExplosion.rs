@@ -137,6 +137,27 @@ impl CPhysExplosion {
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// `CPhysExplosion::m_ignoreEntityName`.
+    #[track_caller]
+    pub fn ignore_entity_name(&self) -> String {
+        crate::schema::expect_access(self.try_ignore_entity_name(), "CPhysExplosion::m_ignoreEntityName")
+    }
+
+    pub fn try_ignore_entity_name(&self) -> Result<String, crate::ApiError> {
+        let field = &fields::IGNORE_ENTITY_NAME;
+        self.object().follow(field.class, field.field).read_string()
+    }
+
+    #[track_caller]
+    pub fn set_ignore_entity_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_ignore_entity_name(value), "CPhysExplosion::m_ignoreEntityName");
+    }
+
+    pub fn try_set_ignore_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
+        let field = &fields::IGNORE_ENTITY_NAME;
+        self.object().follow(field.class, field.field).write_string(value, true)
+    }
+
     /// `CPhysExplosion::m_flInnerRadius`.
     #[track_caller]
     pub fn inner_radius(&self) -> f32 {

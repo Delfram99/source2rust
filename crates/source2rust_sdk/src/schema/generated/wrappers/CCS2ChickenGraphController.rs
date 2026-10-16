@@ -48,27 +48,6 @@ impl CCS2ChickenGraphController {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCS2ChickenGraphController::m_bWaitingForCompletedEvent`.
-    #[track_caller]
-    pub fn waiting_for_completed_event(&self) -> bool {
-        crate::schema::expect_access(self.try_waiting_for_completed_event(), "CCS2ChickenGraphController::m_bWaitingForCompletedEvent")
-    }
-
-    pub fn try_waiting_for_completed_event(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_WAITING_FOR_COMPLETED_EVENT;
-        self.object().get_bool(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_waiting_for_completed_event(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_waiting_for_completed_event(value), "CCS2ChickenGraphController::m_bWaitingForCompletedEvent");
-    }
-
-    pub fn try_set_waiting_for_completed_event(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_WAITING_FOR_COMPLETED_EVENT;
-        self.object().set_bool(field.class, field.field, value, true)
-    }
-
     pub fn parent(&self) -> super::CAnimGraphControllerBase {
         self.0.clone()
     }

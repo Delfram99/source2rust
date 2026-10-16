@@ -77,9 +77,10 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "LOADOUT_SLOT_MUSICKIT", value: 0x36 },
         SchemaEnumItem { name: "LOADOUT_SLOT_FLAIR0", value: 0x37 },
         SchemaEnumItem { name: "LOADOUT_SLOT_SPRAY0", value: 0x38 },
+        SchemaEnumItem { name: "LOADOUT_SLOT_PET", value: 0x39 },
         SchemaEnumItem { name: "LOADOUT_SLOT_FIRST_ALL_CHARACTER", value: 0x36 },
-        SchemaEnumItem { name: "LOADOUT_SLOT_LAST_ALL_CHARACTER", value: 0x38 },
-        SchemaEnumItem { name: "LOADOUT_SLOT_COUNT", value: 0x39 },
+        SchemaEnumItem { name: "LOADOUT_SLOT_LAST_ALL_CHARACTER", value: 0x39 },
+        SchemaEnumItem { name: "LOADOUT_SLOT_COUNT", value: 0x3A },
     ],
 };
 
@@ -160,9 +161,10 @@ impl loadout_slot_t {
     pub const LOADOUT_SLOT_MUSICKIT: Self = Self(54i64 as u32);
     pub const LOADOUT_SLOT_FLAIR0: Self = Self(55i64 as u32);
     pub const LOADOUT_SLOT_SPRAY0: Self = Self(56i64 as u32);
+    pub const LOADOUT_SLOT_PET: Self = Self(57i64 as u32);
     pub const LOADOUT_SLOT_FIRST_ALL_CHARACTER: Self = Self(54i64 as u32);
-    pub const LOADOUT_SLOT_LAST_ALL_CHARACTER: Self = Self(56i64 as u32);
-    pub const LOADOUT_SLOT_COUNT: Self = Self(57i64 as u32);
+    pub const LOADOUT_SLOT_LAST_ALL_CHARACTER: Self = Self(57i64 as u32);
+    pub const LOADOUT_SLOT_COUNT: Self = Self(58i64 as u32);
 }
 
 impl crate::schema::SchemaRead for loadout_slot_t {

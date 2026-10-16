@@ -10,9 +10,9 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "CS_UM_Geiger", value: 0x12E },
         SchemaEnumItem { name: "CS_UM_Train", value: 0x12F },
         SchemaEnumItem { name: "CS_UM_HudText", value: 0x130 },
-        SchemaEnumItem { name: "CS_UM_SayText", value: 0x131 },
-        SchemaEnumItem { name: "CS_UM_SayText2", value: 0x132 },
-        SchemaEnumItem { name: "CS_UM_TextMsg", value: 0x133 },
+        SchemaEnumItem { name: "CS_UM_SayText_CSGOLegacy", value: 0x131 },
+        SchemaEnumItem { name: "CS_UM_SayText2_CSGOLegacy", value: 0x132 },
+        SchemaEnumItem { name: "CS_UM_TextMsg_CSGOLegacy", value: 0x133 },
         SchemaEnumItem { name: "CS_UM_HudMsg", value: 0x134 },
         SchemaEnumItem { name: "CS_UM_ResetHud", value: 0x135 },
         SchemaEnumItem { name: "CS_UM_GameTitle", value: 0x136 },
@@ -32,7 +32,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "CS_UM_ProcessSpottedEntityUpdate", value: 0x145 },
         SchemaEnumItem { name: "CS_UM_ReloadEffect", value: 0x146 },
         SchemaEnumItem { name: "CS_UM_AdjustMoney", value: 0x147 },
-        SchemaEnumItem { name: "CS_UM_UpdateTeamMoney", value: 0x148 },
+        SchemaEnumItem { name: "CS_UM_UpdateTeamMoney_CSGOLegacy", value: 0x148 },
         SchemaEnumItem { name: "CS_UM_StopSpectatorMode", value: 0x149 },
         SchemaEnumItem { name: "CS_UM_KillCam", value: 0x14A },
         SchemaEnumItem { name: "CS_UM_DesiredTimescale", value: 0x14B },
@@ -98,9 +98,9 @@ impl ECstrike15UserMessages {
     pub const CS_UM_Geiger: Self = Self(302i64 as u32);
     pub const CS_UM_Train: Self = Self(303i64 as u32);
     pub const CS_UM_HudText: Self = Self(304i64 as u32);
-    pub const CS_UM_SayText: Self = Self(305i64 as u32);
-    pub const CS_UM_SayText2: Self = Self(306i64 as u32);
-    pub const CS_UM_TextMsg: Self = Self(307i64 as u32);
+    pub const CS_UM_SayText_CSGOLegacy: Self = Self(305i64 as u32);
+    pub const CS_UM_SayText2_CSGOLegacy: Self = Self(306i64 as u32);
+    pub const CS_UM_TextMsg_CSGOLegacy: Self = Self(307i64 as u32);
     pub const CS_UM_HudMsg: Self = Self(308i64 as u32);
     pub const CS_UM_ResetHud: Self = Self(309i64 as u32);
     pub const CS_UM_GameTitle: Self = Self(310i64 as u32);
@@ -120,7 +120,7 @@ impl ECstrike15UserMessages {
     pub const CS_UM_ProcessSpottedEntityUpdate: Self = Self(325i64 as u32);
     pub const CS_UM_ReloadEffect: Self = Self(326i64 as u32);
     pub const CS_UM_AdjustMoney: Self = Self(327i64 as u32);
-    pub const CS_UM_UpdateTeamMoney: Self = Self(328i64 as u32);
+    pub const CS_UM_UpdateTeamMoney_CSGOLegacy: Self = Self(328i64 as u32);
     pub const CS_UM_StopSpectatorMode: Self = Self(329i64 as u32);
     pub const CS_UM_KillCam: Self = Self(330i64 as u32);
     pub const CS_UM_DesiredTimescale: Self = Self(331i64 as u32);

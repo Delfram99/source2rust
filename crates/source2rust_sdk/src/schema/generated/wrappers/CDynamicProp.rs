@@ -32,6 +32,27 @@ impl CDynamicProp {
         value.is_valid().then_some(value)
     }
 
+    /// `CDynamicProp::m_bGraphControllerEnabled`.
+    #[track_caller]
+    pub fn graph_controller_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_graph_controller_enabled(), "CDynamicProp::m_bGraphControllerEnabled")
+    }
+
+    pub fn try_graph_controller_enabled(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_GRAPH_CONTROLLER_ENABLED;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_graph_controller_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_graph_controller_enabled(value), "CDynamicProp::m_bGraphControllerEnabled");
+    }
+
+    pub fn try_set_graph_controller_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_GRAPH_CONTROLLER_ENABLED;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CDynamicProp::m_bCreateNavObstacle`.
     #[track_caller]
     pub fn create_nav_obstacle(&self) -> bool {

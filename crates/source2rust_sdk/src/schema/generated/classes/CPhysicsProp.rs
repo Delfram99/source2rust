@@ -21,7 +21,6 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_damageType", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_damageToEnableMotion", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flForceToEnableMotion", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_bThrownByPlayer", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bDroppedByPlayer", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bTouchedByPlayer", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bFirstCollisionAfterLaunch", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -39,7 +38,6 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_nNavObstacleType", ty: SchemaType { name: "INavObstacle::NavObstacleType_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bUpdateNavWhenMoving", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bForceNavObstacleCut", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_bAllowObstacleConvexHullMerging", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bAcceptDamageFromHeldObjects", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bEnableUseOutput", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_CrateType", ty: SchemaType { name: "CPhysicsProp::CrateType_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
@@ -81,8 +79,6 @@ pub const DAMAGE_TO_ENABLE_MOTION: crate::schema::SchemaField<i32> = crate::sche
 
 pub const FL_FORCE_TO_ENABLE_MOTION: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_flForceToEnableMotion");
 
-pub const B_THROWN_BY_PLAYER: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_bThrownByPlayer");
-
 pub const B_DROPPED_BY_PLAYER: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_bDroppedByPlayer");
 
 pub const B_TOUCHED_BY_PLAYER: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_bTouchedByPlayer");
@@ -116,8 +112,6 @@ pub const N_NAV_OBSTACLE_TYPE: crate::schema::SchemaField<crate::schema::enums::
 pub const B_UPDATE_NAV_WHEN_MOVING: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_bUpdateNavWhenMoving");
 
 pub const B_FORCE_NAV_OBSTACLE_CUT: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_bForceNavObstacleCut");
-
-pub const B_ALLOW_OBSTACLE_CONVEX_HULL_MERGING: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_bAllowObstacleConvexHullMerging");
 
 pub const B_ACCEPT_DAMAGE_FROM_HELD_OBJECTS: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPhysicsProp", c"m_bAcceptDamageFromHeldObjects");
 

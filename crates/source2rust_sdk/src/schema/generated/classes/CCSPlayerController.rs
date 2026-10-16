@@ -28,6 +28,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bRemoveAllItemsOnNextRoundReset", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flLastJoinTeamTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_szClan", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_unClanId32bit", ty: SchemaType { name: "uint32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iCoachingTeam", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nPlayerDominated", ty: SchemaType { name: "uint64", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nPlayerDominatingMe", ty: SchemaType { name: "uint64", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -143,6 +144,8 @@ pub const B_REMOVE_ALL_ITEMS_ON_NEXT_ROUND_RESET: crate::schema::SchemaField<boo
 pub const FL_LAST_JOIN_TEAM_TIME: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSPlayerController", c"m_flLastJoinTeamTime");
 
 pub const SZ_CLAN: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CCSPlayerController", c"m_szClan");
+
+pub const UN_CLAN_ID32BIT: crate::schema::SchemaField<u32> = crate::schema::SchemaField::new(c"CCSPlayerController", c"m_unClanId32bit");
 
 pub const I_COACHING_TEAM: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CCSPlayerController", c"m_iCoachingTeam");
 

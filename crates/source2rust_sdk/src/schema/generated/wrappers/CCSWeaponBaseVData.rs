@@ -384,46 +384,25 @@ impl CCSWeaponBaseVData {
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_nCrosshairMinDistance`.
+    /// `CCSWeaponBaseVData::m_bShowCrosshair`.
     #[track_caller]
-    pub fn crosshair_min_distance(&self) -> i32 {
-        crate::schema::expect_access(self.try_crosshair_min_distance(), "CCSWeaponBaseVData::m_nCrosshairMinDistance")
+    pub fn show_crosshair(&self) -> bool {
+        crate::schema::expect_access(self.try_show_crosshair(), "CCSWeaponBaseVData::m_bShowCrosshair")
     }
 
-    pub fn try_crosshair_min_distance(&self) -> Result<i32, crate::ApiError> {
-        let field = &fields::N_CROSSHAIR_MIN_DISTANCE;
-        self.object().get_int(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_crosshair_min_distance(&self, value: i32) {
-        crate::schema::expect_access(self.try_set_crosshair_min_distance(value), "CCSWeaponBaseVData::m_nCrosshairMinDistance");
-    }
-
-    pub fn try_set_crosshair_min_distance(&self, value: i32) -> Result<(), crate::ApiError> {
-        let field = &fields::N_CROSSHAIR_MIN_DISTANCE;
-        self.object().set_int(field.class, field.field, value, true)
-    }
-
-    /// `CCSWeaponBaseVData::m_nCrosshairDeltaDistance`.
-    #[track_caller]
-    pub fn crosshair_delta_distance(&self) -> i32 {
-        crate::schema::expect_access(self.try_crosshair_delta_distance(), "CCSWeaponBaseVData::m_nCrosshairDeltaDistance")
-    }
-
-    pub fn try_crosshair_delta_distance(&self) -> Result<i32, crate::ApiError> {
-        let field = &fields::N_CROSSHAIR_DELTA_DISTANCE;
-        self.object().get_int(field.class, field.field)
+    pub fn try_show_crosshair(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_SHOW_CROSSHAIR;
+        self.object().get_bool(field.class, field.field)
     }
 
     #[track_caller]
-    pub fn set_crosshair_delta_distance(&self, value: i32) {
-        crate::schema::expect_access(self.try_set_crosshair_delta_distance(value), "CCSWeaponBaseVData::m_nCrosshairDeltaDistance");
+    pub fn set_show_crosshair(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_show_crosshair(value), "CCSWeaponBaseVData::m_bShowCrosshair");
     }
 
-    pub fn try_set_crosshair_delta_distance(&self, value: i32) -> Result<(), crate::ApiError> {
-        let field = &fields::N_CROSSHAIR_DELTA_DISTANCE;
-        self.object().set_int(field.class, field.field, value, true)
+    pub fn try_set_show_crosshair(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_SHOW_CROSSHAIR;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBaseVData::m_bIsFullAuto`.

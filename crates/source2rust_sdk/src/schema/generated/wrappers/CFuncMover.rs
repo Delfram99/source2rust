@@ -842,6 +842,48 @@ impl CFuncMover {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// `CFuncMover::m_flStartFollowingClosestMoverWhenWithinDistance`.
+    #[track_caller]
+    pub fn start_following_closest_mover_when_within_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_following_closest_mover_when_within_distance(), "CFuncMover::m_flStartFollowingClosestMoverWhenWithinDistance")
+    }
+
+    pub fn try_start_following_closest_mover_when_within_distance(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_WITHIN_DISTANCE;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_start_following_closest_mover_when_within_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_following_closest_mover_when_within_distance(value), "CFuncMover::m_flStartFollowingClosestMoverWhenWithinDistance");
+    }
+
+    pub fn try_set_start_following_closest_mover_when_within_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_WITHIN_DISTANCE;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CFuncMover::m_flStartFollowingClosestMoverWhenOutsideDistance`.
+    #[track_caller]
+    pub fn start_following_closest_mover_when_outside_distance(&self) -> f32 {
+        crate::schema::expect_access(self.try_start_following_closest_mover_when_outside_distance(), "CFuncMover::m_flStartFollowingClosestMoverWhenOutsideDistance")
+    }
+
+    pub fn try_start_following_closest_mover_when_outside_distance(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_OUTSIDE_DISTANCE;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_start_following_closest_mover_when_outside_distance(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_start_following_closest_mover_when_outside_distance(value), "CFuncMover::m_flStartFollowingClosestMoverWhenOutsideDistance");
+    }
+
+    pub fn try_set_start_following_closest_mover_when_outside_distance(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_OUTSIDE_DISTANCE;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
     /// `CFuncMover::m_eOrientationUpdate`.
     #[track_caller]
     pub fn orientation_update(&self) -> crate::schema::enums::CFuncMoverOrientationUpdate_t {
@@ -1026,67 +1068,46 @@ impl CFuncMover {
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTimeToTraverseToNextNode`.
+    /// `CFuncMover::m_vLerpToNewPosStartWS`.
     #[track_caller]
-    pub fn time_to_traverse_to_next_node(&self) -> f32 {
-        crate::schema::expect_access(self.try_time_to_traverse_to_next_node(), "CFuncMover::m_flTimeToTraverseToNextNode")
+    pub fn lerp_to_new_pos_start_ws(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_lerp_to_new_pos_start_ws(), "CFuncMover::m_vLerpToNewPosStartWS")
     }
 
-    pub fn try_time_to_traverse_to_next_node(&self) -> Result<f32, crate::ApiError> {
-        let field = &fields::FL_TIME_TO_TRAVERSE_TO_NEXT_NODE;
+    pub fn try_lerp_to_new_pos_start_ws(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+        let field = &fields::V_LERP_TO_NEW_POS_START_WS;
+        <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_lerp_to_new_pos_start_ws(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_lerp_to_new_pos_start_ws(value), "CFuncMover::m_vLerpToNewPosStartWS");
+    }
+
+    pub fn try_set_lerp_to_new_pos_start_ws(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+        let field = &fields::V_LERP_TO_NEW_POS_START_WS;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// `CFuncMover::m_flLerpToPositionTargetT`.
+    #[track_caller]
+    pub fn lerp_to_position_target_t(&self) -> f32 {
+        crate::schema::expect_access(self.try_lerp_to_position_target_t(), "CFuncMover::m_flLerpToPositionTargetT")
+    }
+
+    pub fn try_lerp_to_position_target_t(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_LERP_TO_POSITION_TARGET_T;
         self.object().get_float(field.class, field.field)
     }
 
     #[track_caller]
-    pub fn set_time_to_traverse_to_next_node(&self, value: f32) {
-        crate::schema::expect_access(self.try_set_time_to_traverse_to_next_node(value), "CFuncMover::m_flTimeToTraverseToNextNode");
+    pub fn set_lerp_to_position_target_t(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_lerp_to_position_target_t(value), "CFuncMover::m_flLerpToPositionTargetT");
     }
 
-    pub fn try_set_time_to_traverse_to_next_node(&self, value: f32) -> Result<(), crate::ApiError> {
-        let field = &fields::FL_TIME_TO_TRAVERSE_TO_NEXT_NODE;
+    pub fn try_set_lerp_to_position_target_t(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_LERP_TO_POSITION_TARGET_T;
         self.object().set_float(field.class, field.field, value, true)
-    }
-
-    /// `CFuncMover::m_vLerpToNewPosStartInPathEntitySpace`.
-    #[track_caller]
-    pub fn lerp_to_new_pos_start_in_path_entity_space(&self) -> crate::schema::Vector {
-        crate::schema::expect_access(self.try_lerp_to_new_pos_start_in_path_entity_space(), "CFuncMover::m_vLerpToNewPosStartInPathEntitySpace")
-    }
-
-    pub fn try_lerp_to_new_pos_start_in_path_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
-        let field = &fields::V_LERP_TO_NEW_POS_START_IN_PATH_ENTITY_SPACE;
-        <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
-    }
-
-    #[track_caller]
-    pub fn set_lerp_to_new_pos_start_in_path_entity_space(&self, value: crate::schema::Vector) {
-        crate::schema::expect_access(self.try_set_lerp_to_new_pos_start_in_path_entity_space(value), "CFuncMover::m_vLerpToNewPosStartInPathEntitySpace");
-    }
-
-    pub fn try_set_lerp_to_new_pos_start_in_path_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
-        let field = &fields::V_LERP_TO_NEW_POS_START_IN_PATH_ENTITY_SPACE;
-        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
-    }
-
-    /// `CFuncMover::m_vLerpToNewPosEndInPathEntitySpace`.
-    #[track_caller]
-    pub fn lerp_to_new_pos_end_in_path_entity_space(&self) -> crate::schema::Vector {
-        crate::schema::expect_access(self.try_lerp_to_new_pos_end_in_path_entity_space(), "CFuncMover::m_vLerpToNewPosEndInPathEntitySpace")
-    }
-
-    pub fn try_lerp_to_new_pos_end_in_path_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
-        let field = &fields::V_LERP_TO_NEW_POS_END_IN_PATH_ENTITY_SPACE;
-        <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
-    }
-
-    #[track_caller]
-    pub fn set_lerp_to_new_pos_end_in_path_entity_space(&self, value: crate::schema::Vector) {
-        crate::schema::expect_access(self.try_set_lerp_to_new_pos_end_in_path_entity_space(value), "CFuncMover::m_vLerpToNewPosEndInPathEntitySpace");
-    }
-
-    pub fn try_set_lerp_to_new_pos_end_in_path_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
-        let field = &fields::V_LERP_TO_NEW_POS_END_IN_PATH_ENTITY_SPACE;
-        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
     /// `CFuncMover::m_flLerpToPositionT`.
@@ -1129,6 +1150,106 @@ impl CFuncMover {
     pub fn try_set_lerp_to_position_delta_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LERP_TO_POSITION_DELTA_T;
         self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CFuncMover::m_hTransitionSourcePath`.
+    pub fn transition_source_path(&self) -> super::CPathMover {
+        let field = &fields::H_TRANSITION_SOURCE_PATH;
+        super::CPathMover::new(self.object().entity(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_transition_source_path(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_transition_source_path(value), "CFuncMover::m_hTransitionSourcePath");
+    }
+
+    pub fn try_set_transition_source_path(&self, value: i32) -> Result<(), crate::ApiError> {
+        let field = &fields::H_TRANSITION_SOURCE_PATH;
+        self.object().set_handle(field.class, field.field, value, true)
+    }
+
+    /// `CFuncMover::m_flTransitionSourceT`.
+    #[track_caller]
+    pub fn transition_source_t(&self) -> f32 {
+        crate::schema::expect_access(self.try_transition_source_t(), "CFuncMover::m_flTransitionSourceT")
+    }
+
+    pub fn try_transition_source_t(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_TRANSITION_SOURCE_T;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_transition_source_t(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_transition_source_t(value), "CFuncMover::m_flTransitionSourceT");
+    }
+
+    pub fn try_set_transition_source_t(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_TRANSITION_SOURCE_T;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CFuncMover::m_flTransitionSourcePathLocation`.
+    #[track_caller]
+    pub fn transition_source_path_location(&self) -> f32 {
+        crate::schema::expect_access(self.try_transition_source_path_location(), "CFuncMover::m_flTransitionSourcePathLocation")
+    }
+
+    pub fn try_transition_source_path_location(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_TRANSITION_SOURCE_PATH_LOCATION;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_transition_source_path_location(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_transition_source_path_location(value), "CFuncMover::m_flTransitionSourcePathLocation");
+    }
+
+    pub fn try_set_transition_source_path_location(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_TRANSITION_SOURCE_PATH_LOCATION;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CFuncMover::m_iszTransitionSourcePathNodeStart`.
+    #[track_caller]
+    pub fn transition_source_path_node_start(&self) -> String {
+        crate::schema::expect_access(self.try_transition_source_path_node_start(), "CFuncMover::m_iszTransitionSourcePathNodeStart")
+    }
+
+    pub fn try_transition_source_path_node_start(&self) -> Result<String, crate::ApiError> {
+        let field = &fields::ISZ_TRANSITION_SOURCE_PATH_NODE_START;
+        self.object().follow(field.class, field.field).read_string()
+    }
+
+    #[track_caller]
+    pub fn set_transition_source_path_node_start(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_transition_source_path_node_start(value), "CFuncMover::m_iszTransitionSourcePathNodeStart");
+    }
+
+    pub fn try_set_transition_source_path_node_start(&self, value: &str) -> Result<(), crate::ApiError> {
+        let field = &fields::ISZ_TRANSITION_SOURCE_PATH_NODE_START;
+        self.object().follow(field.class, field.field).write_string(value, true)
+    }
+
+    /// `CFuncMover::m_bStoppedDuringTransition`.
+    #[track_caller]
+    pub fn stopped_during_transition(&self) -> bool {
+        crate::schema::expect_access(self.try_stopped_during_transition(), "CFuncMover::m_bStoppedDuringTransition")
+    }
+
+    pub fn try_stopped_during_transition(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_STOPPED_DURING_TRANSITION;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_stopped_during_transition(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_stopped_during_transition(value), "CFuncMover::m_bStoppedDuringTransition");
+    }
+
+    pub fn try_set_stopped_during_transition(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_STOPPED_DURING_TRANSITION;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CFuncMover::m_OnLerpToPositionComplete`.
@@ -1911,6 +2032,69 @@ impl CFuncMover {
 
     pub fn try_set_path_rebuild_strategy(&self, value: crate::schema::enums::CFuncMoverPathRebuildStrategy_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_PATH_REBUILD_STRATEGY;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// `CFuncMover::m_eFindFollowMoverStrategy`.
+    #[track_caller]
+    pub fn find_follow_mover_strategy(&self) -> crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t {
+        crate::schema::expect_access(self.try_find_follow_mover_strategy(), "CFuncMover::m_eFindFollowMoverStrategy")
+    }
+
+    pub fn try_find_follow_mover_strategy(&self) -> Result<crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t, crate::ApiError> {
+        let field = &fields::E_FIND_FOLLOW_MOVER_STRATEGY;
+        <crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_find_follow_mover_strategy(&self, value: crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t) {
+        crate::schema::expect_access(self.try_set_find_follow_mover_strategy(value), "CFuncMover::m_eFindFollowMoverStrategy");
+    }
+
+    pub fn try_set_find_follow_mover_strategy(&self, value: crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t) -> Result<(), crate::ApiError> {
+        let field = &fields::E_FIND_FOLLOW_MOVER_STRATEGY;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// `CFuncMover::m_bDisableDecelerationToStop`.
+    #[track_caller]
+    pub fn disable_deceleration_to_stop(&self) -> bool {
+        crate::schema::expect_access(self.try_disable_deceleration_to_stop(), "CFuncMover::m_bDisableDecelerationToStop")
+    }
+
+    pub fn try_disable_deceleration_to_stop(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_DISABLE_DECELERATION_TO_STOP;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_disable_deceleration_to_stop(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_disable_deceleration_to_stop(value), "CFuncMover::m_bDisableDecelerationToStop");
+    }
+
+    pub fn try_set_disable_deceleration_to_stop(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_DISABLE_DECELERATION_TO_STOP;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CFuncMover::m_vOffsetFromPath`.
+    #[track_caller]
+    pub fn offset_from_path(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_offset_from_path(), "CFuncMover::m_vOffsetFromPath")
+    }
+
+    pub fn try_offset_from_path(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+        let field = &fields::V_OFFSET_FROM_PATH;
+        <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_offset_from_path(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_offset_from_path(value), "CFuncMover::m_vOffsetFromPath");
+    }
+
+    pub fn try_set_offset_from_path(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+        let field = &fields::V_OFFSET_FROM_PATH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 

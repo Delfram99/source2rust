@@ -33,6 +33,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_clrRender", ty: SchemaType { name: "Color", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vecRenderAttributes", ty: SchemaType { name: "CUtlVectorEmbeddedNetworkVar< EntityRenderAttribute_t >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "EntityRenderAttribute_t", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_bRenderToCubemaps", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bExpandRenderBoundsToIncludeCloth", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bNoInterpolate", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_Collision", ty: SchemaType { name: "CCollisionProperty", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_Glow", ty: SchemaType { name: "CGlowProperty", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
@@ -42,6 +43,8 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flFadeScale", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flShadowStrength", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nObjectCulling", ty: SchemaType { name: "uint8", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bodyGroupTotalRequestCount", ty: SchemaType { name: "uint32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bodyGroupRequests", ty: SchemaType { name: "CUtlVectorFixedGrowable< CBaseModelEntity::BodyGroupRequest_t, 8 >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "CBaseModelEntity::BodyGroupRequest_t", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_vecViewOffset", ty: SchemaType { name: "CNetworkViewOffsetVector", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bvDisabledHitGroups", ty: SchemaType { name: "uint32[1]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "uint32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(1) } },
     ],
@@ -101,6 +104,8 @@ pub const VEC_RENDER_ATTRIBUTES: crate::schema::SchemaField<crate::schema::Schem
 
 pub const B_RENDER_TO_CUBEMAPS: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_bRenderToCubemaps");
 
+pub const B_EXPAND_RENDER_BOUNDS_TO_INCLUDE_CLOTH: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_bExpandRenderBoundsToIncludeCloth");
+
 pub const B_NO_INTERPOLATE: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_bNoInterpolate");
 
 pub const COLLISION: crate::schema::SchemaField<crate::schema::wrappers::CCollisionProperty> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_Collision");
@@ -118,6 +123,10 @@ pub const FL_FADE_SCALE: crate::schema::SchemaField<f32> = crate::schema::Schema
 pub const FL_SHADOW_STRENGTH: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_flShadowStrength");
 
 pub const N_OBJECT_CULLING: crate::schema::SchemaField<u8> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_nObjectCulling");
+
+pub const BODY_GROUP_TOTAL_REQUEST_COUNT: crate::schema::SchemaField<u32> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_bodyGroupTotalRequestCount");
+
+pub const BODY_GROUP_REQUESTS: crate::schema::SchemaField<crate::schema::SchemaVector<crate::schema::wrappers::CBaseModelEntityBodyGroupRequest_t>> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_bodyGroupRequests");
 
 pub const VEC_VIEW_OFFSET: crate::schema::SchemaField<crate::schema::wrappers::CNetworkViewOffsetVector> = crate::schema::SchemaField::new(c"CBaseModelEntity", c"m_vecViewOffset");
 

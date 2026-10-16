@@ -19,6 +19,8 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_NetworkedDynamicAttributes", ty: SchemaType { name: "CAttributeList", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_szCustomName", ty: SchemaType { name: "char[161]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "char", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(161) } },
         SchemaFieldInfo { name: "m_szCustomNameOverride", ty: SchemaType { name: "char[161]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "char", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(161) } },
+        SchemaFieldInfo { name: "m_szCustomNameOverride2", ty: SchemaType { name: "char[161]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "char", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(161) } },
+        SchemaFieldInfo { name: "m_szCustomNameOverride3", ty: SchemaType { name: "char[161]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "char", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(161) } },
     ],
 };
 
@@ -47,3 +49,7 @@ pub const NETWORKED_DYNAMIC_ATTRIBUTES: crate::schema::SchemaField<crate::schema
 pub const SZ_CUSTOM_NAME: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CEconItemView", c"m_szCustomName");
 
 pub const SZ_CUSTOM_NAME_OVERRIDE: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CEconItemView", c"m_szCustomNameOverride");
+
+pub const SZ_CUSTOM_NAME_OVERRIDE2: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CEconItemView", c"m_szCustomNameOverride2");
+
+pub const SZ_CUSTOM_NAME_OVERRIDE3: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CEconItemView", c"m_szCustomNameOverride3");

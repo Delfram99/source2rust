@@ -13,6 +13,12 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "Glide", value: 0x4 },
         SchemaEnumItem { name: "Land", value: 0x5 },
         SchemaEnumItem { name: "Panic", value: 0x6 },
+        SchemaEnumItem { name: "Trick", value: 0x7 },
+        SchemaEnumItem { name: "TurnInPlace", value: 0x8 },
+        SchemaEnumItem { name: "Feed", value: 0x9 },
+        SchemaEnumItem { name: "Sleep", value: 0xA },
+        SchemaEnumItem { name: "Shoulder", value: 0xB },
+        SchemaEnumItem { name: "LowOnFood", value: 0xC },
     ],
 };
 
@@ -29,6 +35,12 @@ impl EChickenActivity {
     pub const Glide: Self = Self(4i64 as u32);
     pub const Land: Self = Self(5i64 as u32);
     pub const Panic: Self = Self(6i64 as u32);
+    pub const Trick: Self = Self(7i64 as u32);
+    pub const TurnInPlace: Self = Self(8i64 as u32);
+    pub const Feed: Self = Self(9i64 as u32);
+    pub const Sleep: Self = Self(10i64 as u32);
+    pub const Shoulder: Self = Self(11i64 as u32);
+    pub const LowOnFood: Self = Self(12i64 as u32);
 }
 
 impl crate::schema::SchemaRead for EChickenActivity {

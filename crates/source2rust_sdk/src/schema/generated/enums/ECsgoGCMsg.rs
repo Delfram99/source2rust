@@ -93,13 +93,9 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_ClientPerfReport", value: 0x23F2 },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_GetEventFavorites_Response", value: 0x23F3 },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_ClientRequestSouvenir", value: 0x23F4 },
-        SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_GC2ClientRefuseSecureMode", value: 0x23F6 },
-        SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_GC2ClientRequestValidation", value: 0x23F7 },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_ClientRedeemMissionReward", value: 0x23F9 },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_ClientDeepStats", value: 0x23FA },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_StartAgreementSessionInGame", value: 0x23FB },
-        SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_GC2ClientInitSystem", value: 0x23FC },
-        SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_GC2ClientInitSystem_Response", value: 0x23FD },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_PrivateQueues", value: 0x23FE },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_MatchListTournamentOperatorMgmt", value: 0x23FF },
         SchemaEnumItem { name: "k_EMsgGCCStrike15_v2_BetaEnrollment", value: 0x2401 },
@@ -211,13 +207,9 @@ impl ECsgoGCMsg {
     pub const k_EMsgGCCStrike15_v2_ClientPerfReport: Self = Self(9202i64 as u32);
     pub const k_EMsgGCCStrike15_v2_GetEventFavorites_Response: Self = Self(9203i64 as u32);
     pub const k_EMsgGCCStrike15_v2_ClientRequestSouvenir: Self = Self(9204i64 as u32);
-    pub const k_EMsgGCCStrike15_v2_GC2ClientRefuseSecureMode: Self = Self(9206i64 as u32);
-    pub const k_EMsgGCCStrike15_v2_GC2ClientRequestValidation: Self = Self(9207i64 as u32);
     pub const k_EMsgGCCStrike15_v2_ClientRedeemMissionReward: Self = Self(9209i64 as u32);
     pub const k_EMsgGCCStrike15_ClientDeepStats: Self = Self(9210i64 as u32);
     pub const k_EMsgGCCStrike15_StartAgreementSessionInGame: Self = Self(9211i64 as u32);
-    pub const k_EMsgGCCStrike15_v2_GC2ClientInitSystem: Self = Self(9212i64 as u32);
-    pub const k_EMsgGCCStrike15_v2_GC2ClientInitSystem_Response: Self = Self(9213i64 as u32);
     pub const k_EMsgGCCStrike15_v2_PrivateQueues: Self = Self(9214i64 as u32);
     pub const k_EMsgGCCStrike15_v2_MatchListTournamentOperatorMgmt: Self = Self(9215i64 as u32);
     pub const k_EMsgGCCStrike15_v2_BetaEnrollment: Self = Self(9217i64 as u32);

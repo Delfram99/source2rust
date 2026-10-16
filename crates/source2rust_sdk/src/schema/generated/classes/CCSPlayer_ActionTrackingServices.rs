@@ -10,6 +10,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bIsRescuing", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_weaponPurchasesThisMatch", ty: SchemaType { name: "WeaponPurchaseTracker_t", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_weaponPurchasesThisRound", ty: SchemaType { name: "WeaponPurchaseTracker_t", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_weaponCarryOverIntoThisRound", ty: SchemaType { name: "WeaponPurchaseTracker_t", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
     ],
 };
 
@@ -20,3 +21,5 @@ pub const B_IS_RESCUING: crate::schema::SchemaField<bool> = crate::schema::Schem
 pub const WEAPON_PURCHASES_THIS_MATCH: crate::schema::SchemaField<crate::schema::wrappers::WeaponPurchaseTracker_t> = crate::schema::SchemaField::new(c"CCSPlayer_ActionTrackingServices", c"m_weaponPurchasesThisMatch");
 
 pub const WEAPON_PURCHASES_THIS_ROUND: crate::schema::SchemaField<crate::schema::wrappers::WeaponPurchaseTracker_t> = crate::schema::SchemaField::new(c"CCSPlayer_ActionTrackingServices", c"m_weaponPurchasesThisRound");
+
+pub const WEAPON_CARRY_OVER_INTO_THIS_ROUND: crate::schema::SchemaField<crate::schema::wrappers::WeaponPurchaseTracker_t> = crate::schema::SchemaField::new(c"CCSPlayer_ActionTrackingServices", c"m_weaponCarryOverIntoThisRound");

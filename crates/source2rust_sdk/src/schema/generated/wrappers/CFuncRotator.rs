@@ -116,6 +116,27 @@ impl CFuncRotator {
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// `CFuncRotator::m_flRotationDistanceDegrees`.
+    #[track_caller]
+    pub fn rotation_distance_degrees(&self) -> f32 {
+        crate::schema::expect_access(self.try_rotation_distance_degrees(), "CFuncRotator::m_flRotationDistanceDegrees")
+    }
+
+    pub fn try_rotation_distance_degrees(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_ROTATION_DISTANCE_DEGREES;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_rotation_distance_degrees(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_rotation_distance_degrees(value), "CFuncRotator::m_flRotationDistanceDegrees");
+    }
+
+    pub fn try_set_rotation_distance_degrees(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_ROTATION_DISTANCE_DEGREES;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
     /// `CFuncRotator::m_flTimeToCompleteRotation`.
     #[track_caller]
     pub fn time_to_complete_rotation(&self) -> f32 {
@@ -172,12 +193,6 @@ impl CFuncRotator {
     pub fn try_set_rotator_target_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ROTATOR_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
-    }
-
-    /// `CFuncRotator::m_vecLocalRotationHistory`.
-    pub fn local_rotation_history(&self) -> crate::schema::SchemaVector<crate::schema::Quaternion> {
-        let field = &fields::VEC_LOCAL_ROTATION_HISTORY;
-        <crate::schema::SchemaVector<crate::schema::Quaternion>>::new(self.object().follow(field.class, field.field))
     }
 
     /// `CFuncRotator::m_OnRotationStarted`.
@@ -396,48 +411,6 @@ impl CFuncRotator {
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_bRecordHistory`.
-    #[track_caller]
-    pub fn record_history(&self) -> bool {
-        crate::schema::expect_access(self.try_record_history(), "CFuncRotator::m_bRecordHistory")
-    }
-
-    pub fn try_record_history(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_RECORD_HISTORY;
-        self.object().get_bool(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_record_history(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_record_history(value), "CFuncRotator::m_bRecordHistory");
-    }
-
-    pub fn try_set_record_history(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_RECORD_HISTORY;
-        self.object().set_bool(field.class, field.field, value, true)
-    }
-
-    /// `CFuncRotator::m_bReturningToPreviousRotation`.
-    #[track_caller]
-    pub fn returning_to_previous_rotation(&self) -> bool {
-        crate::schema::expect_access(self.try_returning_to_previous_rotation(), "CFuncRotator::m_bReturningToPreviousRotation")
-    }
-
-    pub fn try_returning_to_previous_rotation(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_RETURNING_TO_PREVIOUS_ROTATION;
-        self.object().get_bool(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_returning_to_previous_rotation(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_returning_to_previous_rotation(value), "CFuncRotator::m_bReturningToPreviousRotation");
-    }
-
-    pub fn try_set_returning_to_previous_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_RETURNING_TO_PREVIOUS_ROTATION;
-        self.object().set_bool(field.class, field.field, value, true)
-    }
-
     /// `CFuncRotator::m_bReturningToInitialRotation`.
     #[track_caller]
     pub fn returning_to_initial_rotation(&self) -> bool {
@@ -499,27 +472,6 @@ impl CFuncRotator {
     pub fn try_set_max_yaw_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_YAW_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
-    }
-
-    /// `CFuncRotator::m_nOscillationCount`.
-    #[track_caller]
-    pub fn oscillation_count(&self) -> i32 {
-        crate::schema::expect_access(self.try_oscillation_count(), "CFuncRotator::m_nOscillationCount")
-    }
-
-    pub fn try_oscillation_count(&self) -> Result<i32, crate::ApiError> {
-        let field = &fields::N_OSCILLATION_COUNT;
-        self.object().get_int(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_oscillation_count(&self, value: i32) {
-        crate::schema::expect_access(self.try_set_oscillation_count(value), "CFuncRotator::m_nOscillationCount");
-    }
-
-    pub fn try_set_oscillation_count(&self, value: i32) -> Result<(), crate::ApiError> {
-        let field = &fields::N_OSCILLATION_COUNT;
-        self.object().set_int(field.class, field.field, value, true)
     }
 
     /// `CFuncRotator::m_bOscillationFromStart`.
@@ -688,6 +640,27 @@ impl CFuncRotator {
     pub fn try_set_speed_drift_from_over_rotate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED_DRIFT_FROM_OVER_ROTATE;
         self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CFuncRotator::m_bQueueStop`.
+    #[track_caller]
+    pub fn queue_stop(&self) -> bool {
+        crate::schema::expect_access(self.try_queue_stop(), "CFuncRotator::m_bQueueStop")
+    }
+
+    pub fn try_queue_stop(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_QUEUE_STOP;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_queue_stop(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_queue_stop(value), "CFuncRotator::m_bQueueStop");
+    }
+
+    pub fn try_set_queue_stop(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_QUEUE_STOP;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CBaseModelEntity {

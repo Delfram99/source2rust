@@ -542,6 +542,27 @@ impl CCSWeaponBase {
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// `CCSWeaponBase::m_flAttackHoldStartTime`.
+    #[track_caller]
+    pub fn attack_hold_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_attack_hold_start_time(), "CCSWeaponBase::m_flAttackHoldStartTime")
+    }
+
+    pub fn try_attack_hold_start_time(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_ATTACK_HOLD_START_TIME;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_attack_hold_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_attack_hold_start_time(value), "CCSWeaponBase::m_flAttackHoldStartTime");
+    }
+
+    pub fn try_set_attack_hold_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_ATTACK_HOLD_START_TIME;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
     /// `CCSWeaponBase::m_flDroppedAtTime`.
     #[track_caller]
     pub fn dropped_at_time(&self) -> f32 {
@@ -624,6 +645,132 @@ impl CCSWeaponBase {
     pub fn try_set_time_silencer_switch_complete(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_SILENCER_SWITCH_COMPLETE;
         self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CCSWeaponBase::m_bStealthy`.
+    #[track_caller]
+    pub fn stealthy(&self) -> bool {
+        crate::schema::expect_access(self.try_stealthy(), "CCSWeaponBase::m_bStealthy")
+    }
+
+    pub fn try_stealthy(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_STEALTHY;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_stealthy(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_stealthy(value), "CCSWeaponBase::m_bStealthy");
+    }
+
+    pub fn try_set_stealthy(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_STEALTHY;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CCSWeaponBase::m_bInSilentReloadSection`.
+    #[track_caller]
+    pub fn in_silent_reload_section(&self) -> bool {
+        crate::schema::expect_access(self.try_in_silent_reload_section(), "CCSWeaponBase::m_bInSilentReloadSection")
+    }
+
+    pub fn try_in_silent_reload_section(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_IN_SILENT_RELOAD_SECTION;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_in_silent_reload_section(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_in_silent_reload_section(value), "CCSWeaponBase::m_bInSilentReloadSection");
+    }
+
+    pub fn try_set_in_silent_reload_section(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_IN_SILENT_RELOAD_SECTION;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CCSWeaponBase::m_bSilentReloadStatCounted`.
+    #[track_caller]
+    pub fn silent_reload_stat_counted(&self) -> bool {
+        crate::schema::expect_access(self.try_silent_reload_stat_counted(), "CCSWeaponBase::m_bSilentReloadStatCounted")
+    }
+
+    pub fn try_silent_reload_stat_counted(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_SILENT_RELOAD_STAT_COUNTED;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_silent_reload_stat_counted(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_silent_reload_stat_counted(value), "CCSWeaponBase::m_bSilentReloadStatCounted");
+    }
+
+    pub fn try_set_silent_reload_stat_counted(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_SILENT_RELOAD_STAT_COUNTED;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CCSWeaponBase::m_bSilentReloadStatPending`.
+    #[track_caller]
+    pub fn silent_reload_stat_pending(&self) -> bool {
+        crate::schema::expect_access(self.try_silent_reload_stat_pending(), "CCSWeaponBase::m_bSilentReloadStatPending")
+    }
+
+    pub fn try_silent_reload_stat_pending(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_SILENT_RELOAD_STAT_PENDING;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_silent_reload_stat_pending(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_silent_reload_stat_pending(value), "CCSWeaponBase::m_bSilentReloadStatPending");
+    }
+
+    pub fn try_set_silent_reload_stat_pending(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_SILENT_RELOAD_STAT_PENDING;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CCSWeaponBase::m_flStealthHoldStartTime`.
+    #[track_caller]
+    pub fn stealth_hold_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_stealth_hold_start_time(), "CCSWeaponBase::m_flStealthHoldStartTime")
+    }
+
+    pub fn try_stealth_hold_start_time(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_STEALTH_HOLD_START_TIME;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_stealth_hold_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stealth_hold_start_time(value), "CCSWeaponBase::m_flStealthHoldStartTime");
+    }
+
+    pub fn try_set_stealth_hold_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_STEALTH_HOLD_START_TIME;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// `CCSWeaponBase::m_bReloadHeldSinceStart`.
+    #[track_caller]
+    pub fn reload_held_since_start(&self) -> bool {
+        crate::schema::expect_access(self.try_reload_held_since_start(), "CCSWeaponBase::m_bReloadHeldSinceStart")
+    }
+
+    pub fn try_reload_held_since_start(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_RELOAD_HELD_SINCE_START;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_reload_held_since_start(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_reload_held_since_start(value), "CCSWeaponBase::m_bReloadHeldSinceStart");
+    }
+
+    pub fn try_set_reload_held_since_start(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_RELOAD_HELD_SINCE_START;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// `CCSWeaponBase::m_flWeaponActionPlaybackRate`.

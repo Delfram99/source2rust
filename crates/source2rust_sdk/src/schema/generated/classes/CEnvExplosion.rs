@@ -13,6 +13,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flDamageForce", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_hInflictor", ty: SchemaType { name: "CHandle< CBaseEntity >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CBaseEntity", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_iCustomDamageType", ty: SchemaType { name: "DamageTypes_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bHasCustomDamageType", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bCreateDebris", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iszCustomEffectName", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iszCustomSoundName", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
@@ -37,6 +38,8 @@ pub const FL_DAMAGE_FORCE: crate::schema::SchemaField<f32> = crate::schema::Sche
 pub const H_INFLICTOR: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> = crate::schema::SchemaField::new(c"CEnvExplosion", c"m_hInflictor");
 
 pub const I_CUSTOM_DAMAGE_TYPE: crate::schema::SchemaField<crate::schema::enums::DamageTypes_t> = crate::schema::SchemaField::new(c"CEnvExplosion", c"m_iCustomDamageType");
+
+pub const B_HAS_CUSTOM_DAMAGE_TYPE: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CEnvExplosion", c"m_bHasCustomDamageType");
 
 pub const B_CREATE_DEBRIS: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CEnvExplosion", c"m_bCreateDebris");
 

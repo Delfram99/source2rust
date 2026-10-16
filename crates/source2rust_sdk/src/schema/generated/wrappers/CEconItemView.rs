@@ -270,6 +270,48 @@ impl CEconItemView {
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// `CEconItemView::m_szCustomNameOverride2`.
+    #[track_caller]
+    pub fn custom_name_override2(&self) -> String {
+        crate::schema::expect_access(self.try_custom_name_override2(), "CEconItemView::m_szCustomNameOverride2")
+    }
+
+    pub fn try_custom_name_override2(&self) -> Result<String, crate::ApiError> {
+        let field = &fields::SZ_CUSTOM_NAME_OVERRIDE2;
+        self.object().follow(field.class, field.field).read_string()
+    }
+
+    #[track_caller]
+    pub fn set_custom_name_override2(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_custom_name_override2(value), "CEconItemView::m_szCustomNameOverride2");
+    }
+
+    pub fn try_set_custom_name_override2(&self, value: &str) -> Result<(), crate::ApiError> {
+        let field = &fields::SZ_CUSTOM_NAME_OVERRIDE2;
+        self.object().follow(field.class, field.field).write_string(value, true)
+    }
+
+    /// `CEconItemView::m_szCustomNameOverride3`.
+    #[track_caller]
+    pub fn custom_name_override3(&self) -> String {
+        crate::schema::expect_access(self.try_custom_name_override3(), "CEconItemView::m_szCustomNameOverride3")
+    }
+
+    pub fn try_custom_name_override3(&self) -> Result<String, crate::ApiError> {
+        let field = &fields::SZ_CUSTOM_NAME_OVERRIDE3;
+        self.object().follow(field.class, field.field).read_string()
+    }
+
+    #[track_caller]
+    pub fn set_custom_name_override3(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_custom_name_override3(value), "CEconItemView::m_szCustomNameOverride3");
+    }
+
+    pub fn try_set_custom_name_override3(&self, value: &str) -> Result<(), crate::ApiError> {
+        let field = &fields::SZ_CUSTOM_NAME_OVERRIDE3;
+        self.object().follow(field.class, field.field).write_string(value, true)
+    }
+
     pub fn parent(&self) -> super::IEconItemInterface {
         self.0.clone()
     }

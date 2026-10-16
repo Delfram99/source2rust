@@ -150,7 +150,8 @@ fn preserves_enum_bits_aliases_and_unsigned_64_bit_values() {
 #[test]
 fn skips_metadata_comments_and_keeps_first_base_and_field_order() {
     let schema = schema(&[
-        "// MGetKV3ClassDefaults = {\n// data\n// }\nclass Example : public Base, public Interface\n{\n// MNetworkEnable\nchar[260] text;\nint32 number;\n};",
+        "// MGetKV3ClassDefaults = {\n// data\n// }\nclass Example : public Base, public Interface\n{\n// MNetworkEnable\nchar[260] text; // = \"https://example.com\"\nint32 number; // = 100\n}; // end",
+        "enum Annotated : uint32\n{\nValue = 1, // description\n};",
     ]);
     let class = &schema.classes["Example"];
     assert_eq!(class.parent.as_deref(), Some("Base"));
@@ -159,6 +160,7 @@ fn skips_metadata_comments_and_keeps_first_base_and_field_order() {
         ["text", "number"]
     );
     assert_eq!(class.fields[0].ty.array_size, Some(260));
+    assert_eq!(schema.enums["Annotated"].items[0].value, 1);
 }
 
 #[test]

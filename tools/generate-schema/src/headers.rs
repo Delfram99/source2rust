@@ -61,8 +61,8 @@ pub fn parse(text: &str) -> Result<Definition> {
     let lines: Vec<_> = text
         .trim_start_matches('\u{feff}')
         .lines()
-        .map(str::trim)
-        .filter(|line| !line.is_empty() && !line.starts_with("//"))
+        .map(|line| line.split_once("//").map_or(line, |(declaration, _)| declaration).trim())
+        .filter(|line| !line.is_empty())
         .collect();
     if lines.len() < 3 || lines[1] != "{" || lines.last() != Some(&"};") {
         return Err("expected a class or enum definition with a complete body".into());

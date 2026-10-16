@@ -23,8 +23,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bCannotShootUnderwater", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_szName", ty: SchemaType { name: "CGlobalSymbol", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_eSilencerType", ty: SchemaType { name: "CSWeaponSilencerType", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_nCrosshairMinDistance", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_nCrosshairDeltaDistance", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bShowCrosshair", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bIsFullAuto", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nNumBullets", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bReloadsSingleShells", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -125,9 +124,7 @@ pub const SZ_NAME: crate::schema::SchemaField<String> = crate::schema::SchemaFie
 
 pub const E_SILENCER_TYPE: crate::schema::SchemaField<crate::schema::enums::CSWeaponSilencerType> = crate::schema::SchemaField::new(c"CCSWeaponBaseVData", c"m_eSilencerType");
 
-pub const N_CROSSHAIR_MIN_DISTANCE: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CCSWeaponBaseVData", c"m_nCrosshairMinDistance");
-
-pub const N_CROSSHAIR_DELTA_DISTANCE: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CCSWeaponBaseVData", c"m_nCrosshairDeltaDistance");
+pub const B_SHOW_CROSSHAIR: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBaseVData", c"m_bShowCrosshair");
 
 pub const B_IS_FULL_AUTO: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBaseVData", c"m_bIsFullAuto");
 

@@ -48,6 +48,7 @@ pub mod CCSPlayerAnimationStateMoveType_t;
 pub mod CDebugOverlayCombinedTypes_t;
 pub mod CDebugOverlayFilterTextType_t;
 pub mod CDebugOverlayFilterType_t;
+pub mod CFuncMoverFindFollowMoverStrategy_t;
 pub mod CFuncMoverFollowConstraint_t;
 pub mod CFuncMoverFollowEntityDirection_t;
 pub mod CFuncMoverMove_t;
@@ -59,10 +60,13 @@ pub mod CFuncRotatorRotationAxis_t;
 pub mod CInfoChoreoLocatorShapeType_t;
 pub mod CLC_Messages;
 pub mod CLogicBranchListLogicBranchListenerLastState_t;
+pub mod CMapChoreoLocatorShapeType_t;
+pub mod CMapChoreoLocatorType_t;
 pub mod CNmClipDocEventTrackType_t;
 pub mod CNmClipDocEvent_EntityAttribute_Type_t;
 pub mod CNmClipDocumentAdditiveBaseFrame_t;
 pub mod CNmClipDocumentAdditiveType_t;
+pub mod CNmClothEventType_t;
 pub mod CNmCurrentSyncEventNodeInfoType_t;
 pub mod CNmEventRelevance_t;
 pub mod CNmEventTargetEntity_t;
@@ -75,6 +79,7 @@ pub mod CNmGraphDocStateNodeStateType_t;
 pub mod CNmGraphDocStateNodeTimedStateEventType_t;
 pub mod CNmGraphDocTransitionNodeTimeMatchMode_t;
 pub mod CNmIDComparisonNodeComparison_t;
+pub mod CNmOrientationWarpNodeAlignmentMode_t;
 pub mod CNmParticleEventType_t;
 pub mod CNmRootMotionDataSamplingMode_t;
 pub mod CNmRootMotionOverrideNodeOverrideFlags_t;
@@ -87,6 +92,7 @@ pub mod CNmTimeConditionNodeComparisonType_t;
 pub mod CNmTimeConditionNodeOperator_t;
 pub mod CNmTransitionNodeTransitionOptions_t;
 pub mod CNmVectorInfoNodeInfo_t;
+pub mod CPathMoverEntitySpawnerTemplateChoiceStrategy_t;
 pub mod CPhysicsPropCrateType_t;
 pub mod CRR_ResponseResponseEnum_t;
 pub mod CSPlayerBlockingUseAction_t;
@@ -104,8 +110,10 @@ pub mod ChoiceBlendMethod;
 pub mod ChoiceChangeMethod;
 pub mod ChoiceMethod;
 pub mod ChoreoExternalAnimgraphControlState_t;
+pub mod ChoreoLookAtConditions_t;
 pub mod ChoreoLookAtMode_t;
 pub mod ChoreoLookAtSpeed_t;
+pub mod ChoreoScriptedMoveTo_t;
 pub mod ChoreoStrafeMode_t;
 pub mod Class_T;
 pub mod ClosestPointTestType_t;
@@ -119,6 +127,7 @@ pub mod CompositeMaterialInputTextureType_t;
 pub mod CompositeMaterialMatchFilterType_t;
 pub mod CompositeMaterialVarSystemVar_t;
 pub mod ConfigurationHandleShape_t;
+pub mod CustomCameraMode_t;
 pub mod DIALOG_TYPE;
 pub mod DamageTypes_t;
 pub mod DampedValueType;
@@ -129,6 +138,7 @@ pub mod DecalRtEncoding_t;
 pub mod DestructiblePartDestructionDeathBehavior_t;
 pub mod Detail2Combo_t;
 pub mod DetailCombo_t;
+pub mod DirectionAlongSimplePath_t;
 pub mod DisableShadows_t;
 pub mod Disposition_t;
 pub mod DoorState_t;
@@ -163,6 +173,7 @@ pub mod EGCBaseProtoObjectTypes;
 pub mod EGCItemCustomizationNotification;
 pub mod EGCItemMsg;
 pub mod EGCMsgResponse;
+pub mod EGCPetMsg;
 pub mod EGCSystemMsg;
 pub mod EGCToGCMsg;
 pub mod EHapticPulseType;
@@ -170,7 +181,6 @@ pub mod EHitGroup;
 pub mod EHudPanelClassStatus_t;
 pub mod EIKEndEffectorRotationFixUpMode;
 pub mod EInButtonState;
-pub mod EInitSystemResult;
 pub mod EKillTypes_t;
 pub mod ELayoutNodeType;
 pub mod EMidiNote;
@@ -191,7 +201,6 @@ pub mod ESplitScreenMessageType;
 pub mod EStyleNodeType;
 pub mod ETEProtobufIds;
 pub mod ETeam;
-pub mod EUnlockStyle;
 pub mod EVsndPlaybackMode;
 pub mod EVsndTriggerMode;
 pub mod EWaveform;
@@ -315,6 +324,8 @@ pub mod NavDirType;
 pub mod NavScopeFlags_t;
 pub mod NavScope_t;
 pub mod NmCachedValueMode_t;
+pub mod NmDocToolFlag_t;
+pub mod NmDocToolType_t;
 pub mod NmEasingFunction_t;
 pub mod NmEasingOperation_t;
 pub mod NmEventConditionOperator_t;
@@ -335,6 +346,9 @@ pub mod NmTargetWarpAlgorithm_t;
 pub mod NmTargetWarpRule_t;
 pub mod NmTransitionRuleCondition_t;
 pub mod NmTransitionRule_t;
+pub mod NoiseStreamModifier_t;
+pub mod NoiseStreamTurbulence_t;
+pub mod NoiseStreamType_t;
 pub mod ObjectTypeFlags_t;
 pub mod ObserverInterpState_t;
 pub mod ObserverMode_t;
@@ -387,6 +401,7 @@ pub mod ParticleModelType_t;
 pub mod ParticleMultiSegmentCountSelection_t;
 pub mod ParticleMultiSegmentInputSelection_t;
 pub mod ParticleMultiSegmentSpecialCharacter_t;
+pub mod ParticleOmni2LighOrientationChoiceList_t;
 pub mod ParticleOmni2LightTypeChoiceList_t;
 pub mod ParticleOrientationChoiceList_t;
 pub mod ParticleOrientationSetMode_t;
@@ -395,7 +410,6 @@ pub mod ParticleOutputBlendMode_t;
 pub mod ParticleParentSetMode_t;
 pub mod ParticlePinDistance_t;
 pub mod ParticlePostProcessPriorityGroup_t;
-pub mod ParticleReplicationMode_t;
 pub mod ParticleRotationLockType_t;
 pub mod ParticleSelection_t;
 pub mod ParticleSequenceCropOverride_t;
@@ -455,6 +469,7 @@ pub mod PulseVariableKeysSource_t;
 pub mod QuestProgressReason;
 pub mod QuestType;
 pub mod RTProxyInstanceFlags_t;
+pub mod RadiusDmgOverride_t;
 pub mod RagdollPoseControl;
 pub mod RelativeLocationType_t;
 pub mod RemapValueType;
@@ -470,7 +485,6 @@ pub mod ReplayEventType_t;
 pub mod RequestPause_t;
 pub mod ResetCycleOption;
 pub mod ResourceDataEncodingType_t;
-pub mod RotatorTargetSpace_t;
 pub mod RsComparison_t;
 pub mod RsCullMode_t;
 pub mod RsFillMode_t;
@@ -481,6 +495,7 @@ pub mod SaveRestoreTableFlags_t;
 pub mod ScalarExpressionType_t;
 pub mod ScaleMode_t;
 pub mod SceneOnPlayerDeath_t;
+pub mod SceneStatsSections_t;
 pub mod ScriptedConflictResponse_t;
 pub mod ScriptedHeldWeaponBehavior_t;
 pub mod ScriptedMoveTo_t;
@@ -520,8 +535,9 @@ pub mod SmartPropSpace_t;
 pub mod SnapshotIndexType_t;
 pub mod SndBeatEventType_t;
 pub mod SndBeatKeyType_t;
-pub mod SndBeatLaunchSyncType_t;
 pub mod SndBeatMidiStatusType_t;
+pub mod SndBeatSyncStartType_t;
+pub mod SndBeatSyncType_t;
 pub mod SndBeatTrackPlaybackType_t;
 pub mod SndSeqInstrumentType_t;
 pub mod SolidType_t;
@@ -569,12 +585,18 @@ pub mod TrackOrientationType_t;
 pub mod TrainOrientationType_t;
 pub mod TrainVelocityType_t;
 pub mod UpscalerType_t;
+pub mod VMixAutoControlType_t;
 pub mod VMixChannelOperation_t;
+pub mod VMixFilterChannelSet_t;
 pub mod VMixFilterSlope_t;
 pub mod VMixFilterType_t;
 pub mod VMixGraphCommandID_t;
 pub mod VMixLFOShape_t;
+pub mod VMixMixDownRule_t;
+pub mod VMixOffsetCategory_t;
+pub mod VMixOffsetType_t;
 pub mod VMixPannerType_t;
+pub mod VMixSendOperator_t;
 pub mod VMixSubgraphSwitchInterpolationType_t;
 pub mod VPhysXAggregateData_tVPhysXFlagEnum_t;
 pub mod VPhysXBodyPart_tVPhysXFlagEnum_t;
@@ -590,6 +612,7 @@ pub mod VectorFloatExpressionType_t;
 pub mod VelocityMetricMode;
 pub mod VertJustification_e;
 pub mod VertexAlbedoFormat_t;
+pub mod VertexAttachmentAlignModeSchema_t;
 pub mod ViewFadeMode_t;
 pub mod VoiceDataFormat_t;
 pub mod WaterLevel_t;
@@ -661,6 +684,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &CDebugOverlayCombinedTypes_t::ENUM,
     &CDebugOverlayFilterTextType_t::ENUM,
     &CDebugOverlayFilterType_t::ENUM,
+    &CFuncMoverFindFollowMoverStrategy_t::ENUM,
     &CFuncMoverFollowConstraint_t::ENUM,
     &CFuncMoverFollowEntityDirection_t::ENUM,
     &CFuncMoverMove_t::ENUM,
@@ -672,10 +696,13 @@ pub const ALL: &[&SchemaEnum] = &[
     &CInfoChoreoLocatorShapeType_t::ENUM,
     &CLC_Messages::ENUM,
     &CLogicBranchListLogicBranchListenerLastState_t::ENUM,
+    &CMapChoreoLocatorShapeType_t::ENUM,
+    &CMapChoreoLocatorType_t::ENUM,
     &CNmClipDocEventTrackType_t::ENUM,
     &CNmClipDocEvent_EntityAttribute_Type_t::ENUM,
     &CNmClipDocumentAdditiveBaseFrame_t::ENUM,
     &CNmClipDocumentAdditiveType_t::ENUM,
+    &CNmClothEventType_t::ENUM,
     &CNmCurrentSyncEventNodeInfoType_t::ENUM,
     &CNmEventRelevance_t::ENUM,
     &CNmEventTargetEntity_t::ENUM,
@@ -688,6 +715,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &CNmGraphDocStateNodeTimedStateEventType_t::ENUM,
     &CNmGraphDocTransitionNodeTimeMatchMode_t::ENUM,
     &CNmIDComparisonNodeComparison_t::ENUM,
+    &CNmOrientationWarpNodeAlignmentMode_t::ENUM,
     &CNmParticleEventType_t::ENUM,
     &CNmRootMotionDataSamplingMode_t::ENUM,
     &CNmRootMotionOverrideNodeOverrideFlags_t::ENUM,
@@ -700,6 +728,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &CNmTimeConditionNodeOperator_t::ENUM,
     &CNmTransitionNodeTransitionOptions_t::ENUM,
     &CNmVectorInfoNodeInfo_t::ENUM,
+    &CPathMoverEntitySpawnerTemplateChoiceStrategy_t::ENUM,
     &CPhysicsPropCrateType_t::ENUM,
     &CRR_ResponseResponseEnum_t::ENUM,
     &CSPlayerBlockingUseAction_t::ENUM,
@@ -717,8 +746,10 @@ pub const ALL: &[&SchemaEnum] = &[
     &ChoiceChangeMethod::ENUM,
     &ChoiceMethod::ENUM,
     &ChoreoExternalAnimgraphControlState_t::ENUM,
+    &ChoreoLookAtConditions_t::ENUM,
     &ChoreoLookAtMode_t::ENUM,
     &ChoreoLookAtSpeed_t::ENUM,
+    &ChoreoScriptedMoveTo_t::ENUM,
     &ChoreoStrafeMode_t::ENUM,
     &Class_T::ENUM,
     &ClosestPointTestType_t::ENUM,
@@ -732,6 +763,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &CompositeMaterialMatchFilterType_t::ENUM,
     &CompositeMaterialVarSystemVar_t::ENUM,
     &ConfigurationHandleShape_t::ENUM,
+    &CustomCameraMode_t::ENUM,
     &DIALOG_TYPE::ENUM,
     &DamageTypes_t::ENUM,
     &DampedValueType::ENUM,
@@ -742,6 +774,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &DestructiblePartDestructionDeathBehavior_t::ENUM,
     &Detail2Combo_t::ENUM,
     &DetailCombo_t::ENUM,
+    &DirectionAlongSimplePath_t::ENUM,
     &DisableShadows_t::ENUM,
     &Disposition_t::ENUM,
     &DoorState_t::ENUM,
@@ -776,6 +809,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &EGCItemCustomizationNotification::ENUM,
     &EGCItemMsg::ENUM,
     &EGCMsgResponse::ENUM,
+    &EGCPetMsg::ENUM,
     &EGCSystemMsg::ENUM,
     &EGCToGCMsg::ENUM,
     &EHapticPulseType::ENUM,
@@ -783,7 +817,6 @@ pub const ALL: &[&SchemaEnum] = &[
     &EHudPanelClassStatus_t::ENUM,
     &EIKEndEffectorRotationFixUpMode::ENUM,
     &EInButtonState::ENUM,
-    &EInitSystemResult::ENUM,
     &EKillTypes_t::ENUM,
     &ELayoutNodeType::ENUM,
     &EMidiNote::ENUM,
@@ -804,7 +837,6 @@ pub const ALL: &[&SchemaEnum] = &[
     &EStyleNodeType::ENUM,
     &ETEProtobufIds::ENUM,
     &ETeam::ENUM,
-    &EUnlockStyle::ENUM,
     &EVsndPlaybackMode::ENUM,
     &EVsndTriggerMode::ENUM,
     &EWaveform::ENUM,
@@ -928,6 +960,8 @@ pub const ALL: &[&SchemaEnum] = &[
     &NavScopeFlags_t::ENUM,
     &NavScope_t::ENUM,
     &NmCachedValueMode_t::ENUM,
+    &NmDocToolFlag_t::ENUM,
+    &NmDocToolType_t::ENUM,
     &NmEasingFunction_t::ENUM,
     &NmEasingOperation_t::ENUM,
     &NmEventConditionOperator_t::ENUM,
@@ -948,6 +982,9 @@ pub const ALL: &[&SchemaEnum] = &[
     &NmTargetWarpRule_t::ENUM,
     &NmTransitionRuleCondition_t::ENUM,
     &NmTransitionRule_t::ENUM,
+    &NoiseStreamModifier_t::ENUM,
+    &NoiseStreamTurbulence_t::ENUM,
+    &NoiseStreamType_t::ENUM,
     &ObjectTypeFlags_t::ENUM,
     &ObserverInterpState_t::ENUM,
     &ObserverMode_t::ENUM,
@@ -1000,6 +1037,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &ParticleMultiSegmentCountSelection_t::ENUM,
     &ParticleMultiSegmentInputSelection_t::ENUM,
     &ParticleMultiSegmentSpecialCharacter_t::ENUM,
+    &ParticleOmni2LighOrientationChoiceList_t::ENUM,
     &ParticleOmni2LightTypeChoiceList_t::ENUM,
     &ParticleOrientationChoiceList_t::ENUM,
     &ParticleOrientationSetMode_t::ENUM,
@@ -1008,7 +1046,6 @@ pub const ALL: &[&SchemaEnum] = &[
     &ParticleParentSetMode_t::ENUM,
     &ParticlePinDistance_t::ENUM,
     &ParticlePostProcessPriorityGroup_t::ENUM,
-    &ParticleReplicationMode_t::ENUM,
     &ParticleRotationLockType_t::ENUM,
     &ParticleSelection_t::ENUM,
     &ParticleSequenceCropOverride_t::ENUM,
@@ -1068,6 +1105,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &QuestProgressReason::ENUM,
     &QuestType::ENUM,
     &RTProxyInstanceFlags_t::ENUM,
+    &RadiusDmgOverride_t::ENUM,
     &RagdollPoseControl::ENUM,
     &RelativeLocationType_t::ENUM,
     &RemapValueType::ENUM,
@@ -1083,7 +1121,6 @@ pub const ALL: &[&SchemaEnum] = &[
     &RequestPause_t::ENUM,
     &ResetCycleOption::ENUM,
     &ResourceDataEncodingType_t::ENUM,
-    &RotatorTargetSpace_t::ENUM,
     &RsComparison_t::ENUM,
     &RsCullMode_t::ENUM,
     &RsFillMode_t::ENUM,
@@ -1094,6 +1131,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &ScalarExpressionType_t::ENUM,
     &ScaleMode_t::ENUM,
     &SceneOnPlayerDeath_t::ENUM,
+    &SceneStatsSections_t::ENUM,
     &ScriptedConflictResponse_t::ENUM,
     &ScriptedHeldWeaponBehavior_t::ENUM,
     &ScriptedMoveTo_t::ENUM,
@@ -1133,8 +1171,9 @@ pub const ALL: &[&SchemaEnum] = &[
     &SnapshotIndexType_t::ENUM,
     &SndBeatEventType_t::ENUM,
     &SndBeatKeyType_t::ENUM,
-    &SndBeatLaunchSyncType_t::ENUM,
     &SndBeatMidiStatusType_t::ENUM,
+    &SndBeatSyncStartType_t::ENUM,
+    &SndBeatSyncType_t::ENUM,
     &SndBeatTrackPlaybackType_t::ENUM,
     &SndSeqInstrumentType_t::ENUM,
     &SolidType_t::ENUM,
@@ -1182,12 +1221,18 @@ pub const ALL: &[&SchemaEnum] = &[
     &TrainOrientationType_t::ENUM,
     &TrainVelocityType_t::ENUM,
     &UpscalerType_t::ENUM,
+    &VMixAutoControlType_t::ENUM,
     &VMixChannelOperation_t::ENUM,
+    &VMixFilterChannelSet_t::ENUM,
     &VMixFilterSlope_t::ENUM,
     &VMixFilterType_t::ENUM,
     &VMixGraphCommandID_t::ENUM,
     &VMixLFOShape_t::ENUM,
+    &VMixMixDownRule_t::ENUM,
+    &VMixOffsetCategory_t::ENUM,
+    &VMixOffsetType_t::ENUM,
     &VMixPannerType_t::ENUM,
+    &VMixSendOperator_t::ENUM,
     &VMixSubgraphSwitchInterpolationType_t::ENUM,
     &VPhysXAggregateData_tVPhysXFlagEnum_t::ENUM,
     &VPhysXBodyPart_tVPhysXFlagEnum_t::ENUM,
@@ -1203,6 +1248,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &VelocityMetricMode::ENUM,
     &VertJustification_e::ENUM,
     &VertexAlbedoFormat_t::ENUM,
+    &VertexAttachmentAlignModeSchema_t::ENUM,
     &ViewFadeMode_t::ENUM,
     &VoiceDataFormat_t::ENUM,
     &WaterLevel_t::ENUM,

@@ -4,7 +4,7 @@ use crate::schema::{SchemaEnum, SchemaEnumItem};
 
 pub const ENUM: SchemaEnum = SchemaEnum {
     name: "ModelMeshBufferUsage_t",
-    size: 1,
+    size: 2,
     items: &[
         SchemaEnumItem { name: "MESH_BUFFER_USAGE_NONE", value: 0x0 },
         SchemaEnumItem { name: "MESH_BUFFER_USAGE_VB", value: 0x1 },
@@ -14,36 +14,40 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "MESH_BUFFER_USAGE_RT_PROXY", value: 0x10 },
         SchemaEnumItem { name: "MESH_BUFFER_USAGE_VERTEX_ALBEDO", value: 0x20 },
         SchemaEnumItem { name: "MESH_BUFFER_USAGE_VERTEX_EMISSIVE", value: 0x40 },
+        SchemaEnumItem { name: "MESH_BUFFER_USAGE_MESHLETS", value: 0x80 },
+        SchemaEnumItem { name: "MESH_BUFFER_USAGE_ALIAS_TABLE", value: 0x100 },
     ],
 };
 
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
-pub struct ModelMeshBufferUsage_t(pub u8);
+pub struct ModelMeshBufferUsage_t(pub u16);
 
 #[allow(non_upper_case_globals)]
 impl ModelMeshBufferUsage_t {
-    pub const MESH_BUFFER_USAGE_NONE: Self = Self(0i64 as u8);
-    pub const MESH_BUFFER_USAGE_VB: Self = Self(1i64 as u8);
-    pub const MESH_BUFFER_USAGE_IB: Self = Self(2i64 as u8);
-    pub const MESH_BUFFER_USAGE_ADJACENCY: Self = Self(4i64 as u8);
-    pub const MESH_BUFFER_USAGE_MESHLET_TRIS: Self = Self(8i64 as u8);
-    pub const MESH_BUFFER_USAGE_RT_PROXY: Self = Self(16i64 as u8);
-    pub const MESH_BUFFER_USAGE_VERTEX_ALBEDO: Self = Self(32i64 as u8);
-    pub const MESH_BUFFER_USAGE_VERTEX_EMISSIVE: Self = Self(64i64 as u8);
+    pub const MESH_BUFFER_USAGE_NONE: Self = Self(0i64 as u16);
+    pub const MESH_BUFFER_USAGE_VB: Self = Self(1i64 as u16);
+    pub const MESH_BUFFER_USAGE_IB: Self = Self(2i64 as u16);
+    pub const MESH_BUFFER_USAGE_ADJACENCY: Self = Self(4i64 as u16);
+    pub const MESH_BUFFER_USAGE_MESHLET_TRIS: Self = Self(8i64 as u16);
+    pub const MESH_BUFFER_USAGE_RT_PROXY: Self = Self(16i64 as u16);
+    pub const MESH_BUFFER_USAGE_VERTEX_ALBEDO: Self = Self(32i64 as u16);
+    pub const MESH_BUFFER_USAGE_VERTEX_EMISSIVE: Self = Self(64i64 as u16);
+    pub const MESH_BUFFER_USAGE_MESHLETS: Self = Self(128i64 as u16);
+    pub const MESH_BUFFER_USAGE_ALIAS_TABLE: Self = Self(256i64 as u16);
 }
 
 impl crate::schema::SchemaRead for ModelMeshBufferUsage_t {
     fn read_schema(object: source2rust_host::schema::SchemaObject) -> Result<Self, crate::ApiError> {
         use source2rust_host::schema::ValueType;
-        Ok(Self(u8::from_ne_bytes(object.read_value::<1>(ValueType::Enum8)?)))
+        Ok(Self(u16::from_ne_bytes(object.read_value::<2>(ValueType::Enum16)?)))
     }
 }
 
 impl crate::schema::SchemaWrite for ModelMeshBufferUsage_t {
     fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {
         use source2rust_host::schema::ValueType;
-        object.write_value(ValueType::Enum8, &self.0.to_ne_bytes(), change_state)
+        object.write_value(ValueType::Enum16, &self.0.to_ne_bytes(), change_state)
     }
 }
 

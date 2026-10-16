@@ -14,7 +14,10 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "PF_MAP_TYPE_CURVE", value: 0x4 },
         SchemaEnumItem { name: "PF_MAP_TYPE_NOTCHED", value: 0x5 },
         SchemaEnumItem { name: "PF_MAP_TYPE_ROUND", value: 0x6 },
-        SchemaEnumItem { name: "PF_MAP_TYPE_COUNT", value: 0x7 },
+        SchemaEnumItem { name: "PF_MAP_TYPE_MIN", value: 0x7 },
+        SchemaEnumItem { name: "PF_MAP_TYPE_MAX", value: 0x8 },
+        SchemaEnumItem { name: "PF_MAP_TYPE_MOD", value: 0x9 },
+        SchemaEnumItem { name: "PF_MAP_TYPE_COUNT", value: 0xA },
     ],
 };
 
@@ -32,7 +35,10 @@ impl ParticleFloatMapType_t {
     pub const PF_MAP_TYPE_CURVE: Self = Self(4i64 as u32);
     pub const PF_MAP_TYPE_NOTCHED: Self = Self(5i64 as u32);
     pub const PF_MAP_TYPE_ROUND: Self = Self(6i64 as u32);
-    pub const PF_MAP_TYPE_COUNT: Self = Self(7i64 as u32);
+    pub const PF_MAP_TYPE_MIN: Self = Self(7i64 as u32);
+    pub const PF_MAP_TYPE_MAX: Self = Self(8i64 as u32);
+    pub const PF_MAP_TYPE_MOD: Self = Self(9i64 as u32);
+    pub const PF_MAP_TYPE_COUNT: Self = Self(10i64 as u32);
 }
 
 impl crate::schema::SchemaRead for ParticleFloatMapType_t {

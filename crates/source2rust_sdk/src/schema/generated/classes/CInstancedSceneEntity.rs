@@ -11,7 +11,6 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flPostSpeakDelay", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flPreDelay", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bIsBackground", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_bRemoveOnCompletion", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_hTarget", ty: SchemaType { name: "CHandle< CBaseEntity >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CBaseEntity", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
     ],
 };
@@ -25,7 +24,5 @@ pub const FL_POST_SPEAK_DELAY: crate::schema::SchemaField<f32> = crate::schema::
 pub const FL_PRE_DELAY: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CInstancedSceneEntity", c"m_flPreDelay");
 
 pub const B_IS_BACKGROUND: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CInstancedSceneEntity", c"m_bIsBackground");
-
-pub const B_REMOVE_ON_COMPLETION: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CInstancedSceneEntity", c"m_bRemoveOnCompletion");
 
 pub const H_TARGET: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> = crate::schema::SchemaField::new(c"CInstancedSceneEntity", c"m_hTarget");

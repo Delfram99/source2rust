@@ -7,10 +7,7 @@ pub const CLASS: SchemaClass = SchemaClass {
     parent: Some("CAnimGraphControllerBase"),
     fields: &[
         SchemaFieldInfo { name: "m_bHasActionCompletedEvent", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_bWaitingForCompletedEvent", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
 
 pub const B_HAS_ACTION_COMPLETED_EVENT: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCS2ChickenGraphController", c"m_bHasActionCompletedEvent");
-
-pub const B_WAITING_FOR_COMPLETED_EVENT: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCS2ChickenGraphController", c"m_bWaitingForCompletedEvent");

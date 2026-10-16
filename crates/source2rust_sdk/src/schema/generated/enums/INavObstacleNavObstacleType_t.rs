@@ -11,6 +11,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "NAV_OBSTACLE_TYPE_AVOID", value: 0x1 },
         SchemaEnumItem { name: "NAV_OBSTACLE_TYPE_CONN", value: 0x2 },
         SchemaEnumItem { name: "NAV_OBSTACLE_TYPE_BLOCK", value: 0x3 },
+        SchemaEnumItem { name: "NAV_OBSTACLE_TYPE_PERMANENT_BLOCK", value: 0x4 },
     ],
 };
 
@@ -25,6 +26,7 @@ impl INavObstacleNavObstacleType_t {
     pub const NAV_OBSTACLE_TYPE_AVOID: Self = Self(1i64 as u32);
     pub const NAV_OBSTACLE_TYPE_CONN: Self = Self(2i64 as u32);
     pub const NAV_OBSTACLE_TYPE_BLOCK: Self = Self(3i64 as u32);
+    pub const NAV_OBSTACLE_TYPE_PERMANENT_BLOCK: Self = Self(4i64 as u32);
 }
 
 impl crate::schema::SchemaRead for INavObstacleNavObstacleType_t {

@@ -14,6 +14,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "PARTICLE_EVENT_TYPE_MASK_COLLISION_STOPPED", value: 0x10 },
         SchemaEnumItem { name: "PARTICLE_EVENT_TYPE_MASK_KILLED_ON_COLLISION", value: 0x20 },
         SchemaEnumItem { name: "PARTICLE_EVENT_TYPE_MASK_KILLED_ON_CULL", value: 0x400 },
+        SchemaEnumItem { name: "PARTICLE_EVENT_TYPE_MASK_CULLED_ON_SPAWN", value: 0x800 },
         SchemaEnumItem { name: "PARTICLE_EVENT_TYPE_MASK_USER_1", value: 0x40 },
         SchemaEnumItem { name: "PARTICLE_EVENT_TYPE_MASK_USER_2", value: 0x80 },
         SchemaEnumItem { name: "PARTICLE_EVENT_TYPE_MASK_USER_3", value: 0x100 },
@@ -35,6 +36,7 @@ impl EventTypeSelection_t {
     pub const PARTICLE_EVENT_TYPE_MASK_COLLISION_STOPPED: Self = Self(16i64 as u32);
     pub const PARTICLE_EVENT_TYPE_MASK_KILLED_ON_COLLISION: Self = Self(32i64 as u32);
     pub const PARTICLE_EVENT_TYPE_MASK_KILLED_ON_CULL: Self = Self(1024i64 as u32);
+    pub const PARTICLE_EVENT_TYPE_MASK_CULLED_ON_SPAWN: Self = Self(2048i64 as u32);
     pub const PARTICLE_EVENT_TYPE_MASK_USER_1: Self = Self(64i64 as u32);
     pub const PARTICLE_EVENT_TYPE_MASK_USER_2: Self = Self(128i64 as u32);
     pub const PARTICLE_EVENT_TYPE_MASK_USER_3: Self = Self(256i64 as u32);

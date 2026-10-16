@@ -19,6 +19,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bCollapseToForcePoint", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vecLinearForcePointAtWorld", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vecLinearForceDirection", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bForceDirectionIsInLocalSpace", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bConvertToDebrisWhenPossible", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
@@ -48,5 +49,7 @@ pub const B_COLLAPSE_TO_FORCE_POINT: crate::schema::SchemaField<bool> = crate::s
 pub const VEC_LINEAR_FORCE_POINT_AT_WORLD: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CTriggerPhysics", c"m_vecLinearForcePointAtWorld");
 
 pub const VEC_LINEAR_FORCE_DIRECTION: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CTriggerPhysics", c"m_vecLinearForceDirection");
+
+pub const B_FORCE_DIRECTION_IS_IN_LOCAL_SPACE: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CTriggerPhysics", c"m_bForceDirectionIsInLocalSpace");
 
 pub const B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CTriggerPhysics", c"m_bConvertToDebrisWhenPossible");

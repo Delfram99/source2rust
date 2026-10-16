@@ -62,7 +62,7 @@ impl TryFrom<ECstrike15UserMessages> for i32 {
 }
 
 /// Resolves a generated message name to its numeric ID.
-/// Short names prefer base messages. Use `UM_TextMsg` or `CS_UM_TextMsg` to select explicitly.
+/// Short names prefer base messages. Use `UM_TextMsg` or `CS_UM_TextMsg_CSGOLegacy` to select explicitly.
 /// Unknown names panic. No engine interfaces are required.
 #[track_caller]
 pub fn message_id(name: &str) -> i32 {

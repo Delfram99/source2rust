@@ -223,10 +223,10 @@ fn ownership_hooks_and_callback_failures() {
     named_hook.unregister();
     let numeric_hook = register_user_message!(124, observe_message);
     numeric_hook.unregister();
-    let cs_hook = register_user_message!(ECstrike15UserMessages::CS_UM_TextMsg, observe_message);
+    let cs_hook = register_user_message!(ECstrike15UserMessages::CS_UM_TextMsg_CSGOLegacy, observe_message);
     HOOKS.with_borrow(|hooks| assert_eq!(hooks.last().unwrap().0, 307));
     cs_hook.unregister();
-    let cs_hook = register_user_message!("CS_UM_TextMsg", observe_message);
+    let cs_hook = register_user_message!("CS_UM_TextMsg_CSGOLegacy", observe_message);
     HOOKS.with_borrow(|hooks| assert_eq!(hooks.last().unwrap().0, 307));
     cs_hook.unregister();
     assert_eq!(user_messages::message_id("HintText"), 323);

@@ -13,6 +13,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flMuzzleSmokeTimeout", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flMuzzleSmokeDecrementRate", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bGenerateMuzzleLight", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bShouldAnimateInWorld", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bLinkedCooldowns", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iFlags", ty: SchemaType { name: "ItemFlagTypes_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iWeight", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -47,6 +48,8 @@ pub const FL_MUZZLE_SMOKE_TIMEOUT: crate::schema::SchemaField<f32> = crate::sche
 pub const FL_MUZZLE_SMOKE_DECREMENT_RATE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CBasePlayerWeaponVData", c"m_flMuzzleSmokeDecrementRate");
 
 pub const B_GENERATE_MUZZLE_LIGHT: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBasePlayerWeaponVData", c"m_bGenerateMuzzleLight");
+
+pub const B_SHOULD_ANIMATE_IN_WORLD: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBasePlayerWeaponVData", c"m_bShouldAnimateInWorld");
 
 pub const B_LINKED_COOLDOWNS: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CBasePlayerWeaponVData", c"m_bLinkedCooldowns");
 

@@ -7,6 +7,7 @@ pub const CLASS: SchemaClass = SchemaClass {
     parent: Some("CPointEntity"),
     fields: &[
         SchemaFieldInfo { name: "m_bDisabled", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bEnableMipGen", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nResolutionX", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nResolutionY", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_szPanelType", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
@@ -21,6 +22,8 @@ pub const CLASS: SchemaClass = SchemaClass {
 };
 
 pub const B_DISABLED: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CInfoOffscreenPanoramaTexture", c"m_bDisabled");
+
+pub const B_ENABLE_MIP_GEN: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CInfoOffscreenPanoramaTexture", c"m_bEnableMipGen");
 
 pub const N_RESOLUTION_X: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CInfoOffscreenPanoramaTexture", c"m_nResolutionX");
 

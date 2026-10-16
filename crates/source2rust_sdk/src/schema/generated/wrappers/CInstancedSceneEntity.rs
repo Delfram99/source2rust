@@ -132,27 +132,6 @@ impl CInstancedSceneEntity {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInstancedSceneEntity::m_bRemoveOnCompletion`.
-    #[track_caller]
-    pub fn remove_on_completion(&self) -> bool {
-        crate::schema::expect_access(self.try_remove_on_completion(), "CInstancedSceneEntity::m_bRemoveOnCompletion")
-    }
-
-    pub fn try_remove_on_completion(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_REMOVE_ON_COMPLETION;
-        self.object().get_bool(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_remove_on_completion(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_remove_on_completion(value), "CInstancedSceneEntity::m_bRemoveOnCompletion");
-    }
-
-    pub fn try_set_remove_on_completion(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_REMOVE_ON_COMPLETION;
-        self.object().set_bool(field.class, field.field, value, true)
-    }
-
     /// `CInstancedSceneEntity::m_hTarget`.
     pub fn target(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET;

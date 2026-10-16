@@ -11,6 +11,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flDamage", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_radius", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_targetEntityName", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_ignoreEntityName", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flInnerRadius", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flPushScale", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bConvertToDebrisWhenPossible", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -29,6 +30,8 @@ pub const FL_DAMAGE: crate::schema::SchemaField<f32> = crate::schema::SchemaFiel
 pub const RADIUS: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPhysExplosion", c"m_radius");
 
 pub const TARGET_ENTITY_NAME: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CPhysExplosion", c"m_targetEntityName");
+
+pub const IGNORE_ENTITY_NAME: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CPhysExplosion", c"m_ignoreEntityName");
 
 pub const FL_INNER_RADIUS: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CPhysExplosion", c"m_flInnerRadius");
 

@@ -22,6 +22,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "OBJECT_TYPE_BAKED_GEOMETRY", value: 0x20000 },
         SchemaEnumItem { name: "OBJECT_TYPE_NEEDS_DYNAMIC_SHADOWS", value: 0x40000 },
         SchemaEnumItem { name: "OBJECT_TYPE_HAS_AGGREGATE_RTPROXY", value: 0x80000 },
+        SchemaEnumItem { name: "OBJECT_TYPE_HAS_EMISSIVE_GI", value: 0x100000 },
     ],
 };
 
@@ -47,6 +48,7 @@ impl ObjectTypeFlags_t {
     pub const OBJECT_TYPE_BAKED_GEOMETRY: Self = Self(131072i64 as u32);
     pub const OBJECT_TYPE_NEEDS_DYNAMIC_SHADOWS: Self = Self(262144i64 as u32);
     pub const OBJECT_TYPE_HAS_AGGREGATE_RTPROXY: Self = Self(524288i64 as u32);
+    pub const OBJECT_TYPE_HAS_EMISSIVE_GI: Self = Self(1048576i64 as u32);
 }
 
 impl crate::schema::SchemaRead for ObjectTypeFlags_t {

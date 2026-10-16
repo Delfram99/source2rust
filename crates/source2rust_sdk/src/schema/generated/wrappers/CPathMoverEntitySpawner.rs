@@ -32,10 +32,43 @@ impl CPathMoverEntitySpawner {
         value.is_valid().then_some(value)
     }
 
+    /// `CPathMoverEntitySpawner::m_eTemplateChoiceStrategy`.
+    #[track_caller]
+    pub fn template_choice_strategy(&self) -> crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t {
+        crate::schema::expect_access(self.try_template_choice_strategy(), "CPathMoverEntitySpawner::m_eTemplateChoiceStrategy")
+    }
+
+    pub fn try_template_choice_strategy(&self) -> Result<crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t, crate::ApiError> {
+        let field = &fields::E_TEMPLATE_CHOICE_STRATEGY;
+        <crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_template_choice_strategy(&self, value: crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t) {
+        crate::schema::expect_access(self.try_set_template_choice_strategy(value), "CPathMoverEntitySpawner::m_eTemplateChoiceStrategy");
+    }
+
+    pub fn try_set_template_choice_strategy(&self, value: crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t) -> Result<(), crate::ApiError> {
+        let field = &fields::E_TEMPLATE_CHOICE_STRATEGY;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
     /// `CPathMoverEntitySpawner::m_szSpawnTemplates`.
     pub fn spawn_templates(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::SZ_SPAWN_TEMPLATES;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
+    }
+
+    /// `CPathMoverEntitySpawner::m_szSpawnTemplateParams`.
+    pub fn spawn_template_params(&self) -> crate::schema::SchemaArray<i32> {
+        let field = &fields::SZ_SPAWN_TEMPLATE_PARAMS;
+        <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
+    }
+
+    /// `CPathMoverEntitySpawner::m_szSpawnTemplateCount`.
+    pub fn spawn_template_count(&self) -> crate::schema::SchemaArray<i32> {
+        let field = &fields::SZ_SPAWN_TEMPLATE_COUNT;
+        <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
     /// `CPathMoverEntitySpawner::m_nSpawnIndex`.
@@ -279,6 +312,69 @@ impl CPathMoverEntitySpawner {
 
     pub fn try_set_prepopulate_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREPOPULATE_ON_SPAWN;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
+    /// `CPathMoverEntitySpawner::m_iszPathNodeStartName`.
+    #[track_caller]
+    pub fn path_node_start_name(&self) -> String {
+        crate::schema::expect_access(self.try_path_node_start_name(), "CPathMoverEntitySpawner::m_iszPathNodeStartName")
+    }
+
+    pub fn try_path_node_start_name(&self) -> Result<String, crate::ApiError> {
+        let field = &fields::ISZ_PATH_NODE_START_NAME;
+        self.object().follow(field.class, field.field).read_string()
+    }
+
+    #[track_caller]
+    pub fn set_path_node_start_name(&self, value: &str) {
+        crate::schema::expect_access(self.try_set_path_node_start_name(value), "CPathMoverEntitySpawner::m_iszPathNodeStartName");
+    }
+
+    pub fn try_set_path_node_start_name(&self, value: &str) -> Result<(), crate::ApiError> {
+        let field = &fields::ISZ_PATH_NODE_START_NAME;
+        self.object().follow(field.class, field.field).write_string(value, true)
+    }
+
+    /// `CPathMoverEntitySpawner::m_vMoverSpawnPos`.
+    #[track_caller]
+    pub fn mover_spawn_pos(&self) -> crate::schema::Vector {
+        crate::schema::expect_access(self.try_mover_spawn_pos(), "CPathMoverEntitySpawner::m_vMoverSpawnPos")
+    }
+
+    pub fn try_mover_spawn_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
+        let field = &fields::V_MOVER_SPAWN_POS;
+        <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_mover_spawn_pos(&self, value: crate::schema::Vector) {
+        crate::schema::expect_access(self.try_set_mover_spawn_pos(value), "CPathMoverEntitySpawner::m_vMoverSpawnPos");
+    }
+
+    pub fn try_set_mover_spawn_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
+        let field = &fields::V_MOVER_SPAWN_POS;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// `CPathMoverEntitySpawner::m_bRunningDebugThink`.
+    #[track_caller]
+    pub fn running_debug_think(&self) -> bool {
+        crate::schema::expect_access(self.try_running_debug_think(), "CPathMoverEntitySpawner::m_bRunningDebugThink")
+    }
+
+    pub fn try_running_debug_think(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_RUNNING_DEBUG_THINK;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_running_debug_think(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_running_debug_think(value), "CPathMoverEntitySpawner::m_bRunningDebugThink");
+    }
+
+    pub fn try_set_running_debug_think(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_RUNNING_DEBUG_THINK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 

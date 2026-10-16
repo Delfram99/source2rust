@@ -33,6 +33,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flCurrentTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flFrameTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bCancelAtNextInterrupt", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bRemoveOnCompletion", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_fPitch", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bAutomated", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nAutomatedAction", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -58,6 +59,8 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_ActorMap", ty: SchemaType { name: "CUtlVector< ActorMapping_t >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "ActorMapping_t", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_hInterruptScene", ty: SchemaType { name: "CHandle< CSceneEntity >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CSceneEntity", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_nInterruptCount", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_responseConcept", ty: SchemaType { name: "CUtlString", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_responseCriteria", ty: SchemaType { name: "CUtlString", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bSceneMissing", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bInterrupted", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bCompletedEarly", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -128,6 +131,8 @@ pub const FL_FRAME_TIME: crate::schema::SchemaField<f32> = crate::schema::Schema
 
 pub const B_CANCEL_AT_NEXT_INTERRUPT: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_bCancelAtNextInterrupt");
 
+pub const B_REMOVE_ON_COMPLETION: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_bRemoveOnCompletion");
+
 pub const F_PITCH: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_fPitch");
 
 pub const B_AUTOMATED: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_bAutomated");
@@ -177,6 +182,10 @@ pub const ACTOR_MAP: crate::schema::SchemaField<crate::schema::SchemaVector<crat
 pub const H_INTERRUPT_SCENE: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CSceneEntity>> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_hInterruptScene");
 
 pub const N_INTERRUPT_COUNT: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_nInterruptCount");
+
+pub const RESPONSE_CONCEPT: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_responseConcept");
+
+pub const RESPONSE_CRITERIA: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_responseCriteria");
 
 pub const B_SCENE_MISSING: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CSceneEntity", c"m_bSceneMissing");
 

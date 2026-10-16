@@ -8,12 +8,14 @@ pub const ENUM: SchemaEnum = SchemaEnum {
     items: &[
         SchemaEnumItem { name: "eNone", value: 0x0 },
         SchemaEnumItem { name: "eExit", value: 0x1 },
-        SchemaEnumItem { name: "eState01", value: 0x2 },
-        SchemaEnumItem { name: "eState02", value: 0x3 },
-        SchemaEnumItem { name: "eState03", value: 0x4 },
-        SchemaEnumItem { name: "eState04", value: 0x5 },
-        SchemaEnumItem { name: "eState05", value: 0x6 },
-        SchemaEnumItem { name: "eCount", value: 0x7 },
+        SchemaEnumItem { name: "eFallbackExit", value: 0x2 },
+        SchemaEnumItem { name: "eState01", value: 0x3 },
+        SchemaEnumItem { name: "eState02", value: 0x4 },
+        SchemaEnumItem { name: "eState03", value: 0x5 },
+        SchemaEnumItem { name: "eState04", value: 0x6 },
+        SchemaEnumItem { name: "eState05", value: 0x7 },
+        SchemaEnumItem { name: "eLooping", value: 0x8 },
+        SchemaEnumItem { name: "eCount", value: 0x9 },
     ],
 };
 
@@ -25,12 +27,14 @@ pub struct ChoreoExternalAnimgraphControlState_t(pub u32);
 impl ChoreoExternalAnimgraphControlState_t {
     pub const eNone: Self = Self(0i64 as u32);
     pub const eExit: Self = Self(1i64 as u32);
-    pub const eState01: Self = Self(2i64 as u32);
-    pub const eState02: Self = Self(3i64 as u32);
-    pub const eState03: Self = Self(4i64 as u32);
-    pub const eState04: Self = Self(5i64 as u32);
-    pub const eState05: Self = Self(6i64 as u32);
-    pub const eCount: Self = Self(7i64 as u32);
+    pub const eFallbackExit: Self = Self(2i64 as u32);
+    pub const eState01: Self = Self(3i64 as u32);
+    pub const eState02: Self = Self(4i64 as u32);
+    pub const eState03: Self = Self(5i64 as u32);
+    pub const eState04: Self = Self(6i64 as u32);
+    pub const eState05: Self = Self(7i64 as u32);
+    pub const eLooping: Self = Self(8i64 as u32);
+    pub const eCount: Self = Self(9i64 as u32);
 }
 
 impl crate::schema::SchemaRead for ChoreoExternalAnimgraphControlState_t {

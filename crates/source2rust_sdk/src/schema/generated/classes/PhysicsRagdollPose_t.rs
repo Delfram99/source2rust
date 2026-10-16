@@ -6,13 +6,13 @@ pub const CLASS: SchemaClass = SchemaClass {
     name: "PhysicsRagdollPose_t",
     parent: None,
     fields: &[
-        SchemaFieldInfo { name: "m_Transforms", ty: SchemaType { name: "CNetworkUtlVectorBase< CTransform >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "CTransform", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None }), array_size: None } },
+        SchemaFieldInfo { name: "m_RelativeTransforms", ty: SchemaType { name: "CNetworkUtlVectorBase< CTransform >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "CTransform", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_hOwner", ty: SchemaType { name: "CHandle< CBaseEntity >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CBaseEntity", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_bSetFromDebugHistory", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
 
-pub const TRANSFORMS: crate::schema::SchemaField<crate::schema::SchemaVector<crate::schema::Transform>> = crate::schema::SchemaField::new(c"PhysicsRagdollPose_t", c"m_Transforms");
+pub const RELATIVE_TRANSFORMS: crate::schema::SchemaField<crate::schema::SchemaVector<crate::schema::Transform>> = crate::schema::SchemaField::new(c"PhysicsRagdollPose_t", c"m_RelativeTransforms");
 
 pub const H_OWNER: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> = crate::schema::SchemaField::new(c"PhysicsRagdollPose_t", c"m_hOwner");
 

@@ -14,6 +14,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_agentItem", ty: SchemaType { name: "CEconItemView", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_glovesItem", ty: SchemaType { name: "CEconItemView", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_weaponItem", ty: SchemaType { name: "CEconItemView", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_petItem", ty: SchemaType { name: "CEconItemView", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
     ],
 };
 
@@ -32,3 +33,5 @@ pub const AGENT_ITEM: crate::schema::SchemaField<crate::schema::wrappers::CEconI
 pub const GLOVES_ITEM: crate::schema::SchemaField<crate::schema::wrappers::CEconItemView> = crate::schema::SchemaField::new(c"CCSGO_TeamPreviewCharacterPosition", c"m_glovesItem");
 
 pub const WEAPON_ITEM: crate::schema::SchemaField<crate::schema::wrappers::CEconItemView> = crate::schema::SchemaField::new(c"CCSGO_TeamPreviewCharacterPosition", c"m_weaponItem");
+
+pub const PET_ITEM: crate::schema::SchemaField<crate::schema::wrappers::CEconItemView> = crate::schema::SchemaField::new(c"CCSGO_TeamPreviewCharacterPosition", c"m_petItem");

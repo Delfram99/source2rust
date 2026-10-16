@@ -509,6 +509,27 @@ impl CBaseModelEntity {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// `CBaseModelEntity::m_bExpandRenderBoundsToIncludeCloth`.
+    #[track_caller]
+    pub fn expand_render_bounds_to_include_cloth(&self) -> bool {
+        crate::schema::expect_access(self.try_expand_render_bounds_to_include_cloth(), "CBaseModelEntity::m_bExpandRenderBoundsToIncludeCloth")
+    }
+
+    pub fn try_expand_render_bounds_to_include_cloth(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_EXPAND_RENDER_BOUNDS_TO_INCLUDE_CLOTH;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_expand_render_bounds_to_include_cloth(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_expand_render_bounds_to_include_cloth(value), "CBaseModelEntity::m_bExpandRenderBoundsToIncludeCloth");
+    }
+
+    pub fn try_set_expand_render_bounds_to_include_cloth(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_EXPAND_RENDER_BOUNDS_TO_INCLUDE_CLOTH;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CBaseModelEntity::m_bNoInterpolate`.
     #[track_caller]
     pub fn no_interpolate(&self) -> bool {
@@ -666,6 +687,33 @@ impl CBaseModelEntity {
     pub fn try_set_object_culling(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_OBJECT_CULLING;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// `CBaseModelEntity::m_bodyGroupTotalRequestCount`.
+    #[track_caller]
+    pub fn body_group_total_request_count(&self) -> u32 {
+        crate::schema::expect_access(self.try_body_group_total_request_count(), "CBaseModelEntity::m_bodyGroupTotalRequestCount")
+    }
+
+    pub fn try_body_group_total_request_count(&self) -> Result<u32, crate::ApiError> {
+        let field = &fields::BODY_GROUP_TOTAL_REQUEST_COUNT;
+        <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_body_group_total_request_count(&self, value: u32) {
+        crate::schema::expect_access(self.try_set_body_group_total_request_count(value), "CBaseModelEntity::m_bodyGroupTotalRequestCount");
+    }
+
+    pub fn try_set_body_group_total_request_count(&self, value: u32) -> Result<(), crate::ApiError> {
+        let field = &fields::BODY_GROUP_TOTAL_REQUEST_COUNT;
+        crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// `CBaseModelEntity::m_bodyGroupRequests`.
+    pub fn body_group_requests(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CBaseModelEntityBodyGroupRequest_t> {
+        let field = &fields::BODY_GROUP_REQUESTS;
+        <crate::schema::SchemaVector<crate::schema::wrappers::CBaseModelEntityBodyGroupRequest_t>>::new(self.object().follow(field.class, field.field))
     }
 
     /// `CBaseModelEntity::m_vecViewOffset`.

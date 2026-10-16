@@ -76,6 +76,12 @@ impl CCSPlayer_ActionTrackingServices {
         super::WeaponPurchaseTracker_t::new(self.object().follow(field.class, field.field))
     }
 
+    /// `CCSPlayer_ActionTrackingServices::m_weaponCarryOverIntoThisRound`.
+    pub fn weapon_carry_over_into_this_round(&self) -> super::WeaponPurchaseTracker_t {
+        let field = &fields::WEAPON_CARRY_OVER_INTO_THIS_ROUND;
+        super::WeaponPurchaseTracker_t::new(self.object().follow(field.class, field.field))
+    }
+
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

@@ -8,6 +8,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
     items: &[
         SchemaEnumItem { name: "PARTICLE_OMNI2_LIGHT_TYPE_POINT", value: 0x0 },
         SchemaEnumItem { name: "PARTICLE_OMNI2_LIGHT_TYPE_SPHERE", value: 0x1 },
+        SchemaEnumItem { name: "PARTICLE_OMNI2_LIGHT_TYPE_BARN", value: 0x2 },
     ],
 };
 
@@ -19,6 +20,7 @@ pub struct ParticleOmni2LightTypeChoiceList_t(pub u32);
 impl ParticleOmni2LightTypeChoiceList_t {
     pub const PARTICLE_OMNI2_LIGHT_TYPE_POINT: Self = Self(0i64 as u32);
     pub const PARTICLE_OMNI2_LIGHT_TYPE_SPHERE: Self = Self(1i64 as u32);
+    pub const PARTICLE_OMNI2_LIGHT_TYPE_BARN: Self = Self(2i64 as u32);
 }
 
 impl crate::schema::SchemaRead for ParticleOmni2LightTypeChoiceList_t {

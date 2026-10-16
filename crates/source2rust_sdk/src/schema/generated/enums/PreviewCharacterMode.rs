@@ -16,7 +16,10 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "WALKING", value: 0x6 },
         SchemaEnumItem { name: "TEAM_INTRO", value: 0x7 },
         SchemaEnumItem { name: "WINGMAN_INTRO", value: 0x8 },
-        SchemaEnumItem { name: "BANNER", value: 0x9 },
+        SchemaEnumItem { name: "RUSH_INTRO", value: 0x9 },
+        SchemaEnumItem { name: "BANNER", value: 0xA },
+        SchemaEnumItem { name: "CHICK_SNAPSHOT", value: 0xB },
+        SchemaEnumItem { name: "CHICK_VIEWMODEL", value: 0xC },
     ],
 };
 
@@ -36,7 +39,10 @@ impl PreviewCharacterMode {
     pub const WALKING: Self = Self(6i64 as u32);
     pub const TEAM_INTRO: Self = Self(7i64 as u32);
     pub const WINGMAN_INTRO: Self = Self(8i64 as u32);
-    pub const BANNER: Self = Self(9i64 as u32);
+    pub const RUSH_INTRO: Self = Self(9i64 as u32);
+    pub const BANNER: Self = Self(10i64 as u32);
+    pub const CHICK_SNAPSHOT: Self = Self(11i64 as u32);
+    pub const CHICK_VIEWMODEL: Self = Self(12i64 as u32);
 }
 
 impl crate::schema::SchemaRead for PreviewCharacterMode {

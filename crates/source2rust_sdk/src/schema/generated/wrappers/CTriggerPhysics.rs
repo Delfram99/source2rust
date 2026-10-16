@@ -290,6 +290,27 @@ impl CTriggerPhysics {
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// `CTriggerPhysics::m_bForceDirectionIsInLocalSpace`.
+    #[track_caller]
+    pub fn force_direction_is_in_local_space(&self) -> bool {
+        crate::schema::expect_access(self.try_force_direction_is_in_local_space(), "CTriggerPhysics::m_bForceDirectionIsInLocalSpace")
+    }
+
+    pub fn try_force_direction_is_in_local_space(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_FORCE_DIRECTION_IS_IN_LOCAL_SPACE;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_force_direction_is_in_local_space(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_force_direction_is_in_local_space(value), "CTriggerPhysics::m_bForceDirectionIsInLocalSpace");
+    }
+
+    pub fn try_set_force_direction_is_in_local_space(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_FORCE_DIRECTION_IS_IN_LOCAL_SPACE;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CTriggerPhysics::m_bConvertToDebrisWhenPossible`.
     #[track_caller]
     pub fn convert_to_debris_when_possible(&self) -> bool {

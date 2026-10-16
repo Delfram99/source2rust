@@ -28,7 +28,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EGCMsgLookupAccountFromInput", value: 0x42 },
         SchemaEnumItem { name: "k_EGCMsgSendHTTPRequest", value: 0x43 },
         SchemaEnumItem { name: "k_EGCMsgSendHTTPRequestResponse", value: 0x44 },
-        SchemaEnumItem { name: "k_EGCMsgPreTestSetup", value: 0x45 },
+        SchemaEnumItem { name: "k_EGCMsgPreTestSetup_DEPRECATED", value: 0x45 },
         SchemaEnumItem { name: "k_EGCMsgRecordSupportAction", value: 0x46 },
         SchemaEnumItem { name: "k_EGCMsgGetAccountDetails_DEPRECATED", value: 0x47 },
         SchemaEnumItem { name: "k_EGCMsgReceiveInterAppMessage", value: 0x49 },
@@ -98,6 +98,13 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "k_EGCMsgRecurringSubscriptionStatusChange", value: 0x212 },
         SchemaEnumItem { name: "k_EGCMsgDirectServiceMethod", value: 0x213 },
         SchemaEnumItem { name: "k_EGCMsgDirectServiceMethodResponse", value: 0x214 },
+        SchemaEnumItem { name: "k_EGCMsgAppCheersReceived", value: 0x215 },
+        SchemaEnumItem { name: "k_EGCMsgAppCheersGetAllowedTypes", value: 0x216 },
+        SchemaEnumItem { name: "k_EGCMsgAppCheersGetAllowedTypesResponse", value: 0x217 },
+        SchemaEnumItem { name: "k_EGCMsgReportMetrics", value: 0x218 },
+        SchemaEnumItem { name: "k_EGCMsgReportMetricsResponse", value: 0x219 },
+        SchemaEnumItem { name: "k_EGCMsgGetClanDetails", value: 0x21A },
+        SchemaEnumItem { name: "k_EGCMsgGetClanDetailsResponse", value: 0x21B },
     ],
 };
 
@@ -129,7 +136,7 @@ impl EGCSystemMsg {
     pub const k_EGCMsgLookupAccountFromInput: Self = Self(66i64 as u32);
     pub const k_EGCMsgSendHTTPRequest: Self = Self(67i64 as u32);
     pub const k_EGCMsgSendHTTPRequestResponse: Self = Self(68i64 as u32);
-    pub const k_EGCMsgPreTestSetup: Self = Self(69i64 as u32);
+    pub const k_EGCMsgPreTestSetup_DEPRECATED: Self = Self(69i64 as u32);
     pub const k_EGCMsgRecordSupportAction: Self = Self(70i64 as u32);
     pub const k_EGCMsgGetAccountDetails_DEPRECATED: Self = Self(71i64 as u32);
     pub const k_EGCMsgReceiveInterAppMessage: Self = Self(73i64 as u32);
@@ -199,6 +206,13 @@ impl EGCSystemMsg {
     pub const k_EGCMsgRecurringSubscriptionStatusChange: Self = Self(530i64 as u32);
     pub const k_EGCMsgDirectServiceMethod: Self = Self(531i64 as u32);
     pub const k_EGCMsgDirectServiceMethodResponse: Self = Self(532i64 as u32);
+    pub const k_EGCMsgAppCheersReceived: Self = Self(533i64 as u32);
+    pub const k_EGCMsgAppCheersGetAllowedTypes: Self = Self(534i64 as u32);
+    pub const k_EGCMsgAppCheersGetAllowedTypesResponse: Self = Self(535i64 as u32);
+    pub const k_EGCMsgReportMetrics: Self = Self(536i64 as u32);
+    pub const k_EGCMsgReportMetricsResponse: Self = Self(537i64 as u32);
+    pub const k_EGCMsgGetClanDetails: Self = Self(538i64 as u32);
+    pub const k_EGCMsgGetClanDetailsResponse: Self = Self(539i64 as u32);
 }
 
 impl crate::schema::SchemaRead for EGCSystemMsg {

@@ -232,6 +232,22 @@ impl CChicken {
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// `CChicken::m_owner`.
+    pub fn owner(&self) -> super::CCSPlayerController {
+        let field = &fields::OWNER;
+        super::CCSPlayerController::new(self.object().entity(field.class, field.field))
+    }
+
+    #[track_caller]
+    pub fn set_owner(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_owner(value), "CChicken::m_owner");
+    }
+
+    pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
+        let field = &fields::OWNER;
+        self.object().set_handle(field.class, field.field, value, true)
+    }
+
     /// `CChicken::m_reuseTimer`.
     pub fn reuse_timer(&self) -> super::CountdownTimer {
         let field = &fields::REUSE_TIMER;
@@ -323,6 +339,27 @@ impl CChicken {
     pub fn block_direction_timer(&self) -> super::CountdownTimer {
         let field = &fields::BLOCK_DIRECTION_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
+    }
+
+    /// `CChicken::m_bSpawnDyingParticles`.
+    #[track_caller]
+    pub fn spawn_dying_particles(&self) -> bool {
+        crate::schema::expect_access(self.try_spawn_dying_particles(), "CChicken::m_bSpawnDyingParticles")
+    }
+
+    pub fn try_spawn_dying_particles(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_SPAWN_DYING_PARTICLES;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_spawn_dying_particles(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_spawn_dying_particles(value), "CChicken::m_bSpawnDyingParticles");
+    }
+
+    pub fn try_set_spawn_dying_particles(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_SPAWN_DYING_PARTICLES;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     pub fn parent(&self) -> super::CDynamicProp {

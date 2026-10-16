@@ -221,6 +221,27 @@ impl CFuncConveyor {
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// `CFuncConveyor::m_flFrictionScale`.
+    #[track_caller]
+    pub fn friction_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_friction_scale(), "CFuncConveyor::m_flFrictionScale")
+    }
+
+    pub fn try_friction_scale(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_FRICTION_SCALE;
+        self.object().get_float(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_friction_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_friction_scale(value), "CFuncConveyor::m_flFrictionScale");
+    }
+
+    pub fn try_set_friction_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_FRICTION_SCALE;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
     /// `CFuncConveyor::m_hConveyorModels`.
     pub fn conveyor_models_2(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_CONVEYOR_MODELS;

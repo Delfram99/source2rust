@@ -27,9 +27,9 @@ impl PhysicsRagdollPose_t {
         self.object().is_valid(c"PhysicsRagdollPose_t")
     }
 
-    /// `PhysicsRagdollPose_t::m_Transforms`.
-    pub fn transforms(&self) -> crate::schema::SchemaVector<crate::schema::Transform> {
-        let field = &fields::TRANSFORMS;
+    /// `PhysicsRagdollPose_t::m_RelativeTransforms`.
+    pub fn relative_transforms(&self) -> crate::schema::SchemaVector<crate::schema::Transform> {
+        let field = &fields::RELATIVE_TRANSFORMS;
         <crate::schema::SchemaVector<crate::schema::Transform>>::new(self.object().follow(field.class, field.field))
     }
 

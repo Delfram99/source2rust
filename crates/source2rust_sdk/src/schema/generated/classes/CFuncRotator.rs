@@ -10,10 +10,10 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bIsRotating", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_eSolidType", ty: SchemaType { name: "SolidType_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flSpeed", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flRotationDistanceDegrees", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flTimeToCompleteRotation", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_hRotatorTarget", ty: SchemaType { name: "CHandle< CBaseEntity >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CBaseEntity", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_strRotatorTarget", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_vecLocalRotationHistory", ty: SchemaType { name: "CUtlVector< Quaternion >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "Quaternion", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_OnRotationStarted", ty: SchemaType { name: "CEntityIOOutput", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_OnRotationCompleted", ty: SchemaType { name: "CEntityIOOutput", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_OnOscillate", ty: SchemaType { name: "CEntityIOOutput", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
@@ -30,12 +30,9 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flTimeRotationStop", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flStartSpeed", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_qSpawnOrientation", ty: SchemaType { name: "Quaternion", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_bRecordHistory", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_bReturningToPreviousRotation", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bReturningToInitialRotation", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flMinYawRotation", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flMaxYawRotation", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_nOscillationCount", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bOscillationFromStart", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iszStartSound", ty: SchemaType { name: "CGameSoundEventName", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iszLoopSound", ty: SchemaType { name: "CGameSoundEventName", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
@@ -44,6 +41,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flCurrentAngle", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_eRotationAxis", ty: SchemaType { name: "CFuncRotator::RotationAxis_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flSpeedDriftFromOverRotate", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bQueueStop", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
 
@@ -55,13 +53,13 @@ pub const E_SOLID_TYPE: crate::schema::SchemaField<crate::schema::enums::SolidTy
 
 pub const FL_SPEED: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_flSpeed");
 
+pub const FL_ROTATION_DISTANCE_DEGREES: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_flRotationDistanceDegrees");
+
 pub const FL_TIME_TO_COMPLETE_ROTATION: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_flTimeToCompleteRotation");
 
 pub const H_ROTATOR_TARGET: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_hRotatorTarget");
 
 pub const STR_ROTATOR_TARGET: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_strRotatorTarget");
-
-pub const VEC_LOCAL_ROTATION_HISTORY: crate::schema::SchemaField<crate::schema::SchemaVector<crate::schema::Quaternion>> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_vecLocalRotationHistory");
 
 pub const ON_ROTATION_STARTED: crate::schema::SchemaField<crate::schema::wrappers::CEntityIOOutput> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_OnRotationStarted");
 
@@ -95,17 +93,11 @@ pub const FL_START_SPEED: crate::schema::SchemaField<f32> = crate::schema::Schem
 
 pub const Q_SPAWN_ORIENTATION: crate::schema::SchemaField<crate::schema::Quaternion> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_qSpawnOrientation");
 
-pub const B_RECORD_HISTORY: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_bRecordHistory");
-
-pub const B_RETURNING_TO_PREVIOUS_ROTATION: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_bReturningToPreviousRotation");
-
 pub const B_RETURNING_TO_INITIAL_ROTATION: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_bReturningToInitialRotation");
 
 pub const FL_MIN_YAW_ROTATION: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_flMinYawRotation");
 
 pub const FL_MAX_YAW_ROTATION: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_flMaxYawRotation");
-
-pub const N_OSCILLATION_COUNT: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_nOscillationCount");
 
 pub const B_OSCILLATION_FROM_START: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_bOscillationFromStart");
 
@@ -122,3 +114,5 @@ pub const FL_CURRENT_ANGLE: crate::schema::SchemaField<f32> = crate::schema::Sch
 pub const E_ROTATION_AXIS: crate::schema::SchemaField<crate::schema::enums::CFuncRotatorRotationAxis_t> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_eRotationAxis");
 
 pub const FL_SPEED_DRIFT_FROM_OVER_ROTATE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_flSpeedDriftFromOverRotate");
+
+pub const B_QUEUE_STOP: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncRotator", c"m_bQueueStop");

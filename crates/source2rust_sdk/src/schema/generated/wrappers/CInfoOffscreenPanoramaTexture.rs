@@ -53,6 +53,27 @@ impl CInfoOffscreenPanoramaTexture {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// `CInfoOffscreenPanoramaTexture::m_bEnableMipGen`.
+    #[track_caller]
+    pub fn enable_mip_gen(&self) -> bool {
+        crate::schema::expect_access(self.try_enable_mip_gen(), "CInfoOffscreenPanoramaTexture::m_bEnableMipGen")
+    }
+
+    pub fn try_enable_mip_gen(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_ENABLE_MIP_GEN;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    #[track_caller]
+    pub fn set_enable_mip_gen(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_enable_mip_gen(value), "CInfoOffscreenPanoramaTexture::m_bEnableMipGen");
+    }
+
+    pub fn try_set_enable_mip_gen(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_ENABLE_MIP_GEN;
+        self.object().set_bool(field.class, field.field, value, true)
+    }
+
     /// `CInfoOffscreenPanoramaTexture::m_nResolutionX`.
     #[track_caller]
     pub fn resolution_x(&self) -> i32 {

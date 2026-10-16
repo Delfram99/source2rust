@@ -31,10 +31,17 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flPostponeFireReadyFrac", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bInReload", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nDeployTick", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flAttackHoldStartTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flDroppedAtTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bIsHauledBack", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bSilencerOn", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flTimeSilencerSwitchComplete", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bStealthy", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bInSilentReloadSection", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bSilentReloadStatCounted", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bSilentReloadStatPending", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flStealthHoldStartTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bReloadHeldSinceStart", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flWeaponActionPlaybackRate", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iOriginalTeamNumber", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iMostRecentTeamNumber", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -111,6 +118,8 @@ pub const B_IN_RELOAD: crate::schema::SchemaField<bool> = crate::schema::SchemaF
 
 pub const N_DEPLOY_TICK: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_nDeployTick");
 
+pub const FL_ATTACK_HOLD_START_TIME: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_flAttackHoldStartTime");
+
 pub const FL_DROPPED_AT_TIME: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_flDroppedAtTime");
 
 pub const B_IS_HAULED_BACK: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_bIsHauledBack");
@@ -118,6 +127,18 @@ pub const B_IS_HAULED_BACK: crate::schema::SchemaField<bool> = crate::schema::Sc
 pub const B_SILENCER_ON: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_bSilencerOn");
 
 pub const FL_TIME_SILENCER_SWITCH_COMPLETE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_flTimeSilencerSwitchComplete");
+
+pub const B_STEALTHY: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_bStealthy");
+
+pub const B_IN_SILENT_RELOAD_SECTION: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_bInSilentReloadSection");
+
+pub const B_SILENT_RELOAD_STAT_COUNTED: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_bSilentReloadStatCounted");
+
+pub const B_SILENT_RELOAD_STAT_PENDING: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_bSilentReloadStatPending");
+
+pub const FL_STEALTH_HOLD_START_TIME: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_flStealthHoldStartTime");
+
+pub const B_RELOAD_HELD_SINCE_START: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_bReloadHeldSinceStart");
 
 pub const FL_WEAPON_ACTION_PLAYBACK_RATE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSWeaponBase", c"m_flWeaponActionPlaybackRate");
 

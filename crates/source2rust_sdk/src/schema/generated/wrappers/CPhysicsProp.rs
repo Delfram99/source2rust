@@ -242,27 +242,6 @@ impl CPhysicsProp {
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bThrownByPlayer`.
-    #[track_caller]
-    pub fn thrown_by_player(&self) -> bool {
-        crate::schema::expect_access(self.try_thrown_by_player(), "CPhysicsProp::m_bThrownByPlayer")
-    }
-
-    pub fn try_thrown_by_player(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_THROWN_BY_PLAYER;
-        self.object().get_bool(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_thrown_by_player(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_thrown_by_player(value), "CPhysicsProp::m_bThrownByPlayer");
-    }
-
-    pub fn try_set_thrown_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_THROWN_BY_PLAYER;
-        self.object().set_bool(field.class, field.field, value, true)
-    }
-
     /// `CPhysicsProp::m_bDroppedByPlayer`.
     #[track_caller]
     pub fn dropped_by_player(&self) -> bool {
@@ -617,27 +596,6 @@ impl CPhysicsProp {
 
     pub fn try_set_force_nav_obstacle_cut(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NAV_OBSTACLE_CUT;
-        self.object().set_bool(field.class, field.field, value, true)
-    }
-
-    /// `CPhysicsProp::m_bAllowObstacleConvexHullMerging`.
-    #[track_caller]
-    pub fn allow_obstacle_convex_hull_merging(&self) -> bool {
-        crate::schema::expect_access(self.try_allow_obstacle_convex_hull_merging(), "CPhysicsProp::m_bAllowObstacleConvexHullMerging")
-    }
-
-    pub fn try_allow_obstacle_convex_hull_merging(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_ALLOW_OBSTACLE_CONVEX_HULL_MERGING;
-        self.object().get_bool(field.class, field.field)
-    }
-
-    #[track_caller]
-    pub fn set_allow_obstacle_convex_hull_merging(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_allow_obstacle_convex_hull_merging(value), "CPhysicsProp::m_bAllowObstacleConvexHullMerging");
-    }
-
-    pub fn try_set_allow_obstacle_convex_hull_merging(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_ALLOW_OBSTACLE_CONVEX_HULL_MERGING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 

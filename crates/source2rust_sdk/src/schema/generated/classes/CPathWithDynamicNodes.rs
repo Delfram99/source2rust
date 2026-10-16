@@ -8,9 +8,15 @@ pub const CLASS: SchemaClass = SchemaClass {
     fields: &[
         SchemaFieldInfo { name: "m_vecPathNodes", ty: SchemaType { name: "CNetworkUtlVectorBase< CHandle< CPathNode > >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "CHandle< CPathNode >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CPathNode", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_xInitialPathWorldToLocal", ty: SchemaType { name: "CTransform", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_eDesiredDirection", ty: SchemaType { name: "DirectionAlongSimplePath_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bIgnoreParentRotation", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
 
 pub const VEC_PATH_NODES: crate::schema::SchemaField<crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CPathNode>>> = crate::schema::SchemaField::new(c"CPathWithDynamicNodes", c"m_vecPathNodes");
 
 pub const X_INITIAL_PATH_WORLD_TO_LOCAL: crate::schema::SchemaField<crate::schema::Transform> = crate::schema::SchemaField::new(c"CPathWithDynamicNodes", c"m_xInitialPathWorldToLocal");
+
+pub const E_DESIRED_DIRECTION: crate::schema::SchemaField<crate::schema::enums::DirectionAlongSimplePath_t> = crate::schema::SchemaField::new(c"CPathWithDynamicNodes", c"m_eDesiredDirection");
+
+pub const B_IGNORE_PARENT_ROTATION: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CPathWithDynamicNodes", c"m_bIgnoreParentRotation");

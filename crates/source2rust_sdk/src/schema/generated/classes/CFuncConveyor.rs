@@ -15,6 +15,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_nTransitionStartTick", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nTransitionDurationTicks", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flTransitionStartSpeed", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flFrictionScale", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_hConveyorModels", ty: SchemaType { name: "CNetworkUtlVectorBase< CHandle< CBaseEntity > >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Collection), inner: Some(&SchemaType { name: "CHandle< CBaseEntity >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CBaseEntity", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None }), array_size: None } },
     ],
 };
@@ -36,5 +37,7 @@ pub const N_TRANSITION_START_TICK: crate::schema::SchemaField<i32> = crate::sche
 pub const N_TRANSITION_DURATION_TICKS: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CFuncConveyor", c"m_nTransitionDurationTicks");
 
 pub const FL_TRANSITION_START_SPEED: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncConveyor", c"m_flTransitionStartSpeed");
+
+pub const FL_FRICTION_SCALE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncConveyor", c"m_flFrictionScale");
 
 pub const H_CONVEYOR_MODELS: crate::schema::SchemaField<crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>> = crate::schema::SchemaField::new(c"CFuncConveyor", c"m_hConveyorModels");

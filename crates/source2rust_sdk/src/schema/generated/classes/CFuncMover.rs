@@ -46,6 +46,8 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bStartAtClosestPoint", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bStartAtEnd", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bStartFollowingClosestMover", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flStartFollowingClosestMoverWhenWithinDistance", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flStartFollowingClosestMoverWhenOutsideDistance", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_eOrientationUpdate", ty: SchemaType { name: "CFuncMover::OrientationUpdate_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flTimeStartOrientationChange", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flTimeToBlendToNewOrientation", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -55,11 +57,15 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bAllowMovableNavMeshDockingOnEntireEntity", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_iszOrientationMatchEntityName", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_hOrientationMatchEntity", ty: SchemaType { name: "CHandle< CBaseEntity >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CBaseEntity", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
-        SchemaFieldInfo { name: "m_flTimeToTraverseToNextNode", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_vLerpToNewPosStartInPathEntitySpace", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_vLerpToNewPosEndInPathEntitySpace", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_vLerpToNewPosStartWS", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flLerpToPositionTargetT", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flLerpToPositionT", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flLerpToPositionDeltaT", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_hTransitionSourcePath", ty: SchemaType { name: "CHandle< CPathMover >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CPathMover", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
+        SchemaFieldInfo { name: "m_flTransitionSourceT", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flTransitionSourcePathLocation", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_iszTransitionSourcePathNodeStart", ty: SchemaType { name: "CUtlSymbolLarge", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bStoppedDuringTransition", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_OnLerpToPositionComplete", ty: SchemaType { name: "CEntityIOOutput", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bIsPaused", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_eTransitionedToPathNodeAction", ty: SchemaType { name: "CFuncMover::TransitionToPathNodeAction_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
@@ -103,6 +109,9 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bQueueStopMoving", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bQueueSetupPathMover", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_ePathRebuildStrategy", ty: SchemaType { name: "CFuncMover::PathRebuildStrategy_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_eFindFollowMoverStrategy", ty: SchemaType { name: "CFuncMover::FindFollowMoverStrategy_t", category: TypeCategory::DeclaredEnum, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bDisableDecelerationToStop", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_vOffsetFromPath", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
     ],
 };
 
@@ -186,6 +195,10 @@ pub const B_START_AT_END: crate::schema::SchemaField<bool> = crate::schema::Sche
 
 pub const B_START_FOLLOWING_CLOSEST_MOVER: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncMover", c"m_bStartFollowingClosestMover");
 
+pub const FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_WITHIN_DISTANCE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flStartFollowingClosestMoverWhenWithinDistance");
+
+pub const FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_OUTSIDE_DISTANCE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flStartFollowingClosestMoverWhenOutsideDistance");
+
 pub const E_ORIENTATION_UPDATE: crate::schema::SchemaField<crate::schema::enums::CFuncMoverOrientationUpdate_t> = crate::schema::SchemaField::new(c"CFuncMover", c"m_eOrientationUpdate");
 
 pub const FL_TIME_START_ORIENTATION_CHANGE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flTimeStartOrientationChange");
@@ -204,15 +217,23 @@ pub const ISZ_ORIENTATION_MATCH_ENTITY_NAME: crate::schema::SchemaField<String> 
 
 pub const H_ORIENTATION_MATCH_ENTITY: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> = crate::schema::SchemaField::new(c"CFuncMover", c"m_hOrientationMatchEntity");
 
-pub const FL_TIME_TO_TRAVERSE_TO_NEXT_NODE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flTimeToTraverseToNextNode");
+pub const V_LERP_TO_NEW_POS_START_WS: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CFuncMover", c"m_vLerpToNewPosStartWS");
 
-pub const V_LERP_TO_NEW_POS_START_IN_PATH_ENTITY_SPACE: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CFuncMover", c"m_vLerpToNewPosStartInPathEntitySpace");
-
-pub const V_LERP_TO_NEW_POS_END_IN_PATH_ENTITY_SPACE: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CFuncMover", c"m_vLerpToNewPosEndInPathEntitySpace");
+pub const FL_LERP_TO_POSITION_TARGET_T: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flLerpToPositionTargetT");
 
 pub const FL_LERP_TO_POSITION_T: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flLerpToPositionT");
 
 pub const FL_LERP_TO_POSITION_DELTA_T: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flLerpToPositionDeltaT");
+
+pub const H_TRANSITION_SOURCE_PATH: crate::schema::SchemaField<crate::schema::EntityHandle<crate::schema::wrappers::CPathMover>> = crate::schema::SchemaField::new(c"CFuncMover", c"m_hTransitionSourcePath");
+
+pub const FL_TRANSITION_SOURCE_T: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flTransitionSourceT");
+
+pub const FL_TRANSITION_SOURCE_PATH_LOCATION: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CFuncMover", c"m_flTransitionSourcePathLocation");
+
+pub const ISZ_TRANSITION_SOURCE_PATH_NODE_START: crate::schema::SchemaField<String> = crate::schema::SchemaField::new(c"CFuncMover", c"m_iszTransitionSourcePathNodeStart");
+
+pub const B_STOPPED_DURING_TRANSITION: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncMover", c"m_bStoppedDuringTransition");
 
 pub const ON_LERP_TO_POSITION_COMPLETE: crate::schema::SchemaField<crate::schema::wrappers::CEntityIOOutput> = crate::schema::SchemaField::new(c"CFuncMover", c"m_OnLerpToPositionComplete");
 
@@ -299,3 +320,9 @@ pub const B_QUEUE_STOP_MOVING: crate::schema::SchemaField<bool> = crate::schema:
 pub const B_QUEUE_SETUP_PATH_MOVER: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncMover", c"m_bQueueSetupPathMover");
 
 pub const E_PATH_REBUILD_STRATEGY: crate::schema::SchemaField<crate::schema::enums::CFuncMoverPathRebuildStrategy_t> = crate::schema::SchemaField::new(c"CFuncMover", c"m_ePathRebuildStrategy");
+
+pub const E_FIND_FOLLOW_MOVER_STRATEGY: crate::schema::SchemaField<crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t> = crate::schema::SchemaField::new(c"CFuncMover", c"m_eFindFollowMoverStrategy");
+
+pub const B_DISABLE_DECELERATION_TO_STOP: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CFuncMover", c"m_bDisableDecelerationToStop");
+
+pub const V_OFFSET_FROM_PATH: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CFuncMover", c"m_vOffsetFromPath");

@@ -15,6 +15,7 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "eLoopToStart", value: 0x20 },
         SchemaEnumItem { name: "eLoopToEnd", value: 0x40 },
         SchemaEnumItem { name: "eTransitionComplete", value: 0x80 },
+        SchemaEnumItem { name: "eStoppedDuringTransition", value: 0x100 },
     ],
 };
 
@@ -33,6 +34,7 @@ impl FuncMoverMovementSummaryFlags_t {
     pub const eLoopToStart: Self = Self(32i64 as u32);
     pub const eLoopToEnd: Self = Self(64i64 as u32);
     pub const eTransitionComplete: Self = Self(128i64 as u32);
+    pub const eStoppedDuringTransition: Self = Self(256i64 as u32);
 }
 
 impl crate::schema::SchemaRead for FuncMoverMovementSummaryFlags_t {

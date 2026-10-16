@@ -15,7 +15,8 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "ePlantedTurn", value: 0x6 },
         SchemaEnumItem { name: "eUseStartAsPlantedTurn", value: 0x7 },
         SchemaEnumItem { name: "eLean", value: 0x8 },
-        SchemaEnumItem { name: "eCount", value: 0x9 },
+        SchemaEnumItem { name: "eForwardStartOnly", value: 0x9 },
+        SchemaEnumItem { name: "eCount", value: 0xA },
     ],
 };
 
@@ -34,7 +35,8 @@ impl MovementCapability_t {
     pub const ePlantedTurn: Self = Self(6i64 as u32);
     pub const eUseStartAsPlantedTurn: Self = Self(7i64 as u32);
     pub const eLean: Self = Self(8i64 as u32);
-    pub const eCount: Self = Self(9i64 as u32);
+    pub const eForwardStartOnly: Self = Self(9i64 as u32);
+    pub const eCount: Self = Self(10i64 as u32);
 }
 
 impl crate::schema::SchemaRead for MovementCapability_t {

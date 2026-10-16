@@ -56,6 +56,8 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "UM_PlayResponseConditional", value: 0xA6 },
         SchemaEnumItem { name: "UM_UserSentBugBug", value: 0xA7 },
         SchemaEnumItem { name: "UM_UsageReport", value: 0xA8 },
+        SchemaEnumItem { name: "UM_RemoteServerCommand", value: 0xA9 },
+        SchemaEnumItem { name: "UM_RemoteServerResponse", value: 0xAA },
         SchemaEnumItem { name: "UM_MAX_BASE", value: 0xC8 },
     ],
 };
@@ -116,6 +118,8 @@ impl EBaseUserMessages {
     pub const UM_PlayResponseConditional: Self = Self(166i64 as u32);
     pub const UM_UserSentBugBug: Self = Self(167i64 as u32);
     pub const UM_UsageReport: Self = Self(168i64 as u32);
+    pub const UM_RemoteServerCommand: Self = Self(169i64 as u32);
+    pub const UM_RemoteServerResponse: Self = Self(170i64 as u32);
     pub const UM_MAX_BASE: Self = Self(200i64 as u32);
 }
 
