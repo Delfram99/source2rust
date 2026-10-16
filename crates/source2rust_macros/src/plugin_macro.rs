@@ -198,6 +198,9 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                     let Some(host) = (unsafe { host.as_ref() }) else {
                         return false;
                     };
+                    // Rust TLS can keep the library mapped after dlclose. Rebind on each load;
+                    // the previous host stayed available for the core's callback cleanup.
+                    ::source2rust_sdk::__host::clear_host();
                     if !unsafe { ::source2rust_sdk::__host::init_host(host) } {
                         return false;
                     }

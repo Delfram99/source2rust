@@ -1,5 +1,5 @@
-use proc_macro2::TokenStream;
-use quote::quote;
+use proc_macro2::{Span, TokenStream};
+use quote::{quote, quote_spanned};
 use syn::parse::{Parse, ParseStream};
 use syn::{Ident, ItemFn, LitStr, Path, Token};
 
@@ -55,7 +55,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
         }
     }
 
-    Ok(quote! {{
+    Ok(quote_spanned! {Span::mixed_site()=> {
         #[allow(unsafe_code)]
         unsafe extern "C" fn __s2r_output_callback(pointer: *const ::source2rust_sdk::__abi::S2REntityOutput) -> i32 {
             ::source2rust_sdk::__runtime::panic_guard::catch_or_default("entity_output", || {

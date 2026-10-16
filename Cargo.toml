@@ -10,7 +10,6 @@ members = [
     "tools/generate-schema",
     "tools/generate-events",
     "xtask",
-    "examples/hello_plugin",
 ]
 resolver = "3"
 exclude = ["external/keyvalues-serde"]

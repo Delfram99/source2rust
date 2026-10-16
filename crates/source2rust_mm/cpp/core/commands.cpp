@@ -98,7 +98,12 @@ bool CommandManager::Register(const char* name, const char* description, S2RComm
         return false;
 
     const auto key = CommandName(name);
-    if (m_Commands.contains(key) || g_pCVar->FindConCommand(name).IsValidRef())
+    if (m_Commands.contains(key))
+        return false;
+
+    // The engine keeps the name after UnregisterConCommandCallbacks; only a live callback conflicts.
+    const auto existing = g_pCVar->FindConCommand(name, true);
+    if (existing.IsValidRef() && existing.HasCallback())
         return false;
 
     auto& entry = m_Commands[key];

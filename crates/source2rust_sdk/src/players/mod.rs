@@ -175,7 +175,7 @@ impl crate::schema::wrappers::CCSPlayerController {
         );
     }
 
-    /// Detaches an item from the player; this does not delete the weapon entity.
+    /// Removes an item through the engine. The weapon handle can become invalid after this call.
     #[track_caller]
     pub fn remove_weapon_item(&self, weapon: &CBasePlayerWeapon) {
         expect_api(

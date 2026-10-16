@@ -91,6 +91,7 @@ fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic(
         log,
     };
     let api = unsafe { &*s2r_get_plugin_api(API_VERSION) };
+    // Reuse the same library state, as Linux can do after dlclose, without clearing its host tables.
     for success in [true, false] {
         STOP_RECEIVED.store(false, Ordering::SeqCst);
         WORK_FINISHED.store(false, Ordering::SeqCst);
@@ -99,6 +100,6 @@ fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic(
         unsafe { api.on_unload.unwrap()() };
         assert!(STOP_RECEIVED.load(Ordering::SeqCst));
         assert!(WORK_FINISHED.load(Ordering::SeqCst));
-        source2rust_sdk::__host::clear_host();
     }
+    source2rust_sdk::__host::clear_host();
 }

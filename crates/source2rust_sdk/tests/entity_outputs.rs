@@ -101,7 +101,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 #[entity_output_hook("*", "OnPressed")]
-fn pressed(
+fn output(
     output: CEntityIOOutput<'_>,
     name: &str,
     activator: Option<wrappers::CEntityInstance>,
