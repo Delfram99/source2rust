@@ -202,6 +202,9 @@ fn ownership_hooks_and_callback_failures() {
         READS.set(0);
         assert_eq!(message.get_bytes("text"), bytes);
         assert_eq!(READS.get(), 2);
+        READS.set(0);
+        assert_eq!(message.get_string("text"), "\u{fffd}".repeat(1024));
+        assert_eq!(READS.get(), 2);
         message.send();
     }
     assert_eq!(FREED.get(), before + 1);

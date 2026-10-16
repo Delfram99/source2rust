@@ -11,7 +11,7 @@ use source2rust_sdk::schema::{enums::MoveType_t, wrappers, *};
 type Fields = HashMap<String, (S2RSchemaValueType, Vec<u8>)>;
 thread_local! {
     static FIELDS: RefCell<Fields> = RefCell::new(HashMap::new());
-    static TEXT: RefCell<String> = const { RefCell::new(String::new()) };
+    static TEXT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
     static STRING_READS: Cell<usize> = const { Cell::new(0) };
     static COUNT: Cell<u32> = const { Cell::new(3) };
     static LIVE: Cell<bool> = const { Cell::new(true) };
@@ -80,7 +80,7 @@ unsafe extern "C" fn read_string(_: *const S2RSchemaObject, output: *mut u8, cap
 }
 
 unsafe extern "C" fn write_string(_: *const S2RSchemaObject, input: *const c_char, _: bool) -> bool {
-    TEXT.set(unsafe { CStr::from_ptr(input) }.to_str().unwrap().to_owned());
+    TEXT.set(unsafe { CStr::from_ptr(input) }.to_bytes().to_vec());
     true
 }
 
@@ -208,14 +208,21 @@ fn string_reads_retry_only_when_the_buffer_is_too_small() {
     assert!(unsafe { __host::init_host(&host) });
     let field = SchemaObject::from_entity(1).follow(c"Example", c"text");
 
-    TEXT.set("a".repeat(512));
-    assert_eq!(field.read_string().unwrap(), TEXT.with_borrow(Clone::clone));
+    TEXT.set(vec![b'a'; 512]);
+    assert_eq!(field.read_string().unwrap(), "a".repeat(512));
     assert_eq!(STRING_READS.get(), 1);
 
-    TEXT.with_borrow_mut(|text| text.push('b'));
+    TEXT.with_borrow_mut(|text| text.push(b'b'));
     STRING_READS.set(0);
-    assert_eq!(field.read_string().unwrap(), TEXT.with_borrow(Clone::clone));
+    assert_eq!(field.read_string().unwrap(), format!("{}b", "a".repeat(512)));
     assert_eq!(STRING_READS.get(), 2);
+
+    for prefix in ["Hello \u{1f30d} ".to_owned(), "\u{1f30d}".repeat(150)] {
+        let mut bytes = prefix.as_bytes().to_vec();
+        bytes.extend_from_slice(&[0xf0, 0x90, 0x80]);
+        TEXT.set(bytes);
+        assert_eq!(field.read_string().unwrap(), format!("{prefix}\u{fffd}"));
+    }
 
     LIVE.set(false);
     STRING_READS.set(0);

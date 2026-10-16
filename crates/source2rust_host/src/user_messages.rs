@@ -162,7 +162,7 @@ impl UserMessage<'_> {
 }
 
 fn decode_text(bytes: Vec<u8>) -> String {
-    String::from_utf8(bytes).unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned())
+    String::from_utf8(bytes).unwrap_or_else(std::string::FromUtf8Error::into_utf8_lossy)
 }
 
 pub struct OwnedUserMessage {

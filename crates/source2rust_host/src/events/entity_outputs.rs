@@ -153,7 +153,7 @@ impl VariantValue for String {
         let mut bytes = vec![0; length];
         success(unsafe { function(value.pointer, bytes.as_mut_ptr(), bytes.len(), &mut length) })?;
         bytes.truncate(length);
-        Ok(String::from_utf8_lossy(&bytes).into_owned())
+        Ok(String::from_utf8_lossy_owned(bytes))
     }
 
     fn write(self, value: &mut Variant<'_>) -> Result<(), ApiError> {

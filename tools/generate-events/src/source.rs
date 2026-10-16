@@ -51,7 +51,7 @@ pub fn fetch(workspace: &Path, offline: bool) -> Result<[PathBuf; 3]> {
 fn git(path: &Path, args: &[&str]) -> Result<String> {
     let output = Command::new("git").arg("-C").arg(path).args(args).output()?;
     if !output.status.success() {
-        return Err(String::from_utf8_lossy(&output.stderr).into_owned().into());
+        return Err(String::from_utf8_lossy_owned(output.stderr).into());
     }
     Ok(String::from_utf8(output.stdout)?.trim().to_owned())
 }

@@ -42,6 +42,16 @@ unsafe extern "C" fn write(value: *mut c_void, kind: S2RSchemaValueType, bytes: 
     true
 }
 
+unsafe extern "C" fn read_string(value: *const c_void, output: *mut u8, capacity: usize, length: *mut usize) -> bool {
+    let bytes = unsafe { &*value.cast::<Vec<u8>>() };
+    unsafe { length.write(bytes.len()) };
+    if capacity < bytes.len() {
+        return false;
+    }
+    unsafe { output.copy_from_nonoverlapping(bytes.as_ptr(), bytes.len()) };
+    true
+}
+
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     macro_rules! empty {
         ($type:ty) => {{
@@ -71,6 +81,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 unhook_entity_output: Some(unhook),
                 variant_read: Some(read),
                 variant_write: Some(write),
+                variant_get_string: Some(read_string),
                 ..Default::default()
             });
             std::ptr::from_ref(&*API).cast()
@@ -99,6 +110,40 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     }
 }
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
+
+#[test]
+fn variant_strings_preserve_unicode_and_replace_invalid_utf8() {
+    let api = S2RHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { source2rust_host::init_host(&api) });
+    for text in [String::new(), "Hello \u{1f30d}".to_owned(), "Hello \u{1f30d}".repeat(100)] {
+        let mut bytes = text.as_bytes().to_vec();
+        for invalid in [false, true] {
+            if invalid {
+                bytes.extend_from_slice(&[0xf0, 0x90, 0x80]);
+            }
+            let output = S2REntityOutput {
+                output: std::ptr::null_mut(),
+                class_name: c"info_target".as_ptr(),
+                name: c"OnUser1".as_ptr(),
+                activator: INVALID_ENTITY_HANDLE,
+                caller: INVALID_ENTITY_HANDLE,
+                value: (&raw mut bytes).cast(),
+                delay: 0.0,
+            };
+            unsafe {
+                source2rust_host::events::entity_outputs::with_output(&output, |_, value| {
+                    let expected = if invalid { format!("{text}\u{fffd}") } else { text.clone() };
+                    assert_eq!(value.get::<String>().unwrap(), expected);
+                });
+            }
+        }
+    }
+    source2rust_host::clear_host();
+}
 
 #[entity_output_hook("*", "OnPressed")]
 fn output(

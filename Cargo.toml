@@ -16,7 +16,7 @@ exclude = ["external/keyvalues-serde"]
 
 [workspace.package]
 edition = "2024"
-rust-version = "1.98.1"
+rust-version = "1.99.1"
 version = "0.0.1"
 authors = ["Delfram99"]
 license = "GPL-3.0-only"
