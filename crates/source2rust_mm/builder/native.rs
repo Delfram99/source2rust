@@ -208,7 +208,7 @@ fn collect_defines(
         "PLATFORM_64BITS".to_owned(),
     ];
     match target {
-        Target::WindowsX64 => raw.extend(["WIN32", "_WINDOWS", "WIN64", "COMPILER_MSVC", "COMPILER_MSVC64"].map(str::to_owned)),
+        Target::WindowsX64 => raw.extend(["WIN32", "_WINDOWS", "WIN64", "NOMINMAX", "COMPILER_MSVC", "COMPILER_MSVC64"].map(str::to_owned)),
         Target::LinuxX64 => raw.extend(
             [
                 "POSIX",
@@ -226,6 +226,9 @@ fn collect_defines(
             ]
             .map(str::to_owned),
         ),
+    }
+    if std::env::var("PROFILE").as_deref() == Ok("release") {
+        raw.push("NDEBUG".to_owned());
     }
     raw.extend(engine_defines.iter().cloned());
     raw.extend(platform.defines.iter().cloned());
@@ -267,8 +270,8 @@ fn compile_cpp(
     if target == Target::WindowsX64 {
         project.flag_if_supported("/external:W0");
     }
-    project.files(project_sources).cargo_metadata(false);
-    let compiler = project.get_compiler().path().to_path_buf();
+    project.files(project_sources);
+    let compiler = project.get_compiler();
     project.try_compile("source2rust_native")?;
 
     let mut dependencies = base_build(config, target, defines);
@@ -276,41 +279,26 @@ fn compile_cpp(
     for include in includes.all() {
         dependencies.include(include);
     }
-    dependencies.files(dependency_sources).cargo_metadata(false);
+    dependencies.files(dependency_sources);
+    let dependency_compiler = dependencies.get_compiler();
     dependencies.try_compile("source2rust_dependencies")?;
 
-    let all_sources = project_sources.iter().chain(dependency_sources).cloned().collect::<Vec<_>>();
-    let all_includes = includes.all().cloned().collect::<Vec<_>>();
-    write_compilation_database(CompilationDatabaseInput {
-        path: &paths.out_dir.join("compile_commands.json"),
-        root: &paths.root,
-        compiler: &compiler,
-        sources: &all_sources,
-        includes: &all_includes,
-        defines,
-        standard: &config.cxx_standard,
-        target,
-    })?;
-
-    println!("cargo::rustc-link-search=native={}", paths.out_dir.display());
-    match target {
-        Target::WindowsX64 => {
-            println!("cargo::rustc-link-arg-cdylib=/WHOLEARCHIVE:source2rust_native.lib");
-            println!("cargo::rustc-link-arg-cdylib=/WHOLEARCHIVE:source2rust_dependencies.lib");
-        }
-        Target::LinuxX64 => {
-            println!("cargo::rustc-link-arg-cdylib=-Wl,--whole-archive");
-            println!("cargo::rustc-link-arg-cdylib=-lsource2rust_native");
-            println!("cargo::rustc-link-arg-cdylib=-lsource2rust_dependencies");
-            println!("cargo::rustc-link-arg-cdylib=-Wl,--no-whole-archive");
-        }
-    }
-    Ok(())
+    write_compilation_database(
+        &paths.out_dir.join("compile_commands.json"),
+        &paths.root,
+        [(&compiler, project_sources), (&dependency_compiler, dependency_sources)],
+    )
 }
 
 fn base_build(config: &BuildConfig, target: Target, defines: &[(String, Option<String>)]) -> cc::Build {
     let mut build = cc::Build::new();
-    build.cpp(true).std(&config.cxx_standard);
+    build
+        .cpp(true)
+        .std(&config.cxx_standard)
+        .force_frame_pointer(true)
+        .link_lib_modifier("+whole-archive")
+        // The SDK manifest controls C++ runtime linkage below.
+        .cpp_link_stdlib(None);
     match target {
         Target::WindowsX64 => {
             build
@@ -326,7 +314,6 @@ fn base_build(config: &BuildConfig, target: Target, defines: &[(String, Option<S
                 .flag_if_supported("-fvisibility=hidden")
                 .flag_if_supported("-fvisibility-inlines-hidden")
                 .flag_if_supported("-fno-strict-aliasing")
-                .flag_if_supported("-fno-threadsafe-statics")
                 .flag_if_supported("-msse")
                 .flag_if_supported("-mfpmath=sse");
         }
@@ -390,7 +377,7 @@ fn emit_linker_configuration(
             if platform.uses_system_cxxlib {
                 println!("cargo::rustc-link-lib=dylib=stdc++");
             } else {
-                println!("cargo::rustc-link-arg-cdylib=-static-libstdc++");
+                println!("cargo::rustc-link-lib=static:-bundle=stdc++");
             }
             if !config.linux_exports.is_empty() {
                 let mut script = String::from("{ global:");
@@ -480,8 +467,6 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
     println!("cargo::rerun-if-changed={}", paths.manifests.display());
     println!("cargo::rerun-if-changed={}", paths.root.join("external/nlohmann").display());
     println!("cargo::rerun-if-env-changed=SOURCE2RUST_SDK");
-    println!("cargo::rerun-if-env-changed=CC");
-    println!("cargo::rerun-if-env-changed=CXX");
 }
 
 fn walk_headers(directory: &Path) -> Vec<PathBuf> {
@@ -506,64 +491,21 @@ struct CompilationEntry {
     arguments: Vec<String>,
 }
 
-struct CompilationDatabaseInput<'a> {
-    path: &'a Path,
-    root: &'a Path,
-    compiler: &'a Path,
-    sources: &'a [PathBuf],
-    includes: &'a [PathBuf],
-    defines: &'a [(String, Option<String>)],
-    standard: &'a str,
-    target: Target,
-}
-
-fn write_compilation_database(input: CompilationDatabaseInput<'_>) -> BuildResult<()> {
-    let mut common = vec![input.compiler.display().to_string()];
-    match input.target {
-        Target::WindowsX64 => common.extend([
-            format!("/std:{}", input.standard),
-            "/utf-8".to_owned(),
-            "/EHsc".to_owned(),
-            "/Zc:__cplusplus".to_owned(),
-            "/TP".to_owned(),
-            "/W4".to_owned(),
-        ]),
-        Target::LinuxX64 => common.extend([
-            format!("-std={}", input.standard),
-            "-x".to_owned(),
-            "c++".to_owned(),
-            "-Wall".to_owned(),
-            "-Wextra".to_owned(),
-        ]),
-    }
-    for include in input.includes {
-        match input.target {
-            Target::WindowsX64 => common.push(format!("/I{}", include.display())),
-            Target::LinuxX64 => common.push(format!("-I{}", include.display())),
-        }
-    }
-    for (name, value) in input.defines {
-        let prefix = if input.target == Target::WindowsX64 { "/D" } else { "-D" };
-        common.push(match value {
-            Some(value) => format!("{prefix}{name}={value}"),
-            None => format!("{prefix}{name}"),
-        });
-    }
-    let entries = input
-        .sources
-        .iter()
-        .map(|source| {
+fn write_compilation_database(path: &Path, root: &Path, groups: [(&cc::Tool, &[PathBuf]); 2]) -> BuildResult<()> {
+    let mut entries = Vec::new();
+    for (compiler, sources) in groups {
+        let mut common = vec![compiler.path().display().to_string()];
+        common.extend(compiler.args().iter().map(|argument| argument.to_string_lossy().into_owned()));
+        common.push(if compiler.is_like_msvc() { "/c" } else { "-c" }.to_owned());
+        for source in sources {
             let mut arguments = common.clone();
-            arguments.extend([
-                if input.target == Target::WindowsX64 { "/c" } else { "-c" }.to_owned(),
-                source.display().to_string(),
-            ]);
-            CompilationEntry {
-                directory: input.root.display().to_string(),
+            arguments.push(source.display().to_string());
+            entries.push(CompilationEntry {
+                directory: root.display().to_string(),
                 file: source.display().to_string(),
                 arguments,
-            }
-        })
-        .collect::<Vec<_>>();
-    write_if_changed(input.path, serde_json::to_string_pretty(&entries)?.as_bytes())
+            });
+        }
+    }
+    write_if_changed(path, serde_json::to_string_pretty(&entries)?.as_bytes())
 }

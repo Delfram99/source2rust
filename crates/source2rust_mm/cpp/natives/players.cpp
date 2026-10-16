@@ -120,7 +120,7 @@ bool BanPlayer(int32_t slot, float duration, bool kick) noexcept
 
 bool BanIdentity(uint64_t steam_id, float duration, bool kick) noexcept
 {
-    const CSteamID identity(steam_id);
+    const CSteamID identity(static_cast<uint64>(steam_id));
     if (!identity.IsValid() || !std::isfinite(duration) || duration < 0)
         return false;
     g_pEngineServer->BanClient(identity, duration, kick);
