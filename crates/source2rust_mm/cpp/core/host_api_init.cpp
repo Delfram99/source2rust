@@ -322,6 +322,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_EntityApi.remove_entity = &RemoveEntity;
     m_EntityApi.queue_entity_input = &QueueEntityInput;
     m_EntityApi.set_entity_owner = &SetEntityOwner;
+    m_EntityApi.take_damage = &TakeEntityDamage;
     m_EntityApi.set_ground_entity = &SetGroundEntity;
     m_EntityApi.passes_trigger_filters = &EntityPassesTriggerFilters;
     m_EntityApi.use_entity = &UseEntity;

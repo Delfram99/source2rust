@@ -1,5 +1,6 @@
 #include "listeners.hpp"
 #include "engine.hpp"
+#include "entities.hpp"
 #include "entity_outputs.hpp"
 
 #include "dispatch.hpp"
@@ -20,6 +21,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <cmath>
 
 namespace source2rust
 {
@@ -111,19 +113,21 @@ void AddResource(void* manifest, const char* resource)
 bool ListenerHooks::Initialize(char* error, std::size_t maxlen)
 {
     Shutdown();
-    void* damage = g_GameData.ResolveSignature("CBaseEntity_TakeDamageOld", error, maxlen);
-    if (!damage)
-        return false;
+
+    void* damage = entities::GetTakeDamageAddress();
     void* output = g_GameData.ResolveSignature("CEntityIOOutput_FireOutputInternal", error, maxlen);
     if (!output)
         return false;
+
     void* acquire = g_GameData.ResolveSignature("CCSPlayer_ItemServices_CanAcquire", error, maxlen);
     if (!acquire)
         return false;
+
     void* round = engine::GetTerminateRoundAddress();
     void* commands = g_GameData.ResolveSignature("ProcessUsercmds", error, maxlen);
     if (!commands)
         return false;
+
     void* think = g_GameData.ResolveSignature("CCSPlayerPawnBase_PostThink", error, maxlen);
     if (!think)
         return false;
@@ -139,30 +143,39 @@ bool ListenerHooks::Initialize(char* error, std::size_t maxlen)
 
     m_StartTouch = std::make_unique<TouchHook>(start, this, &ListenerHooks::StartTouch, nullptr);
     m_EndTouch = std::make_unique<TouchHook>(end, this, &ListenerHooks::EndTouch, nullptr);
+
     m_PostThink = std::make_unique<KHook::Function<void, CEntityInstance*>>(reinterpret_cast<void (*)(CEntityInstance*)>(think), this,
                                                                             nullptr, &ListenerHooks::PostThink);
+
     m_TakeDamage =
         std::make_unique<DamageHook>(reinterpret_cast<int64_t (*)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*)>(damage), this,
                                      &ListenerHooks::TakeDamage, &ListenerHooks::TakeDamagePost);
+
     m_CanAcquire = std::make_unique<KHook::Function<int, void*, void*, int, uint64_t>>(
         reinterpret_cast<int (*)(void*, void*, int, uint64_t)>(acquire), this, nullptr, &ListenerHooks::CanAcquire);
-    m_FireOutput = std::make_unique<OutputHook>(
-        reinterpret_cast<void (*)(CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*, float,
-                                  CPulseInputParamMap*, const CVariant*)>(output), this,
-        &ListenerHooks::FireOutput, &ListenerHooks::FireOutputPost);
+
+    m_FireOutput =
+        std::make_unique<OutputHook>(reinterpret_cast<void (*)(CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*,
+                                                               float, CPulseInputParamMap*, const CVariant*)>(output),
+                                     this, &ListenerHooks::FireOutput, &ListenerHooks::FireOutputPost);
+
     m_TerminateRound = std::make_unique<KHook::Function<void, void*, float, int, int64_t>>(
         reinterpret_cast<void (*)(void*, float, int, int64_t)>(round), this, nullptr, &ListenerHooks::TerminateRound);
+
     m_ProcessUsercmds = std::make_unique<KHook::Function<void*, CEntityInstance*, CUserCmd*, int, bool, float>>(
         reinterpret_cast<void* (*) (CEntityInstance*, CUserCmd*, int, bool, float)>(commands), this, &ListenerHooks::ProcessUsercmds,
         nullptr);
+
     const auto manifestIndex = KHook::GetVtableIndex(&IGameSystem::OnBuildGameSessionManifest);
     m_BuildManifest = std::make_unique<KHook::Function<void, IGameSystem*, const EventBuildGameSessionManifest_t*>>(
         reinterpret_cast<void (*)(IGameSystem*, const EventBuildGameSessionManifest_t*)>(gameSystem[manifestIndex]), this,
         &ListenerHooks::BuildManifest, nullptr);
+
     m_CheckTransmit = std::make_unique<KHook::Virtual<ISource2GameEntities, void, CCheckTransmitInfo**, int, CBitVec<16384>&,
                                                       CBitVec<16384>&, const Entity2Networkable_t**, const uint16*, int>>(
         &ISource2GameEntities::CheckTransmit, this, nullptr, &ListenerHooks::CheckTransmit);
     m_CheckTransmit->Add(g_pSource2GameEntities);
+
     return true;
 }
 
@@ -238,21 +251,36 @@ KHook::Return<void> ListenerHooks::PostThink(CEntityInstance* pawn)
 
 // Adapted from CounterStrikeSharp: src/core/managers/entity_manager.cpp.
 // GPL-3.0-or-later; see THIRD_PARTY_NOTICES.md.
-KHook::Return<int64_t> ListenerHooks::TakeDamage(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult*)
+KHook::Return<int64_t> ListenerHooks::TakeDamage(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result)
 {
-    if (!s2r_listener_count(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE) && !s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE))
-        return {KHook::Action::Ignore};
+    if (s2r_listener_count(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE) || s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE))
+    {
+        auto data = ReadDamage(*info);
+        int32_t action = S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE, Handle(entity), &data);
 
-    auto data = ReadDamage(*info);
-    int32_t action = S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE, Handle(entity), &data);
-    if (action != HOOK_STOP && s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE) && vscript::IsPlayerPawn(entity))
-        action = (std::max) (action, S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE,
-                                                                                           Handle(entity), &data));
-    WriteDamage(*info, data);
-    if (action < HOOK_HANDLED)
-        return {KHook::Action::Ignore};
+        if (action != HOOK_STOP && s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE) && vscript::IsPlayerPawn(entity))
+            action = (std::max) (action, S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE,
+                                                                                               Handle(entity), &data));
 
-    return {KHook::Action::Supersede, 1};
+        WriteDamage(*info, data);
+        if (action >= HOOK_HANDLED)
+            return {KHook::Action::Supersede, 1};
+    }
+
+    // Adapted from CS2Fixes' TakeDamageOld detour. Copyright (C) 2023-2026 Source2ZE.
+    // GPL-3.0-only; see LICENSE. Recall keeps the result alive through the engine call and Post hooks.
+    if (!result)
+    {
+        // Pre hooks can change the amount after the public API has validated it.
+        if (!std::isfinite(info->m_flDamage) || info->m_flDamage < -2147483648.0f || info->m_flDamage >= 2147483648.0f)
+            return {KHook::Action::Supersede, 1};
+
+        CTakeDamageResult damageResult(info);
+        return KHook::Recall<int64_t (*)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*)>(nullptr, {KHook::Action::Ignore}, entity,
+                                                                                                  info, &damageResult);
+    }
+
+    return {KHook::Action::Ignore};
 }
 
 KHook::Return<int64_t> ListenerHooks::TakeDamagePost(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result)

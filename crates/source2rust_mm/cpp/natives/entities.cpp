@@ -276,6 +276,38 @@ bool SetEntityOwner(const S2RSchemaObject* object, const S2RSchemaObject* ownerO
     return true;
 }
 
+bool TakeEntityDamage(const S2RSchemaObject* object, const S2RSchemaObject* inflictorObject, const S2RSchemaObject* attackerObject,
+                      const S2RSchemaObject* abilityObject, const S2RDamageParams* params) noexcept
+{
+    // CTakeDamageResult also stores integer damage. Reject values that cannot be converted safely.
+    if (!params || !std::isfinite(params->damage) || params->damage < -2147483648.0f || params->damage >= 2147483648.0f)
+        return false;
+
+    for (int i = 0; i < 3; ++i)
+        if (!std::isfinite(params->force[i]) || !std::isfinite(params->position[i]))
+            return false;
+
+    auto* entity = Instance(object, "CBaseEntity");
+    auto* attacker = attackerObject ? Instance(attackerObject, "CBaseEntity") : nullptr;
+    auto* inflictor = inflictorObject ? Instance(inflictorObject, "CBaseEntity") : attacker;
+    auto* ability = abilityObject ? Instance(abilityObject, "CBaseEntity") : nullptr;
+    if (!entity || (inflictorObject && !inflictor) || (attackerObject && !attacker) || (abilityObject && !ability))
+        return false;
+
+    // TakeDamageOld requires a real source. Entity zero represents world damage.
+    if (!inflictor)
+    {
+        inflictor = entities::System()->GetEntityInstance(CEntityIndex(0));
+        if (!inflictor)
+            return false;
+    }
+    if (!attacker)
+        attacker = inflictor;
+
+    entities::TakeDamage(entity, inflictor, attacker, ability, *params);
+    return true;
+}
+
 bool SetGroundEntity(const S2RSchemaObject* object, const S2RSchemaObject* groundObject) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");

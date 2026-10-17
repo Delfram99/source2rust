@@ -524,6 +524,17 @@ pub struct S2REntityApi {
     pub create_entity_by_name: Option<unsafe extern "C" fn(classname: *const c_char) -> i32>,
     pub dispatch_spawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, key_values: u64) -> bool>,
     pub remove_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+    /// Applies damage through the engine, including damage listeners.
+    /// A missing inflictor uses the attacker or world; a missing attacker uses the inflictor.
+    pub take_damage: Option<
+        unsafe extern "C" fn(
+            object: *const S2RSchemaObject,
+            inflictor: *const S2RSchemaObject,
+            attacker: *const S2RSchemaObject,
+            ability: *const S2RSchemaObject,
+            params: *const S2RDamageParams,
+        ) -> bool,
+    >,
     pub queue_entity_input: Option<
         unsafe extern "C" fn(
             object: *const S2RSchemaObject,
@@ -584,6 +595,16 @@ pub struct S2REntityApi {
     pub variant_get_string:
         Option<unsafe extern "C" fn(value: *const c_void, output: *mut u8, capacity: usize, length: *mut usize) -> bool>,
     pub variant_set_string: Option<unsafe extern "C" fn(value: *mut c_void, text: *const c_char) -> bool>,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default)]
+pub struct S2RDamageParams {
+    pub damage: f32,
+    pub damage_type: u32,
+    pub damage_flags: u64,
+    pub force: [f32; 3],
+    pub position: [f32; 3],
 }
 
 #[repr(C)]

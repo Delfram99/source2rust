@@ -17,7 +17,7 @@ use source2rust_abi::S2RTimerApi;
 
 use source2rust_abi::S2RConVarApi;
 
-use source2rust_abi::S2REntityApi;
+use source2rust_abi::{S2RDamageParams, S2REntityApi};
 
 use source2rust_abi::{S2RTransmitApi, S2RTransmitInfo};
 
@@ -132,11 +132,16 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RConVarApi, query_client_convar_value), 128);
     assert_eq!(offset_of!(S2RConVarApi, clear_plugin), 176);
 
-    assert_eq!(size_of::<S2REntityApi>(), 376);
+    assert_eq!(size_of::<S2REntityApi>(), 384);
     assert_eq!(offset_of!(S2REntityApi, set_model), 0);
     assert_eq!(offset_of!(S2REntityApi, is_entity_player_controller), 32);
     assert_eq!(offset_of!(S2REntityApi, set_collision_group), 40);
     assert_eq!(offset_of!(S2REntityApi, collision_rules_changed), 48);
+    assert_eq!(offset_of!(S2REntityApi, take_damage), 160);
+    assert_eq!(size_of::<S2RDamageParams>(), 40);
+    assert_eq!(offset_of!(S2RDamageParams, damage_flags), 8);
+    assert_eq!(offset_of!(S2RDamageParams, force), 16);
+    assert_eq!(offset_of!(S2RDamageParams, position), 28);
 
     assert_eq!(size_of::<S2RTransmitApi>(), 112);
     assert_eq!(offset_of!(S2RTransmitApi, transmit_is_full_update), 104);

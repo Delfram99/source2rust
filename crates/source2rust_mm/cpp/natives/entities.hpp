@@ -31,6 +31,8 @@ bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, con
 bool QueueEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
                       const S2RSchemaObject* callerObject, const char* value, float delay) noexcept;
 bool SetEntityOwner(const S2RSchemaObject* object, const S2RSchemaObject* ownerObject) noexcept;
+bool TakeEntityDamage(const S2RSchemaObject* object, const S2RSchemaObject* inflictorObject, const S2RSchemaObject* attackerObject,
+                      const S2RSchemaObject* abilityObject, const S2RDamageParams* params) noexcept;
 bool SetGroundEntity(const S2RSchemaObject* object, const S2RSchemaObject* groundObject) noexcept;
 bool EntityPassesTriggerFilters(const S2RSchemaObject* object, const S2RSchemaObject* otherObject, uint8_t* outValue) noexcept;
 bool UseEntity(const S2RSchemaObject* object, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject,

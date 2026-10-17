@@ -3,7 +3,7 @@ use std::ffi::{CStr, c_char, c_void};
 use std::sync::LazyLock;
 
 use source2rust_sdk::__abi::*;
-use source2rust_sdk::{__host, ApiError, CCSPlayerController, Sound};
+use source2rust_sdk::{__host, ApiError, CCSPlayerController, Damage, Sound};
 
 const CONTROLLER: i32 = 0x81230002_u32 as i32;
 const PAWN: i32 = 0x92340045_u32 as i32;
@@ -76,6 +76,91 @@ struct NativeEntityState {
     calls: usize,
     collision_group: u8,
     collision_updates: usize,
+    damage: Option<([i32; 4], S2RDamageParams)>,
+}
+
+unsafe extern "C" fn take_damage(
+    object: *const S2RSchemaObject,
+    inflictor: *const S2RSchemaObject,
+    attacker: *const S2RSchemaObject,
+    ability: *const S2RSchemaObject,
+    params: *const S2RDamageParams,
+) -> bool {
+    let actors = [object, inflictor, attacker, ability].map(|actor| {
+        if actor.is_null() {
+            INVALID_ENTITY_HANDLE
+        } else {
+            unsafe { object_path(actor) }
+        }
+    });
+    NATIVE_ENTITY.with_borrow_mut(|state| {
+        state.calls += 1;
+        state.damage = Some((actors, unsafe { *params }));
+    });
+    LIVE.get()
+}
+
+#[test]
+fn damage_uses_one_call_with_typed_actors_and_optional_parameters() {
+    use source2rust_sdk::schema::{
+        Vector,
+        enums::{DamageTypes_t, TakeDamageFlags_t},
+        wrappers::CBaseEntity,
+    };
+
+    let host = S2RHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { __host::init_host(&host) });
+    let pawn = CCSPlayerController::from_slot(1).unwrap().pawn();
+    let weapon = CBaseEntity::from_handle(WEAPON).unwrap();
+    NATIVE_ENTITY.with_borrow_mut(|state| state.calls = 0);
+
+    pawn.take_damage(&Damage::new(25.0));
+    NATIVE_ENTITY.with_borrow(|state| {
+        let (actors, params) = state.damage.unwrap();
+        assert_eq!(state.calls, 1);
+        assert_eq!(actors, [PAWN, -1, -1, -1]);
+        assert_eq!(params.damage, 25.0);
+        assert_eq!(params.damage_type, DamageTypes_t::DMG_GENERIC.0);
+        assert_eq!(params.damage_flags, TakeDamageFlags_t::DFLAG_NONE.0);
+        assert_eq!(params.force, [0.0; 3]);
+        assert_eq!(params.position, [0.0; 3]);
+    });
+
+    let damage = Damage::new(12.5)
+        .attacker(&pawn)
+        .inflictor(&weapon)
+        .ability(&weapon)
+        .damage_type(DamageTypes_t::DMG_BLAST)
+        .flags(TakeDamageFlags_t::DFLAG_IGNORE_ARMOR)
+        .force(Vector::new(1.0, 2.0, 3.0))
+        .position(Vector::new(4.0, 5.0, 6.0));
+    pawn.take_damage(&damage);
+    NATIVE_ENTITY.with_borrow(|state| {
+        let (actors, params) = state.damage.unwrap();
+        assert_eq!(state.calls, 2);
+        assert_eq!(actors, [PAWN, WEAPON, PAWN, WEAPON]);
+        assert_eq!(params.damage, 12.5);
+        assert_eq!(params.damage_type, DamageTypes_t::DMG_BLAST.0);
+        assert_eq!(params.damage_flags, TakeDamageFlags_t::DFLAG_IGNORE_ARMOR.0);
+        assert_eq!(params.force, [1.0, 2.0, 3.0]);
+        assert_eq!(params.position, [4.0, 5.0, 6.0]);
+    });
+
+    LIVE.set(false);
+    assert_eq!(
+        __host::entities::take_damage(pawn.schema(), None, None, None, &S2RDamageParams::default()),
+        Err(ApiError::EntityOperationFailed),
+    );
+    assert!(std::panic::catch_unwind(|| pawn.take_damage(&damage)).is_err());
+    __host::clear_host();
+    assert_eq!(
+        __host::entities::take_damage(pawn.schema(), None, None, None, &S2RDamageParams::default()),
+        Err(ApiError::NotInitialized),
+    );
 }
 
 thread_local! {
@@ -388,6 +473,7 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
         b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
         b"S2REntityApi" => {
             static ENTITY: LazyLock<S2REntityApi> = LazyLock::new(|| S2REntityApi {
+                take_damage: Some(take_damage),
                 set_model: Some(set_model),
                 set_gravity: Some(set_gravity),
                 set_entity_name: Some(set_entity_name),

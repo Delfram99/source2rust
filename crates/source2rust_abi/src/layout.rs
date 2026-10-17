@@ -19,7 +19,7 @@ use crate::S2RTimerApi;
 
 use crate::S2RConVarApi;
 
-use crate::{S2REntityApi, S2REntityOutput};
+use crate::{S2RDamageParams, S2REntityApi, S2REntityOutput};
 
 use crate::S2RTransmitApi;
 
@@ -324,6 +324,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         create_entity_by_name,
         dispatch_spawn,
         remove_entity,
+        take_damage,
         queue_entity_input,
         set_entity_owner,
         set_ground_entity,
@@ -351,6 +352,13 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         variant_write,
         variant_get_string,
         variant_set_string,
+    }),
+    abi_struct!(S2RDamageParams {
+        damage,
+        damage_type,
+        damage_flags,
+        force,
+        position
     }),
     abi_struct!(S2REntityOutput {
         output,

@@ -6,6 +6,7 @@
 class CEntityInstance;
 class CEntityKeyValues;
 class CGameEntitySystem;
+struct S2RDamageParams;
 
 namespace source2rust::entities
 {
@@ -18,6 +19,9 @@ CEntityInstance* FindByName(CGameEntitySystem* system, CEntityInstance* start, c
 CEntityInstance* Create(const char* classname);
 void DispatchSpawn(CEntityInstance* entity, CEntityKeyValues* keyValues = nullptr);
 bool Remove(CEntityInstance* entity);
+void* GetTakeDamageAddress();
+void TakeDamage(CEntityInstance* entity, CEntityInstance* inflictor, CEntityInstance* attacker, CEntityInstance* ability,
+                const S2RDamageParams& params);
 void AcceptInput(CEntityInstance* entity, const char* input, CEntityInstance* activator, CEntityInstance* caller, const char* value);
 void QueueInput(CGameEntitySystem* system, CEntityInstance* entity, const char* input, CEntityInstance* activator, CEntityInstance* caller,
                 const char* value, float delay);

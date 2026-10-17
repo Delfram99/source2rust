@@ -21,8 +21,12 @@
 #include "entities.hpp"
 
 #include "gamedata.hpp"
+#include "memory.hpp"
 #include "sdk/schema.hpp"
 #include "sdk/entity_io.hpp"
+#include "sdk/damage_info.hpp"
+#include "schemasystem/schemasystem.h"
+#include "rust_abi.hpp"
 #include "utils/utils.hpp"
 #include "utils/virtual.hpp"
 #include "entity2/entityclass.h"
@@ -45,47 +49,75 @@ void (*g_AddIOEvent)(CGameEntitySystem*, CEntityInstance*, const char*, CEntityI
 void (*g_SetGroundEntity)(CEntityInstance*, CEntityInstance*, CEntityInstance*) = nullptr;
 void (*g_SetMoveType)(CEntityInstance*, uint8_t, uint8_t) = nullptr;
 void* (*g_WeaponVDataFromKey)(int, const char*) = nullptr;
+int64_t (*g_TakeDamage)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*) = nullptr;
+SchemaClassManipulatorFn_t g_DamageInfoManipulator = nullptr;
 }  // namespace
 
 bool Initialize(char* error, std::size_t maxlen)
 {
+    g_TakeDamage = reinterpret_cast<decltype(g_TakeDamage)>(g_GameData.ResolveSignature("CBaseEntity_TakeDamageOld", error, maxlen));
+    if (!g_TakeDamage)
+        return false;
+
+    auto* scope = g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT);
+    auto* damageInfo = scope ? scope->FindDeclaredClass("CTakeDamageInfo").Get() : nullptr;
+    if (!damageInfo || damageInfo->m_nSize != sizeof(CTakeDamageInfo) || damageInfo->m_nAlignment > alignof(CTakeDamageInfo) ||
+        !damageInfo->m_pfnManipulator)
+    {
+        utils::SetError(error, maxlen, "Source2Rust could not resolve a compatible CTakeDamageInfo constructor");
+        return false;
+    }
+    g_DamageInfoManipulator = damageInfo->m_pfnManipulator;
+
     g_FindByClassname = reinterpret_cast<decltype(g_FindByClassname)>(
         g_GameData.ResolveSignature("CGameEntitySystem_FindEntityByClassName", error, maxlen));
     if (!g_FindByClassname)
         return false;
+
     g_FindByName =
         reinterpret_cast<decltype(g_FindByName)>(g_GameData.ResolveSignature("CGameEntitySystem_FindEntityByName", error, maxlen));
     if (!g_FindByName)
         return false;
+
     g_Create = reinterpret_cast<decltype(g_Create)>(g_GameData.ResolveSignature("CreateEntityByName", error, maxlen));
     if (!g_Create)
         return false;
+
     g_DispatchSpawn = reinterpret_cast<decltype(g_DispatchSpawn)>(g_GameData.ResolveSignature("DispatchSpawn", error, maxlen));
     if (!g_DispatchSpawn)
         return false;
+
     g_AcceptInput = reinterpret_cast<decltype(g_AcceptInput)>(g_GameData.ResolveSignature("CEntityInstance_AcceptInput", error, maxlen));
     if (!g_AcceptInput)
         return false;
+
     g_AddIOEvent = reinterpret_cast<decltype(g_AddIOEvent)>(g_GameData.ResolveSignature("CEntitySystem_AddEntityIOEvent", error, maxlen));
     if (!g_AddIOEvent)
         return false;
+
     g_SetGroundEntity = reinterpret_cast<decltype(g_SetGroundEntity)>(g_GameData.ResolveSignature("SetGroundEntity", error, maxlen));
     if (!g_SetGroundEntity)
         return false;
+
     g_SetMoveType = reinterpret_cast<decltype(g_SetMoveType)>(g_GameData.ResolveSignature("CBaseEntity_SetMoveType", error, maxlen));
     if (!g_SetMoveType)
         return false;
+
     g_WeaponVDataFromKey =
         reinterpret_cast<decltype(g_WeaponVDataFromKey)>(g_GameData.ResolveSignature("GetCSWeaponDataFromKey", error, maxlen));
     if (!g_WeaponVDataFromKey)
         return false;
+
     for (const char* name : {"CBaseEntity::SetOwner", "CBaseEntity::Use", "CBaseEntity::StartTouch", "CBaseEntity::Touch",
                              "CBaseEntity::EndTouch", "PassesTriggerFilters"})
+    {
         if (g_GameData.GetOffset(name) < 0)
         {
             utils::SetError(error, maxlen, "Source2Rust gamedata is missing an entity operation offset");
             return false;
         }
+    }
+
     return true;
 }
 
@@ -125,11 +157,41 @@ void DispatchSpawn(CEntityInstance* entity, CEntityKeyValues* keyValues)
     g_DispatchSpawn(entity, keyValues);
 }
 
+void* GetTakeDamageAddress()
+{
+    return reinterpret_cast<void*>(g_TakeDamage);
+}
+
+void TakeDamage(CEntityInstance* entity, CEntityInstance* inflictor, CEntityInstance* attacker, CEntityInstance* ability,
+                const S2RDamageParams& params)
+{
+    // CS2Fixes constructs CTakeDamageInfo through its schema manipulator, then calls TakeDamageOld.
+    // Keep the engine-owned object on the stack and use its destructor for any internal allocations.
+    alignas(CTakeDamageInfo) std::byte storage[sizeof(CTakeDamageInfo)];
+    auto* info = reinterpret_cast<CTakeDamageInfo*>(storage);
+    g_DamageInfoManipulator(SCHEMA_CLASS_MANIPULATOR_ACTION_CONSTRUCT_IN_PLACE, info);
+
+    info->m_hInflictor = CEntityHandle(static_cast<uint32_t>(Handle(inflictor)));
+    info->m_hAttacker = CEntityHandle(static_cast<uint32_t>(Handle(attacker)));
+    info->m_hAbility = CEntityHandle(static_cast<uint32_t>(Handle(ability)));
+
+    info->m_flDamage = params.damage;
+    info->m_bitsDamageType = params.damage_type;
+    info->m_nDamageFlags = static_cast<TakeDamageFlags_t>(params.damage_flags);
+    info->m_vecDamageForce.Init(params.force[0], params.force[1], params.force[2]);
+    info->m_vecDamagePosition.Init(params.position[0], params.position[1], params.position[2]);
+
+    // The damage hook supplies the result after Pre listeners have modified the input.
+    g_TakeDamage(entity, info, nullptr);
+    g_DamageInfoManipulator(SCHEMA_CLASS_MANIPULATOR_ACTION_DESCTRUCT_IN_PLACE, info);
+}
+
 bool Remove(CEntityInstance* entity)
 {
     static auto remove = entity->m_pEntity->m_pClass->m_NameToThinkFunc("CBaseEntitySUB_Remove");
     if (!remove)
         return false;
+
     (entity->*remove)();
     return true;
 }
@@ -195,6 +257,7 @@ bool SetMoveType(CEntityInstance* entity, int moveType)
                                                   hash_32_fnv1a_const("m_MoveCollide"));
     if (!collide.field)
         return false;
+
     const auto moveCollide = *reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(entity) + collide.offset);
     g_SetMoveType(entity, static_cast<uint8_t>(moveType), moveCollide);
     return true;

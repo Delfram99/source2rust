@@ -27,6 +27,73 @@
 
 use crate::schema::wrappers::CBaseEntity;
 
+/// Engine damage, with optional attacker, inflictor and weapon/ability.
+/// Defaults to generic world damage, no flags, and zero force and position.
+/// A missing inflictor uses the attacker or world; a missing attacker uses the inflictor.
+/// Construction does not access the engine or allocate memory.
+#[derive(Debug, Clone)]
+#[must_use]
+pub struct Damage<'a> {
+    pub(crate) params: source2rust_abi::S2RDamageParams,
+    pub(crate) attacker: Option<&'a CBaseEntity>,
+    pub(crate) inflictor: Option<&'a CBaseEntity>,
+    pub(crate) ability: Option<&'a CBaseEntity>,
+}
+
+impl<'a> Damage<'a> {
+    pub fn new(amount: f32) -> Self {
+        Self {
+            params: source2rust_abi::S2RDamageParams {
+                damage: amount,
+                ..Default::default()
+            },
+            attacker: None,
+            inflictor: None,
+            ability: None,
+        }
+    }
+
+    /// Entity credited for the damage. For a player, pass their pawn.
+    pub fn attacker(mut self, entity: &'a CBaseEntity) -> Self {
+        self.attacker = Some(entity);
+        self
+    }
+
+    /// Entity that caused the damage directly, such as a grenade projectile.
+    pub fn inflictor(mut self, entity: &'a CBaseEntity) -> Self {
+        self.inflictor = Some(entity);
+        self
+    }
+
+    /// Weapon or ability responsible for the damage (`m_hAbility` in CS2).
+    pub fn ability(mut self, entity: &'a CBaseEntity) -> Self {
+        self.ability = Some(entity);
+        self
+    }
+
+    pub fn damage_type(mut self, damage_type: crate::schema::enums::DamageTypes_t) -> Self {
+        self.params.damage_type = damage_type.0;
+        self
+    }
+
+    pub fn flags(mut self, flags: crate::schema::enums::TakeDamageFlags_t) -> Self {
+        self.params.damage_flags = flags.0;
+        self
+    }
+
+    /// Physics impulse, separate from the amount of damage.
+    pub fn force(mut self, force: crate::schema::Vector) -> Self {
+        self.params.force = [force.x, force.y, force.z];
+        self
+    }
+
+    /// World-space position of the damage.
+    pub fn position(mut self, position: crate::schema::Vector) -> Self {
+        self.params.position = [position.x, position.y, position.z];
+        self
+    }
+}
+
 /// Defaults to pitch 100, volume 1.0 and no delay.
 #[derive(Debug, Clone)]
 #[must_use]

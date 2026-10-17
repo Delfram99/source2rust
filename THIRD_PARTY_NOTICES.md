@@ -61,7 +61,7 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Source: <https://github.com/Source2ZE/CS2Fixes>
 - License: GPL-3.0-only (see `LICENSE`)
 - Copyright: 2023-2026, Source2ZE
-- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, ConVar and command unlocking, HTML HUD messages and workaround, listener SDK types, sound emission, round termination, player team switching and respawn, entity search, lifecycle and interaction operations, particle effects, custom HUD layouts and click handling
+- Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, ConVar and command unlocking, HTML HUD messages and workaround, listener SDK types, sound emission, round termination, player team switching and respawn, entity search, lifecycle and interaction operations, damage construction and application, particle effects, custom HUD layouts and click handling
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
 ### ClientCvarValue

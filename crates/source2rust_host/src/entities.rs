@@ -1,4 +1,4 @@
-use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RSchemaObject};
+use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RDamageParams, S2RSchemaObject};
 use std::{ffi::c_void, ptr::NonNull};
 
 use crate::{ApiError, host, schema::SchemaObject};
@@ -143,6 +143,25 @@ pub fn dispatch_spawn(object: &SchemaObject, key_values: Option<&crate::entity_k
 pub fn remove_entity(object: &SchemaObject) -> Result<(), ApiError> {
     let function = host::entity_api()?.remove_entity.ok_or(ApiError::FunctionNotAvailable)?;
     object.with_object(|object| check_operation(unsafe { function(object) }))
+}
+
+pub fn take_damage(
+    object: &SchemaObject,
+    inflictor: Option<&SchemaObject>,
+    attacker: Option<&SchemaObject>,
+    ability: Option<&SchemaObject>,
+    params: &S2RDamageParams,
+) -> Result<(), ApiError> {
+    let function = host::entity_api()?.take_damage.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| {
+        with_optional_object(inflictor, |inflictor| {
+            with_optional_object(attacker, |attacker| {
+                with_optional_object(ability, |ability| {
+                    check_operation(unsafe { function(object, inflictor, attacker, ability, params) })
+                })
+            })
+        })
+    })
 }
 
 pub fn accept_entity_input(

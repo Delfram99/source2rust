@@ -63,6 +63,7 @@ include = [
     "S2RTimerApi",
     "S2RConVarApi",
     "S2REntityApi",
+    "S2RDamageParams",
     "S2REntityOutput",
     "S2REntityOutputCallback",
     "S2RTransmitApi",

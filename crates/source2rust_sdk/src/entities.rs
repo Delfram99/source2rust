@@ -227,6 +227,40 @@ impl CBaseTrigger {
 }
 
 impl CBaseEntity {
+    /// Applies damage through the engine, including existing Pre/Post damage listeners.
+    /// Game rules and listeners may modify or suppress the damage.
+    /// Amount, force and position must be finite; the amount must fit a signed 32-bit integer.
+    /// Invalid or removed entities are rejected before entering the damage routine.
+    /// For bullet or blast damage, supply the impact force and world-space position;
+    /// the engine can warn when required impact data is zero.
+    ///
+    /// ```no_run
+    /// use source2rust_sdk::prelude::*;
+    /// use schema::{enums::DamageTypes_t, wrappers::CBaseEntity};
+    ///
+    /// fn hit(victim: &CBaseEntity, attacker: &CBaseEntity, projectile: &CBaseEntity, position: Vector, force: Vector) {
+    ///     victim.take_damage(&Damage::new(25.0)
+    ///         .attacker(attacker)
+    ///         .inflictor(projectile)
+    ///         .damage_type(DamageTypes_t::DMG_BLAST)
+    ///         .position(position)
+    ///         .force(force));
+    /// }
+    /// ```
+    #[track_caller]
+    pub fn take_damage(&self, damage: &crate::builders::Damage<'_>) {
+        expect_api(
+            host::take_damage(
+                self.schema(),
+                damage.inflictor.map(CBaseEntity::schema),
+                damage.attacker.map(CBaseEntity::schema),
+                damage.ability.map(CBaseEntity::schema),
+                &damage.params,
+            ),
+            "entity::take_damage",
+        );
+    }
+
     /// Calls SetOwner. None removes the owner; `set_owner_entity` only writes the schema field.
     #[track_caller]
     pub fn set_owner(&self, owner: Option<&CBaseEntity>) {

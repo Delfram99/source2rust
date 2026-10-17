@@ -55,7 +55,7 @@ pub use serde;
 
 pub mod builders;
 
-pub use builders::{Particle, Sound};
+pub use builders::{Damage, Particle, Sound};
 pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
 pub use source2rust_macros::plugin_config;
@@ -127,7 +127,7 @@ pub mod prelude {
     pub use crate::nav_mesh::CCSNavArea;
     pub use crate::trace::{self, TraceOptions, TraceResult};
 
-    pub use crate::builders::{self, Particle, Sound};
+    pub use crate::builders::{self, Damage, Particle, Sound};
 }
 
 pub use source2rust_macros::{
