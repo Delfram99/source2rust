@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Nessun giocatore corrispondente trovato.",
+    "target.empty_filter": "Nessun giocatore corrisponde a questo filtro.",
+    "target.ambiguous": "Corrispondono più giocatori; usa #userid o #nome esatto.",
+    "target.not_alive": "Il bersaglio deve essere vivo.",
+    "target.not_dead": "Il bersaglio deve essere morto.",
+    "target.not_in_game": "Il giocatore non è in partita.",
+    "target.immune": "Non puoi selezionare questo giocatore come bersaglio.",
+    "target.not_human": "Il bersaglio deve essere un giocatore umano.",
     "command.no_access": "Non hai accesso a questo comando.",
     "command.usage": "Uso: {0} {1}",
     "command.usage_min_args": "Uso: {0} (richiede almeno {1} argomenti)",

@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Geen overeenkomende speler gevonden.",
+    "target.empty_filter": "Geen spelers voldoen aan dit filter.",
+    "target.ambiguous": "Meerdere spelers komen overeen; gebruik #userid of #exacte naam.",
+    "target.not_alive": "Het doel moet in leven zijn.",
+    "target.not_dead": "Het doel moet dood zijn.",
+    "target.not_in_game": "De speler is niet in het spel.",
+    "target.immune": "Je kunt deze speler niet als doel kiezen.",
+    "target.not_human": "Het doel moet een menselijke speler zijn.",
     "command.no_access": "Je hebt geen toegang tot deze opdracht.",
     "command.usage": "Gebruik: {0} {1}",
     "command.usage_min_args": "Gebruik: {0} (minimaal {1} argumenten vereist)",

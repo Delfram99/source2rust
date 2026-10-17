@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Nu a fost găsit niciun jucător corespunzător.",
+    "target.empty_filter": "Niciun jucător nu corespunde acestui filtru.",
+    "target.ambiguous": "Corespund mai mulți jucători; folosește #userid sau #nume exact.",
+    "target.not_alive": "Ținta trebuie să fie în viață.",
+    "target.not_dead": "Ținta trebuie să fie moartă.",
+    "target.not_in_game": "Jucătorul nu este în joc.",
+    "target.immune": "Nu poți selecta acest jucător ca țintă.",
+    "target.not_human": "Ținta trebuie să fie un jucător uman.",
     "command.no_access": "Nu ai acces la această comandă.",
     "command.usage": "Utilizare: {0} {1}",
     "command.usage_min_args": "Utilizare: {0} (necesită cel puțin {1} argumente)",

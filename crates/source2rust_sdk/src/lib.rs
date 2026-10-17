@@ -89,7 +89,7 @@ pub mod prelude {
     pub use crate::events::*;
     pub use crate::{events, game_event_handler, register_event};
 
-    pub use crate::commands::{CommandArgs, CommandCallingContext, CommandInfo, CommandUsage};
+    pub use crate::commands::{CommandArgs, CommandCallingContext, CommandInfo, CommandUsage, TargetError, TargetFlags, Targets};
     pub use crate::{
         command_helper, command_listener, commands, console_command, hook_command, hook_command_listener, on_command, on_command_listener,
         register_command,

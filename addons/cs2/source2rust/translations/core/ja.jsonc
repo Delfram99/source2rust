@@ -1,4 +1,12 @@
 {
+    "target.no_match": "一致するプレイヤーが見つかりません。",
+    "target.empty_filter": "このフィルターに一致するプレイヤーはいません。",
+    "target.ambiguous": "複数のプレイヤーが一致します。#userid または #正確な名前 を使用してください。",
+    "target.not_alive": "対象は生存している必要があります。",
+    "target.not_dead": "対象は死亡している必要があります。",
+    "target.not_in_game": "プレイヤーはゲーム内にいません。",
+    "target.immune": "このプレイヤーを対象にできません。",
+    "target.not_human": "対象はボットではなく人間のプレイヤーである必要があります。",
     "command.no_access": "このコマンドを使用する権限がありません。",
     "command.usage": "使用方法: {0} {1}",
     "command.usage_min_args": "使用方法: {0} (最低 {1} 個の引数が必要です)",

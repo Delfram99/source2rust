@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Không tìm thấy người chơi phù hợp.",
+    "target.empty_filter": "Không có người chơi nào phù hợp với bộ lọc này.",
+    "target.ambiguous": "Có nhiều người chơi phù hợp; hãy dùng #userid hoặc #tên chính xác.",
+    "target.not_alive": "Mục tiêu phải còn sống.",
+    "target.not_dead": "Mục tiêu phải đã chết.",
+    "target.not_in_game": "Người chơi không ở trong trận.",
+    "target.immune": "Bạn không thể chọn người chơi này làm mục tiêu.",
+    "target.not_human": "Mục tiêu phải là người chơi thật, không phải bot.",
     "command.no_access": "Bạn không có quyền sử dụng lệnh này.",
     "command.usage": "Cách dùng: {0} {1}",
     "command.usage_min_args": "Cách dùng: {0} (cần ít nhất {1} tham số)",

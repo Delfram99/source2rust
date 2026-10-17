@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Nem található megfelelő játékos.",
+    "target.empty_filter": "Egyetlen játékos sem felel meg ennek a szűrőnek.",
+    "target.ambiguous": "Több játékos is megfelel; használd a #userid vagy #pontos név formát.",
+    "target.not_alive": "A célpontnak életben kell lennie.",
+    "target.not_dead": "A célpontnak halottnak kell lennie.",
+    "target.not_in_game": "A játékos nincs a játékban.",
+    "target.immune": "Ezt a játékost nem választhatod célpontnak.",
+    "target.not_human": "A célpontnak emberi játékosnak kell lennie.",
     "command.no_access": "Nincs jogosultságod ehhez a parancshoz.",
     "command.usage": "Használat: {0} {1}",
     "command.usage_min_args": "Használat: {0} (legalább {1} argumentum szükséges)",

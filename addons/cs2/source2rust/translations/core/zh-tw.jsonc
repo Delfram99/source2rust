@@ -1,4 +1,12 @@
 {
+    "target.no_match": "找不到符合的玩家。",
+    "target.empty_filter": "沒有玩家符合此篩選條件。",
+    "target.ambiguous": "有多名玩家符合；請使用 #userid 或 #完整名稱。",
+    "target.not_alive": "目標必須存活。",
+    "target.not_dead": "目標必須已死亡。",
+    "target.not_in_game": "玩家尚未進入遊戲。",
+    "target.immune": "你無法選擇此玩家作為目標。",
+    "target.not_human": "目標必須是真人玩家。",
     "command.no_access": "你沒有權限使用此指令。",
     "command.usage": "用法：{0} {1}",
     "command.usage_min_args": "用法：{0}（至少需要 {1} 個參數）",

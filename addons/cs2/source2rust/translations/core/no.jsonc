@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Fant ingen samsvarende spiller.",
+    "target.empty_filter": "Ingen spillere samsvarer med dette filteret.",
+    "target.ambiguous": "Flere spillere samsvarer; bruk #userid eller #nøyaktig navn.",
+    "target.not_alive": "Målet må være i live.",
+    "target.not_dead": "Målet må være dødt.",
+    "target.not_in_game": "Spilleren er ikke i spillet.",
+    "target.immune": "Du kan ikke velge denne spilleren som mål.",
+    "target.not_human": "Målet må være et menneske, ikke en bot.",
     "command.no_access": "Du har ikke tilgang til denne kommandoen.",
     "command.usage": "Bruk: {0} {1}",
     "command.usage_min_args": "Bruk: {0} (krever minst {1} argumenter)",

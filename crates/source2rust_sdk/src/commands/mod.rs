@@ -23,11 +23,14 @@
 //! Use `register_command!` and `hook_command_listener!` for registration in `on_load`.
 //! `CommandArgs::get(0)` is the first argument after the command name.
 
+pub mod targeting;
+
 use crate::console;
 pub use crate::events::{Action, HookMode, IntoAction};
 use crate::{CCSPlayerController, expect_api};
 use source2rust_host::events::commands as host;
 pub use source2rust_host::events::commands::{CommandArgs, CommandCallback, CommandHook, CommandListenerCallback};
+pub use targeting::{TargetError, TargetFlags, Targets};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CommandCallingContext {
@@ -97,6 +100,33 @@ impl<'a> CommandInfo<'a> {
 
     pub fn into_arguments(self) -> CommandArgs<'a> {
         self.arguments
+    }
+
+    /// Resolves an argument (zero is the first one) and replies with a localized
+    /// error on failure. Immunity is checked unless NO_IMMUNITY is explicitly set.
+    pub fn targets(&self, index: usize, flags: TargetFlags) -> Option<Targets> {
+        let Some(pattern) = self.arguments.get(index) else {
+            self.validate(CommandUsage::ClientAndServer, index.saturating_add(1), "");
+            return None;
+        };
+        let caller = self.caller();
+        let result = if self.slot != -1 && caller.is_none() {
+            Err(TargetError::NotInGame)
+        } else {
+            targeting::process_target_string(pattern, caller.as_ref(), flags)
+        };
+        match result {
+            Ok(targets) => Some(targets),
+            Err(error) => {
+                error.reply(self);
+                None
+            }
+        }
+    }
+
+    /// Resolves one player and rejects group selectors, like SourceMod FindTarget.
+    pub fn target(&self, index: usize, flags: TargetFlags) -> Option<CCSPlayerController> {
+        self.targets(index, flags | TargetFlags::NO_MULTI)?.pop()
     }
 
     #[track_caller]

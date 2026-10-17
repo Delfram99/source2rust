@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Tidak ada pemain yang cocok.",
+    "target.empty_filter": "Tidak ada pemain yang cocok dengan filter ini.",
+    "target.ambiguous": "Ada beberapa pemain yang cocok; gunakan #userid atau #nama lengkap.",
+    "target.not_alive": "Target harus masih hidup.",
+    "target.not_dead": "Target harus sudah mati.",
+    "target.not_in_game": "Pemain tidak berada dalam permainan.",
+    "target.immune": "Anda tidak dapat memilih pemain ini sebagai target.",
+    "target.not_human": "Target harus pemain manusia.",
     "command.no_access": "Anda tidak memiliki akses ke perintah ini.",
     "command.usage": "Penggunaan: {0} {1}",
     "command.usage_min_args": "Penggunaan: {0} (memerlukan setidaknya {1} argumen)",

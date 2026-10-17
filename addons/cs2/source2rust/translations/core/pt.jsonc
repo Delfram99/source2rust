@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Não foi encontrado nenhum jogador correspondente.",
+    "target.empty_filter": "Nenhum jogador corresponde a este filtro.",
+    "target.ambiguous": "Há vários jogadores correspondentes; usa #userid ou #nome exato.",
+    "target.not_alive": "O alvo tem de estar vivo.",
+    "target.not_dead": "O alvo tem de estar morto.",
+    "target.not_in_game": "O jogador não está em jogo.",
+    "target.immune": "Não podes selecionar este jogador como alvo.",
+    "target.not_human": "O alvo tem de ser um jogador humano.",
     "command.no_access": "Não tens acesso a este comando.",
     "command.usage": "Utilização: {0} {1}",
     "command.usage_min_args": "Utilização: {0} (requer pelo menos {1} argumentos)",

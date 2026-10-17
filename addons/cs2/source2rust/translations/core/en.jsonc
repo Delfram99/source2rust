@@ -1,4 +1,12 @@
 {
+    "target.no_match": "No matching player found.",
+    "target.empty_filter": "No players match this filter.",
+    "target.ambiguous": "More than one player matches; use #userid or #exact name.",
+    "target.not_alive": "The target must be alive.",
+    "target.not_dead": "The target must be dead.",
+    "target.not_in_game": "The player is not in game.",
+    "target.immune": "You cannot target this player.",
+    "target.not_human": "The target must be a human player.",
     "command.no_access": "You do not have access to this command.",
     "command.usage": "Usage: {0} {1}",
     "command.usage_min_args": "Usage: {0} (requires at least {1} arguments)",

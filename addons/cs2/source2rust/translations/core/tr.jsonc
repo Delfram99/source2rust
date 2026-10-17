@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Eşleşen oyuncu bulunamadı.",
+    "target.empty_filter": "Bu filtreyle eşleşen oyuncu yok.",
+    "target.ambiguous": "Birden fazla oyuncu eşleşiyor; #userid veya #tam ad kullanın.",
+    "target.not_alive": "Hedef hayatta olmalıdır.",
+    "target.not_dead": "Hedef ölü olmalıdır.",
+    "target.not_in_game": "Oyuncu oyunda değil.",
+    "target.immune": "Bu oyuncuyu hedef olarak seçemezsiniz.",
+    "target.not_human": "Hedef bir insan oyuncu olmalıdır.",
     "command.no_access": "Bu komutu kullanma yetkiniz yok.",
     "command.usage": "Kullanım: {0} {1}",
     "command.usage_min_args": "Kullanım: {0} (en az {1} argüman gerektirir)",

@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Kein passender Spieler gefunden.",
+    "target.empty_filter": "Keine Spieler entsprechen diesem Filter.",
+    "target.ambiguous": "Mehrere Spieler passen; verwende #userid oder #exakter Name.",
+    "target.not_alive": "Das Ziel muss am Leben sein.",
+    "target.not_dead": "Das Ziel muss tot sein.",
+    "target.not_in_game": "Der Spieler ist nicht im Spiel.",
+    "target.immune": "Du kannst diesen Spieler nicht als Ziel auswählen.",
+    "target.not_human": "Das Ziel muss ein Mensch sein, kein Bot.",
     "command.no_access": "Du hast keinen Zugriff auf diesen Befehl.",
     "command.usage": "Verwendung: {0} {1}",
     "command.usage_min_args": "Verwendung: {0} (mindestens {1} Argumente erforderlich)",

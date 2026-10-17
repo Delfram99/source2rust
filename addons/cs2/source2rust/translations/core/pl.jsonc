@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Nie znaleziono pasującego gracza.",
+    "target.empty_filter": "Żaden gracz nie pasuje do tego filtra.",
+    "target.ambiguous": "Pasuje kilku graczy; użyj #userid lub #dokładna nazwa.",
+    "target.not_alive": "Cel musi być żywy.",
+    "target.not_dead": "Cel musi być martwy.",
+    "target.not_in_game": "Gracz nie jest w grze.",
+    "target.immune": "Nie możesz wybrać tego gracza jako celu.",
+    "target.not_human": "Cel musi być człowiekiem, a nie botem.",
     "command.no_access": "Nie masz dostępu do tego polecenia.",
     "command.usage": "Użycie: {0} {1}",
     "command.usage_min_args": "Użycie: {0} (wymaga co najmniej {1} argumentów)",

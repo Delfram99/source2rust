@@ -1,4 +1,12 @@
 {
+    "target.no_match": "No se encontró ningún jugador coincidente.",
+    "target.empty_filter": "Ningún jugador coincide con este filtro.",
+    "target.ambiguous": "Coinciden varios jugadores; usa #userid o #nombre exacto.",
+    "target.not_alive": "El objetivo debe estar vivo.",
+    "target.not_dead": "El objetivo debe estar muerto.",
+    "target.not_in_game": "El jugador no está en la partida.",
+    "target.immune": "No puedes seleccionar a este jugador como objetivo.",
+    "target.not_human": "El objetivo debe ser un jugador humano.",
     "command.no_access": "No tienes acceso a este comando.",
     "command.usage": "Uso: {0} {1}",
     "command.usage_min_args": "Uso: {0} (requiere al menos {1} argumentos)",

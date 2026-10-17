@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Vastaavaa pelaajaa ei löytynyt.",
+    "target.empty_filter": "Yksikään pelaaja ei vastaa tätä suodatinta.",
+    "target.ambiguous": "Useita vastaavia pelaajia; käytä #userid tai #tarkka nimi.",
+    "target.not_alive": "Kohteen on oltava elossa.",
+    "target.not_dead": "Kohteen on oltava kuollut.",
+    "target.not_in_game": "Pelaaja ei ole pelissä.",
+    "target.immune": "Et voi valita tätä pelaajaa kohteeksi.",
+    "target.not_human": "Kohteen on oltava ihminen, ei botti.",
     "command.no_access": "Sinulla ei ole oikeutta käyttää tätä komentoa.",
     "command.usage": "Käyttö: {0} {1}",
     "command.usage_min_args": "Käyttö: {0} (vaatii vähintään {1} argumenttia)",

@@ -1,4 +1,12 @@
 {
+    "target.no_match": "Nebyl nalezen odpovídající hráč.",
+    "target.empty_filter": "Tomuto filtru neodpovídá žádný hráč.",
+    "target.ambiguous": "Odpovídá více hráčů; použijte #userid nebo #přesné jméno.",
+    "target.not_alive": "Cíl musí být naživu.",
+    "target.not_dead": "Cíl musí být mrtvý.",
+    "target.not_in_game": "Hráč není ve hře.",
+    "target.immune": "Na tohoto hráče nemůžete cílit.",
+    "target.not_human": "Cíl musí být člověk, nikoli bot.",
     "command.no_access": "K tomuto příkazu nemáte přístup.",
     "command.usage": "Použití: {0} {1}",
     "command.usage_min_args": "Použití: {0} (vyžaduje alespoň {1} argumentů)",

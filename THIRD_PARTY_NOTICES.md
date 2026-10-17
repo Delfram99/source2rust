@@ -16,7 +16,7 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 ### SourceMod
 
 - Source: <https://github.com/alliedmodders/sourcemod>
-- Components: event and command handling, used directly and through CounterStrikeSharp; admin access flags and immunity rules
+- Components: event and command handling, used directly and through CounterStrikeSharp; admin access flags, immunity rules and command target filtering
 - Copyright: 2004-2016, AlliedModders LLC
 - License: GPL-3.0 with the original linking exception
 
