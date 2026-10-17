@@ -227,7 +227,7 @@ unsafe extern "C" fn valid(object: *const S2RSchemaObject, class: *const c_char)
     if unsafe { CStr::from_ptr(class) } == c"CCSWeaponBaseVData" {
         return LIVE.get() && HAS_VDATA.get() && PATH.with_borrow(|path| path.last().is_some_and(|(_, field)| field == "GetVData"));
     }
-    handle == CONTROLLER || ((handle == PAWN || handle == WEAPON) && LIVE.get())
+    handle == CONTROLLER || ((handle == CONTROLLER + 1 || handle == PAWN || handle == WEAPON) && LIVE.get())
 }
 
 unsafe extern "C" fn set_collision_group(object: *const S2RSchemaObject, group: u8) -> bool {
@@ -357,8 +357,102 @@ unsafe extern "C" fn set_bool(object: *const S2RSchemaObject, class: *const c_ch
 static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
     get_controller_handle: Some(controller),
     change_team: Some(change_team),
+    get_voice_flags: Some(get_voice_flags),
+    set_voice_flags: Some(set_voice_flags),
+    get_listen_override: Some(get_listen_override),
+    set_listen_override: Some(set_listen_override),
     ..Default::default()
 });
+
+thread_local! {
+    static VOICE_FLAGS: Cell<u8> = const { Cell::new(VOICE_NORMAL) };
+    static LISTEN_OVERRIDE: Cell<u8> = const { Cell::new(LISTEN_DEFAULT) };
+    static VOICE_CALLS: Cell<u32> = const { Cell::new(0) };
+}
+
+unsafe extern "C" fn get_voice_flags(object: *const S2RSchemaObject, out: *mut u8) -> bool {
+    assert_eq!(unsafe { object_path(object) }, CONTROLLER);
+    VOICE_CALLS.set(VOICE_CALLS.get() + 1);
+    if !LIVE.get() {
+        return false;
+    }
+    unsafe { out.write(VOICE_FLAGS.get()) };
+    true
+}
+
+unsafe extern "C" fn set_voice_flags(object: *const S2RSchemaObject, flags: u8) -> bool {
+    assert_eq!(unsafe { object_path(object) }, CONTROLLER);
+    VOICE_CALLS.set(VOICE_CALLS.get() + 1);
+    if !LIVE.get() {
+        return false;
+    }
+    VOICE_FLAGS.set(flags);
+    true
+}
+
+unsafe extern "C" fn get_listen_override(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, out: *mut u8) -> bool {
+    assert_eq!(unsafe { object_path(receiver) }, CONTROLLER);
+    assert_eq!(unsafe { object_path(sender) }, CONTROLLER + 1);
+    VOICE_CALLS.set(VOICE_CALLS.get() + 1);
+    if !LIVE.get() {
+        return false;
+    }
+    unsafe { out.write(LISTEN_OVERRIDE.get()) };
+    true
+}
+
+unsafe extern "C" fn set_listen_override(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, value: u8) -> bool {
+    assert_eq!(unsafe { object_path(receiver) }, CONTROLLER);
+    assert_eq!(unsafe { object_path(sender) }, CONTROLLER + 1);
+    VOICE_CALLS.set(VOICE_CALLS.get() + 1);
+    if !LIVE.get() {
+        return false;
+    }
+    LISTEN_OVERRIDE.set(value);
+    true
+}
+
+#[test]
+fn voice_settings_preserve_flags_direction_and_native_failures() {
+    use source2rust_sdk::players::{ListenOverride, VoiceFlags};
+    use source2rust_sdk::schema::wrappers;
+    let host = S2RHostApi {
+        version: 1,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { __host::init_host(&host) });
+    let receiver = CCSPlayerController::from_slot(1).unwrap();
+    let sender = wrappers::CCSPlayerController::from_handle(CONTROLLER + 1).unwrap();
+
+    assert_eq!(receiver.voice_flags(), VoiceFlags::NORMAL);
+    receiver.set_voice_flags(VoiceFlags::ALL | VoiceFlags::LISTEN_TEAM);
+    assert_eq!(receiver.voice_flags(), VoiceFlags::ALL | VoiceFlags::LISTEN_TEAM);
+    assert_eq!(VOICE_FLAGS.get(), VOICE_ALL | VOICE_LISTEN_TEAM);
+    receiver.set_voice_flags(VoiceFlags::NORMAL);
+    assert_eq!(VOICE_FLAGS.get(), 0);
+    for value in [ListenOverride::Hear, ListenOverride::Mute, ListenOverride::Default] {
+        receiver.set_listen_override(&sender, value);
+        assert_eq!(receiver.get_listen_override(&sender), value);
+    }
+    assert_eq!(VOICE_CALLS.get(), 10); // Each operation makes exactly one native call.
+
+    LIVE.set(false);
+    assert_eq!(__host::players::get_voice_flags(receiver.schema()), Err(ApiError::InvalidPlayer));
+    assert_eq!(
+        __host::players::set_voice_flags(receiver.schema(), VOICE_MUTED),
+        Err(ApiError::EntityOperationFailed)
+    );
+    assert_eq!(
+        __host::players::get_listen_override(receiver.schema(), sender.schema()),
+        Err(ApiError::InvalidPlayer)
+    );
+    assert_eq!(
+        __host::players::set_listen_override(receiver.schema(), sender.schema(), LISTEN_HEAR),
+        Err(ApiError::EntityOperationFailed)
+    );
+    __host::clear_host();
+}
 
 unsafe extern "C" fn set_model(object: *const S2RSchemaObject, model: *const c_char) -> bool {
     if unsafe { object_path(object) } != PAWN || !LIVE.get() {

@@ -140,6 +140,10 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         is_loopback,
         is_localhost,
         is_playback,
+        get_voice_flags,
+        set_voice_flags,
+        get_listen_override,
+        set_listen_override,
     }),
     abi_struct!(S2RListenerApi {
         register_listener,

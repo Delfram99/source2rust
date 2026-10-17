@@ -88,6 +88,12 @@ pub struct S2RPlayerApi {
     pub is_loopback: Option<unsafe extern "C" fn(slot: i32) -> bool>,
     pub is_localhost: Option<unsafe extern "C" fn(slot: i32) -> bool>,
     pub is_playback: Option<unsafe extern "C" fn(slot: i32) -> bool>,
+    pub get_voice_flags: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, flags: *mut u8) -> bool>,
+    pub set_voice_flags: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, flags: u8) -> bool>,
+    pub get_listen_override:
+        Option<unsafe extern "C" fn(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, value: *mut u8) -> bool>,
+    pub set_listen_override:
+        Option<unsafe extern "C" fn(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, value: u8) -> bool>,
 }
 
 #[repr(C)]

@@ -2,6 +2,17 @@ pub const API_VERSION: u32 = 1;
 pub const ABI_MAGIC: u32 = 0x5332_5255;
 pub const INVALID_ENTITY_HANDLE: i32 = -1;
 
+pub const VOICE_NORMAL: u8 = 0;
+pub const VOICE_MUTED: u8 = 1 << 0;
+pub const VOICE_ALL: u8 = 1 << 1;
+pub const VOICE_LISTEN_ALL: u8 = 1 << 2;
+pub const VOICE_TEAM: u8 = 1 << 3;
+pub const VOICE_LISTEN_TEAM: u8 = 1 << 4;
+
+pub const LISTEN_DEFAULT: u8 = 0;
+pub const LISTEN_MUTE: u8 = 1;
+pub const LISTEN_HEAR: u8 = 2;
+
 pub const LOG_INFO: u32 = 1;
 pub const LOG_WARN: u32 = 2;
 pub const LOG_ERROR: u32 = 3;

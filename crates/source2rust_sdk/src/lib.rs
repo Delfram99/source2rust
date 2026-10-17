@@ -78,7 +78,7 @@ pub mod prelude {
     pub use crate::{ApiError, error, info, plugin, warn};
 
     pub use crate::CCSPlayerController;
-    pub use crate::players::{self, NetworkFlow};
+    pub use crate::players::{self, ListenOverride, NetworkFlow, VoiceFlags};
 
     pub use crate::{listener, listeners, register_listener};
 

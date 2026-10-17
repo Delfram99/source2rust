@@ -22,6 +22,9 @@ use crate::schema::{
 use crate::{ApiError, expect_api};
 use source2rust_host::players as host;
 
+pub mod voice;
+pub use voice::{ListenOverride, VoiceFlags};
+
 #[repr(i32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum NetworkFlow {

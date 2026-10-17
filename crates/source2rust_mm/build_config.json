@@ -30,6 +30,7 @@
     "cpp/core/server.cpp",
     "cpp/core/user_messages.cpp",
     "cpp/core/translations.cpp",
+    "cpp/core/voice.cpp",
     "cpp/core/utils/module.cpp",
     "cpp/core/utils/utils.cpp",
     "cpp/core/utils/vscript_function.cpp",

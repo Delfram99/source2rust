@@ -151,6 +151,10 @@ void Source2RustPlugin::InitializeHostApi()
     m_PlayerApi.is_loopback = &IsPlayerLoopback;
     m_PlayerApi.is_localhost = &IsPlayerLocalHost;
     m_PlayerApi.is_playback = &IsPlayerPlayback;
+    m_PlayerApi.get_voice_flags = &GetPlayerVoiceFlags;
+    m_PlayerApi.set_voice_flags = &SetPlayerVoiceFlags;
+    m_PlayerApi.get_listen_override = &GetPlayerListenOverride;
+    m_PlayerApi.set_listen_override = &SetPlayerListenOverride;
 
     m_ListenerApi.register_listener = &RegisterListener;
     m_ListenerApi.unregister_listener = &UnregisterListener;

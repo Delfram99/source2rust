@@ -22,6 +22,16 @@ include = [
     "API_VERSION",
     "ABI_MAGIC",
 
+    "VOICE_NORMAL",
+    "VOICE_MUTED",
+    "VOICE_ALL",
+    "VOICE_LISTEN_ALL",
+    "VOICE_TEAM",
+    "VOICE_LISTEN_TEAM",
+    "LISTEN_DEFAULT",
+    "LISTEN_MUTE",
+    "LISTEN_HEAR",
+
     "LOG_INFO",
     "LOG_WARN",
     "LOG_ERROR",

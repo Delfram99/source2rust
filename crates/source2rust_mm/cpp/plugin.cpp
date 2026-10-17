@@ -10,6 +10,7 @@
 #include "core/events.hpp"
 #include "core/engine.hpp"
 #include "core/players.hpp"
+#include "core/voice.hpp"
 #include "core/entities.hpp"
 #include "core/commands.hpp"
 #include "core/convars.hpp"
@@ -92,6 +93,7 @@ void Source2RustPlugin::InstallHooks()
 
 void Source2RustPlugin::RemoveHooks()
 {
+    voice::Shutdown();
     m_GameFrame.Remove(g_pSource2Server);
     m_StartupServer.Remove(g_pNetworkServerService);
     m_OnClientConnected.Remove(g_pSource2GameClients);

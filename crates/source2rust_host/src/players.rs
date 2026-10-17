@@ -2,6 +2,56 @@ use source2rust_abi::INVALID_ENTITY_HANDLE;
 
 use crate::{ApiError, host, schema::SchemaObject};
 
+pub fn get_voice_flags(object: &SchemaObject) -> Result<u8, ApiError> {
+    let function = host::player_api()?.get_voice_flags.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| {
+        let mut flags = 0;
+        if unsafe { function(object, &mut flags) } {
+            Ok(flags)
+        } else {
+            Err(ApiError::InvalidPlayer)
+        }
+    })
+}
+
+pub fn set_voice_flags(object: &SchemaObject, flags: u8) -> Result<(), ApiError> {
+    let function = host::player_api()?.set_voice_flags.ok_or(ApiError::FunctionNotAvailable)?;
+    object.with_object(|object| {
+        if unsafe { function(object, flags) } {
+            Ok(())
+        } else {
+            Err(ApiError::EntityOperationFailed)
+        }
+    })
+}
+
+pub fn get_listen_override(receiver: &SchemaObject, sender: &SchemaObject) -> Result<u8, ApiError> {
+    let function = host::player_api()?.get_listen_override.ok_or(ApiError::FunctionNotAvailable)?;
+    receiver.with_object(|receiver| {
+        sender.with_object(|sender| {
+            let mut value = 0;
+            if unsafe { function(receiver, sender, &mut value) } {
+                Ok(value)
+            } else {
+                Err(ApiError::InvalidPlayer)
+            }
+        })
+    })
+}
+
+pub fn set_listen_override(receiver: &SchemaObject, sender: &SchemaObject, value: u8) -> Result<(), ApiError> {
+    let function = host::player_api()?.set_listen_override.ok_or(ApiError::FunctionNotAvailable)?;
+    receiver.with_object(|receiver| {
+        sender.with_object(|sender| {
+            if unsafe { function(receiver, sender, value) } {
+                Ok(())
+            } else {
+                Err(ApiError::EntityOperationFailed)
+            }
+        })
+    })
+}
+
 pub fn get_controller_handle(slot: i32) -> Result<Option<i32>, ApiError> {
     let function = host::player_api()?.get_controller_handle.ok_or(ApiError::FunctionNotAvailable)?;
     let handle = unsafe { function(slot) };

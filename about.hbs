@@ -16,7 +16,7 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 ### SourceMod
 
 - Source: <https://github.com/alliedmodders/sourcemod>
-- Components: event and command handling, used directly and through CounterStrikeSharp; admin access flags, immunity rules and command target filtering
+- Components: event and command handling, used directly and through CounterStrikeSharp; admin access flags, immunity rules, command target filtering and voice routing priorities
 - Copyright: 2004-2016, AlliedModders LLC
 - License: GPL-3.0 with the original linking exception
 
@@ -24,10 +24,10 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 
 - Source: <https://github.com/roflmuffin/CounterStrikeSharp>
 - License: GPL-3.0 with the original SourceMod linking exception for event and command handling; GPL-3.0-only for navigation areas, player item removal and schema restrictions; GPL-3.0-or-later for the other listed components
-- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal, trace contents, masks and filtering, directional traces, navigation areas, schema restrictions
+- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal, trace contents, masks and filtering, directional traces, navigation areas, schema restrictions and voice routing hooks
 
 <details>
-<summary>Original notice for client text messages, server command submission, entity damage/output hooks and trace filtering</summary>
+<summary>Original notice for client text messages, server command submission, entity damage/output hooks, trace filtering and voice routing hooks</summary>
 
 ```text
 /*

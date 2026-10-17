@@ -5,6 +5,7 @@
 #include "core_config.hpp"
 #include "languages.hpp"
 #include "translations.hpp"
+#include "voice.hpp"
 #include "sdk/schema.hpp"
 #include "entity2/entitysystem.h"
 #include "entity2/entityinstance.h"
@@ -43,6 +44,7 @@ KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients
                                                               const char*, bool fakePlayer)
 {
     m_PendingAuthentications -= m_Clients[slot.Get()].pendingAuth;
+    voice::ClearClient(slot.Get());
     m_Clients[slot.Get()] = {.connected = true, .pendingAuth = !fakePlayer, .fake = fakePlayer};
     m_PendingAuthentications += !fakePlayer;
     s2r_admin_connect(slot.Get(), fakePlayer);
@@ -65,6 +67,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*
 {
     S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason));
     g_ConVars.ClearClient(slot.Get());
+    voice::ClearClient(slot.Get());
     m_PendingAuthentications -= m_Clients[slot.Get()].pendingAuth;
     m_Clients[slot.Get()] = {};
     s2r_admin_disconnect(slot.Get());

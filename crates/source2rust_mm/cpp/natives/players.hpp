@@ -58,4 +58,9 @@ bool IsPlayerLoopback(int32_t slot) noexcept;
 bool IsPlayerLocalHost(int32_t slot) noexcept;
 bool IsPlayerPlayback(int32_t slot) noexcept;
 
+bool GetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t* flags) noexcept;
+bool SetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t flags) noexcept;
+bool GetPlayerListenOverride(const S2RSchemaObject* receiver, const S2RSchemaObject* sender, uint8_t* value) noexcept;
+bool SetPlayerListenOverride(const S2RSchemaObject* receiver, const S2RSchemaObject* sender, uint8_t value) noexcept;
+
 }  // namespace source2rust

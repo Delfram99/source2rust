@@ -31,6 +31,7 @@
 // Modified for Source2Rust.
 
 #include "commands.hpp"
+#include "voice.hpp"
 
 #include "core_config.hpp"
 #include "translations.hpp"
@@ -311,6 +312,7 @@ KHook::Return<void> CommandManager::Hook_DispatchConCommandPost(ICvar*, ConComma
 
 KHook::Return<void> CommandManager::Hook_ClientCommand(IServerGameClients*, CPlayerSlot slot, const CCommand& args)
 {
+    voice::OnClientCommand(slot.Get(), args);
     return Pre(CCommandContext(CT_NO_TARGET, slot), args);
 }
 

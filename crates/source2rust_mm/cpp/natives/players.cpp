@@ -2,6 +2,7 @@
 
 #include "../plugin.hpp"
 #include "../core/players.hpp"
+#include "../core/voice.hpp"
 #include "../core/utils/virtual.hpp"
 #include "../core/sdk/schema_access.hpp"
 #include "../core/sdk/vscript.hpp"
@@ -32,6 +33,15 @@ CEntityInstance* Controller(int32_t slot)
 CEntityInstance* Controller(const S2RSchemaObject* object)
 {
     return static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CCSPlayerController"));
+}
+
+int ConnectedSlot(const S2RSchemaObject* object)
+{
+    auto* controller = Controller(object);
+    if (!controller)
+        return -1;
+    const int slot = controller->GetEntityIndex().Get() - 1;
+    return ValidSlot(slot) && gPlugin.IsClientConnected(slot) ? slot : -1;
 }
 
 CEntityInstance* Entity(const S2RSchemaObject* object, const char* className)
@@ -68,6 +78,45 @@ int32_t GetCurrentPawnHandle(int32_t slot) noexcept
 bool IsPlayerConnected(int32_t slot) noexcept
 {
     return ValidSlot(slot) && gPlugin.IsClientConnected(slot);
+}
+
+bool GetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t* flags) noexcept
+{
+    const int slot = ConnectedSlot(object);
+    if (slot < 0 || !flags)
+        return false;
+    *flags = voice::GetFlags(slot);
+    return true;
+}
+
+bool SetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t flags) noexcept
+{
+    constexpr auto validFlags = VOICE_MUTED | VOICE_ALL | VOICE_LISTEN_ALL | VOICE_TEAM | VOICE_LISTEN_TEAM;
+    const int slot = ConnectedSlot(object);
+    if (slot < 0 || (flags & ~validFlags))
+        return false;
+    voice::SetFlags(slot, flags);
+    return true;
+}
+
+bool GetPlayerListenOverride(const S2RSchemaObject* receiver, const S2RSchemaObject* sender, uint8_t* value) noexcept
+{
+    const int receiverSlot = ConnectedSlot(receiver);
+    const int senderSlot = ConnectedSlot(sender);
+    if (receiverSlot < 0 || senderSlot < 0 || !value)
+        return false;
+    *value = voice::GetOverride(receiverSlot, senderSlot);
+    return true;
+}
+
+bool SetPlayerListenOverride(const S2RSchemaObject* receiver, const S2RSchemaObject* sender, uint8_t value) noexcept
+{
+    const int receiverSlot = ConnectedSlot(receiver);
+    const int senderSlot = ConnectedSlot(sender);
+    if (receiverSlot < 0 || senderSlot < 0 || value > LISTEN_HEAR)
+        return false;
+    voice::SetOverride(receiverSlot, senderSlot, value);
+    return true;
 }
 
 bool IsPlayerInGame(int32_t slot) noexcept
