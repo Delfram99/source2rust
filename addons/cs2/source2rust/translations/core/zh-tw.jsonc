@@ -1,4 +1,5 @@
 {
+    "command.no_access": "你沒有權限使用此指令。",
     "command.usage": "用法：{0} {1}",
     "command.usage_min_args": "用法：{0}（至少需要 {1} 個參數）",
     "connection.rejected": "伺服器拒絕了連線。",

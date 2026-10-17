@@ -1,4 +1,5 @@
 {
+    "command.no_access": "K tomuto příkazu nemáte přístup.",
     "command.usage": "Použití: {0} {1}",
     "command.usage_min_args": "Použití: {0} (vyžaduje alespoň {1} argumentů)",
     "connection.rejected": "Server odmítl připojení.",

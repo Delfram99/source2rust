@@ -311,6 +311,9 @@ fn on_server_hibernation_update(_: bool) {}
 #[listener(OnAllPluginsLoaded)]
 fn on_all_plugins_loaded() {}
 
+#[listener(OnRebuildAdminCache)]
+fn on_rebuild_admin_cache(_: source2rust_sdk::admin::AdminCachePart) {}
+
 #[listener(OnPlayerButtonsChanged)]
 fn on_player_buttons_changed(_: Option<CCSPlayerController>, _: u64, _: u64) {}
 

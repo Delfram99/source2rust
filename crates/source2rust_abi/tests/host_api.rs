@@ -27,6 +27,7 @@ use source2rust_abi::S2RUserMessageApi;
 #[cfg(target_pointer_width = "64")]
 fn version_one_layouts_match_native_tables() {
     assert_eq!(API_VERSION, 1);
+    assert_eq!(size_of::<source2rust_abi::S2RAdminApi>(), 384);
     assert_eq!(size_of::<source2rust_abi::S2RMenuApi>(), 16);
     assert_eq!(size_of::<source2rust_abi::S2RGameDataApi>(), 64);
     assert_eq!(size_of::<source2rust_abi::S2RTranslationApi>(), 16);

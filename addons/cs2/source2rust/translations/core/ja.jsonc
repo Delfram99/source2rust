@@ -1,4 +1,5 @@
 {
+    "command.no_access": "このコマンドを使用する権限がありません。",
     "command.usage": "使用方法: {0} {1}",
     "command.usage_min_args": "使用方法: {0} (最低 {1} 個の引数が必要です)",
     "connection.rejected": "サーバーに接続を拒否されました。",

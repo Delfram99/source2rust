@@ -11,11 +11,14 @@ pub(crate) fn start(host: &S2RHostApi, base_dir: &Path) -> bool {
 
     log::info!("Rust core loaded successfully.");
 
+    admin::initialize();
+
     if let Err(error) = plugins::load(host, base_dir) {
         log::error!("Cannot load Rust plugins: {error}");
         return false;
     }
 
+    exports::admin::rebuild_all();
     true
 }
 
@@ -25,6 +28,7 @@ pub(crate) fn stop() -> bool {
     }
 
     plugins::unload();
+    admin::shutdown();
     interfaces::finish_shutdown();
     tasks::clear_all();
     timers::clear_all();
@@ -34,6 +38,11 @@ pub(crate) fn stop() -> bool {
     true
 }
 
+mod admin;
+#[cfg(test)]
+#[allow(unsafe_code)]
+#[path = "../tests/admin/mod.rs"]
+mod admin_tests;
 mod dispatch;
 #[allow(unsafe_code)]
 mod exports;

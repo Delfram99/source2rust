@@ -33,6 +33,8 @@
 #include "commands.hpp"
 
 #include "core_config.hpp"
+#include "translations.hpp"
+#include "../natives/console.hpp"
 #include "dispatch.hpp"
 #include "interfaces/interfaces.h"
 
@@ -91,10 +93,10 @@ void CommandManager::Shutdown()
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-bool CommandManager::Register(const char* name, const char* description, S2RCommandCallback callback)
+bool CommandManager::Register(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!name || !*name || !callback || !owner)
+    if (!name || !*name || !callback || !owner || (flags & ~ADMIN_FLAGS_ALL))
         return false;
 
     const auto key = CommandName(name);
@@ -111,9 +113,23 @@ bool CommandManager::Register(const char* name, const char* description, S2RComm
     entry.callback = callback;
     entry.name = name;
     entry.description = description ? description : "";
+    entry.flags = flags;
+    entry.group = group ? group : "";
     entry.command = std::make_unique<ConCommand>(entry.name.c_str(), CommandCallback, entry.description.c_str(),
                                                  FCVAR_RELEASE | FCVAR_CLIENT_CAN_EXECUTE | FCVAR_LINKED_CONCOMMAND);
     return true;
+}
+
+bool CommandManager::CheckAccess(int32_t slot, const char* name, uint32_t flags, bool overrideOnly) const
+{
+    if (!overrideOnly)
+    {
+        const auto key = CommandName(name);
+        const auto found = m_Commands.find(key);
+        if (found != m_Commands.end())
+            return s2r_admin_check_access(slot, key.c_str(), found->second.group.c_str(), found->second.flags);
+    }
+    return s2r_admin_check_access(slot, name ? name : "", nullptr, flags);
 }
 
 bool CommandManager::AddListener(const char* name, int32_t mode, S2RCommandListenerCallback callback)
@@ -168,6 +184,14 @@ void CommandManager::Execute(const CCommandContext& context, const CCommand& arg
     const auto found = m_Commands.find(CommandName(args.Arg(0)));
     if (found == m_Commands.end())
         return;
+
+    const int slot = context.GetPlayerSlot().Get();
+    if (!s2r_admin_check_access(slot, found->first.c_str(), found->second.group.c_str(), found->second.flags))
+    {
+        const char* text = FindPlayerTranslation("core", slot, "command.no_access");
+        PrintToClient(slot, callingContext == COMMAND_CONTEXT_CHAT ? 3 : 2, text ? text : "You do not have access to this command.");
+        return;
+    }
 
     const auto callback = found->second.callback;
     const auto arguments = CommandArguments(args);

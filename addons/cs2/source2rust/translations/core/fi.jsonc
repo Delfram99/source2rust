@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Sinulla ei ole oikeutta käyttää tätä komentoa.",
     "command.usage": "Käyttö: {0} {1}",
     "command.usage_min_args": "Käyttö: {0} (vaatii vähintään {1} argumenttia)",
     "connection.rejected": "Palvelin hylkäsi yhteyden.",

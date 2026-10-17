@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Bu komutu kullanma yetkiniz yok.",
     "command.usage": "Kullanım: {0} {1}",
     "command.usage_min_args": "Kullanım: {0} (en az {1} argüman gerektirir)",
     "connection.rejected": "Sunucu bağlantıyı reddetti.",

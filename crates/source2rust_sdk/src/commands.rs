@@ -182,3 +182,13 @@ pub fn remove_listener(name: &str, callback: CommandListenerCallback) {
 pub fn remove_listener_with_mode(name: &str, mode: HookMode, callback: CommandListenerCallback) {
     expect_api(host::remove_listener(name, mode as i32, callback), "remove_listener_with_mode")
 }
+
+/// Registers a command with SourceMod flag requirements and an optional command group.
+/// Access is checked by the host before calling the callback, including chat aliases.
+#[track_caller]
+pub fn register_admin_command(name: &str, description: &str, callback: CommandCallback, flags: crate::admin::AdminFlags, group: &str) {
+    expect_api(
+        host::register_admin_command(name, description, callback, flags.bits(), group),
+        "register_admin_command",
+    )
+}

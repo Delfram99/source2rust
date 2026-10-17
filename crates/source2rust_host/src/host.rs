@@ -2,7 +2,7 @@ use std::borrow::Cow;
 use std::cell::Cell;
 use std::ffi::{CStr, CString, c_char};
 
-use source2rust_abi::{API_VERSION, S2RHostApi};
+use source2rust_abi::{API_VERSION, IFACE_ADMIN, S2RAdminApi, S2RHostApi};
 
 use source2rust_abi::{IFACE_PLAYER, S2RPlayerApi};
 
@@ -68,6 +68,7 @@ struct InterfaceTable {
     menu: S2RMenuApi,
     gamedata: S2RGameDataApi,
     interface: S2RInterfaceApi,
+    admin: S2RAdminApi,
 }
 
 thread_local! {
@@ -172,6 +173,8 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         let gamedata = unsafe { pointer.cast::<S2RGameDataApi>().as_ref() }.copied().unwrap_or_default();
         let pointer = unsafe { (host.get_interface)(IFACE_INTERFACE.as_ptr().cast(), API_VERSION as i32) };
         let interface = unsafe { pointer.cast::<S2RInterfaceApi>().as_ref() }.copied().unwrap_or_default();
+        let pointer = unsafe { (host.get_interface)(IFACE_ADMIN.as_ptr().cast(), API_VERSION as i32) };
+        let admin = unsafe { pointer.cast::<S2RAdminApi>().as_ref() }.copied().unwrap_or_default();
         interfaces.set(Some(InterfaceTable {
             host: *host,
             player,
@@ -194,6 +197,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             menu,
             gamedata,
             interface,
+            admin,
         }))
     });
     true
@@ -315,4 +319,8 @@ pub(crate) fn gamedata_api() -> Result<S2RGameDataApi, ApiError> {
 
 pub(crate) fn interface_api() -> Result<S2RInterfaceApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.interface).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn admin_api() -> Result<S2RAdminApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.admin).ok_or(ApiError::NotInitialized))
 }

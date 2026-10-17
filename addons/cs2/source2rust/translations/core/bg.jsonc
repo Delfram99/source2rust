@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Нямате достъп до тази команда.",
     "command.usage": "Употреба: {0} {1}",
     "command.usage_min_args": "Употреба: {0} (изисква поне {1} аргумента)",
     "connection.rejected": "Сървърът отхвърли връзката.",

@@ -56,8 +56,9 @@ pub const LISTENER_ON_ALL_PLUGINS_LOADED: i32 = 41;
 pub const LISTENER_ON_PLAYER_BUTTONS_CHANGED: i32 = 42;
 pub const LISTENER_ON_PROCESS_USERCMDS: i32 = 43;
 pub const LISTENER_ON_CUSTOM_HUD_CLICKED: i32 = 44;
+pub const LISTENER_ON_REBUILD_ADMIN_CACHE: i32 = 45;
 
-pub const LISTENER_COUNT: usize = 45;
+pub const LISTENER_COUNT: usize = 46;
 
 pub const SCHEMA_PATH_SKELETON_INSTANCE: i32 = -2;
 pub const SCHEMA_PATH_VDATA: i32 = -3;
@@ -70,3 +71,7 @@ pub const COMMAND_CONTEXT_CHAT: i32 = 1;
 
 pub const TIMER_FLAG_REPEAT: u32 = 1 << 0;
 pub const TIMER_FLAG_STOP_ON_MAP_CHANGE: u32 = 1 << 1;
+
+pub const ADMIN_FLAG_BAN: u32 = 1 << 3;
+pub const ADMIN_FLAG_ROOT: u32 = 1 << 14;
+pub const ADMIN_FLAGS_ALL: u32 = (1 << 21) - 1;

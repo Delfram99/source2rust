@@ -157,6 +157,7 @@ private:
     void* m_ServerTable = nullptr;
     bool m_LevelInitialized = false;
     bool m_ButtonsPolling = false;
+    int m_PendingAuthentications = 0;
 
     struct ClientState
     {
@@ -179,6 +180,7 @@ private:
     S2RSchemaApi m_schemaApi{};
     S2REventApi m_EventApi{};
     S2RCommandApi m_CommandApi{};
+    S2RAdminApi m_AdminApi{};
     S2RConsoleApi m_ConsoleApi{};
     S2RTimerApi m_TimerApi{};
     S2RConVarApi m_ConVarApi{};

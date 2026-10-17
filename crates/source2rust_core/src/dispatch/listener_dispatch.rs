@@ -110,6 +110,21 @@ pub(crate) fn count(listener_id: i32) -> usize {
     listener_index(listener_id).map_or(0, |index| LISTENER_COUNTS[index].load(Ordering::Relaxed))
 }
 
+pub(crate) fn snapshot(listener_id: i32) -> Vec<(usize, usize)> {
+    let dispatcher = LISTENER_DISPATCHER.read().unwrap_or_else(|error| error.into_inner());
+    dispatcher.listeners[listener_id as usize]
+        .iter()
+        .map(|entry| (entry.callback, entry.plugin_id))
+        .collect()
+}
+
+pub(crate) fn contains(listener_id: i32, callback: usize, owner: usize) -> bool {
+    let dispatcher = LISTENER_DISPATCHER.read().unwrap_or_else(|error| error.into_inner());
+    dispatcher.listeners[listener_id as usize]
+        .iter()
+        .any(|entry| entry.callback == callback && entry.plugin_id == owner)
+}
+
 pub(crate) fn clear_all() {
     LISTENER_DISPATCHER.write().unwrap_or_else(|error| error.into_inner()).clear_all();
 }

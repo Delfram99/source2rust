@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Nie masz dostępu do tego polecenia.",
     "command.usage": "Użycie: {0} {1}",
     "command.usage_min_args": "Użycie: {0} (wymaga co najmniej {1} argumentów)",
     "connection.rejected": "Serwer odrzucił połączenie.",

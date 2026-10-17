@@ -8,6 +8,9 @@ mod host;
 pub mod players;
 
 #[allow(unsafe_code)]
+pub mod admin;
+
+#[allow(unsafe_code)]
 pub mod schema;
 
 pub mod events;

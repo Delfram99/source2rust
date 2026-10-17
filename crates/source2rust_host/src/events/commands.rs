@@ -143,10 +143,16 @@ fn success(result: bool) -> Result<(), ApiError> {
 }
 
 pub fn register_command(name: &str, description: &str, callback: CommandCallback) -> Result<(), ApiError> {
+    register_admin_command(name, description, callback, 0, "")
+}
+
+pub fn register_admin_command(name: &str, description: &str, callback: CommandCallback, flags: u32, group: &str) -> Result<(), ApiError> {
     let function = command_api()?.register_command.ok_or(ApiError::FunctionNotAvailable)?;
     with_c_str(name, |name| {
         with_c_str(description, |description| {
-            success(unsafe { function(name.as_ptr(), description.as_ptr(), callback.0) })
+            with_c_str(group, |group| {
+                success(unsafe { function(name.as_ptr(), description.as_ptr(), callback.0, flags, group.as_ptr()) })
+            })
         })
     })
 }

@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Du har inte behörighet att använda det här kommandot.",
     "command.usage": "Användning: {0} {1}",
     "command.usage_min_args": "Användning: {0} (kräver minst {1} argument)",
     "connection.rejected": "Servern nekade anslutningen.",

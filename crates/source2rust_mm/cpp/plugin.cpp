@@ -230,6 +230,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
                                      *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(controller) + connected.offset) == 0;
             m_Clients[slot].fake = networkId && (!std::strcmp(networkId, "BOT") || !std::strcmp(networkId, "HLTV"));
             m_Clients[slot].pendingAuth = networkId && std::strcmp(networkId, "BOT") && std::strcmp(networkId, "HLTV");
+            m_PendingAuthentications += m_Clients[slot].pendingAuth;
             QueryClientLanguage(slot);
         }
     }
@@ -318,6 +319,7 @@ KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*
                                                           const char* pszMapName)
 {
     s2r_timer_on_map_start();
+    s2r_admin_rebuild_cache();
     ResetHtmlHudFix();
     AddEntityListener();
     S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_STARTUP, pszMapName);

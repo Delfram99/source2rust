@@ -6,6 +6,7 @@ use source2rust_abi::*;
 use source2rust_sdk::prelude::*;
 
 thread_local! {
+    static REQUIREMENTS: RefCell<Vec<(String, u32, String)>> = const { RefCell::new(Vec::new()) };
     static COMMANDS: RefCell<Vec<(String, S2RCommandCallback)>> = const { RefCell::new(Vec::new()) };
     static LISTENERS: RefCell<Vec<(String, i32, S2RCommandListenerCallback)>> = const { RefCell::new(Vec::new()) };
     static CALLS: Cell<usize> = const { Cell::new(0) };
@@ -40,7 +41,20 @@ unsafe extern "C" fn find_translation(_: *const c_char, language: *const c_char,
     }
 }
 
-unsafe extern "C" fn register(name: *const c_char, _: *const c_char, callback: S2RCommandCallback) -> bool {
+unsafe extern "C" fn register(
+    name: *const c_char,
+    _: *const c_char,
+    callback: S2RCommandCallback,
+    flags: u32,
+    group: *const c_char,
+) -> bool {
+    REQUIREMENTS.with_borrow_mut(|requirements| {
+        requirements.push((
+            unsafe { CStr::from_ptr(name) }.to_str().unwrap().into(),
+            flags,
+            unsafe { CStr::from_ptr(group) }.to_str().unwrap().into(),
+        ))
+    });
     COMMANDS.with_borrow_mut(|commands| commands.push((unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned(), callback)));
     true
 }
@@ -276,7 +290,7 @@ fn invalid_output(_: Option<CCSPlayerController>, _: &commands::CommandInfo) -> 
 fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     assert!(unsafe {
         source2rust_host::init_host(&S2RHostApi {
-            version: 1,
+            version: source2rust_abi::API_VERSION as i32,
             get_interface: interface,
             log,
         })
@@ -473,7 +487,7 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
 fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_language() {
     assert!(unsafe {
         source2rust_host::init_host(&S2RHostApi {
-            version: 1,
+            version: source2rust_abi::API_VERSION as i32,
             get_interface: interface,
             log,
         })
@@ -646,7 +660,7 @@ fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_lang
 fn long_client_text_is_bounded_before_ffi_after_formatting_and_colors() {
     assert!(unsafe {
         source2rust_host::init_host(&S2RHostApi {
-            version: 1,
+            version: source2rust_abi::API_VERSION as i32,
             get_interface: interface,
             log,
         })
@@ -692,5 +706,45 @@ fn long_client_text_is_bounded_before_ffi_after_formatting_and_colors() {
     HTML.with_borrow(|messages| assert_eq!(messages[0].1, html));
     console::print_to_server(&argument);
     OUTPUT.with_borrow(|output| assert_eq!(output[0].2, argument));
+    source2rust_host::clear_host();
+}
+
+#[console_command("s2r_protected", "Protected command")]
+#[console_command("s2r_protected_alias", "Protected alias")]
+#[requires_permissions(AdminFlags::KICK | AdminFlags::BAN)]
+#[command_helper(group = "moderation")]
+fn protected(_player: Option<CCSPlayerController>, _info: &CommandInfo) {}
+
+#[test]
+fn command_macros_and_manual_registration_pass_permissions_to_the_host() {
+    assert!(unsafe {
+        source2rust_host::init_host(&S2RHostApi {
+            version: API_VERSION as i32,
+            get_interface: interface,
+            log,
+        })
+    });
+    source2rust_host::events::commands::register_all().unwrap();
+    commands::register_admin_command(
+        "s2r_manual_admin",
+        "Manual",
+        on_command!(|_: Option<CCSPlayerController>, _: &str| {}),
+        AdminFlags::CUSTOM1,
+        "tools",
+    );
+    register_command!("s2r_manual_public", "Public", |_: Option<CCSPlayerController>, _: &str| {});
+    REQUIREMENTS.with_borrow(|requirements| {
+        for name in ["s2r_protected", "s2r_protected_alias"] {
+            let (_, flags, group) = requirements.iter().find(|entry| entry.0 == name).unwrap();
+            assert_eq!(*flags, (AdminFlags::KICK | AdminFlags::BAN).bits());
+            assert_eq!(group, "moderation");
+        }
+        let (_, flags, group) = requirements.iter().find(|entry| entry.0 == "s2r_manual_admin").unwrap();
+        assert_eq!(*flags, 1 << 15);
+        assert_eq!(group, "tools");
+        let (_, flags, group) = requirements.iter().find(|entry| entry.0 == "s2r_manual_public").unwrap();
+        assert_eq!(*flags, 0);
+        assert!(group.is_empty());
+    });
     source2rust_host::clear_host();
 }

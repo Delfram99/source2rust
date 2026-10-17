@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Du hast keinen Zugriff auf diesen Befehl.",
     "command.usage": "Verwendung: {0} {1}",
     "command.usage_min_args": "Verwendung: {0} (mindestens {1} Argumente erforderlich)",
     "connection.rejected": "Der Server hat die Verbindung abgelehnt.",

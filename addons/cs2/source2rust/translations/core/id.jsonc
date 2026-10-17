@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Anda tidak memiliki akses ke perintah ini.",
     "command.usage": "Penggunaan: {0} {1}",
     "command.usage_min_args": "Penggunaan: {0} (memerlukan setidaknya {1} argumen)",
     "connection.rejected": "Server menolak koneksi.",

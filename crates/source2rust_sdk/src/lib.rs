@@ -5,6 +5,7 @@
 
 use source2rust_host::expect_api;
 
+pub mod admin;
 pub mod players;
 
 pub mod listeners;
@@ -59,6 +60,7 @@ pub use players::CCSPlayerController;
 pub use source2rust_host::ApiError;
 pub use source2rust_macros::plugin_config;
 pub use source2rust_macros::plugin_interface;
+pub use source2rust_macros::requires_permissions;
 pub use source2rust_macros::{entity_output_hook, register_entity_output};
 pub use source2rust_macros::{error, game_event_handler, info, listener, plugin, register_event, register_listener, warn};
 pub use source2rust_macros::{register_user_message, user_message_handler};
@@ -71,6 +73,8 @@ pub use source2rust_host as __host;
 pub use source2rust_runtime as __runtime;
 
 pub mod prelude {
+    pub use crate::admin::{self, AdminFlags};
+    pub use crate::requires_permissions;
     pub use crate::{ApiError, error, info, plugin, warn};
 
     pub use crate::CCSPlayerController;

@@ -19,7 +19,8 @@ public:
     CommandManager();
     void Initialize();
     void Shutdown();
-    bool Register(const char* name, const char* description, S2RCommandCallback callback);
+    bool Register(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group);
+    bool CheckAccess(int32_t slot, const char* name, uint32_t flags, bool overrideOnly) const;
     bool AddListener(const char* name, int32_t mode, S2RCommandListenerCallback callback);
     bool RemoveListener(const char* name, int32_t mode, S2RCommandListenerCallback callback);
     void ClearPlugin(uintptr_t pluginId);
@@ -32,6 +33,8 @@ private:
         S2RCommandCallback callback;
         std::string name;
         std::string description;
+        std::string group;
+        uint32_t flags = 0;
         std::unique_ptr<ConCommand> command;
     };
 

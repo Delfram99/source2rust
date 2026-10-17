@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Você não tem acesso a este comando.",
     "command.usage": "Uso: {0} {1}",
     "command.usage_min_args": "Uso: {0} (requer pelo menos {1} argumentos)",
     "connection.rejected": "O servidor rejeitou a conexão.",

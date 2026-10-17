@@ -67,6 +67,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RSchemaApi", &gPlugin.m_schemaApi},
         {"S2REventApi", &gPlugin.m_EventApi},
         {"S2RCommandApi", &gPlugin.m_CommandApi},
+        {"S2RAdminApi", &gPlugin.m_AdminApi},
         {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
         {"S2RTimerApi", &gPlugin.m_TimerApi},
         {"S2RConVarApi", &gPlugin.m_ConVarApi},
@@ -206,6 +207,55 @@ void Source2RustPlugin::InitializeHostApi()
     m_EventApi.event_set_player_controller_handle_by_key = &EventSetPlayerControllerHandleByKey;
     m_EventApi.clear_plugin_events = &ClearPluginEvents;
     m_EventApi.event_get_name = &EventGetName;
+
+    m_AdminApi.create_admin = &s2r_admin_create_admin;
+    m_AdminApi.remove_admin = &s2r_admin_remove_admin;
+    m_AdminApi.create_auth_method = &s2r_admin_create_auth_method;
+    m_AdminApi.bind_identity = &s2r_admin_bind_identity;
+    m_AdminApi.find_admin = &s2r_admin_find_admin;
+    m_AdminApi.admin_name = &s2r_admin_admin_name;
+    m_AdminApi.admin_password = &s2r_admin_admin_password;
+    m_AdminApi.set_admin_password = &s2r_admin_set_admin_password;
+    m_AdminApi.admin_flags = &s2r_admin_admin_flags;
+    m_AdminApi.set_admin_flags = &s2r_admin_set_admin_flags;
+    m_AdminApi.change_admin_flags = &s2r_admin_change_admin_flags;
+    m_AdminApi.admin_immunity = &s2r_admin_admin_immunity;
+    m_AdminApi.set_admin_immunity = &s2r_admin_set_admin_immunity;
+    m_AdminApi.inherit_group = &s2r_admin_inherit_group;
+    m_AdminApi.admin_group_count = &s2r_admin_admin_group_count;
+    m_AdminApi.admin_group = &s2r_admin_admin_group;
+    m_AdminApi.create_group = &s2r_admin_create_group;
+    m_AdminApi.find_group = &s2r_admin_find_group;
+    m_AdminApi.group_name = &s2r_admin_group_name;
+    m_AdminApi.group_flags = &s2r_admin_group_flags;
+    m_AdminApi.change_group_flags = &s2r_admin_change_group_flags;
+    m_AdminApi.group_immunity = &s2r_admin_group_immunity;
+    m_AdminApi.set_group_immunity = &s2r_admin_set_group_immunity;
+    m_AdminApi.add_group_immunity = &s2r_admin_add_group_immunity;
+    m_AdminApi.group_immunity_count = &s2r_admin_group_immunity_count;
+    m_AdminApi.group_immunity_at = &s2r_admin_group_immunity_at;
+    m_AdminApi.set_group_override = &s2r_admin_set_group_override;
+    m_AdminApi.group_override = &s2r_admin_group_override;
+    m_AdminApi.set_override = &s2r_admin_set_override;
+    m_AdminApi.get_override = &s2r_admin_get_override;
+    m_AdminApi.unset_override = &s2r_admin_unset_override;
+    m_AdminApi.get_player_admin = &s2r_admin_get_player_admin;
+    m_AdminApi.set_player_admin = &s2r_admin_set_player_admin;
+    m_AdminApi.player_flags = &s2r_admin_player_flags;
+    m_AdminApi.set_player_flags = &s2r_admin_set_player_flags;
+    m_AdminApi.change_player_flags = &s2r_admin_change_player_flags;
+    m_AdminApi.recheck_player = &s2r_admin_recheck_player;
+    m_AdminApi.recheck_players = &s2r_admin_recheck_players;
+    m_AdminApi.dump_cache = &s2r_admin_dump_cache;
+    m_AdminApi.immunity_mode = &s2r_admin_immunity_mode;
+    m_AdminApi.set_immunity_mode = &s2r_admin_set_immunity_mode;
+    m_AdminApi.set_flag_char = &s2r_admin_set_flag_char;
+    m_AdminApi.find_flag = &s2r_admin_find_flag;
+    m_AdminApi.flag_char = &s2r_admin_flag_char;
+    m_AdminApi.read_flags = &s2r_admin_read_flags;
+    m_AdminApi.can_admin_target = &s2r_admin_can_admin_target;
+    m_AdminApi.can_target = &s2r_admin_can_target;
+    m_AdminApi.check_access = &CheckCommandAccess;
 
     m_CommandApi.register_command = &RegisterCommand;
     m_CommandApi.add_command_listener = &AddCommandListener;

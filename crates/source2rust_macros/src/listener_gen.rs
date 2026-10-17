@@ -173,6 +173,10 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
         "OnServerSpawn" => ("LISTENER_ON_SERVER_SPAWN", vec![string("map_name")]),
         "OnServerActivate" => ("LISTENER_ON_SERVER_ACTIVATE", vec![]),
         "OnAllPluginsLoaded" => ("LISTENER_ON_ALL_PLUGINS_LOADED", vec![]),
+        "OnRebuildAdminCache" => (
+            "LISTENER_ON_REBUILD_ADMIN_CACHE",
+            vec![scalar("part", quote!(::source2rust_sdk::admin::AdminCachePart))],
+        ),
         "OnSteamAPIActivated" => ("LISTENER_ON_STEAM_API_ACTIVATED", vec![]),
         "OnSteamAPIDeactivated" => ("LISTENER_ON_STEAM_API_DEACTIVATED", vec![]),
         "OnPreFatalShutdown" => ("LISTENER_ON_PRE_FATAL_SHUTDOWN", vec![]),

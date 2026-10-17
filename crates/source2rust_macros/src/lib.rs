@@ -198,3 +198,14 @@ pub fn user_message_handler(attr: TokenStream, item: TokenStream) -> TokenStream
         .unwrap_or_else(syn::Error::into_compile_error)
         .into()
 }
+
+/// Requires every specified admin flag. Place below `#[console_command]`.
+#[proc_macro_attribute]
+pub fn requires_permissions(_: TokenStream, item: TokenStream) -> TokenStream {
+    syn::Error::new_spanned(
+        proc_macro2::TokenStream::from(item),
+        "place #[requires_permissions] below #[console_command]",
+    )
+    .to_compile_error()
+    .into()
+}

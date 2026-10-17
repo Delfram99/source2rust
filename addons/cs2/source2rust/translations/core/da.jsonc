@@ -1,4 +1,5 @@
 {
+    "command.no_access": "Du har ikke adgang til denne kommando.",
     "command.usage": "Brug: {0} {1}",
     "command.usage_min_args": "Brug: {0} (kræver mindst {1} argumenter)",
     "connection.rejected": "Serveren afviste forbindelsen.",

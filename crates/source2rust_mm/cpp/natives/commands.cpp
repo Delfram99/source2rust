@@ -6,9 +6,14 @@
 
 namespace source2rust
 {
-bool RegisterCommand(const char* name, const char* description, S2RCommandCallback callback)
+bool RegisterCommand(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group)
 {
-    return g_Commands.Register(name, description, callback);
+    return g_Commands.Register(name, description, callback, flags, group);
+}
+
+bool CheckCommandAccess(int32_t slot, const char* name, uint32_t flags, bool overrideOnly)
+{
+    return g_Commands.CheckAccess(slot, name, flags, overrideOnly);
 }
 
 bool AddCommandListener(const char* name, int32_t mode, S2RCommandListenerCallback callback)

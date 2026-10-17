@@ -42,7 +42,10 @@ void Source2RustPlugin::QueryClientLanguage(int slot)
 KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*,
                                                               const char*, bool fakePlayer)
 {
+    m_PendingAuthentications -= m_Clients[slot.Get()].pendingAuth;
     m_Clients[slot.Get()] = {.connected = true, .pendingAuth = !fakePlayer, .fake = fakePlayer};
+    m_PendingAuthentications += !fakePlayer;
+    s2r_admin_connect(slot.Get(), fakePlayer);
     S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_CONNECTED, slot.Get());
 
     return {KHook::Action::Ignore};
@@ -62,7 +65,9 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*
 {
     S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason));
     g_ConVars.ClearClient(slot.Get());
+    m_PendingAuthentications -= m_Clients[slot.Get()].pendingAuth;
     m_Clients[slot.Get()] = {};
+    s2r_admin_disconnect(slot.Get());
 
     return {KHook::Action::Ignore};
 }
@@ -149,7 +154,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClie
 
 void Source2RustPlugin::UpdateClientListeners(bool simulating)
 {
-    const bool auth = s2r_listener_count(LISTENER_ON_CLIENT_AUTHENTICATED) != 0;
+    const bool auth = m_PendingAuthentications != 0;
     const bool buttons = simulating && s2r_listener_count(LISTENER_ON_PLAYER_BUTTONS_CHANGED) != 0;
     if (!auth && !buttons)
     {
@@ -171,6 +176,8 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
             if (!steamId)
                 continue;
             client.pendingAuth = false;
+            --m_PendingAuthentications;
+            s2r_admin_authenticate(slot, steamId->ConvertToUint64());
             S2RDispatchListeners<void (*)(int32_t, uint64_t)>(LISTENER_ON_CLIENT_AUTHENTICATED, slot, steamId->ConvertToUint64());
         }
         if (!buttons || !system)

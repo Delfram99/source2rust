@@ -18,11 +18,11 @@ pub(crate) fn callback(
     let (return_type, call, wrapper) = if listener {
         (
             quote!(-> i32),
-            quote!(::source2rust_sdk::commands::IntoAction::into_action(#handler(player, #argument)) as i32),
+            quote!(::source2rust_sdk::commands::IntoAction::into_action((#handler)(player, #argument)) as i32),
             quote!(CommandListenerCallback),
         )
     } else {
-        (quote!(), quote! { #handler(player, #argument); }, quote!(CommandCallback))
+        (quote!(), quote! { (#handler)(player, #argument); }, quote!(CommandCallback))
     };
     quote! {{
         #[allow(unsafe_code)]
@@ -157,14 +157,23 @@ pub(crate) fn console_command(attr: TokenStream, mut function: ItemFn) -> syn::R
     let mut min_args = syn::parse_quote!(0usize);
     let mut usage = syn::parse_quote!("");
     let mut who: Option<Ident> = None;
+    let mut permissions: Option<Expr> = None;
+    let mut group: LitStr = syn::parse_quote!("");
     let mut attributes = Vec::new();
     for attribute in std::mem::take(&mut function.attrs) {
         if attribute.path().is_ident("console_command") {
             commands.push(attribute.parse_args()?);
+        } else if attribute.path().is_ident("requires_permissions") {
+            if permissions.is_some() {
+                return Err(syn::Error::new_spanned(attribute, "duplicate requires_permissions attribute"));
+            }
+            permissions = Some(attribute.parse_args()?);
         } else if attribute.path().is_ident("command_helper") {
             attribute.parse_nested_meta(|meta| {
                 if meta.path.is_ident("min_args") {
                     min_args = meta.value()?.parse::<syn::LitInt>()?;
+                } else if meta.path.is_ident("group") {
+                    group = meta.value()?.parse::<LitStr>()?;
                 } else if meta.path.is_ident("usage") {
                     usage = meta.value()?.parse::<LitStr>()?;
                 } else if meta.path.is_ident("who_can_execute") {
@@ -227,11 +236,12 @@ pub(crate) fn console_command(attr: TokenStream, mut function: ItemFn) -> syn::R
             if !info.validate(::source2rust_sdk::commands::CommandUsage::#who, #min_args, #usage) { return; }
         },
     );
+    let permissions = permissions.unwrap_or_else(|| syn::parse_quote!(::source2rust_sdk::admin::AdminFlags::empty()));
     let registrations = commands
         .iter()
         .map(|command| {
             let CommandAttribute { name, description } = command;
-            quote! { ::source2rust_sdk::__host::events::commands::register_command(#name, #description, #callback)?; }
+            quote! { ::source2rust_sdk::__host::events::commands::register_admin_command(#name, #description, #callback, (#permissions).bits(), #group)?; }
         })
         .collect();
     automatic(function, registrations)

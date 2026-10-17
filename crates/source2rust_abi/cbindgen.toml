@@ -42,6 +42,10 @@ include = [
     "COMMAND_CONTEXT_CONSOLE",
     "COMMAND_CONTEXT_CHAT",
 
+    "ADMIN_FLAG_BAN",
+    "ADMIN_FLAG_ROOT",
+    "ADMIN_FLAGS_ALL",
+
     "TIMER_FLAG_REPEAT",
     "TIMER_FLAG_STOP_ON_MAP_CHANGE",
 
@@ -53,6 +57,8 @@ include = [
     "S2RSchemaApi",
     "S2REventApi",
     "S2RCommandApi",
+    "S2RAdminCachePart",
+    "S2RAdminApi",
     "S2RConsoleApi",
     "S2RTimerApi",
     "S2RConVarApi",
