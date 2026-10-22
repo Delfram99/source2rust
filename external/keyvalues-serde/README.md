@@ -1,10 +1,17 @@
-# _keyvalues-serde_
+# source2rust-keyvalues-serde
 
-[![crates.io](https://img.shields.io/crates/v/keyvalues-serde.svg)](https://crates.io/crates/keyvalues-serde)
-[![documentation](https://img.shields.io/docsrs/keyvalues-serde/latest)](https://docs.rs/keyvalues-serde/latest/keyvalues_serde/)
-[![codeberg](https://img.shields.io/badge/codeberg-repo-2185D0?logo=codeberg)](https://codeberg.org/CosmicHarper/vdf-rs/src/branch/main/keyvalues-serde)
-[![CI](https://ci.codeberg.org/api/badges/15884/status.svg)](https://ci.codeberg.org/repos/15884)
-[![codecov](https://codecov.io/gh/CosmicHorrorDev/vdf-rs/branch/main/graph/badge.svg?token=L2FUD0098X)](https://codecov.io/gh/CosmicHorrorDev/vdf-rs)
+A maintained-for-Source2Rust fork of `keyvalues-serde` 0.2.4 by the vdf-rs authors.
+This is not an official upstream release. It preserves finite `f64` values without
+converting them through `f32`. See [SOURCE2RUST.md](https://github.com/Delfram99/source2rust/blob/main/external/keyvalues-serde/SOURCE2RUST.md)
+for the patch history. Original source: <https://codeberg.org/CosmicHarper/vdf-rs>.
+The original MIT OR Apache-2.0 license and copyright notices are retained.
+
+The library import name remains `keyvalues_serde`.
+This fork supports Rust 1.99.1 and later, matching the tested Source2Rust toolchain.
+
+Upstream deliberately converts floats through `f32` to reflect Steam's behavior.
+This fork instead preserves `f64` for Rust configuration files read and written by
+Serde. It does not add double-precision support to native engine KeyValues getters.
 
 `keyvalues-serde` is a (de)serialization library for
 [VDF text v1](https://developer.valvesoftware.com/wiki/KeyValues)
@@ -17,13 +24,13 @@ makes it easy to deal with VDF text files using strongly typed Rust structures.
 Just add the library to your `Cargo.toml`
 
 ```console
-$ cargo add keyvalues-serde
+$ cargo add source2rust-keyvalues-serde --rename keyvalues-serde
 ```
 
 ## Quickstart
 
 ```console
-$ cargo add keyvalues-serde
+$ cargo add source2rust-keyvalues-serde --rename keyvalues-serde
 $ cargo add serde --features derive
 ```
 

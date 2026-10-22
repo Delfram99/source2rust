@@ -6,7 +6,13 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-publish.workspace = true
+publish = ["crates-io"]
+description = "Counter-Strike 2 plugin SDK for Source2Rust"
+readme = "README.md"
+documentation = "https://docs.rs/source2rust-cs2"
+keywords = ["source2", "metamod", "plugins", "gamedev"]
+categories = ["game-development"]
+include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md", "licenses/**"]
 
 [dependencies]
 source2rust-sdk.workspace = true
@@ -17,9 +23,9 @@ source2rust-host.workspace = true
 source2rust-macros.workspace = true
 source2rust-runtime.workspace = true
 
-[dev-dependencies]
-jsonc-parser.workspace = true
-serde_json.workspace = true
-
 [lints]
 workspace = true
+
+[package.metadata.docs.rs]
+default-target = "x86_64-unknown-linux-gnu"
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]

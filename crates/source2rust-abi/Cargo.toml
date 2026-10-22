@@ -6,7 +6,13 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-publish.workspace = true
+publish = ["crates-io"]
+description = "C ABI contracts for Source2Rust native plugins"
+readme = "README.md"
+documentation = "https://docs.rs/source2rust-abi"
+keywords = ["source2", "metamod", "plugins", "gamedev"]
+categories = ["game-development"]
+include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md", "licenses/**", "build.rs", "cbindgen.toml"]
 build = "build.rs"
 links = "source2rust_abi"
 
@@ -18,3 +24,7 @@ cbindgen.workspace = true
 
 [lints]
 workspace = true
+
+[package.metadata.docs.rs]
+default-target = "x86_64-unknown-linux-gnu"
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]

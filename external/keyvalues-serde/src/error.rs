@@ -1,3 +1,7 @@
+// Modified for Source2Rust, 2026: Preserve f64 values in NonFiniteFloat diagnostics.
+// Based on keyvalues-serde 0.2.4; original MIT OR Apache-2.0 license retained.
+// See SOURCE2RUST.md for provenance and changes.
+
 //! Contains error information for `keyvalues-serde`
 
 // TODO: figure this out before the next breaking release

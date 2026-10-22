@@ -13,3 +13,7 @@ serde_json.workspace = true
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+jsonc-parser.workspace = true
+source2rust-cs2.workspace = true

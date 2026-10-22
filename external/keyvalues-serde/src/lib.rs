@@ -1,3 +1,7 @@
+// Modified for Source2Rust, 2026: Document the Source2Rust fork and its package name via README.md.
+// Based on keyvalues-serde 0.2.4; original MIT OR Apache-2.0 license retained.
+// See SOURCE2RUST.md for provenance and changes.
+
 #![doc = include_str!("../README.md")]
 #![allow(unknown_lints)]
 #![allow(clippy::result_large_err)]

@@ -1,3 +1,7 @@
+// Modified for Source2Rust, 2026: Deserialize finite f64 values directly, without narrowing to f32.
+// Based on keyvalues-serde 0.2.4; original MIT OR Apache-2.0 license retained.
+// See SOURCE2RUST.md for provenance and changes.
+
 //! Deserialize VDF text to Rust types
 
 mod map;

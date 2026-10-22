@@ -43,6 +43,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "diff"
+version = "0.1.13"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "56254986775e3233ffa9c4d7d3faaf6d36a2c09d30b20687e9f88bc8bafc16c8"
+
+[[package]]
 name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -173,14 +179,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyvalues-serde"
-version = "0.2.4"
-dependencies = [
- "keyvalues-parser",
- "serde_core",
-]
-
-[[package]]
 name = "libc"
 version = "0.2.190"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -248,6 +246,16 @@ name = "pin-project-lite"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+
+[[package]]
+name = "pretty_assertions"
+version = "1.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ae130e2f271fbc2ac3a40fb1d07180839cdbbe443c7a27e1e3c13c5cac0116d"
+dependencies = [
+ "diff",
+ "yansi",
+]
 
 [[package]]
 name = "proc-macro-crate"
@@ -426,8 +434,6 @@ name = "source2rust-cs2"
 version = "0.0.1"
 dependencies = [
  "bitflags",
- "jsonc-parser",
- "serde_json",
  "smallvec",
  "source2rust-abi",
  "source2rust-host",
@@ -443,6 +449,16 @@ dependencies = [
  "inventory",
  "smallvec",
  "source2rust-abi",
+]
+
+[[package]]
+name = "source2rust-keyvalues-serde"
+version = "0.0.1"
+dependencies = [
+ "keyvalues-parser",
+ "pretty_assertions",
+ "serde",
+ "serde_core",
 ]
 
 [[package]]
@@ -471,12 +487,12 @@ version = "0.0.1"
 dependencies = [
  "bitflags",
  "jsonc-parser",
- "keyvalues-serde",
  "serde",
  "serde_json",
  "smallvec",
  "source2rust-abi",
  "source2rust-host",
+ "source2rust-keyvalues-serde",
  "source2rust-macros",
  "source2rust-runtime",
  "tempfile",
@@ -655,9 +671,17 @@ dependencies = [
 name = "xtask"
 version = "0.0.1"
 dependencies = [
+ "jsonc-parser",
  "serde",
  "serde_json",
+ "source2rust-cs2",
 ]
+
+[[package]]
+name = "yansi"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049"
 
 [[package]]
 name = "zmij"

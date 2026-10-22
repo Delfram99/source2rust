@@ -15,3 +15,22 @@ private = { ignore = true }
 
 [cbindgen]
 accepted = ["MPL-2.0"]
+
+# Public Source2Rust packages retain the project license.
+[source2rust-abi]
+accepted = ["GPL-3.0-only"]
+
+[source2rust-host]
+accepted = ["GPL-3.0-only"]
+
+[source2rust-macros]
+accepted = ["GPL-3.0-only"]
+
+[source2rust-runtime]
+accepted = ["GPL-3.0-only"]
+
+[source2rust-sdk]
+accepted = ["GPL-3.0-only"]
+
+[source2rust-cs2]
+accepted = ["GPL-3.0-only"]

@@ -22,12 +22,19 @@ allow = [
     "Unicode-3.0",
 ]
 confidence-threshold = 0.8
-# Workspace crates use the project's GPL license; check third-party dependencies.
+# Unpublished workspace crates are skipped; published SDK crates are listed below.
 private = { ignore = true }
 
 # cbindgen is an MPL-2.0 build-time tool. Its code is not linked into the
 # Source2Rust binary.
 exceptions = [
+    { allow = ["GPL-3.0-only"], crate = "source2rust-abi" },
+    { allow = ["GPL-3.0-only"], crate = "source2rust-host" },
+    { allow = ["GPL-3.0-only"], crate = "source2rust-macros" },
+    { allow = ["GPL-3.0-only"], crate = "source2rust-runtime" },
+    { allow = ["GPL-3.0-only"], crate = "source2rust-sdk" },
+    { allow = ["GPL-3.0-only"], crate = "source2rust-cs2" },
+
     { allow = ["MPL-2.0"], crate = "cbindgen" },
 ]
 

@@ -1,13 +1,22 @@
+# Modified for Source2Rust, 2026: fork identity, packaging and tested toolchain.
 [package]
-name = "keyvalues-serde"
-version = "0.2.4"
+name = "source2rust-keyvalues-serde"
+version = "0.0.1"
 edition = "2021"
-rust-version = "1.81.0"
+rust-version = "1.99.1"
 authors = ["Cosmic <CosmicHorrorDev@pm.me>"]
-description = "(De)serialize VDF text with serde"
+description = "Source2Rust fork of keyvalues-serde with lossless finite f64 support"
 license = "MIT OR Apache-2.0"
-repository = "https://codeberg.org/CosmicHarper/vdf-rs"
-publish = false
+repository = "https://github.com/Delfram99/source2rust"
+publish = ["crates-io"]
+readme = "README.md"
+documentation = "https://docs.rs/source2rust-keyvalues-serde"
+keywords = ["keyvalues", "vdf", "serde", "source2"]
+categories = ["encoding", "parser-implementations"]
+include = ["src/**", "tests/**", "README.md", "SOURCE2RUST.md", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[lib]
+name = "keyvalues_serde"
 
 [dependencies]
 keyvalues-parser = { version = "0.2.4", features = ["serde"] }
@@ -20,3 +29,6 @@ serde = { version = "1", features = ["derive"] }
 [lints.rust.unexpected_cfgs]
 level = "warn"
 check-cfg = ["cfg(fuzzing)"]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]

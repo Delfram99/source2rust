@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![doc = include_str!("../README.md")]
 
 //! CS2 SDK. Plugins can depend on this crate alone and import `prelude::*`.
 //! Shared services are re-exported from `source2rust-sdk`; schema and rules belong to CS2.

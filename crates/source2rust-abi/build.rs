@@ -21,7 +21,7 @@ fn generate_abi_header() -> BuildResult<()> {
     let config = cbindgen::Config::from_file(&config_path)
         .map_err(|error| io::Error::other(format!("failed to read {}: {error}", config_path.display())))?;
     let bindings = cbindgen::Builder::new()
-        .with_crate(&crate_root)
+        .with_src(crate_root.join("src/lib.rs"))
         .with_config(config)
         .generate()
         .map_err(|error| io::Error::other(format!("cbindgen failed: {error}")))?;

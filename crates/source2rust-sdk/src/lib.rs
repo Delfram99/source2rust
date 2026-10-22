@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![doc = include_str!("../README.md")]
 
 //! Shared Source 2 SDK: lifecycle, client identity, schema access and plugin services.
 //! Game-specific entities, events and presentation live in the corresponding game crate.

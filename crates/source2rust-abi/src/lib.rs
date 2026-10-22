@@ -1,4 +1,5 @@
 #![no_std]
+#![doc = include_str!("../README.md")]
 //! Stable values and types shared across the native and Rust boundary.
 
 mod constants;
