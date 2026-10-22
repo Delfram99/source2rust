@@ -7,7 +7,7 @@ cargo schema
 ```
 
 Requires Rust and Git. Downloads or updates the dump in `build/GameTracking-CS2`.
-Output: `crates/source2rust_sdk/src/schema/generated`.
+Output: `crates/source2rust-cs2/src/schema/generated`.
 
 `classes` contains field descriptions, `wrappers` contains inherited accessors, and `enums` contains typed enum values and descriptions.
 Supports numbers, booleans, strings, math types, handles, objects, arrays and collections. Field offsets are resolved by the game.

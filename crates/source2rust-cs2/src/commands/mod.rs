@@ -1,0 +1,95 @@
+//! Console commands and PRE/POST command listeners.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[console_command("s2r_echo", "Print arguments")]
+//! #[command_helper(min_args = 1, usage = "<message>")]
+//! fn echo(_player: Option<CCSPlayerController>, command: &CommandInfo) {
+//!     command.reply(command.args());
+//! }
+//!
+//! #[command_listener("jointeam", pre)]
+//! fn jointeam(_player: Option<CCSPlayerController>, _command: &CommandInfo) -> Action {
+//!     Action::Continue
+//! }
+//! ```
+//!
+//! Registered commands also accept `!echo` and `/echo` in chat; `/` hides the trigger.
+//! Command listeners default to PRE. An empty listener name matches all commands.
+//! PRE can block execution with
+//! `Action::Handled` or `Action::Stop`; Stop also stops subsequent listeners.
+//! POST observes the completed dispatch and cannot cancel it.
+//! Use `register_command!` and `hook_command_listener!` for registration in `on_load`.
+//! `CommandArgs::get(0)` is the first argument after the command name.
+
+pub mod targeting;
+use crate::CCSPlayerController;
+pub use source2rust_sdk::commands::*;
+pub use targeting::{TargetError, TargetFlags, Targets};
+
+/// CS2 command context with typed player selection and chat colors.
+#[derive(Debug)]
+pub struct CommandInfo<'a>(source2rust_sdk::commands::TypedCommandInfo<'a, CCSPlayerController>);
+
+impl<'a> CommandInfo<'a> {
+    #[doc(hidden)]
+    pub fn new(slot: i32, context: i32, arguments: CommandArgs<'a>) -> Self {
+        Self(source2rust_sdk::commands::TypedCommandInfo::new(slot, context, arguments))
+    }
+    pub fn into_arguments(self) -> CommandArgs<'a> {
+        self.0.into_arguments()
+    }
+    /// Resolves an argument (zero is the first one) and replies with a localized
+    /// error on failure. Immunity is checked unless NO_IMMUNITY is explicitly set.
+    pub fn targets(&self, index: usize, flags: TargetFlags) -> Option<Targets> {
+        let Some(pattern) = self.arguments().get(index) else {
+            self.validate(CommandUsage::ClientAndServer, index.saturating_add(1), "");
+            return None;
+        };
+        let caller = self.caller();
+        let result = if self.caller_slot() != -1 && caller.is_none() {
+            Err(TargetError::NotInGame)
+        } else {
+            targeting::process_target_string(pattern, caller.as_ref(), flags)
+        };
+        match result {
+            Ok(targets) => Some(targets),
+            Err(error) => {
+                error.reply(self);
+                None
+            }
+        }
+    }
+
+    /// Resolves one player and rejects group selectors, like SourceMod FindTarget.
+    pub fn target(&self, index: usize, flags: TargetFlags) -> Option<CCSPlayerController> {
+        self.targets(index, flags | TargetFlags::NO_MULTI)?.pop()
+    }
+
+    #[doc(hidden)]
+    pub fn validate(&self, usage: CommandUsage, min_args: usize, syntax: &str) -> bool {
+        self.0.validate_with_reply(usage, min_args, syntax, |text| self.reply(text))
+    }
+
+    #[track_caller]
+    pub fn reply<'m>(&self, message: impl Into<crate::console::Message<'m>>) {
+        message.into().with_text(self.caller_slot(), |text| {
+            if self.is_chat() {
+                self.0.reply(crate::console::prepare_chat(text));
+            } else {
+                self.0.reply(text);
+            }
+        });
+    }
+}
+impl<'a> core::ops::Deref for CommandInfo<'a> {
+    type Target = source2rust_sdk::commands::TypedCommandInfo<'a, CCSPlayerController>;
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+#[track_caller]
+pub fn reply_to_command<'a>(info: &CommandInfo<'_>, message: impl Into<crate::console::Message<'a>>) {
+    info.reply(message);
+}

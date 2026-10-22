@@ -1,12 +1,13 @@
 [workspace]
 members = [
-    "crates/source2rust_abi",
-    "crates/source2rust_core",
-    "crates/source2rust_host",
-    "crates/source2rust_macros",
-    "crates/source2rust_mm",
-    "crates/source2rust_runtime",
-    "crates/source2rust_sdk",
+    "crates/source2rust-abi",
+    "crates/source2rust-core",
+    "crates/source2rust-host",
+    "crates/source2rust-macros",
+    "crates/source2rust-mm",
+    "crates/source2rust-runtime",
+    "crates/source2rust-sdk",
+    "crates/source2rust-cs2",
     "tools/generate-schema",
     "tools/generate-events",
     "xtask",
@@ -38,12 +39,13 @@ tempfile = "3"
 smallvec = { version = "1", features = ["const_new"] }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync"] }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
-source2rust_abi = { path = "crates/source2rust_abi" }
-source2rust_core = { path = "crates/source2rust_core" }
-source2rust_host = { path = "crates/source2rust_host" }
-source2rust_macros = { path = "crates/source2rust_macros" }
-source2rust_runtime = { path = "crates/source2rust_runtime" }
-source2rust_sdk = { path = "crates/source2rust_sdk" }
+source2rust-abi = { path = "crates/source2rust-abi" }
+source2rust-core = { path = "crates/source2rust-core" }
+source2rust-host = { path = "crates/source2rust-host" }
+source2rust-macros = { path = "crates/source2rust-macros" }
+source2rust-runtime = { path = "crates/source2rust-runtime" }
+source2rust-sdk = { path = "crates/source2rust-sdk" }
+source2rust-cs2 = { path = "crates/source2rust-cs2" }
 
 [profile.dev]
 panic = "unwind"

@@ -1,0 +1,31 @@
+[package]
+name = "source2rust-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+build = "build.rs"
+links = "source2rust_core"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+doctest = false
+
+[dependencies]
+log.workspace = true
+libloading.workspace = true
+source2rust-abi.workspace = true
+source2rust-host.workspace = true
+source2rust-runtime.workspace = true
+
+[build-dependencies]
+cbindgen.workspace = true
+
+[dev-dependencies]
+source2rust-sdk.workspace = true
+
+[lints]
+workspace = true

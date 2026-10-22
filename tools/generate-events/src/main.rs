@@ -48,7 +48,7 @@ fn run() -> Result<()> {
             events.entry(name).or_default().extend(fields);
         }
     }
-    let output = workspace.join("crates/source2rust_sdk/src/events/generated.rs");
+    let output = workspace.join("crates/source2rust-cs2/src/events/generated.rs");
     let generated = emit::generate(&events)?;
     if check {
         if fs::read_to_string(output)?.replace("\r\n", "\n") != generated {

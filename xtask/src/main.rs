@@ -140,7 +140,10 @@ fn cargo_build(root: &Path, release: bool, sdk: &str) -> TaskResult<PathBuf> {
                 .parent()
                 .and_then(Path::file_name)
                 .and_then(|name| name.to_str())
-                .is_some_and(|name| name.strip_prefix("source2rust-").is_some_and(|hash| !hash.is_empty()))
+                .is_some_and(|name| {
+                    name.strip_prefix("source2rust-")
+                        .is_some_and(|hash| !hash.is_empty() && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
+                })
         {
             out_dir = Some(candidate);
         }
@@ -394,7 +397,7 @@ fn collect_cpp_files(directory: &Path, files: &mut Vec<PathBuf>) -> TaskResult<(
 }
 
 fn plugin_crate(root: &Path) -> PathBuf {
-    root.join("crates/source2rust_mm")
+    root.join("crates/source2rust-mm")
 }
 
 fn target_directory(root: &Path) -> PathBuf {

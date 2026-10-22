@@ -62,7 +62,7 @@ pub fn generate(events: &Events) -> Result<String> {
         }
         writeln!(
             output,
-            "}}\n\nimpl EventSpec for {class} {{\n    const NAME: &'static str = {name:?};\n\n    fn from_event(event: &GameEvent<'_>) -> Self {{\n        let _ = event;\n        Self {{"
+            "}}\n\nimpl EventSpec for {class} {{\n    type Player = crate::CCSPlayerController;\n    const NAME: &'static str = {name:?};\n\n    fn from_event(event: &GameEvent<'_>) -> Self {{\n        let _ = event;\n        Self {{"
         )?;
         for (key, kind) in fields {
             let field = identifier(key);

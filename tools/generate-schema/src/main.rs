@@ -29,7 +29,7 @@ fn main() -> ExitCode {
 fn run() -> Result<()> {
     let mut input = None;
     let workspace = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap();
-    let mut output = workspace.join("crates/source2rust_sdk/src/schema/generated");
+    let mut output = workspace.join("crates/source2rust-cs2/src/schema/generated");
     let mut check = false;
     let mut offline = false;
     let mut args = std::env::args_os().skip(1);
@@ -45,7 +45,7 @@ fn run() -> Result<()> {
             Some("--offline") => offline = true,
             Some("--help" | "-h") => {
                 println!(
-                    "Usage: cargo schema [--offline | --input <DumpSource2/schemas>] [--output <directory>] [--check]\n\nDownloads or updates GameTracking-CS2 by default.\nDefault output: crates/source2rust_sdk/src/schema/generated\n--offline uses the cached dump.\n--check verifies existing files without writing."
+                    "Usage: cargo schema [--offline | --input <DumpSource2/schemas>] [--output <directory>] [--check]\n\nDownloads or updates GameTracking-CS2 by default.\nDefault output: crates/source2rust-cs2/src/schema/generated\n--offline uses the cached dump.\n--check verifies existing files without writing."
                 );
                 return Ok(());
             }

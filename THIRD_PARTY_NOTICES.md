@@ -180,7 +180,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### License overview
 
-- MIT License: 54 package(s)
+- MIT License: 57 package(s)
 - ISC License: 1 package(s)
 - Mozilla Public License 2.0: 1 package(s)
 - Unicode License v3: 1 package(s)
@@ -675,6 +675,8 @@ Used by:
 - [serde_spanned 1.1.2](https://github.com/toml-rs/toml)
 - [toml 0.9.12+spec-1.1.0](https://github.com/toml-rs/toml)
 - [toml_datetime 0.7.5+spec-1.1.0](https://github.com/toml-rs/toml)
+- [toml_datetime 1.1.2+spec-1.1.0](https://github.com/toml-rs/toml)
+- [toml_edit 0.25.17+spec-1.1.0](https://github.com/toml-rs/toml)
 - [toml_parser 1.1.5+spec-1.1.0](https://github.com/toml-rs/toml)
 
 <pre>Copyright (c) Individual contributors
@@ -849,6 +851,7 @@ Used by:
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
 - [pest 2.9.4](https://github.com/pest-parser/pest)
 - [pin-project-lite 0.2.17](https://github.com/taiki-e/pin-project-lite)
+- [proc-macro-crate 3.5.0](https://github.com/bkchr/proc-macro-crate)
 - [proc-macro2 1.0.107](https://github.com/dtolnay/proc-macro2)
 - [quote 1.0.47](https://github.com/dtolnay/quote)
 - [rustix 1.1.5](https://github.com/bytecodealliance/rustix)

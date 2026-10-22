@@ -250,6 +250,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 
 [[package]]
+name = "proc-macro-crate"
+version = "3.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+dependencies = [
+ "toml_edit",
+]
+
+[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -388,60 +397,76 @@ dependencies = [
  "cc",
  "serde",
  "serde_json",
- "source2rust_abi",
- "source2rust_core",
+ "source2rust-abi",
+ "source2rust-core",
 ]
 
 [[package]]
-name = "source2rust_abi"
+name = "source2rust-abi"
 version = "0.0.1"
 dependencies = [
  "cbindgen",
 ]
 
 [[package]]
-name = "source2rust_core"
+name = "source2rust-core"
 version = "0.0.1"
 dependencies = [
  "cbindgen",
  "libloading",
  "log",
- "source2rust_abi",
- "source2rust_host",
- "source2rust_runtime",
- "source2rust_sdk",
+ "source2rust-abi",
+ "source2rust-host",
+ "source2rust-runtime",
+ "source2rust-sdk",
 ]
 
 [[package]]
-name = "source2rust_host"
+name = "source2rust-cs2"
+version = "0.0.1"
+dependencies = [
+ "bitflags",
+ "jsonc-parser",
+ "serde_json",
+ "smallvec",
+ "source2rust-abi",
+ "source2rust-host",
+ "source2rust-macros",
+ "source2rust-runtime",
+ "source2rust-sdk",
+]
+
+[[package]]
+name = "source2rust-host"
 version = "0.0.1"
 dependencies = [
  "inventory",
  "smallvec",
- "source2rust_abi",
+ "source2rust-abi",
 ]
 
 [[package]]
-name = "source2rust_macros"
+name = "source2rust-macros"
 version = "0.0.1"
 dependencies = [
+ "proc-macro-crate",
  "proc-macro2",
  "quote",
  "syn 3.0.9",
 ]
 
 [[package]]
-name = "source2rust_runtime"
+name = "source2rust-runtime"
 version = "0.0.1"
 dependencies = [
  "futures-util",
- "source2rust_abi",
- "source2rust_host",
+ "source2rust-abi",
+ "source2rust-host",
  "tokio",
 ]
 
 [[package]]
-name = "source2rust_sdk"
+name = "source2rust-sdk"
 version = "0.0.1"
 dependencies = [
  "bitflags",
@@ -450,10 +475,10 @@ dependencies = [
  "serde",
  "serde_json",
  "smallvec",
- "source2rust_abi",
- "source2rust_host",
- "source2rust_macros",
- "source2rust_runtime",
+ "source2rust-abi",
+ "source2rust-host",
+ "source2rust-macros",
+ "source2rust-runtime",
  "tempfile",
 ]
 
@@ -527,7 +552,7 @@ dependencies = [
  "indexmap",
  "serde_core",
  "serde_spanned",
- "toml_datetime",
+ "toml_datetime 0.7.5+spec-1.1.0",
  "toml_parser",
  "toml_writer",
  "winnow 0.7.15",
@@ -540,6 +565,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92e1cfed4a3038bc5a127e35a2d360f145e1f4b971b551a2ba5fd7aedf7e1347"
 dependencies = [
  "serde_core",
+]
+
+[[package]]
+name = "toml_datetime"
+version = "1.1.2+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b86d767906c6c42421dcba507eb9d203e779497710a47782a224bb871653053"
+dependencies = [
+ "serde_core",
+]
+
+[[package]]
+name = "toml_edit"
+version = "0.25.17+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3641d5bbb5349a79e1020a242d251efbc546ad8048d133958323ce9c40a9c9c"
+dependencies = [
+ "indexmap",
+ "toml_datetime 1.1.2+spec-1.1.0",
+ "toml_parser",
+ "winnow 1.0.4",
 ]
 
 [[package]]
@@ -601,6 +647,9 @@ name = "winnow"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
+dependencies = [
+ "memchr",
+]
 
 [[package]]
 name = "xtask"
