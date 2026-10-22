@@ -31,13 +31,8 @@ panic = "unwind"
 
 In `src/lib.rs`:
 
-```no_run
+```rust no_run
 use source2rust_cs2::prelude::*;
-
-#[console_command("my_ping", "Check that the plugin is running")]
-fn ping(_player: Option<CCSPlayerController>, command: &CommandInfo) {
-    command.reply("Pong!");
-}
 
 plugin! {
     name: "My Plugin",
@@ -51,6 +46,11 @@ plugin! {
     }
 
     fn on_unload() {}
+}
+
+#[console_command("my_ping", "Check that the plugin is running")]
+fn ping(_player: Option<CCSPlayerController>, command: &CommandInfo) {
+    command.reply("Pong!");
 }
 ```
 
